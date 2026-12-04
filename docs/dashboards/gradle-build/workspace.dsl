@@ -1,5 +1,5 @@
 // gradle-build — the Gradle build: C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/gradle-build/index.html.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22): one Kotlin Multiplatform module at the repository root, Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21, vanniktech maven-publish 0.37.0 and the foojay toolchain resolver 1.0.0. Two parts are built; six are planned and drawn dashed. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04): one Kotlin Multiplatform module at the repository root, Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21, vanniktech maven-publish 0.37.0 and the foojay toolchain resolver 1.0.0. Two parts are built; six are planned and drawn dashed. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built, tested and published as one artifact by one Gradle build." {
 
     !identifiers hierarchical
@@ -48,7 +48,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         generaltools.gradleBuild.targets -> npm "Installs the Mocha test tooling the Yarn lock pins"
         generaltools.gradleBuild -> portal "Resolves its three plugins at literal versions"
         generaltools.gradleBuild -> central "Uploads one signed bundle: publishToMavenCentral, upload only"
-        generaltools.gradleBuild.targets -> generaltools.failureSeam "Declares kotlin-logging 8.0.4: implementation, commonMain"
+        generaltools.gradleBuild.targets -> generaltools.failureSeam "Declares kotlin-logging 8.0.7: implementation, commonMain"
         generaltools.gradleBuild.targets -> generaltools.misc "Declares slf4j-api 2.0.16: api, jvmMain, for Logger.time"
         generaltools.gradleBuild.targets -> generaltools.desktopEdge "Declares commons-io 2.4: implementation, jvmMain"
         generaltools.gradleBuild.targets -> generaltools.testSuite "Runs its classes on every target; -PtestLevel selects its sets"
@@ -73,7 +73,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
             include *
             autoLayout lr
         }
-        component generaltools.gradleBuild "Components" "The Gradle build as built at a500e44: two parts built, six planned." {
+        component generaltools.gradleBuild "Components" "The Gradle build as built at 91d893f: two parts built, six planned." {
             include *
             autoLayout tb
         }

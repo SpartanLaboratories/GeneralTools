@@ -1,6 +1,6 @@
 // box-model — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/box-model/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22), box model 3.0.0 (unreleased; Maven Central latest 2.2.0). Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04), box model 3.0.0 (unreleased; Maven Central latest 2.2.0). Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS." {
 
     !identifiers hierarchical
@@ -57,7 +57,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.boxModel "Components" "The box model as built at feat/issue-7-kotlin-multiplatform a500e44." {
+        component generaltools.boxModel "Components" "The box model as built at fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f." {
             include *
             autoLayout tb
         }

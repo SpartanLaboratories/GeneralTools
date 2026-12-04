@@ -71,7 +71,7 @@ kotlin {
             dependencies {
                 api("org.jetbrains.kotlin:kotlin-stdlib:$stdlibFloor")
                 // Runtime-only on the JVM variant; kotlin-logging's jvm artifact does not bring slf4j - jvmMain's api(slf4j-api) supplies it.
-                implementation("io.github.oshai:kotlin-logging:8.0.4")   // exact version, no range; internal use only, never api
+                implementation("io.github.oshai:kotlin-logging:8.0.7")   // exact version, no range; internal use only, never api
             }
         }
         val jsMain by getting { dependencies { api(webStdlib) } }

@@ -252,6 +252,13 @@ Not adopted, by design:
 - [SpartanLaboratories/GeneralTools#22](https://github.com/SpartanLaboratories/GeneralTools/issues/22),
   after 3.0.0 on `master`: the existing Kotlin files' imports regrouped, as one change with no other
   edit. The files the remaining units add follow the grouping from the start.
+- [SpartanLaboratories/GeneralTools#26](https://github.com/SpartanLaboratories/GeneralTools/issues/26),
+  at the release landing: the CHANGELOG's `[3.0.0]` section words the logging dependency for a reader who
+  has never seen kotlin-logging 8.0.4. The unit's entry records the move from 8.0.4 to 8.0.7, and 8.0.4
+  never shipped, because 2.2.0 has no kotlin-logging. `built-units-review` adds the logging entries and
+  `release` turns `[Unreleased]` into `[3.0.0]`; the entry of #26 is folded into them there, so the
+  released section does not mention 8.0.4. See
+  [the unit's plan](26-kotlin-logging-version/plan.md#risks), "The CHANGELOG wording".
 - **Device-family modules.** `-android` and `-web` modules join beside `GeneralTools-desktop` when
   those families exist, each as a new artifact that depends on the core in API scope. A web or
   Android family does not join the JVM-only umbrella.
@@ -293,3 +300,32 @@ Not adopted, by design:
 - **Credential in history.** `src/test/resources/keys.txt` held a credential-like value in this public
   repository. `master` deletes the file (PR #10), but the value remains in the history, so rotating
   the credential is the remedy. The 3.0.0 work never moves, modifies or quotes the file.
+
+---
+
+## 5. Units landed since this record was written
+
+Each unit's own plan and as-built record are in its folder beside this file. This section records, per unit,
+what the unit made no longer current in this folder's documents, which stay as written as the record of the
+state they describe, and what it closed. The follow-ups a unit leaves are in section 4, each naming the unit.
+
+### 5.1 Unit 1, `kotlin-logging-version` (#26)
+
+[SpartanLaboratories/GeneralTools#26](https://github.com/SpartanLaboratories/GeneralTools/issues/26) moved the
+kotlin-logging dependency from 8.0.4 to 8.0.7, named the new version in the README's Logging section and
+created `CHANGELOG.md`. Its plan is [`26-kotlin-logging-version/plan.md`](26-kotlin-logging-version/plan.md)
+and its as-built record is
+[`26-kotlin-logging-version/final-implementation.md`](26-kotlin-logging-version/final-implementation.md).
+
+**No longer current.** These statements describe the baseline `29dd4ff` and stay as written (line numbers as at
+`36713b5`):
+
+- [`architecture.md`](architecture.md) section 3.1: the dependency line (`:235`,
+  `implementation(kotlin-logging:8.0.4)`), the Logging paragraph (`:257`, which names kotlin-logging 8.0.4; its
+  sentence on the two files that still obtain an slf4j logger is still current) and the Documents paragraph
+  (`:272-273`: the README names kotlin-logging 8.0.4, and there is no `CHANGELOG.md`). The build declares 8.0.7,
+  the README names 8.0.7 and `CHANGELOG.md` exists.
+- [`architecture.md`](architecture.md) section 8.1, "CHANGELOG" (`:1246`): "`CHANGELOG.md` does not exist". It
+  exists, created by the unit; each later landing adds its entry under `[Unreleased]`.
+
+**Closed.** Nothing in section 4 is closed by the unit.

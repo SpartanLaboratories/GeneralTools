@@ -8,7 +8,7 @@
   "title": "Kotlin Multiplatform",
   "issueTitle": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
   "function": "GeneralTools ships as a JVM-only jar, so the common code of new Kotlin Multiplatform libraries cannot use its `Color` and geometry types. The issue asks for a multiplatform build with `Color` and the geometry package in common code, the JVM-only helpers kept on the JVM, and a release to Maven Central. The design makes it release `3.0.0`: Kotlin Multiplatform with `jvm`, `js` and `wasmJs` targets, a fixed set of ten API breaks proved against the `2.2.0` API dump, and an immutable box copy that also resolves #8. Seven units of it, from the multiplatform build to the `Misc` and `Color` breaks, are already on the feature branch, built and not yet merged; the board's baseline is the branch as it stands, so they are part of it and are not Rows of this board. This run amended the architecture for six issues that belong on the branch before it merges (#20, #21, #23, #24, #25, #26, with #17 folded into the module split): three modules published at one version, `GeneralTools-core`, `GeneralTools-desktop` and a source-less `GeneralTools` umbrella over both; a version catalog; convention plugins with Dokka javadoc jars; and a Java floor of 17 guarded in `check`. The board's Rows are the eight units of work still to do, in landing order: those six issues, a review of the seven built units, and the release. Each lands into the feature branch, and one merge to master at the end is the 3.0.0 landing.",
-  "status": "planned",
+  "status": "building",
   "sized": "2026-11-22T02:23:17Z",
   "parent": null,
   "fixOf": null,
@@ -78,10 +78,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-11-22T23:02:14Z",
-    "updated": "2026-11-23T00:13:01Z",
-    "detail": "Document: 3 of 3 tasks done; every task done.",
+    "step": "implementation",
+    "since": "2026-12-04T04:14:15Z",
+    "updated": "2026-12-04T04:52:25Z",
+    "detail": "0 of 8 units landed; #26 complete, awaiting its landing; #20 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -95,7 +95,7 @@
       "landed"
     ],
     "current": [
-      "built"
+      "kotlin-logging-version.built"
     ],
     "questions": [],
     "research": null,
@@ -190,9 +190,9 @@
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-11-23T00:13:01Z",
-      "note": "3 of 3 tasks done"
+      "name": "sub-issues-filed",
+      "at": "2026-11-23T00:25:40Z",
+      "note": "final: filing done"
     },
     "history": {
       "sizing": [
@@ -577,9 +577,105 @@
             ]
           }
         }
+      ],
+      "document": [
+        {
+          "since": "2026-11-22T23:02:14Z",
+          "ended": "2026-11-23T00:18:04Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-11-23T00:13:01Z",
+            "note": "3 of 3 tasks done"
+          },
+          "detail": "Document: 3 of 3 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-11-22T23:02:50Z",
+                "finished": "2026-11-22T23:04:31Z",
+                "report": "The architecture and impact.md are confirmed final; one sentence of impact.md on the Dokka task was reworded to agree with the architecture, which keeps that task out of check."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-11-22T23:06:07Z",
+                "finished": "2026-11-23T00:09:59Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-11-23T00:09:59Z",
+                "finished": "2026-11-23T00:13:01Z"
+              }
+            ]
+          },
+          "held": true
+        },
+        {
+          "since": "2026-11-23T00:21:39Z",
+          "ended": "2026-11-23T00:25:09Z",
+          "endedBy": "sub-issues-filed",
+          "to": "sub-issues",
+          "event": {
+            "name": "resumed",
+            "at": "2026-11-23T00:21:39Z"
+          },
+          "detail": "The integration-branch route is granted; the sub-issues are being filed and linked.",
+          "document": {
+            "tasks": [
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-11-22T23:02:50Z",
+                "finished": "2026-11-22T23:04:31Z",
+                "report": "The architecture and impact.md are confirmed final; one sentence of impact.md on the Dokka task was reworded to agree with the architecture, which keeps that task out of check."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-11-22T23:06:07Z",
+                "finished": "2026-11-23T00:09:59Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-11-23T00:09:59Z",
+                "finished": "2026-11-23T00:13:01Z"
+              }
+            ]
+          }
+        }
+      ],
+      "sub-issues": [
+        {
+          "since": "2026-11-23T00:25:09Z",
+          "ended": "2026-12-04T04:14:15Z",
+          "endedBy": "sized",
+          "to": "implementation",
+          "event": {
+            "name": "sub-issues-filed",
+            "at": "2026-11-23T00:25:40Z",
+            "note": "final: filing done"
+          },
+          "detail": "8 of 8 units filed as sub-issues; each unit's board appears when its run starts.",
+          "units": {
+            "done": 8,
+            "total": 8
+          }
+        }
       ]
     },
-    "next": "kotlin-logging-version",
+    "next": "jvm-logging",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -600,6 +696,12 @@
         "step": "architecture",
         "since": "2026-11-22T04:22:01Z",
         "ended": "2026-11-22T22:49:01Z",
+        "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-11-23T00:18:04Z",
+        "ended": "2026-11-23T00:21:39Z",
         "by": "halted"
       }
     ],
@@ -817,6 +919,71 @@
       "date": "2026-11-23",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (The grant at the team's console that lets the sub-issues be filed and linked before any landing, and lets the units branch from and land into the integration branch.)"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "built",
+      "label": "Resumed at the Document step"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "1 of 8 units filed as sub-issues"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "2 of 8 units filed as sub-issues"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "3 of 8 units filed as sub-issues"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "4 of 8 units filed as sub-issues"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "5 of 8 units filed as sub-issues"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "6 of 8 units filed as sub-issues"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "7 of 8 units filed as sub-issues"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "8 of 8 units filed as sub-issues"
+    },
+    {
+      "date": "2026-11-23",
+      "column": "considered",
+      "label": "8 of 8 units filed as sub-issues; filing done"
+    },
+    {
+      "date": "2026-12-04",
+      "column": "built",
+      "label": "#26 started"
+    },
+    {
+      "date": "2026-12-04",
+      "column": "built",
+      "label": "#26 complete: the review approved"
     }
   ],
   "rows": [
@@ -829,7 +996,1091 @@
       "unit": {
         "n": 1,
         "slug": "kotlin-logging-version",
-        "blockedBy": []
+        "blockedBy": [],
+        "issue": 26,
+        "board": "26-kotlin-logging-version/dashboard.html",
+        "folder": "26-kotlin-logging-version/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-04T04:52:25Z",
+          "updated": "2026-12-04T05:13:56Z",
+          "detail": "Document: 6 of 6 tasks done; every task done.",
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "approved",
+              "date": "2026-12-04",
+              "at": "2026-12-04T04:52:25Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              },
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "7-kotlin-multiplatform/26-kotlin-logging-version/ca070e8d/tests/index.html",
+              "note": "No findings. The test review found the existing component tests of the failure helper a sound net for the dependency, and the code review confirmed the six version-only lines in the publication comparison. 1100 tests passed across the three targets (392 JVM, 354 JS, 354 Wasm), none failed or skipped, and the API dump check passed."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "fix/issue-26-depend-on-kotlin-logging-8-0-7",
+          "event": {
+            "name": "document",
+            "at": "2026-12-04T05:13:56Z",
+            "note": "6 of 6 tasks done"
+          },
+          "stages": [
+            {
+              "id": "baseline",
+              "name": "Baseline snapshot: resolved versions and publication files before the edit",
+              "state": "done",
+              "rows": [
+                "kotlin-logging-dependency"
+              ],
+              "started": "2026-12-04T04:42:29Z",
+              "finished": "2026-12-04T04:44:27Z",
+              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+            },
+            {
+              "id": "edit",
+              "name": "Edit the dependency and the README, create CHANGELOG.md",
+              "state": "done",
+              "rows": [
+                "kotlin-logging-dependency",
+                "readme-logging",
+                "changelog"
+              ],
+              "finished": "2026-12-04T04:44:27Z",
+              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+            },
+            {
+              "id": "after",
+              "name": "After snapshot: resolved versions and the publication comparison",
+              "state": "done",
+              "rows": [
+                "kotlin-logging-dependency"
+              ],
+              "finished": "2026-12-04T04:44:27Z",
+              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+            },
+            {
+              "id": "build",
+              "name": "Build on every target and the API dumps",
+              "state": "done",
+              "rows": [
+                "kotlin-logging-dependency"
+              ],
+              "finished": "2026-12-04T04:44:27Z",
+              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+            },
+            {
+              "id": "change-set",
+              "name": "Change set check",
+              "state": "done",
+              "rows": [
+                "kotlin-logging-dependency",
+                "readme-logging",
+                "changelog"
+              ],
+              "finished": "2026-12-04T04:44:27Z",
+              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-04T04:52:25Z",
+                "finished": "2026-12-04T04:54:24Z",
+                "report": "The build-file comment beside the dependency still holds at 8.0.7; no documentation finding."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "finished": "2026-12-04T04:54:24Z",
+                "report": "The build-file comment beside the dependency still holds at 8.0.7; no documentation finding."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-04T04:54:24Z",
+                "finished": "2026-12-04T05:03:24Z",
+                "report": "The as-built record matches the plan with no deviation, CI passed on the code-landing commit, and the parent's impact record names what the move made no longer current and the follow-up on the 3.0.0 CHANGELOG wording. The README line and the CHANGELOG entry under Unreleased are in the code-landing commit; no version moved."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-04T05:03:24Z",
+                "report": "The as-built record matches the plan with no deviation, CI passed on the code-landing commit, and the parent's impact record names what the move made no longer current and the follow-up on the 3.0.0 CHANGELOG wording. The README line and the CHANGELOG entry under Unreleased are in the code-landing commit; no version moved."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-04T05:04:32Z",
+                "finished": "2026-12-04T05:12:40Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-04T05:12:40Z",
+                "finished": "2026-12-04T05:13:56Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-04T04:14:15Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-04T04:14:15Z",
+                "ended": "2026-12-04T04:41:01Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-04T04:14:15Z"
+                },
+                "detail": "Move the kotlin-logging dependency from 8.0.4 to 8.0.7, the organization's one version; update the README's Logging section and start CHANGELOG.md with its Unreleased section.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-04T04:14:15Z"
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-04T04:41:01Z",
+                "ended": "2026-12-04T04:42:29Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-04T04:41:01Z"
+                },
+                "detail": "The plan moves kotlin-logging to 8.0.7 in one build line, names the version in the README and starts CHANGELOG.md, proven by a resolution check and a publication comparison in which only the kotlin-logging version differs.",
+                "branch": "fix/issue-26-depend-on-kotlin-logging-8-0-7"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-04T04:42:29Z",
+                "ended": "2026-12-04T04:44:27Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-04T04:44:27Z",
+                  "note": "change-set reported done; Quality Review next"
+                },
+                "detail": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md.",
+                "stages": [
+                  {
+                    "id": "baseline",
+                    "name": "Baseline snapshot: resolved versions and publication files before the edit",
+                    "state": "done",
+                    "rows": [
+                      "kotlin-logging-dependency"
+                    ],
+                    "started": "2026-12-04T04:42:29Z",
+                    "finished": "2026-12-04T04:44:27Z",
+                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+                  },
+                  {
+                    "id": "edit",
+                    "name": "Edit the dependency and the README, create CHANGELOG.md",
+                    "state": "done",
+                    "rows": [
+                      "kotlin-logging-dependency",
+                      "readme-logging",
+                      "changelog"
+                    ],
+                    "finished": "2026-12-04T04:44:27Z",
+                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+                  },
+                  {
+                    "id": "after",
+                    "name": "After snapshot: resolved versions and the publication comparison",
+                    "state": "done",
+                    "rows": [
+                      "kotlin-logging-dependency"
+                    ],
+                    "finished": "2026-12-04T04:44:27Z",
+                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+                  },
+                  {
+                    "id": "build",
+                    "name": "Build on every target and the API dumps",
+                    "state": "done",
+                    "rows": [
+                      "kotlin-logging-dependency"
+                    ],
+                    "finished": "2026-12-04T04:44:27Z",
+                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+                  },
+                  {
+                    "id": "change-set",
+                    "name": "Change set check",
+                    "state": "done",
+                    "rows": [
+                      "kotlin-logging-dependency",
+                      "readme-logging",
+                      "changelog"
+                    ],
+                    "finished": "2026-12-04T04:44:27Z",
+                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-04T04:44:27Z",
+                "ended": "2026-12-04T04:52:25Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-04T04:44:27Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "approved",
+                    "date": "2026-12-04",
+                    "at": "2026-12-04T04:52:25Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    },
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "7-kotlin-multiplatform/26-kotlin-logging-version/ca070e8d/tests/index.html",
+                    "note": "No findings. The test review found the existing component tests of the failure helper a sound net for the dependency, and the code review confirmed the six version-only lines in the publication comparison. 1100 tests passed across the three targets (392 JVM, 354 JS, 354 Wasm), none failed or skipped, and the API dump check passed."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "kotlin-logging-dependency": "The kotlin-logging dependency",
+            "readme-logging": "The README's Logging section",
+            "changelog": "CHANGELOG.md"
+          },
+          "recon": {
+            "remediation": {
+              "reconstructed": true,
+              "ended": null,
+              "trail": [],
+              "milestones": []
+            }
+          }
+        },
+        "dates": {
+          "created": "2026-11-21",
+          "landed": null
+        },
+        "tests": {
+          "base": "36713b5",
+          "updated": "2026-12-04T04:52:25Z",
+          "added": [],
+          "amended": [],
+          "relevant": [
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.AsUrlTest",
+              "testSet": "component",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/component/generaltools/AsUrlTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.ColorTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/generaltools/ColorTest.kt",
+              "tests": 228,
+              "result": {
+                "state": "passed",
+                "passed": 228,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 76 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.FailureTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/generaltools/FailureTest.kt",
+              "tests": 33,
+              "rows": [
+                "kotlin-logging-dependency"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 33,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 11 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.LoggerTimeTest",
+              "testSet": "component",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/component/generaltools/LoggerTimeTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.MiscTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/generaltools/MiscTest.kt",
+              "tests": 48,
+              "result": {
+                "state": "passed",
+                "passed": 48,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 16 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxAccessorContractTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/AxisAlignedBoxAccessorContractTest.kt",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 4 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxContainsTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/AxisAlignedBoxContainsTest.kt",
+              "tests": 21,
+              "result": {
+                "state": "passed",
+                "passed": 21,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 7 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/AxisAlignedBoxTest.kt",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 6 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxFailureMessagesTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/BoxFailureMessagesTest.kt",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 5 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxIntersectionAgreementTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/BoxIntersectionAgreementTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 2 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxPrimitiveReadsTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/BoxPrimitiveReadsTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 3 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.CenteredBoxTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/CenteredBoxTest.kt",
+              "tests": 24,
+              "result": {
+                "state": "passed",
+                "passed": 24,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 8 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.CompoundAssignmentWithoutArithmeticImportTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/CompoundAssignmentWithoutArithmeticImportTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 2 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.ImmutableRectangleTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/ImmutableRectangleTest.kt",
+              "tests": 54,
+              "result": {
+                "state": "passed",
+                "passed": 54,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 18 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/PointTest.kt",
+              "tests": 54,
+              "result": {
+                "state": "passed",
+                "passed": 54,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 18 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointUnaryMinusTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/PointUnaryMinusTest.kt",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 6 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointVectorOpsTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/PointVectorOpsTest.kt",
+              "tests": 33,
+              "result": {
+                "state": "passed",
+                "passed": 33,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 11 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RayBoxIntersectionTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/RayBoxIntersectionTest.kt",
+              "tests": 33,
+              "result": {
+                "state": "passed",
+                "passed": 33,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 11 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RayTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/RayTest.kt",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 5 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RectangleTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/RectangleTest.kt",
+              "tests": 36,
+              "result": {
+                "state": "passed",
+                "passed": 36,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 12 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentBoxIntersectionTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/SegmentBoxIntersectionTest.kt",
+              "tests": 27,
+              "result": {
+                "state": "passed",
+                "passed": 27,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 9 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentSegmentIntersectionTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/SegmentSegmentIntersectionTest.kt",
+              "tests": 33,
+              "result": {
+                "state": "passed",
+                "passed": 33,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 11 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/SegmentTest.kt",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 6 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDestructuringTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/TwoDoublesDestructuringTest.kt",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 4 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDivAssignTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/TwoDoublesDivAssignTest.kt",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 5 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDivideByTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/TwoDoublesDivideByTest.kt",
+              "tests": 33,
+              "result": {
+                "state": "passed",
+                "passed": 33,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 11 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesEqualityTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/TwoDoublesEqualityTest.kt",
+              "tests": 45,
+              "result": {
+                "state": "passed",
+                "passed": 45,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 15 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesHashCodeTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/TwoDoublesHashCodeTest.kt",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 6 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesSubclassTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/TwoDoublesSubclassTest.kt",
+              "tests": 24,
+              "result": {
+                "state": "passed",
+                "passed": 24,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 8 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/TwoDoublesTest.kt",
+              "tests": 21,
+              "result": {
+                "state": "passed",
+                "passed": 21,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 7 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.arithmetic.DimensionsArithmeticTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/arithmetic/DimensionsArithmeticTest.kt",
+              "tests": 48,
+              "result": {
+                "state": "passed",
+                "passed": 48,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 16 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.arithmetic.PointArithmeticTest",
+              "testSet": "component",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/arithmetic/PointArithmeticTest.kt",
+              "tests": 51,
+              "result": {
+                "state": "passed",
+                "passed": 51,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 17 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.CapitalizeEveryWordLocaleTest",
+              "testSet": "deterministic",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/deterministic/generaltools/CapitalizeEveryWordLocaleTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.ColorHexEncodingTest",
+              "testSet": "deterministic",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/deterministic/generaltools/ColorHexEncodingTest.kt",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 2 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.ColorTransformRangeTest",
+              "testSet": "deterministic",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/deterministic/generaltools/ColorTransformRangeTest.kt",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 1 test on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.geometry.BoxAccessorTableTest",
+              "testSet": "deterministic",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/deterministic/geometry/BoxAccessorTableTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 3 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.geometry.ComponentEqualityTest",
+              "testSet": "deterministic",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/deterministic/geometry/ComponentEqualityTest.kt",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 5 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.e2e.geometry.BoxHandOutTest",
+              "testSet": "e2e",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/e2e/geometry/BoxHandOutTest.kt",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 4 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.e2e.geometry.TwoDoublesConsumerJourneyTest",
+              "testSet": "e2e",
+              "path": "src/commonTest/kotlin/com/spartanlabs/testing/e2e/geometry/TwoDoublesConsumerJourneyTest.kt",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z",
+                "note": "Ran on the JVM, JS and Wasm targets, 3 tests on each."
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.EvaluateListLoggingTest",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/EvaluateListLoggingTest.kt",
+              "tests": 2,
+              "rows": [
+                "kotlin-logging-dependency"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.ReadTest",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/ReadTest.kt",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.UserActionsTest",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/UserActionsTest.kt",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.geometry.FailureSitesLoggingTest",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/geometry/FailureSitesLoggingTest.kt",
+              "tests": 13,
+              "rows": [
+                "kotlin-logging-dependency"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.geometry.TwoDoublesDivisionLoggingTest",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/geometry/TwoDoublesDivisionLoggingTest.kt",
+              "tests": 7,
+              "rows": [
+                "kotlin-logging-dependency"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.geometry.arithmetic.ArithmeticDivisionLoggingTest",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/geometry/arithmetic/ArithmeticDivisionLoggingTest.kt",
+              "tests": 4,
+              "rows": [
+                "kotlin-logging-dependency"
+              ],
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.nonfunctional.geometry.TwoDoublesEqualsAllocationTest",
+              "testSet": "nonfunctional",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/nonfunctional/geometry/TwoDoublesEqualsAllocationTest.kt",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 1,
+                "at": "2026-12-04T04:52:25Z"
+              }
+            }
+          ],
+          "rowNames": {
+            "kotlin-logging-dependency": "The kotlin-logging dependency"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-04T04:14:15Z",
+              "to": "2026-12-04T04:41:01Z",
+              "ms": 1606000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-04T04:41:01Z",
+              "to": "2026-12-04T04:42:29Z",
+              "ms": 88000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-04T04:42:29Z",
+              "to": "2026-12-04T04:44:27Z",
+              "ms": 118000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 50,
+              "from": "2026-12-04T04:44:27Z",
+              "to": "2026-12-04T04:52:25Z",
+              "ms": 478000
+            }
+          ],
+          "activeMs": 2290000,
+          "untimed": 1,
+          "rows": 3,
+          "asBuilt": {
+            "as-planned": 3
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "approved",
+              "at": "2026-12-04T04:52:25Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-04T04:14:15Z",
+          "merged": null
+        }
       },
       "gap": {
         "kind": "debt",
@@ -861,10 +2112,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #26."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -905,6 +2152,10 @@
         ],
         "source": "architecture.md §11.2, unit 1",
         "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "complete",
+        "summary": "Under way as #26: it moves kotlin-logging from 8.0.4 to 8.0.7, the organization's one version, brings the README's Logging section to it and starts `CHANGELOG.md` with its Unreleased section. Its own board holds the detail."
       }
     },
     {
@@ -917,10 +2168,13 @@
         "n": 2,
         "slug": "jvm-logging",
         "blockedBy": [
-          {
-            "unit": 1
-          }
-        ]
+          26
+        ],
+        "issue": 20,
+        "dates": {
+          "created": "2026-11-11",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "debt",
@@ -951,10 +2205,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #20."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -995,6 +2245,10 @@
         ],
         "source": "architecture.md §11.2, unit 2",
         "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not started; maps to the existing issue #20."
       }
     },
     {
@@ -1007,10 +2261,13 @@
         "n": 3,
         "slug": "version-catalog",
         "blockedBy": [
-          {
-            "unit": 1
-          }
-        ]
+          26
+        ],
+        "issue": 24,
+        "dates": {
+          "created": "2026-11-21",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "debt",
@@ -1033,10 +2290,6 @@
           "link": "architecture.md#s11-version-catalog"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #24."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1064,6 +2317,10 @@
         "defense": "Build-only, with no value changed: its proof is that every generated POM and module file stays byte-identical and both API dumps are unchanged. It comes before the convention plugins, which read it.",
         "source": "architecture.md §11.2, unit 3",
         "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not started; maps to the existing issue #24."
       }
     },
     {
@@ -1076,10 +2333,13 @@
         "n": 4,
         "slug": "convention-plugins",
         "blockedBy": [
-          {
-            "unit": 3
-          }
-        ]
+          24
+        ],
+        "issue": 25,
+        "dates": {
+          "created": "2026-11-21",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1128,10 +2388,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #25."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1186,6 +2442,10 @@
         ],
         "source": "architecture.md §11.2, unit 4",
         "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not started; maps to the existing issue #25."
       }
     },
     {
@@ -1198,10 +2458,13 @@
         "n": 5,
         "slug": "java-floor",
         "blockedBy": [
-          {
-            "unit": 4
-          }
-        ]
+          25
+        ],
+        "issue": 23,
+        "dates": {
+          "created": "2026-11-21",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "risk",
@@ -1242,10 +2505,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #23."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1289,6 +2548,10 @@
         ],
         "source": "architecture.md §11.2, unit 5",
         "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not started; maps to the existing issue #23."
       }
     },
     {
@@ -1301,13 +2564,14 @@
         "n": 6,
         "slug": "module-split",
         "blockedBy": [
-          {
-            "unit": 2
-          },
-          {
-            "unit": 5
-          }
-        ]
+          20,
+          23
+        ],
+        "issue": 21,
+        "dates": {
+          "created": "2026-11-11",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1438,10 +2702,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #21, with #17 folded in."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1568,6 +2828,10 @@
         ],
         "source": "architecture.md §11.2, unit 6",
         "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not started; maps to the existing issue #21, with #17 folded in."
       }
     },
     {
@@ -1580,10 +2844,13 @@
         "n": 7,
         "slug": "built-units-review",
         "blockedBy": [
-          {
-            "unit": 6
-          }
-        ]
+          21
+        ],
+        "issue": 30,
+        "dates": {
+          "created": "2026-11-23",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "risk",
@@ -1605,10 +2872,6 @@
           "link": "architecture.md#112-remaining-units-and-landing-order"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; needs an issue of its own before it is planned."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1662,6 +2925,10 @@
         ],
         "source": "architecture.md §11.2, unit 7",
         "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #30; its run has not started. It starts once #21 has landed."
       }
     },
     {
@@ -1674,28 +2941,19 @@
         "n": 8,
         "slug": "release",
         "blockedBy": [
-          {
-            "unit": 1
-          },
-          {
-            "unit": 2
-          },
-          {
-            "unit": 3
-          },
-          {
-            "unit": 4
-          },
-          {
-            "unit": 5
-          },
-          {
-            "unit": 6
-          },
-          {
-            "unit": 7
-          }
-        ]
+          26,
+          20,
+          24,
+          25,
+          23,
+          21,
+          30
+        ],
+        "issue": 31,
+        "dates": {
+          "created": "2026-11-23",
+          "landed": null
+        }
       },
       "gap": {
         "kind": "missing",
@@ -1735,10 +2993,6 @@
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; needs an issue of its own before it is planned."
-      },
       "verdict": {
         "kind": "build",
         "list": "numbered",
@@ -1826,6 +3080,10 @@
         ],
         "source": "architecture.md §11.4",
         "link": "architecture.md#114-release-in-detail"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #31; its run has not started. It starts once #26, #20, #24, #25, #23, #21 and #30 have landed."
       }
     }
   ],

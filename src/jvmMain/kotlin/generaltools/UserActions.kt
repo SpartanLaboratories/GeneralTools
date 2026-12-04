@@ -1,7 +1,7 @@
 package com.spartanlabs.generaltools
 
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.apache.commons.io.FileUtils
-import org.slf4j.LoggerFactory
 import java.awt.Desktop
 import java.awt.Rectangle
 import java.awt.Robot
@@ -14,13 +14,13 @@ import java.net.URL
 import javax.imageio.ImageIO
 
 /** Logger used for diagnostic output from this file's functions. */
-private val log = LoggerFactory.getLogger("com.spartanlabs.generaltools.UserActions")
+private val log = KotlinLogging.logger("com.spartanlabs.generaltools.UserActions")
 
 /**
  * Crops the specified image to the desired dimensions
  */
 public fun cropImage(image: BufferedImage, x: Int, y: Int, width: Int, height: Int): BufferedImage {
-    log.debug("Cropping image to x={}, y={}, width={}, height={}", x, y, width, height)
+    log.debug { "Cropping image to x=$x, y=$y, width=$width, height=$height" }
     return BufferedImage(width,height, BufferedImage.TYPE_INT_ARGB).apply{
         graphics.drawImage(image,0,0,width,height,x,y,x+width,y+height,null)
     }
@@ -29,7 +29,7 @@ public fun cropImage(image: BufferedImage, x: Int, y: Int, width: Int, height: I
  * Writes [image] to disk as a PNG file at `$filePath.png` and returns the resulting [File]
  */
 private fun saveImage(image: BufferedImage, filePath:String): File {
-    log.debug("Saving image to '{}.png'", filePath)
+    log.debug { "Saving image to '$filePath.png'" }
     return File("$filePath.png").apply{
         ImageIO.write(image, "png", this)
     }
@@ -43,7 +43,7 @@ public infix fun BufferedImage.to(fileName:String): File = saveImage(this, fileN
  * Copies the receiver file to `$fileName.png`
  */
 public infix fun File.saveTo(fileName:String) {
-    log.debug("Copying file '{}' to '{}.png'", this.path, fileName)
+    log.debug { "Copying file '${this.path}' to '$fileName.png'" }
     FileUtils.copyFile(this, File("$fileName.png"))
 }
 /**
@@ -51,7 +51,7 @@ public infix fun File.saveTo(fileName:String) {
  * then returns a screenshot of the browser window's content area
  */
 public fun screenshotBrowser(address:String): BufferedImage {
-    log.info("Screenshotting browser at address '{}'", address)
+    log.info { "Screenshotting browser at address '$address'" }
     openInBrowser(address)
     Thread.sleep(1600)
     return screenshotArea(x = 40, y = 100, width = 2520, height = 1280)
@@ -60,7 +60,7 @@ public fun screenshotBrowser(address:String): BufferedImage {
  * Opens [address] in the system's default browser
  */
 public fun openInBrowser(address:String) {
-    log.debug("Opening browser at address '{}'", address)
+    log.debug { "Opening browser at address '$address'" }
     Desktop.getDesktop().browse(URL(address).toURI())
 }
 /**
@@ -68,14 +68,14 @@ public fun openInBrowser(address:String) {
  * coordinates and dimensions
  */
 public fun screenshotArea(x:Int, y:Int, width:Int, height:Int): BufferedImage {
-    log.debug("Taking screenshot of area x={}, y={}, width={}, height={}", x, y, width, height)
+    log.debug { "Taking screenshot of area x=$x, y=$y, width=$width, height=$height" }
     return screenshot(Rectangle().apply { this.x = x;this.y = y;this.width = width;this.height = height })
 }
 /**
  * Takes a screenshot of the entire screen
  */
 public fun screenshotFull(): BufferedImage {
-    log.debug("Taking full screen screenshot")
+    log.debug { "Taking full screen screenshot" }
     return screenshot(Rectangle(Toolkit.getDefaultToolkit().screenSize))
 }
 /**
@@ -86,7 +86,7 @@ private fun screenshot(area: Rectangle) = Robot().createScreenCapture(area)!!
  * Moves the mouse to the given coordinates and performs a left-click
  */
 private fun click(x:Int, y:Int){
-    log.trace("Clicking at x={}, y={}", x, y)
+    log.trace { "Clicking at x=$x, y=$y" }
     Robot().apply {
         mouseMove(x,y)
         mousePress(InputEvent.BUTTON1_DOWN_MASK)
@@ -119,7 +119,7 @@ private fun shiftType(key:Int){
  * shift is intended to map lowercase ASCII down to its key code
  */
 private fun typeText(text:String){
-    log.trace("Typing text of length {}", text.length)
+    log.trace { "Typing text of length ${text.length}" }
     for(c in text){
         typeKey(c.code - 32)
     }
@@ -140,7 +140,7 @@ private fun typeRandomKey() = typeKey((Math.random() * 26).toInt() + 65)
  * Types the given number of random uppercase letter keys
  */
 private fun typeRandomKeys(amount:Int){
-    log.trace("Typing {} random key(s)", amount)
+    log.trace { "Typing $amount random key(s)" }
     for (i in 1..amount)
         typeRandomKey()
 }

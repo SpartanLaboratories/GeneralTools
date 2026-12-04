@@ -10,3 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - kotlin-logging is 8.0.7, the organization's one kotlin-logging version, in place of 8.0.4. It stays an internal
   dependency that consumers get at run time only, and no public API changes (Issue #26).
+- `read`, `asURL` and `UserActions` log through kotlin-logging, as the rest of the library does, in place of slf4j
+  directly. Logger names, levels and message texts are unchanged, and `Logger.time` keeps its slf4j receiver. A
+  program that uses only `asURL`, `read` or `UserActions` now prints kotlin-logging's one startup line on first use;
+  the [migration notes](README.md#300-migration-notes) give the switch that turns it off (Issue #20).

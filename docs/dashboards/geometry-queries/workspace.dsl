@@ -1,5 +1,5 @@
 // geometry-queries — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22), geometry-queries 3.0.0. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04), geometry-queries 3.0.0. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities for the JVM, JS and Wasm/JS." {
 
     !identifiers hierarchical
@@ -53,7 +53,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             include *
             autoLayout lr
         }
-        component generaltools.queries "Components" "geometry-queries as built at a500e44." {
+        component generaltools.queries "Components" "geometry-queries as built at 91d893f." {
             include *
             autoLayout tb
         }

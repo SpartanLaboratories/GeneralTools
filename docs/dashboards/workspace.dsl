@@ -1,5 +1,5 @@
 // GeneralTools — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22): one Kotlin Multiplatform module at the repository root, published as one artifact, 3.0.0 unreleased (Maven Central's latest 2.2.0), for the jvm, js and wasmJs targets; the Gradle build (Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21) with its two built parts. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04): one Kotlin Multiplatform module at the repository root, published as one artifact, 3.0.0 unreleased (Maven Central's latest 2.2.0), for the jvm, js and wasmJs targets; the Gradle build (Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21) with its two built parts. Code is authoritative on any conflict.
 // The Gradle build's six planned parts are tagged Planned and drawn dashed; they are not built. The build's own pieces (the wrapper, the settings, the publishing block, the Yarn lock) are the container itself, not components.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built, tested and published as one artifact by one Gradle build." {
 
@@ -11,7 +11,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         actions  = softwareSystem "GitHub Actions" "Runs Build.yml on every push: one job on ubuntu-latest with Temurin 17, which runs ./gradlew build and publishes nothing." "External"
         central  = softwareSystem "Maven Central" "Serves the library's dependencies and, through the Central Portal, receives the bundle publishToMavenCentral uploads; its latest GeneralTools is 2.2.0." "External"
         nodejs   = softwareSystem "Node.js and Yarn downloads" "Node.js and Yarn, fetched by the Kotlin Gradle plugin when missing, run the js and wasmJs tests." "External"
-        klogging = softwareSystem "kotlin-logging" "io.github.oshai:kotlin-logging 8.0.4, the multiplatform logging facade the common code logs through; an implementation dependency." "External"
+        klogging = softwareSystem "kotlin-logging" "io.github.oshai:kotlin-logging 8.0.7, the multiplatform logging facade the common code logs through; an implementation dependency." "External"
         backend  = softwareSystem "Logging backend" "The consumer's slf4j binding on the JVM; the console at one global level on JS and Wasm/JS." "External"
         logback  = softwareSystem "logback" "logback-classic 1.5.13, the slf4j backend on the JVM test classpath only." "External"
         awt      = softwareSystem "AWT desktop" "java.awt: Robot captures the screen, Toolkit gives its size, Desktop hands a page to the default browser." "External"
@@ -89,7 +89,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         generaltools.gradleBuild.targets -> generaltools.gradleBuild.apiProof "Hands the compiled output of every target to checkKotlinAbi, in check"
         generaltools.gradleBuild.targets -> central "Resolves the dependencies of each source set"
         generaltools.gradleBuild.targets -> nodejs "Downloads Node.js and Yarn for the web test tasks"
-        generaltools.gradleBuild.targets -> generaltools.failureSeam "Declares kotlin-logging 8.0.4: implementation, commonMain"
+        generaltools.gradleBuild.targets -> generaltools.failureSeam "Declares kotlin-logging 8.0.7: implementation, commonMain"
         generaltools.gradleBuild.targets -> generaltools.misc "Declares slf4j-api 2.0.16: api, jvmMain, for Logger.time"
         generaltools.gradleBuild.targets -> generaltools.desktopEdge "Declares commons-io 2.4: implementation, jvmMain"
         generaltools.gradleBuild.targets -> generaltools.testSuite "Runs its classes on every target; -PtestLevel selects its sets"
@@ -118,7 +118,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
             include *
             autoLayout lr
         }
-        component generaltools.gradleBuild "Build" "The Gradle build as built at a500e44: two parts built, six planned (dashed)." {
+        component generaltools.gradleBuild "Build" "The Gradle build as built at 91d893f: two parts built, six planned (dashed)." {
             include *
             autoLayout tb
         }

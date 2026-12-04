@@ -266,7 +266,7 @@ Importing the package has three costs, confined to the importing file:
 
 ## Logging
 
-GeneralTools logs through [kotlin-logging](https://github.com/oshai/kotlin-logging) 8.0.4. On the JVM
+GeneralTools logs through [kotlin-logging](https://github.com/oshai/kotlin-logging) 8.0.7. On the JVM
 it delegates to slf4j, so your existing logback / log4j configuration applies; on JS and Wasm output
 goes to the console at a single global level (INFO by default, no per-logger control - to mute
 GeneralTools there, wrap kotlin-logging's `Appender` and drop events whose `loggerName` starts with

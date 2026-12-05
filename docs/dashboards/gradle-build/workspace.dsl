@@ -1,5 +1,5 @@
 // gradle-build — the Gradle build: C4 model as code (Structurizr DSL). Source of truth for the structure shown on docs/dashboards/gradle-build/index.html.
-// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04): one Kotlin Multiplatform module at the repository root, Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21, vanniktech maven-publish 0.37.0 and the foojay toolchain resolver 1.0.0. Two parts are built; six are planned and drawn dashed. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-24-version-catalog fe0d795 (2026-12-05): one Kotlin Multiplatform module at the repository root, Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21, vanniktech maven-publish 0.37.0 and the foojay toolchain resolver 1.0.0. Three parts are built; five are planned and drawn dashed. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built, tested and published as one artifact by one Gradle build." {
 
     !identifiers hierarchical
@@ -8,7 +8,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         maintainer = person "Maintainer" "Builds and tests with the Gradle wrapper, accepts an intended API change with updateKotlinAbi, and uploads a release by hand."
         actions = softwareSystem "GitHub Actions" "Runs Build.yml on every push: one job on ubuntu-latest with Temurin 17, which runs ./gradlew build and publishes nothing." "External"
         central = softwareSystem "Maven Central" "Serves the library's dependencies and, through the Central Portal, receives the bundle publishToMavenCentral uploads." "External"
-        portal = softwareSystem "Gradle Plugin Portal" "Serves the Kotlin Multiplatform, vanniktech maven-publish and foojay plugins the scripts apply at literal versions." "External"
+        portal = softwareSystem "Gradle Plugin Portal" "Serves the Kotlin Multiplatform and vanniktech maven-publish plugins at the version catalog's versions, and the foojay plugin at the settings file's literal version." "External"
         foojay = softwareSystem "foojay toolchain service" "Finds a JDK 17 download for the toolchain when no installed JDK matches." "External"
         nodejs = softwareSystem "Node.js and Yarn downloads" "nodejs.org serves Node.js and GitHub releases serve Yarn, fetched by kotlinNodeJsSetup and kotlinYarnSetup when missing." "External"
         npm = softwareSystem "npm registry" "registry.yarnpkg.com serves the 85 packages of the Mocha test tooling that kotlin-js-store/yarn.lock pins." "External"
@@ -23,12 +23,12 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
             desktopEdge = container "Desktop edge" "Screenshots, the browser and image files through AWT, ImageIO and commons-io, on the facade UserActionsKt." "Kotlin/JVM · jvmMain"
             testSuite = container "Test suite" "The tests by named test set: commonTest on the JVM, JS and Wasm/JS, jvmTest on the JVM only." "kotlin-test · JUnit Platform · Mocha" "Internal"
 
-            gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library as one Kotlin Multiplatform module: the wrapper, the settings, the root build script with its two built parts and its publishing block, the committed Yarn lock, and CI." "Gradle 9.0.0 · Kotlin Gradle plugin 2.4.21 · vanniktech 0.37.0" "Internal" {
+            gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library as one Kotlin Multiplatform module: the wrapper, the settings, the version catalog, the root build script with its two built parts and its publishing block, the committed Yarn lock, and CI." "Gradle 9.0.0 · Kotlin Gradle plugin 2.4.21 · vanniktech 0.37.0" "Internal" {
                 // ---- built ----
-                targets = component "Target and compatibility configuration" "build.gradle.kts:27-120 and Build.yml: the floors (language and API 2.2, kotlin-stdlib 2.2.0, jvmFloor 17), jvmToolchain(17), the jvm, js and wasmJs targets with TargetJvmVersion 17 declared on jvm, the dependencies of each source set, the JUnit Platform, the -PtestLevel filter on every test task, and CI on Temurin 17." "Gradle Kotlin DSL · GitHub Actions workflow" "Internal"
+                targets = component "Target and compatibility configuration" "build.gradle.kts:27-120 and Build.yml: the floors (language and API 2.2 and kotlin-stdlib 2.2.0, both from the catalog's kotlin-floor; jvmFloor 17), jvmToolchain(17), the jvm, js and wasmJs targets with TargetJvmVersion 17 declared on jvm, the dependencies of each source set at the catalog's versions, the JUnit Platform, the -PtestLevel filter on every test task, and CI on Temurin 17." "Gradle Kotlin DSL · GitHub Actions workflow" "Internal"
                 apiProof = component "API proof harness" "explicitApi() and abiValidation() (build.gradle.kts:38, :63): checkKotlinAbi, in check, compares the public API of every target with api/GeneralTools.api (JVM, 337 lines) and api/GeneralTools.klib.api (js and wasmJs, 388 lines); updateKotlinAbi rewrites both; .gitattributes keeps them LF." "Kotlin Gradle plugin ABI validation · committed dumps" "Internal"
+                catalog = component "Version catalog" "gradle/libs.versions.toml: seven versions (Kotlin 2.4.21, the Kotlin floor 2.2.0, vanniktech 0.37.0, kotlin-logging 8.0.7, slf4j 2.0.16, logback 1.5.13, commons-io 2.4), five library entries and two plugin aliases, read by build.gradle.kts through the generated libs accessors. The foojay resolver's version stays a literal in settings.gradle.kts." "Gradle version catalog · TOML" "Internal"
                 // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                catalog = component "Version catalog" "Planned: gradle/libs.versions.toml, the version of every dependency and plugin written once, read by the scripts, the convention plugins and build-logic's own build." "Gradle version catalog" "Internal,Planned"
                 buildLogic = component "Build logic" "Planned: the included build build-logic/ with the publishing, multiplatform-library, JVM-library and test-set conventions and the shared constants; the root project an unpublished aggregator." "Gradle included build · convention plugins" "Internal,Planned"
                 javaFloor = component "Java floor" "Planned: 17 stated once in build-logic, driving jvmTarget, -Xjdk-release and the published attribute, with verifyJavaFloor in check; no toolchain requested, the foojay resolver gone." "constant · Gradle task" "Internal,Planned"
                 moduleLayout = component "Module layout and published shape" "Planned: GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella at one version; the rewritten root POM, the dependency constraint, the Automatic-Module-Name entries; the root project renamed GeneralTools-build." "Gradle modules · settings" "Internal,Planned"
@@ -46,15 +46,15 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         generaltools.gradleBuild.targets -> foojay "Resolves a JDK 17 when none is installed"
         generaltools.gradleBuild.targets -> nodejs "Downloads Node.js and Yarn for the web test tasks"
         generaltools.gradleBuild.targets -> npm "Installs the Mocha test tooling the Yarn lock pins"
-        generaltools.gradleBuild -> portal "Resolves its three plugins at literal versions"
+        generaltools.gradleBuild -> portal "Resolves its three plugins: two at the catalog's versions, the foojay resolver at a literal one"
         generaltools.gradleBuild -> central "Uploads one signed bundle: publishToMavenCentral, upload only"
         generaltools.gradleBuild.targets -> generaltools.failureSeam "Declares kotlin-logging 8.0.7: implementation, commonMain"
         generaltools.gradleBuild.targets -> generaltools.misc "Declares slf4j-api 2.0.16: api, jvmMain, for Logger.time"
         generaltools.gradleBuild.targets -> generaltools.desktopEdge "Declares commons-io 2.4: implementation, jvmMain"
         generaltools.gradleBuild.targets -> generaltools.testSuite "Runs its classes on every target; -PtestLevel selects its sets"
+        generaltools.gradleBuild.targets -> generaltools.gradleBuild.catalog "Reads every plugin and dependency version through the libs accessors; kotlin-floor sets the language and API pin and the kotlin-stdlib requirement"
 
         // ---- planned (dashed: one end is Planned) ----
-        generaltools.gradleBuild.catalog -> generaltools.gradleBuild.targets "Will hold every version the script writes as a literal today"
         generaltools.gradleBuild.buildLogic -> generaltools.gradleBuild.catalog "Will read the versions through one helper"
         generaltools.gradleBuild.buildLogic -> generaltools.gradleBuild.targets "Will take the shared settings: pins, targets, test sets, explicitApi, abiValidation"
         generaltools.gradleBuild.javaFloor -> generaltools.gradleBuild.targets "Will replace jvmToolchain(17) and the foojay resolver with jvmTarget, -Xjdk-release and verifyJavaFloor"
@@ -73,12 +73,13 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
             include *
             autoLayout lr
         }
-        component generaltools.gradleBuild "Components" "The Gradle build as built at 91d893f: two parts built, six planned." {
+        component generaltools.gradleBuild "Components" "The Gradle build as built at fe0d795: three parts built, five planned." {
             include *
             autoLayout tb
         }
         dynamic generaltools.gradleBuild "Build" "./gradlew build on the one module, as built." {
             maintainer -> generaltools.gradleBuild.targets "./gradlew build: configure, compile jvm, js and wasmJs"
+            generaltools.gradleBuild.targets -> generaltools.gradleBuild.catalog "configure: the plugins and dependencies at the catalog's versions"
             generaltools.gradleBuild.targets -> nodejs "kotlinNodeJsSetup, kotlinYarnSetup: Node.js and Yarn when missing"
             generaltools.gradleBuild.targets -> npm "kotlinNpmInstall, then the Yarn lock compared"
             generaltools.gradleBuild.targets -> generaltools.testSuite "jvmTest, jsNodeTest, wasmJsNodeTest"

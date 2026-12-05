@@ -35,7 +35,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "name": "Version catalog",
       "slot": 1,
       "top": "Gradle build",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -82,8 +82,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-04T04:14:15Z",
-    "updated": "2026-12-04T18:52:55Z",
-    "detail": "1 of 8 units landed; #20 complete, awaiting its landing; #24 up next.",
+    "updated": "2026-12-05T12:37:19Z",
+    "detail": "2 of 8 units landed; #24 in progress; #25 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -97,7 +97,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "jvm-logging.built"
+      "version-catalog.built"
     ],
     "questions": [],
     "research": null,
@@ -677,7 +677,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "version-catalog",
+    "next": "convention-plugins",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -1001,6 +1001,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-04",
       "column": "built",
       "label": "#20 complete: the review approved"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "#20 landed"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "#24 started"
     }
   ],
   "rows": [
@@ -1910,476 +1920,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 20,
         "dates": {
           "created": "2026-11-11",
-          "landed": null
+          "landed": "2026-12-05"
         },
         "board": "20-jvm-logging/dashboard.html",
         "folder": "20-jvm-logging/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-05T12:04:51Z",
-          "updated": "2026-12-05T12:06:56Z",
-          "detail": "Document: 6 of 6 tasks done; every task done.",
-          "steps": [
-            "sizing",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-04",
-              "at": "2026-12-04T06:12:08Z",
-              "findings": {
-                "test": 2,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 1
-              },
-              "route": "re-plan-then-remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/ca070e8d/tests/index.html",
-              "note": "The code matches the plan and every test passes (ten test classes run), but two test findings stand. The four rewritten log calls of the display-bound `UserActions` functions have no capture test, although three of those functions can be called safely; and the three pinned functions of `UserActions.kt` are tested on their success path only, so a log call moved behind its operation would go unnoticed. Both touch the capture tests and the `UserActions` logger."
-            },
-            {
-              "pass": 2,
-              "verdict": "approved",
-              "date": "2026-12-04",
-              "at": "2026-12-04T18:52:55Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              },
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/949b5d33/tests/index.html",
-              "note": "Both earlier test findings are closed: the capture tests pin level, logger name, text and placement of the desktop file's calls with or without a display, act on nothing and leave no file behind; the seven tests added at remediation ran in a Quality Review for the first time, and none of the 406 JVM tests fails, two screenshot tests skipped for want of a display."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "fix/issue-20-kotlin-logging-jvm-sources",
-          "event": {
-            "name": "document",
-            "at": "2026-12-05T12:06:56Z",
-            "note": "6 of 6 tasks done"
-          },
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 1,
-            "since": "2026-12-04T06:12:08Z"
-          },
-          "stages": [
-            {
-              "id": "baseline",
-              "name": "Baseline readings before the first edit: the logger reading of source and classes, and the publication files",
-              "state": "done",
-              "rows": [
-                "misc-jvm-logger",
-                "user-actions-logger"
-              ],
-              "started": "2026-12-04T05:54:13Z",
-              "finished": "2026-12-04T05:55:04Z",
-              "report": "Baseline taken on the unchanged sources. The source reading lists four LoggerFactory lines (MiscJvm.kt:15 and :18, UserActions.kt:4 and :17) and the JVM main classes hold two that reference org/slf4j/LoggerFactory (MiscKt__MiscJvmKt.class, UserActionsKt.class), the red reading the change must clear. The eight generated publication files are kept outside the repository for the later comparison; the JVM jar is 63398 bytes and the JVM sources jar 34365."
-            },
-            {
-              "id": "capture-tests",
-              "name": "Add the three log-capture test classes and run them on the unchanged sources",
-              "state": "done",
-              "rows": [
-                "log-capture-tests"
-              ],
-              "started": "2026-12-04T05:55:04Z",
-              "finished": "2026-12-04T05:55:43Z",
-              "report": "The three log-capture classes are added to the integration tests, beside LogCapture and EvaluateListLoggingTest, and run on the unchanged sources: seven of seven pass (AsUrlLoggingTest 2, ReadLoggingTest 2, UserActionsLoggingTest 3), none skipped. They pin the logger name, level and text that the change must keep."
-            },
-            {
-              "id": "edit",
-              "name": "Move the two JVM files onto kotlin-logging, then the README and the CHANGELOG",
-              "state": "done",
-              "rows": [
-                "misc-jvm-logger",
-                "user-actions-logger",
-                "readme-logging",
-                "changelog"
-              ],
-              "started": "2026-12-04T05:55:43Z",
-              "finished": "2026-12-04T05:56:31Z",
-              "report": "MiscJvm.kt and UserActions.kt now hold private kotlin-logging loggers under their 2.x names, and their thirteen log calls are lambda calls of the same level rendering the same text; Logger.time keeps its slf4j receiver and import. The README's Logging section says every logger is a kotlin-logging logger, and CHANGELOG.md has the entry under [Unreleased], Changed. The diff is 10 lines in MiscJvm.kt, 24 in UserActions.kt, 5 in README.md and 4 in CHANGELOG.md."
-            },
-            {
-              "id": "after",
-              "name": "After readings: the capture tests again, the logger reading, the publication comparison, the API check and the build",
-              "state": "done",
-              "rows": [
-                "log-capture-tests",
-                "misc-jvm-logger",
-                "user-actions-logger",
-                "logger-time"
-              ],
-              "started": "2026-12-04T05:56:31Z",
-              "finished": "2026-12-04T05:57:13Z",
-              "report": "The three capture classes pass again, seven of seven. The logger reading is clear: no LoggerFactory line in the main sources and no JVM main class referencing org/slf4j/LoggerFactory. The publication comparison shows exactly three hunks, all in jvm/module.json: the JVM jar 63398 to 64441 bytes in both its variants and the JVM sources jar 34365 to 34383, with their digests; every POM and the other publications are identical. checkKotlinAbi passed with api/ and kotlin-js-store/ unchanged, and jvmTest ran 399 tests in 49 classes, none failing, erroring or skipped."
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-04T18:55:15Z",
-                "finished": "2026-12-04T19:03:57Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-04T19:03:57Z",
-                "finished": "2026-12-04T19:14:57Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile the plan with the build",
-                "state": "done",
-                "started": "2026-12-04T19:14:57Z",
-                "finished": "2026-12-04T19:31:35Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-04T19:31:35Z",
-                "finished": "2026-12-04T19:32:33Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-04T19:32:33Z",
-                "finished": "2026-12-04T19:49:01Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-04T19:49:01Z",
-                "finished": "2026-12-05T12:06:56Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-04T05:22:43Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-04T05:22:43Z",
-                "ended": "2026-12-04T05:52:39Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-04T05:22:43Z"
-                },
-                "detail": "Sized; the plan starts.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-04T05:22:43Z"
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-04T05:52:39Z",
-                "ended": "2026-12-04T05:54:13Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-04T05:52:39Z"
-                },
-                "detail": "The plan moves the two JVM files onto kotlin-logging loggers of the same names with every call in the lazy form, pins seven log events at the logback backend, and proves the move by a source and bytecode reading that is red today.",
-                "branch": "fix/issue-20-kotlin-logging-jvm-sources"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-04T05:54:13Z",
-                "ended": "2026-12-04T05:58:37Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-04T05:57:13Z",
-                  "note": "after reported done; Quality Review next"
-                },
-                "detail": "The three capture classes pass again, seven of seven. The logger reading is clear: no LoggerFactory line in the main sources and no JVM main class referencing org/slf4j/LoggerFactory. The publication comparison shows exactly three hunks, all in jvm/module.json: the JVM jar 63398 to 64441 bytes in both its variants and the JVM sources jar 34365 to 34383, with their digests; every POM and the other publications are identical. checkKotlinAbi passed with api/ and kotlin-js-store/ unchanged, and jvmTest ran 399 tests in 49 classes, none failing, erroring or skipped.",
-                "stages": [
-                  {
-                    "id": "baseline",
-                    "name": "Baseline readings before the first edit: the logger reading of source and classes, and the publication files",
-                    "state": "done",
-                    "rows": [
-                      "misc-jvm-logger",
-                      "user-actions-logger"
-                    ],
-                    "started": "2026-12-04T05:54:13Z",
-                    "finished": "2026-12-04T05:55:04Z",
-                    "report": "Baseline taken on the unchanged sources. The source reading lists four LoggerFactory lines (MiscJvm.kt:15 and :18, UserActions.kt:4 and :17) and the JVM main classes hold two that reference org/slf4j/LoggerFactory (MiscKt__MiscJvmKt.class, UserActionsKt.class), the red reading the change must clear. The eight generated publication files are kept outside the repository for the later comparison; the JVM jar is 63398 bytes and the JVM sources jar 34365."
-                  },
-                  {
-                    "id": "capture-tests",
-                    "name": "Add the three log-capture test classes and run them on the unchanged sources",
-                    "state": "done",
-                    "rows": [
-                      "log-capture-tests"
-                    ],
-                    "started": "2026-12-04T05:55:04Z",
-                    "finished": "2026-12-04T05:55:43Z",
-                    "report": "The three log-capture classes are added to the integration tests, beside LogCapture and EvaluateListLoggingTest, and run on the unchanged sources: seven of seven pass (AsUrlLoggingTest 2, ReadLoggingTest 2, UserActionsLoggingTest 3), none skipped. They pin the logger name, level and text that the change must keep."
-                  },
-                  {
-                    "id": "edit",
-                    "name": "Move the two JVM files onto kotlin-logging, then the README and the CHANGELOG",
-                    "state": "done",
-                    "rows": [
-                      "misc-jvm-logger",
-                      "user-actions-logger",
-                      "readme-logging",
-                      "changelog"
-                    ],
-                    "started": "2026-12-04T05:55:43Z",
-                    "finished": "2026-12-04T05:56:31Z",
-                    "report": "MiscJvm.kt and UserActions.kt now hold private kotlin-logging loggers under their 2.x names, and their thirteen log calls are lambda calls of the same level rendering the same text; Logger.time keeps its slf4j receiver and import. The README's Logging section says every logger is a kotlin-logging logger, and CHANGELOG.md has the entry under [Unreleased], Changed. The diff is 10 lines in MiscJvm.kt, 24 in UserActions.kt, 5 in README.md and 4 in CHANGELOG.md."
-                  },
-                  {
-                    "id": "after",
-                    "name": "After readings: the capture tests again, the logger reading, the publication comparison, the API check and the build",
-                    "state": "done",
-                    "rows": [
-                      "log-capture-tests",
-                      "misc-jvm-logger",
-                      "user-actions-logger",
-                      "logger-time"
-                    ],
-                    "started": "2026-12-04T05:56:31Z",
-                    "finished": "2026-12-04T05:57:13Z",
-                    "report": "The three capture classes pass again, seven of seven. The logger reading is clear: no LoggerFactory line in the main sources and no JVM main class referencing org/slf4j/LoggerFactory. The publication comparison shows exactly three hunks, all in jvm/module.json: the JVM jar 63398 to 64441 bytes in both its variants and the JVM sources jar 34365 to 34383, with their digests; every POM and the other publications are identical. checkKotlinAbi passed with api/ and kotlin-js-store/ unchanged, and jvmTest ran 399 tests in 49 classes, none failing, erroring or skipped."
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-04T05:58:37Z",
-                "ended": "2026-12-04T06:12:08Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-04T05:58:37Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-04",
-                    "at": "2026-12-04T06:12:08Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/ca070e8d/tests/index.html",
-                    "note": "The code matches the plan and every test passes (ten test classes run), but two test findings stand. The four rewritten log calls of the display-bound `UserActions` functions have no capture test, although three of those functions can be called safely; and the three pinned functions of `UserActions.kt` are tested on their success path only, so a log call moved behind its operation would go unnoticed. Both touch the capture tests and the `UserActions` logger."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-04T18:39:10Z",
-                "ended": "2026-12-04T18:52:55Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-04T18:39:10Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "approved",
-                    "date": "2026-12-04",
-                    "at": "2026-12-04T18:52:55Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    },
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/949b5d33/tests/index.html",
-                    "note": "Both earlier test findings are closed: the capture tests pin level, logger name, text and placement of the desktop file's calls with or without a display, act on nothing and leave no file behind; the seven tests added at remediation ran in a Quality Review for the first time, and none of the 406 JVM tests fails, two screenshot tests skipped for want of a display."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-04T06:12:08Z",
-                "ended": "2026-12-04T18:39:10Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-04T18:39:10Z",
-                  "note": "2 of 2 sub-steps done"
-                },
-                "detail": "The desktop file's capture class holds ten tests that pin nine of its ten logging functions, each on a failure that follows its log line; the fourteen capture tests pass on the unchanged and the changed sources, with a display and without, and the JVM tests read 406 with none failing.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Amend the plan: capture tests for the four display-bound functions and failure-path tests for the three pinned ones",
-                      "state": "done",
-                      "started": "2026-12-04T06:12:35Z",
-                      "finished": "2026-12-04T18:35:37Z",
-                      "report": "The plan now pins seven of the ten logging functions of the desktop file, each on a failure that follows its log line and on a machine with or without a display, in ten tests of one class; only the three unused private helpers stay unpinned."
-                    },
-                    {
-                      "name": "Add the capture tests and update the as-built record",
-                      "state": "done",
-                      "started": "2026-12-04T18:35:37Z",
-                      "finished": "2026-12-04T18:39:10Z",
-                      "report": "The desktop file's capture class holds ten tests that pin nine of its ten logging functions, each on a failure that follows its log line; the fourteen capture tests pass on the unchanged and the changed sources, with a display and without, and the JVM tests read 406 with none failing."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-04",
-                    "at": "2026-12-04T06:12:08Z",
-                    "findings": {
-                      "test": 2,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 1
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/ca070e8d/tests/index.html",
-                    "note": "The code matches the plan and every test passes (ten test classes run), but two test findings stand. The four rewritten log calls of the display-bound `UserActions` functions have no capture test, although three of those functions can be called safely; and the three pinned functions of `UserActions.kt` are tested on their success path only, so a log call moved behind its operation would go unnoticed. Both touch the capture tests and the `UserActions` logger."
-                  }
-                ]
-              }
-            ],
-            "document": [
-              {
-                "since": "2026-12-04T18:52:55Z",
-                "ended": "2026-12-04T19:50:11Z",
-                "endedBy": "halted",
-                "to": "document",
-                "event": {
-                  "name": "document",
-                  "at": "2026-12-04T19:49:38Z",
-                  "note": "5 of 6 tasks done"
-                },
-                "detail": "Document: 5 of 6 tasks done; Document commit current.",
-                "document": {
-                  "tasks": [
-                    {
-                      "id": "documentation-review",
-                      "name": "Documentation review",
-                      "state": "done",
-                      "started": "2026-12-04T18:55:15Z",
-                      "finished": "2026-12-04T19:03:57Z"
-                    },
-                    {
-                      "id": "reconcile-documentation",
-                      "name": "Reconcile documentation",
-                      "state": "done",
-                      "started": "2026-12-04T19:03:57Z",
-                      "finished": "2026-12-04T19:14:57Z"
-                    },
-                    {
-                      "id": "reconcile-plan",
-                      "name": "Reconcile the plan with the build",
-                      "state": "done",
-                      "started": "2026-12-04T19:14:57Z",
-                      "finished": "2026-12-04T19:31:35Z"
-                    },
-                    {
-                      "id": "readme-changelog",
-                      "name": "README and CHANGELOG",
-                      "state": "done",
-                      "started": "2026-12-04T19:31:35Z",
-                      "finished": "2026-12-04T19:32:33Z"
-                    },
-                    {
-                      "id": "state-boards",
-                      "name": "State boards",
-                      "state": "done",
-                      "started": "2026-12-04T19:32:33Z",
-                      "finished": "2026-12-04T19:49:01Z"
-                    },
-                    {
-                      "id": "document-landing",
-                      "name": "Document commit",
-                      "state": "current",
-                      "started": "2026-12-04T19:49:01Z"
-                    }
-                  ]
-                },
-                "held": true
-              }
-            ]
-          },
-          "rowNames": {
-            "misc-jvm-logger": "The logger of `MiscJvm.kt`",
-            "user-actions-logger": "The logger of `UserActions.kt`",
-            "log-capture-tests": "Log-capture tests of the JVM helpers",
-            "readme-logging": "The README's Logging section",
-            "changelog": "The CHANGELOG entry",
-            "logger-time": "`Logger.time` on slf4j's `Logger`"
-          }
-        },
         "tests": {
           "updated": "2026-12-04T18:52:55Z",
           "added": [
@@ -2564,6 +2108,35 @@ window.dashboardLive&&window.dashboardLive("plan",
             "log-capture-tests": "Log-capture tests of the JVM helpers"
           }
         },
+        "landing": {
+          "pr": 37,
+          "merge": "391938eb2c5ce0a01d69e886d5b3dc0cd0ab0da2"
+        },
+        "dump": {
+          "merge": "391938e",
+          "dumps": 1,
+          "changed": false,
+          "lines": [
+            337,
+            337
+          ],
+          "classes": [
+            25,
+            25
+          ],
+          "members": [
+            262,
+            262
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
         "run": {
           "visits": [
             {
@@ -2619,9 +2192,45 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-04T18:39:10Z",
               "to": "2026-12-04T18:52:55Z",
               "ms": 825000
+            },
+            {
+              "step": "document",
+              "label": "Document · visit 1",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-04T18:52:55Z",
+              "to": "2026-12-04T19:50:11Z",
+              "ms": 3436000
+            },
+            {
+              "step": "document",
+              "label": "Document · visit 2",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-05T12:04:51Z",
+              "to": "2026-12-05T12:10:36Z",
+              "ms": 345000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-05T12:10:36Z",
+              "to": "2026-12-05T12:11:07Z",
+              "ms": 31000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-05T12:11:07Z",
+              "to": "2026-12-05T12:11:15Z",
+              "ms": 8000
             }
           ],
-          "activeMs": 48612000,
+          "activeMs": 52432000,
           "untimed": 1,
           "rows": 6,
           "asBuilt": {
@@ -2652,7 +2261,7 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-04T05:22:43Z",
-          "merged": null
+          "merged": "2026-12-05T12:11:15Z"
         }
       },
       "gap": {
@@ -2726,8 +2335,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#112-remaining-units-and-landing-order"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#20's run: Quality Review 2 approved; it is not merged yet. `MiscJvm.kt` and `UserActions.kt` log through private kotlin-logging loggers under their 2.x names, their thirteen calls lambda calls of the same level and text, and `Logger.time` keeps its slf4j receiver; the README's Logging section and a `CHANGELOG.md` entry under `[Unreleased]` say so. Fourteen log-capture tests pin ten of the calls at the logback backend, the API dumps are unchanged, and the publication differs only in the JVM jar's and sources jar's size and digests. The capture tests grew from seven to fourteen at remediation; its own board holds the detail."
+        "state": "landed",
+        "summary": "#20 landed through PR #37 as 391938e, into the integration branch `feat/issue-7-kotlin-multiplatform`: `MiscJvm.kt` and `UserActions.kt` log through private kotlin-logging loggers under their 2.x names, their thirteen calls lambda calls of the same level and text, and `Logger.time` keeps its slf4j receiver; the nine public functions that log carry KDoc saying what they log, at which level and before which operation. Fourteen log-capture tests pin ten of the calls at the logback backend, both API dumps are unchanged, and the publication differs only in the JVM jar's and sources jar's size and digests. The README's Logging section and a `CHANGELOG.md` entry under `[Unreleased]` say so; its own board holds the detail."
       }
     },
     {
@@ -2746,6 +2355,501 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-11-21",
           "landed": null
+        },
+        "board": "24-version-catalog/dashboard.html",
+        "folder": "24-version-catalog/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-05T13:09:42Z",
+          "updated": "2026-12-05T13:43:41Z",
+          "detail": "Document: 6 of 6 tasks done; every task done.",
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-05",
+              "at": "2026-12-05T13:09:23Z",
+              "findings": {
+                "test": 0,
+                "code": 1
+              },
+              "severity": {
+                "minor": 1,
+                "other": 0
+              },
+              "route": "on-the-spot",
+              "note": "One minor finding, in the plan's proof and not in the build: the closing line of check B, which reads the catalog's kotlin-logging version back as 8.0.7, matched the library entry as well as the version line, so it printed two lines where the plan states one. It touches the dependency versions Row. No test set had anything to run: the change touches only the build scripts, and the identical publication files and resolved dependency graph show the library unaffected. The Correction anchored the check to the version line; the build is unchanged."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "fix/issue-24-version-catalog",
+          "event": {
+            "name": "document",
+            "at": "2026-12-05T13:43:41Z",
+            "note": "6 of 6 tasks done"
+          },
+          "stages": [
+            {
+              "id": "baseline",
+              "name": "Baseline: the literal scan read red, the resolved graph and the publication files taken before the edit",
+              "state": "done",
+              "rows": [
+                "plugin-versions",
+                "kotlin-floor",
+                "dependency-versions"
+              ],
+              "started": "2026-12-05T12:59:49Z",
+              "finished": "2026-12-05T13:00:53Z",
+              "report": "At 391938e the literal scan printed ten lines, as expected: build.gradle.kts:16, 17, 21, 29, 30, 74, 82, 83 and 89, and settings.gradle.kts:2. The baseline dependency graph (986 lines) and the eight publication files (pom-default.xml and module.json for kotlinMultiplatform, jvm, js and wasmJs) were taken before any edit."
+            },
+            {
+              "id": "edit",
+              "name": "Add the catalog and read it from the build script; the comment in the settings script",
+              "state": "done",
+              "rows": [
+                "catalog-file",
+                "plugin-versions",
+                "kotlin-floor",
+                "dependency-versions",
+                "toolchain-resolver-version"
+              ],
+              "started": "2026-12-05T13:00:53Z",
+              "finished": "2026-12-05T13:01:19Z",
+              "report": "gradle/libs.versions.toml added with seven versions, five library entries and two plugin aliases. build.gradle.kts now takes both plugins through alias(libs.plugins...), the five libraries through libs accessors, and the language/API pin from the kotlin-floor version via KotlinVersion.fromVersion; stdlibFloor is gone (nine lines replaced by nine). settings.gradle.kts gains one comment line above the toolchain resolver."
+            },
+            {
+              "id": "after",
+              "name": "The literal scan read green, and one catalog edit moves the build",
+              "state": "done",
+              "rows": [
+                "catalog-file",
+                "plugin-versions",
+                "kotlin-floor",
+                "dependency-versions",
+                "toolchain-resolver-version",
+                "group-and-version"
+              ],
+              "started": "2026-12-05T13:01:19Z",
+              "finished": "2026-12-05T13:01:48Z",
+              "report": "Check A now prints exactly the two permitted lines: the project's own version = \"3.0.0\" (build.gradle.kts:21) and the toolchain resolver's version \"1.0.0\" (settings.gradle.kts:3). Check B: with the catalog's kotlin-logging entry set to 8.0.6, dependencyInsight on jvmRuntimeClasspath read io.github.oshai:kotlin-logging:8.0.6; the entry was then set back to 8.0.7."
+            },
+            {
+              "id": "compare",
+              "name": "Resolved graph and publication files compared with the baseline",
+              "state": "done",
+              "rows": [
+                "plugin-versions",
+                "kotlin-floor",
+                "dependency-versions"
+              ],
+              "started": "2026-12-05T13:01:48Z",
+              "finished": "2026-12-05T13:02:11Z",
+              "report": "Check C: the dependency graph after the edit (986 lines) is identical to the baseline's; diff prints nothing. Check D: the eight generated publication files (pom-default.xml and module.json for kotlinMultiplatform, jvm, js and wasmJs) are byte-identical to the baseline's; diff -r prints nothing, so the artifact sizes and digests the module files list are unchanged too."
+            },
+            {
+              "id": "api",
+              "name": "API dumps and Yarn lock unchanged",
+              "state": "done",
+              "rows": [
+                "plugin-versions",
+                "kotlin-floor",
+                "dependency-versions"
+              ],
+              "started": "2026-12-05T13:02:11Z",
+              "finished": "2026-12-05T13:02:23Z",
+              "report": "Check E: ./gradlew checkKotlinAbi passed (BUILD SUCCESSFUL) without either dump being rewritten, and git diff --exit-code -- api kotlin-js-store is empty: api/GeneralTools.api, api/GeneralTools.klib.api and kotlin-js-store/yarn.lock are unchanged."
+            },
+            {
+              "id": "change-set",
+              "name": "Change set check",
+              "state": "done",
+              "rows": [
+                "catalog-file",
+                "java-floor-constant",
+                "wrapper-and-ci-versions",
+                "literal-guard"
+              ],
+              "started": "2026-12-05T13:02:23Z",
+              "finished": "2026-12-05T13:02:32Z",
+              "report": "Check F: git status lists build.gradle.kts and settings.gradle.kts modified and gradle/libs.versions.toml new, besides the plan folder and the generated board files. git diff --numstat shows build.gradle.kts at nine lines added and nine removed and settings.gradle.kts at one added. README.md and CHANGELOG.md are not changed yet: their text from the plan's Documentation impact is applied in the documentation step."
+            }
+          ],
+          "remediation": {
+            "pass": 1,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "name": "Anchor the plan's closing check of the kotlin-logging version to the version line",
+                "state": "done",
+                "finished": "2026-12-05T13:09:31Z",
+                "report": "The plan's closing check now matches the version line alone and prints the one line it states, kotlin-logging = \"8.0.7\". The build is unchanged."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-05T13:09:42Z",
+                "finished": "2026-12-05T13:13:19Z",
+                "report": "The review finds four line comments to correct: two state more than holds (the settings script's one version outside the catalog, and the floor as the whole stdlib requirement), and two in the build script still give the reason for, or repeat, a version that now lives in the catalog. A fifth, above the plugins, tells the history of the move to one multiplatform module and is reworded to its constraints."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-05T13:13:19Z",
+                "finished": "2026-12-05T13:18:40Z",
+                "report": "The build files' comments now agree with the catalog: the floor's reason sits with its value, the resolver's reason reads the same in the catalog and the settings script, the web consumers' requirement is the compiler's major.minor, kotlin-logging's exact version is named as the organization's one version, and no comment quotes a call that moved. Only comments changed, and the build still configures."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-05T13:18:40Z",
+                "finished": "2026-12-05T13:32:39Z",
+                "report": "The as-built record gives the build's state, its measurements on the final tree and four deviations from the plan, all in comment wording and the commit split; the parent folder's impact record gives the unit's section and the follow-ups the later build units take."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-05T13:32:39Z",
+                "finished": "2026-12-05T13:33:42Z",
+                "report": "The README's Build & test section says that dependency and plugin versions live in the version catalog, names the toolchain resolver's plugin version as the one exception, and keeps the Yarn lock step after a Kotlin bump; the CHANGELOG's Unreleased section gets the build's entry, which says no version, published file or API dump changes."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-05T13:33:42Z",
+                "finished": "2026-12-05T13:41:08Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-05T13:41:08Z",
+                "finished": "2026-12-05T13:43:41Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-05T12:20:40Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-05T12:20:40Z",
+                "ended": "2026-12-05T12:58:52Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-05T12:20:40Z"
+                },
+                "detail": "Move every dependency and plugin version of the build script into gradle/libs.versions.toml and read it from the build, with no version changing.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-05T12:20:40Z"
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-05T12:58:52Z",
+                "ended": "2026-12-05T12:59:49Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-05T12:58:52Z"
+                },
+                "detail": "The plan moves the seven versions of the build's two plugins and five libraries into gradle/libs.versions.toml, reads them through the generated accessors with one floor version feeding both the language pin and the stdlib requirement, and proves no value changed by a literal scan that is red at the baseline and by comparing the resolved graph, the publication files and the API dumps.",
+                "branch": "fix/issue-24-version-catalog"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-05T12:59:49Z",
+                "ended": "2026-12-05T13:03:05Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-05T13:02:32Z",
+                  "note": "change-set reported done; Quality Review next"
+                },
+                "detail": "Check F: git status lists build.gradle.kts and settings.gradle.kts modified and gradle/libs.versions.toml new, besides the plan folder and the generated board files. git diff --numstat shows build.gradle.kts at nine lines added and nine removed and settings.gradle.kts at one added. README.md and CHANGELOG.md are not changed yet: their text from the plan's Documentation impact is applied in the documentation step.",
+                "stages": [
+                  {
+                    "id": "baseline",
+                    "name": "Baseline: the literal scan read red, the resolved graph and the publication files taken before the edit",
+                    "state": "done",
+                    "rows": [
+                      "plugin-versions",
+                      "kotlin-floor",
+                      "dependency-versions"
+                    ],
+                    "started": "2026-12-05T12:59:49Z",
+                    "finished": "2026-12-05T13:00:53Z",
+                    "report": "At 391938e the literal scan printed ten lines, as expected: build.gradle.kts:16, 17, 21, 29, 30, 74, 82, 83 and 89, and settings.gradle.kts:2. The baseline dependency graph (986 lines) and the eight publication files (pom-default.xml and module.json for kotlinMultiplatform, jvm, js and wasmJs) were taken before any edit."
+                  },
+                  {
+                    "id": "edit",
+                    "name": "Add the catalog and read it from the build script; the comment in the settings script",
+                    "state": "done",
+                    "rows": [
+                      "catalog-file",
+                      "plugin-versions",
+                      "kotlin-floor",
+                      "dependency-versions",
+                      "toolchain-resolver-version"
+                    ],
+                    "started": "2026-12-05T13:00:53Z",
+                    "finished": "2026-12-05T13:01:19Z",
+                    "report": "gradle/libs.versions.toml added with seven versions, five library entries and two plugin aliases. build.gradle.kts now takes both plugins through alias(libs.plugins...), the five libraries through libs accessors, and the language/API pin from the kotlin-floor version via KotlinVersion.fromVersion; stdlibFloor is gone (nine lines replaced by nine). settings.gradle.kts gains one comment line above the toolchain resolver."
+                  },
+                  {
+                    "id": "after",
+                    "name": "The literal scan read green, and one catalog edit moves the build (checks A and B)",
+                    "state": "done",
+                    "rows": [
+                      "catalog-file",
+                      "plugin-versions",
+                      "kotlin-floor",
+                      "dependency-versions",
+                      "toolchain-resolver-version",
+                      "group-and-version"
+                    ],
+                    "started": "2026-12-05T13:01:19Z",
+                    "finished": "2026-12-05T13:01:48Z",
+                    "report": "Check A now prints exactly the two permitted lines: the project's own version = \"3.0.0\" (build.gradle.kts:21) and the toolchain resolver's version \"1.0.0\" (settings.gradle.kts:3). Check B: with the catalog's kotlin-logging entry set to 8.0.6, dependencyInsight on jvmRuntimeClasspath read io.github.oshai:kotlin-logging:8.0.6; the entry was then set back to 8.0.7."
+                  },
+                  {
+                    "id": "compare",
+                    "name": "Resolved graph and publication files compared with the baseline (checks C and D)",
+                    "state": "done",
+                    "rows": [
+                      "plugin-versions",
+                      "kotlin-floor",
+                      "dependency-versions"
+                    ],
+                    "started": "2026-12-05T13:01:48Z",
+                    "finished": "2026-12-05T13:02:11Z",
+                    "report": "Check C: the dependency graph after the edit (986 lines) is identical to the baseline's; diff prints nothing. Check D: the eight generated publication files (pom-default.xml and module.json for kotlinMultiplatform, jvm, js and wasmJs) are byte-identical to the baseline's; diff -r prints nothing, so the artifact sizes and digests the module files list are unchanged too."
+                  },
+                  {
+                    "id": "api",
+                    "name": "API dumps and Yarn lock unchanged (check E)",
+                    "state": "done",
+                    "rows": [
+                      "plugin-versions",
+                      "kotlin-floor",
+                      "dependency-versions"
+                    ],
+                    "started": "2026-12-05T13:02:11Z",
+                    "finished": "2026-12-05T13:02:23Z",
+                    "report": "Check E: ./gradlew checkKotlinAbi passed (BUILD SUCCESSFUL) without either dump being rewritten, and git diff --exit-code -- api kotlin-js-store is empty: api/GeneralTools.api, api/GeneralTools.klib.api and kotlin-js-store/yarn.lock are unchanged."
+                  },
+                  {
+                    "id": "change-set",
+                    "name": "Change set check (check F)",
+                    "state": "done",
+                    "rows": [
+                      "catalog-file",
+                      "java-floor-constant",
+                      "wrapper-and-ci-versions",
+                      "literal-guard"
+                    ],
+                    "started": "2026-12-05T13:02:23Z",
+                    "finished": "2026-12-05T13:02:32Z",
+                    "report": "Check F: git status lists build.gradle.kts and settings.gradle.kts modified and gradle/libs.versions.toml new, besides the plan folder and the generated board files. git diff --numstat shows build.gradle.kts at nine lines added and nine removed and settings.gradle.kts at one added. README.md and CHANGELOG.md are not changed yet: their text from the plan's Documentation impact is applied in the documentation step."
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-05T13:03:05Z",
+                "ended": "2026-12-05T13:09:23Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-05T13:03:05Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-05",
+                    "at": "2026-12-05T13:09:23Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "note": "One minor finding, in the plan's proof and not in the build: the closing line of check B, which reads the catalog's kotlin-logging version back as 8.0.7, matched the library entry as well as the version line, so it printed two lines where the plan states one. It touches the dependency versions Row. No test set had anything to run: the change touches only the build scripts, and the identical publication files and resolved dependency graph show the library unaffected. The Correction anchored the check to the version line; the build is unchanged."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-05T13:09:23Z",
+                "ended": "2026-12-05T13:09:42Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-05T13:09:31Z",
+                  "note": "1 of 1 sub-step done"
+                },
+                "detail": "The plan's closing check now matches the version line alone and prints the one line it states, kotlin-logging = \"8.0.7\". The build is unchanged.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "name": "Anchor the plan's closing check of the kotlin-logging version to the version line",
+                      "state": "done",
+                      "finished": "2026-12-05T13:09:31Z",
+                      "report": "The plan's closing check now matches the version line alone and prints the one line it states, kotlin-logging = \"8.0.7\". The build is unchanged."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-05",
+                    "at": "2026-12-05T13:09:23Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 0
+                    },
+                    "route": "on-the-spot",
+                    "note": "One minor finding, in the plan's proof and not in the build: the closing line of check B, which reads the catalog's kotlin-logging version back as 8.0.7, matched the library entry as well as the version line, so it printed two lines where the plan states one. It touches the dependency versions Row. No test set had anything to run: the change touches only the build scripts, and the identical publication files and resolved dependency graph show the library unaffected. The Correction anchored the check to the version line; the build is unchanged."
+                  }
+                ]
+              }
+            ]
+          },
+          "rowNames": {
+            "catalog-file": "The version catalog",
+            "plugin-versions": "The plugin versions of the build script",
+            "kotlin-floor": "The Kotlin floor",
+            "dependency-versions": "The dependency versions by source set",
+            "toolchain-resolver-version": "The toolchain resolver's version",
+            "java-floor-constant": "The Java floor constant",
+            "group-and-version": "The group and the project version",
+            "wrapper-and-ci-versions": "The Gradle version and the CI workflow's versions",
+            "literal-guard": "A committed guard against a future literal"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-05T12:20:40Z",
+              "to": "2026-12-05T12:58:52Z",
+              "ms": 2292000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-05T12:58:52Z",
+              "to": "2026-12-05T12:59:49Z",
+              "ms": 57000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-05T12:59:49Z",
+              "to": "2026-12-05T13:03:05Z",
+              "ms": 196000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-05T13:03:05Z",
+              "to": "2026-12-05T13:09:23Z",
+              "ms": 378000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-05T13:09:23Z",
+              "to": "2026-12-05T13:09:42Z",
+              "ms": 19000
+            }
+          ],
+          "activeMs": 2942000,
+          "untimed": 1,
+          "rows": 11,
+          "asBuilt": {
+            "as-planned": 9,
+            "pending": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-05T13:09:23Z",
+              "findings": {
+                "test": 0,
+                "code": 1
+              },
+              "route": "on-the-spot"
+            }
+          ],
+          "sized": "2026-12-05T12:20:40Z",
+          "merged": null
         }
       },
       "gap": {
@@ -3844,16 +3948,35 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "jvm-logging",
-        "basis": "plan",
-        "summary": "No public declaration changes and both API dumps stay as committed. A consumer's backend receives the same events from `asURL`, `read` and `UserActions`, with the same logger names, levels and texts; only the event's unformatted message and argument array change shape, and a program that uses only these functions now prints kotlin-logging's startup line once.",
+        "basis": "as-built",
+        "summary": "No public declaration changes and both API dumps stay as committed. A consumer's backend receives the same events from `asURL`, `read` and `UserActions`, with the same logger names, levels, formatted messages and caller frames; only the event's unformatted message and argument array change shape, and a program that uses only these functions now prints kotlin-logging's startup line once. Of the published files only the `jvm` module file differs, in the size and digests of the JVM jar and its sources jar.",
         "release": {
           "bump": "none",
           "version": null,
-          "note": "No version moves: `3.0.0` stays unreleased on the integration branch until the release landing."
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release."
         },
-        "source": "20-jvm-logging/plan.md",
-        "link": "20-jvm-logging/plan.md#requirements",
-        "changes": []
+        "source": "20-jvm-logging/final-implementation.md",
+        "link": "20-jvm-logging/final-implementation.md#3-measurements",
+        "changes": [
+          {
+            "what": "New KDoc on the nine public functions that log and on `Logger.time`, which `built-units-review` (#30) audits from and `convention-plugins` (#25) runs Dokka over",
+            "why": "The KDoc of the two sources was written out with the change, a deviation from the plan, which changed only the loggers, their imports and the call lines",
+            "when": "#20 landing",
+            "ref": "20-jvm-logging/final-implementation.md#the-kdoc-of-the-two-sources"
+          }
+        ]
+      },
+      {
+        "unit": "version-catalog",
+        "basis": "plan",
+        "summary": "No published file, resolved dependency or API dump changes, and no version moves: the build's seven dependency and plugin versions move into `gradle/libs.versions.toml`, which the later build units read by its entry names.",
+        "release": {
+          "bump": "none",
+          "version": null,
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release."
+        },
+        "source": "24-version-catalog/plan.md",
+        "link": "24-version-catalog/plan.md#the-proof"
       }
     ],
     "changes": [
@@ -3863,6 +3986,20 @@ window.dashboardLive&&window.dashboardLive("plan",
         "none": true,
         "why": "It moved an internal, runtime-only dependency as the adoption table planned it: no consumer's coordinate, API surface, adaptation or conversion step changed, and no version moved.",
         "ref": "impact.md#51-unit-1-kotlin-logging-version-26"
+      },
+      {
+        "unit": "jvm-logging",
+        "when": "#20 landing",
+        "what": "The `jvm` publication's module file differs in the size and digests of the JVM jar and of its sources jar",
+        "why": "The architecture expected this unit to leave the publication files unchanged, but the module file lists each jar's size and digests, and two classes and two sources changed. No POM, dependency, variant or attribute line moved, and the other publications are byte-identical.",
+        "ref": "impact.md#52-unit-2-jvm-logging-20"
+      },
+      {
+        "unit": "jvm-logging",
+        "when": "#20 landing",
+        "what": "For the thirteen log calls of `MiscJvm.kt` and `UserActions.kt`, an event's `getMessage()` holds the rendered text and its `getArgumentArray()` is `null`",
+        "why": "The calls are now kotlin-logging lambda calls. Logger names, levels, formatted messages and caller frames are as they were, so the standard patterns and a JSON `message` field see no difference; an appender or encoder that reads the template or the arguments does. The 3.0.0 migration notes do not name it.",
+        "ref": "20-jvm-logging/consequences.md#known-gaps"
       }
     ]
   },

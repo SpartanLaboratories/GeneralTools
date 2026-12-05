@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/GeneralTools",
-  "generated": "2026-12-04T05:12:30Z",
+  "generated": "2026-12-04T19:47:08Z",
   "asOf": "2026-12-04",
   "tree": {
-    "ref": "fix/issue-26-depend-on-kotlin-logging-8-0-7",
-    "sha": "91d893f"
+    "ref": "fix/issue-20-kotlin-logging-jvm-sources",
+    "sha": "212a5a5"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -22,12 +22,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": "docs/dashboards/gradle-build/index.html"
     },
     {
-      "slug": "failure-and-logging-seam",
-      "name": "Failure and logging seam",
-      "slot": 2,
-      "top": "Failure and logging seam",
+      "slug": "misc-helpers",
+      "name": "Misc helpers",
+      "slot": 7,
+      "top": "Misc helpers",
       "status": "built",
-      "board": "docs/dashboards/failure-and-logging-seam/index.html"
+      "board": "docs/dashboards/misc-helpers/index.html"
     },
     {
       "slug": "version-catalog",
@@ -76,14 +76,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "top": "Gradle build",
       "status": "planned",
       "board": null
-    },
-    {
-      "slug": "misc-helpers",
-      "name": "Misc helpers",
-      "slot": 7,
-      "top": "Misc helpers",
-      "status": "built",
-      "board": "docs/dashboards/misc-helpers/index.html"
     },
     {
       "slug": "desktop-edge",
@@ -155,23 +147,23 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "0 of 8 units landed; #26 complete, awaiting its landing; #20 up next.",
+      "detail": "1 of 8 units landed; #20 complete, awaiting its landing; #24 up next.",
       "since": "2026-12-04T04:14:15Z",
-      "updated": "2026-12-04T04:52:25Z",
+      "updated": "2026-12-04T18:52:55Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 1,
         "total": 8
       },
       "active": false,
       "chain": {
         "total": 8,
-        "landed": 0,
+        "landed": 1,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -179,32 +171,28 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 26,
-            "slug": "kotlin-logging-version",
+            "issue": 20,
+            "slug": "jvm-logging",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 20,
-          "slug": "jvm-logging",
-          "blockedBy": [
-            {
-              "issue": 26
-            }
-          ]
+          "issue": 24,
+          "slug": "version-catalog",
+          "blockedBy": []
         },
         "units": [
           {
             "n": 1,
             "issue": 26,
             "name": "kotlin-logging 8.0.7",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 2,
             "issue": 20,
             "name": "kotlin-logging in the JVM sources",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 3,
@@ -252,7 +240,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 26,
       "title": "Depend on kotlin-logging 8.0.7",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-21",
       "parent": 7,
       "waitsOn": [],
@@ -260,27 +249,27 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 31,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 24,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 20,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "7-kotlin-multiplatform/26-kotlin-logging-version/dashboard.html",
       "folder": "7-kotlin-multiplatform/26-kotlin-logging-version/",
-      "branch": "fix/issue-26-depend-on-kotlin-logging-8-0-7",
+      "branch": null,
       "system": "gradle-build",
-      "step": "document",
-      "detail": "Document: 4 of 6 tasks done; State boards current.",
-      "since": "2026-12-04T04:52:25Z",
-      "updated": "2026-12-04T05:04:32Z",
+      "step": "landed",
+      "detail": "Landed in PR #33.",
+      "since": "2026-12-04T05:16:22Z",
+      "updated": "2026-12-04T05:16:22Z",
       "qa": [
         {
           "pass": 1,
@@ -301,11 +290,16 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 33,
+        "merge": "b8d27582839986853d1d442470fa07ce7a7accae",
+        "version": null,
+        "date": "2026-12-04"
+      },
       "reconciliation": null,
-      "active": true,
+      "active": false,
       "systemName": "Gradle build",
       "run": {
         "visits": [
@@ -344,9 +338,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-04T04:44:27Z",
             "to": "2026-12-04T04:52:25Z",
             "ms": 478000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-04T04:52:25Z",
+            "to": "2026-12-04T05:15:38Z",
+            "ms": 1393000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-04T05:15:38Z",
+            "to": "2026-12-04T05:16:12Z",
+            "ms": 34000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-04T05:16:12Z",
+            "to": "2026-12-04T05:16:22Z",
+            "ms": 10000
           }
         ],
-        "activeMs": 2290000,
+        "activeMs": 3727000,
         "untimed": 1,
         "rows": 3,
         "asBuilt": {
@@ -365,7 +386,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-04T04:14:15Z",
-        "merged": null
+        "merged": "2026-12-04T05:16:22Z"
       },
       "group": "7",
       "order": 1
@@ -379,8 +400,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 26,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-04T05:16:39Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -396,26 +419,152 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "failure-and-logging-seam",
-      "step": null,
-      "detail": "Not started; maps to the existing issue #20.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "board": "7-kotlin-multiplatform/20-jvm-logging/dashboard.html",
+      "folder": "7-kotlin-multiplatform/20-jvm-logging/",
+      "branch": "fix/issue-20-kotlin-logging-jvm-sources",
+      "system": "misc-helpers",
+      "step": "document",
+      "detail": "Document: 4 of 6 tasks done; State boards current.",
+      "since": "2026-12-04T18:52:55Z",
+      "updated": "2026-12-04T19:37:25Z",
+      "qa": [
         {
-          "issue": 26
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-04",
+          "at": "2026-12-04T06:12:08Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 1
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/ca070e8d/tests/index.html",
+          "note": "The code matches the plan and every test passes (ten test classes run), but two test findings stand. The four rewritten log calls of the display-bound `UserActions` functions have no capture test, although three of those functions can be called safely; and the three pinned functions of `UserActions.kt` are tested on their success path only, so a log call moved behind its operation would go unnoticed. Both touch the capture tests and the `UserActions` logger."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-04",
+          "at": "2026-12-04T18:52:55Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/949b5d33/tests/index.html",
+          "note": "Both earlier test findings are closed: the capture tests pin level, logger name, text and placement of the desktop file's calls with or without a display, act on nothing and leave no file behind; the seven tests added at remediation ran in a Quality Review for the first time, and none of the 406 JVM tests fails, two screenshot tests skipped for want of a display."
         }
       ],
-      "systemName": "Failure and logging seam",
-      "run": null,
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "Misc helpers",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-04T05:22:43Z",
+            "to": "2026-12-04T05:52:39Z",
+            "ms": 1796000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-04T05:52:39Z",
+            "to": "2026-12-04T05:54:13Z",
+            "ms": 94000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-04T05:54:13Z",
+            "to": "2026-12-04T05:58:37Z",
+            "ms": 264000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-04T05:58:37Z",
+            "to": "2026-12-04T06:12:08Z",
+            "ms": 811000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-04T06:12:08Z",
+            "to": "2026-12-04T18:39:10Z",
+            "ms": 44822000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-04T18:39:10Z",
+            "to": "2026-12-04T18:52:55Z",
+            "ms": 825000
+          }
+        ],
+        "activeMs": 48612000,
+        "untimed": 1,
+        "rows": 6,
+        "asBuilt": {
+          "amended": 3,
+          "deviated": 1,
+          "as-planned": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-04T06:12:08Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-04T18:52:55Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-04T05:22:43Z",
+        "merged": null
+      },
       "group": "7",
       "order": 2
     },
@@ -428,8 +577,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 26,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-04T05:16:39Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -453,10 +604,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Not started; maps to the existing issue #24.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [],
       "systemName": "Version catalog",
       "run": null,
       "group": "7",
@@ -680,8 +833,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 26,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-04T05:16:39Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -714,7 +869,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 26,
           "title": "Depend on kotlin-logging 8.0.7",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 20,
@@ -769,11 +925,32 @@ window.dashboardLive&&window.dashboardLive("board",
   ],
   "unscheduled": [
     {
+      "issue": 36,
+      "title": "Declare the checked exceptions of the JVM helpers with @Throws",
+      "labels": [],
+      "created": "2026-12-04",
+      "system": "desktop-edge"
+    },
+    {
+      "issue": 35,
+      "title": "UserActionsTest leaves three temporary files behind on every run",
+      "labels": [],
+      "created": "2026-12-04",
+      "system": "test-suite"
+    },
+    {
+      "issue": 34,
+      "title": "Remove or expose the unused input helpers of UserActions",
+      "labels": [],
+      "created": "2026-12-04",
+      "system": "desktop-edge"
+    },
+    {
       "issue": 32,
       "title": "Trial: Kotest's assertion library on top of JUnit 5 and kotlin.test (jvm, js, wasmJs)",
       "labels": [],
       "created": "2026-11-30",
-      "system": null
+      "system": "test-suite"
     },
     {
       "issue": 29,
@@ -807,7 +984,8 @@ window.dashboardLive&&window.dashboardLive("board",
       "title": "Group imports as the Commenting page sets out",
       "labels": [],
       "created": "2026-11-21",
-      "system": null
+      "system": null,
+      "unassigned": true
     },
     {
       "issue": 19,

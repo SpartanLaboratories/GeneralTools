@@ -656,12 +656,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </header>
 
 <section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">50 files</div><div class="s">49 Kotlin files, 4,241 lines · logback-test.xml</div></div>
-  <div class="kpi-tile"><div class="l">Test classes</div><div class="v">46</div><div class="s">36 in commonTest · 10 in jvmTest · one per file</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">392 on the JVM</div><div class="s">354 on js · 354 on wasmJs</div></div>
+  <div class="kpi-tile"><div class="l">Source</div><div class="v">53 files</div><div class="s">52 Kotlin files, 4,479 lines · logback-test.xml</div></div>
+  <div class="kpi-tile"><div class="l">Test classes</div><div class="v">49</div><div class="s">36 in commonTest · 13 in jvmTest · one per file</div></div>
+  <div class="kpi-tile"><div class="l">Tests</div><div class="v">406 on the JVM</div><div class="s">354 on js · 354 on wasmJs</div></div>
   <div class="kpi-tile"><div class="l">Test sets</div><div class="v">5 of 7</div><div class="s">gating and uat hold no test yet</div></div>
   <div class="kpi-tile"><div class="l">Support</div><div class="v">3 helpers</div><div class="s">two fixtures and a log capture · no tests</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">4</div><div class="s">1 tracking issue · 2 on its roadmap · 1 unscheduled · no bug</div></div>
+  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">7</div><div class="s">1 tracking issue · 3 on its roadmap · 3 unscheduled · no bug</div></div>
 </section>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -701,7 +701,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <p class="lede">The tests start no thread of their own: each runs on its target's test task. Click a runner for what runs on it.</p>
     <div class="threads">
       <div class="tside"><h3>JVM</h3>
-        <div class="thread client" data-t="jvmTest" tabindex="0" role="button"><span class="n">jvmTest</span><span class="pill lazy">when its task runs</span><span class="r">commonTest and jvmTest on the JUnit Platform, one test at a time: 46 classes, 392 tests</span></div>
+        <div class="thread client" data-t="jvmTest" tabindex="0" role="button"><span class="n">jvmTest</span><span class="pill lazy">when its task runs</span><span class="r">commonTest and jvmTest on the JUnit Platform, one test at a time: 49 classes, 406 tests</span></div>
       </div>
       <div class="tside"><h3>Node.js</h3>
         <div class="thread server" data-t="jsNodeTest" tabindex="0" role="button"><span class="n">jsNodeTest</span><span class="pill lazy">when its task runs</span><span class="r">commonTest compiled to JS, under Mocha: 36 classes, 354 tests</span></div>
@@ -719,7 +719,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><td>e2e · commonTest (2)</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td></tr>
         <tr><td>component · jvmTest (2)</td><td><span class="dot"></span></td><td></td><td></td></tr>
         <tr><td>deterministic · jvmTest (1)</td><td><span class="dot"></span></td><td></td><td></td></tr>
-        <tr><td>integration · jvmTest (6)</td><td><span class="dot"></span></td><td></td><td></td></tr>
+        <tr><td>integration · jvmTest (9)</td><td><span class="dot"></span></td><td></td><td></td></tr>
         <tr><td>nonfunctional · jvmTest (1)</td><td><span class="dot"></span></td><td></td><td></td></tr>
       </tbody>
     </table></div>
@@ -760,7 +760,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <div class="callout"><b>One JVM test at a time.</b> No parallel execution is configured; CapitalizeEveryWordLocaleTest changes the JVM default locale for its duration and relies on it.</div>
         <div class="callout"><b>Log capture crosses the real path</b>, kotlin-logging, slf4j, logback: it pins the logger name, the level, the line and the absent throwable, and every capture is closed by <code>use { }</code>, a <code>finally</code> or <code>@AfterTest</code>.</div></div>
       <div class="card"><h3>Planned <small>the parts the suite does not have yet</small></h3>
-        <ol class="steps"><li data-part="generaltools.testSuite.jvmLogCapture">log-capture tests for asURL, read and the UserActions functions that run headless · <a data-board="7">its plan</a></li><li data-part="generaltools.testSuite.desktopTests">the desktop tests, with their own logback-test.xml and log-capture helper, in the GeneralTools-desktop module</li><li class="planned">the whole suite audited against the named test sets, in the review of the built units</li></ol></div>
+        <ol class="steps"><li data-part="generaltools.testSuite.desktopTests">the desktop tests, with their own logback-test.xml and log-capture helper, in the GeneralTools-desktop module</li><li class="planned">the whole suite audited against the named test sets, in the review of the built units · <a data-board="7">its plan</a></li></ol></div>
     </div>
     <div class="legend"><span><i class="ph1"></i>configure · the set selected, the tests compiled</span><span><i class="ph2"></i>run · and the rules the suite keeps</span><span><i class="ph3"></i>report · the outcome and the report</span><span><i class="pln"></i>planned, not built</span></div>
   </section>
@@ -786,10 +786,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li>None: build tooling inside the repository, not API, and published nowhere.</li>
         <li>A new test joins by its package, <code>com.spartanlabs.testing.&lt;set&gt;.&lt;package&gt;</code>: in commonTest when it can run on every target, in jvmTest when it needs the JVM.</li>
       </ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>46 classes</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>49 classes</small></h3>
       <div class="bars" role="table" aria-label="Test classes per test set">
         <span class="lbl">component</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">32</span>
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:19%"></span></span><span class="val">6</span>
+        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:28%"></span></span><span class="val">9</span>
         <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:16%"></span></span><span class="val">5</span>
         <span class="lbl">e2e</span><span class="trk"><span class="fil" style="width:6%"></span></span><span class="val">2</span>
         <span class="lbl">nonfunctional</span><span class="trk"><span class="fil" style="width:3%"></span></span><span class="val">1</span>
@@ -798,7 +798,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <ul>
         <li>No version of its own: it ships in no artifact, and no test-fixtures artifact is published.</li>
-        <li>It holds the library's observable 2.x behaviour in place: the integration tests pin each failure's exception text, logger name, level and line.</li>
+        <li>It holds the library's observable 2.x behaviour in place: the integration tests pin each failure's exception text, logger name, level and line, and the JVM helpers' log lines on their 2.x loggers.</li>
         <li>The public API is held by <code>checkKotlinAbi</code>, not by the suite: the suite proves behaviour the dumps cannot see.</li>
       </ul></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
@@ -810,7 +810,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="guarantee-card"><h3>Resources to close</h3>
       <ul>
         <li><code>LogCapture</code> is <code>AutoCloseable</code>: <code>close()</code> detaches its appender from the logback logger and stops it. Every capture is closed.</li>
-        <li>Temporary files: UserActionsTest deletes its own in a <code>finally</code>; ReadTest marks its file <code>deleteOnExit</code>.</li>
+        <li>Temporary files: UserActionsTest deletes the PNG files it writes in a <code>finally</code> <span class="gap">but leaves its three temporary base files behind</span>; ReadTest and the log-capture tests mark theirs <code>deleteOnExit</code>.</li>
         <li>The locale test and EvaluateListLoggingTest put back the default locale and the logger level they changed.</li>
       </ul></div>
     <div class="guarantee-card"><h3>On your classpath</h3>
@@ -825,17 +825,20 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-11-22</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-04</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="8"><span data-unit="todo">kotlin-logging 8.0.7</span><span data-unit="todo">kotlin-logging in the JVM sources</span><span data-unit="todo">Version catalog</span><span data-unit="todo">Convention plugins and Dokka javadoc jars</span><span data-unit="todo">Java floor 17, guarded in check</span><span data-unit="todo">Module split: core, desktop and the umbrella</span><span data-unit="todo">Review of the seven built units</span><span data-unit="todo">Release 3.0.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="8"><span data-unit="landed">kotlin-logging 8.0.7</span><span data-unit="current">kotlin-logging in the JVM sources</span><span data-unit="todo">Version catalog</span><span data-unit="todo">Convention plugins and Dokka javadoc jars</span><span data-unit="todo">Java floor 17, guarded in check</span><span data-unit="todo">Module split: core, desktop and the umbrella</span><span data-unit="todo">Review of the seven built units</span><span data-unit="todo">Release 3.0.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
             <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/20" target="_blank" rel="noopener">#20</a><span><a data-board="20">Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)</a></span><span class="tags"><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/21" target="_blank" rel="noopener">#21</a><span><a data-board="21">Split the multiplatform build into a core module and a module per device family before 3.0.0 ships</a></span><span class="tags"><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/30" target="_blank" rel="noopener">#30</a><span><a data-board="30">Review the seven built units of 3.0.0 against the test sets, their plans and the documentation standard</a> <small>unit 7 · audits the suite against the named test sets</small></span><span class="tags"><span class="badge">open</span></span></li>
           </ul>
-          <p class="more"><a data-issue="20">#20</a> adds the JVM log-capture tests; <a data-issue="21">#21</a> moves the desktop tests into their module. The review of the built units, not filed yet, audits the suite. 6 more of its issues touch other systems.</p></li>
+          <p class="more"><a data-issue="20">#20</a> adds the JVM log-capture tests; <a data-issue="21">#21</a> moves the desktop tests into their module; <a data-issue="30">#30</a> audits the suite. 5 more of its issues touch other systems; #26, unit 1, has landed.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-11-22</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>3 open · 2026-12-04</small></h3>
       <ul class="issues">
+        <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/35" target="_blank" rel="noopener">#35</a><span><a data-board="35">UserActionsTest leaves three temporary files behind on every run</a></span><span class="tags"><span class="badge">open</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/32" target="_blank" rel="noopener">#32</a><span><a data-board="32">Trial: Kotest's assertion library on top of JUnit 5 and kotlin.test (jvm, js, wasmJs)</a></span><span class="tags"><span class="badge">open</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Add a compile-fail test for TwoDoubles' subclassing opt-in</a></span><span class="tags"><span class="badge">open</span></span></li>
       </ul></div>
     <div class="card"><h3>Plans and documents</h3>
@@ -843,7 +846,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><a href="https://github.com/SpartanLaboratories/GeneralTools/blob/a500e447e13ef6ea8f985aaf09af22cfc94bda93/docs/plans/7-kotlin-multiplatform/architecture.md" target="_blank" rel="noopener">architecture.md</a> — the 3.0.0 design: what the build proves (3.1), S10 Test suite, the remaining units (11.2); this board's source with the code</li>
         <li><a href="https://github.com/SpartanLaboratories/GeneralTools/blob/a500e447e13ef6ea8f985aaf09af22cfc94bda93/docs/plans/7-kotlin-multiplatform/research/kmp-test-levels-and-names.md" target="_blank" rel="noopener">kmp-test-levels-and-names.md</a> — the research behind the package filter, the three runners and the test names</li>
         <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>The issue board that amended it: <a href="https://github.com/SpartanLaboratories/GeneralTools/issues/7" target="_blank" rel="noopener">#7</a> <a data-board="7">Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)</a> — through its <a href="https://github.com/SpartanLaboratories/GeneralTools/blob/a500e447e13ef6ea8f985aaf09af22cfc94bda93/docs/plans/7-kotlin-multiplatform/plan-kmp-build.md" target="_blank" rel="noopener">build</a> (-PtestLevel), <a href="https://github.com/SpartanLaboratories/GeneralTools/blob/a500e447e13ef6ea8f985aaf09af22cfc94bda93/docs/plans/7-kotlin-multiplatform/plan-commonize.md" target="_blank" rel="noopener">commonize</a> (the tests sorted into sets and moved to commonTest) and <a href="https://github.com/SpartanLaboratories/GeneralTools/blob/a500e447e13ef6ea8f985aaf09af22cfc94bda93/docs/plans/7-kotlin-multiplatform/plan-logging.md" target="_blank" rel="noopener">logging</a> (the log-capture tests) plans</li>
+        <li>Earlier: <a href="https://github.com/SpartanLaboratories/GeneralTools/issues/7" target="_blank" rel="noopener">#7</a> <a data-board="7">Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)</a> — through its <a href="https://github.com/SpartanLaboratories/GeneralTools/blob/a500e447e13ef6ea8f985aaf09af22cfc94bda93/docs/plans/7-kotlin-multiplatform/plan-kmp-build.md" target="_blank" rel="noopener">build</a> (-PtestLevel), <a href="https://github.com/SpartanLaboratories/GeneralTools/blob/a500e447e13ef6ea8f985aaf09af22cfc94bda93/docs/plans/7-kotlin-multiplatform/plan-commonize.md" target="_blank" rel="noopener">commonize</a> (the tests sorted into sets and moved to commonTest) and <a href="https://github.com/SpartanLaboratories/GeneralTools/blob/a500e447e13ef6ea8f985aaf09af22cfc94bda93/docs/plans/7-kotlin-multiplatform/plan-logging.md" target="_blank" rel="noopener">logging</a> (the log-capture tests) plans</li>
+        <li>The issue board that amended it last: <a href="https://github.com/SpartanLaboratories/GeneralTools/issues/20" target="_blank" rel="noopener">#20</a> <a data-board="20">Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)</a> — unit 2: <code>AsUrlLoggingTest</code>, <code>ReadLoggingTest</code> and <code>UserActionsLoggingTest</code>, 14 integration tests that pin the JVM helpers' log lines · <a href="../../plans/7-kotlin-multiplatform/20-jvm-logging/plan.md">plan</a> · <a href="../../plans/7-kotlin-multiplatform/20-jvm-logging/final-implementation.md">as built</a></li>
         <li>The systems it tests: <a href="../failure-and-logging-seam/index.html">failure and logging seam</a> · <a href="../geometry-value-core/index.html">geometry value core</a> · <a href="../box-model/index.html">box model</a> · <a href="../geometry-queries/index.html">geometry queries</a> · <a href="../color/index.html">color</a> · <a href="../misc-helpers/index.html">misc helpers</a> · <a href="../desktop-edge/index.html">desktop edge</a>; the build that runs it: <a href="../gradle-build/index.html">gradle build</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
       </ul></div>
@@ -859,9 +863,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "test-suite",
   "version": null,
-  "asIs": {"ref": "feat/issue-7-kotlin-multiplatform", "sha": "a500e44", "date": "2026-11-22T23:05:21Z"},
-  "lastAmended": {"issue": 7, "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)", "sha": "a500e44"},
-  "written": {"sha": "a500e44"}
+  "asIs": {"ref": "fix/issue-20-kotlin-logging-jvm-sources", "sha": "212a5a5", "date": "2026-12-04T18:54:46Z"},
+  "lastAmended": {"issue": 20, "title": "Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)", "sha": "212a5a5"},
+  "written": {"sha": "212a5a5"},
+  "consumers": {"computed": {"sha": "212a5a5", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-04T19:38:27Z", "inside": [{"slug": "gradle-build", "element": "generaltools.gradleBuild", "status": "built", "rel": "Runs on jvmTest, jsNodeTest and wasmJsNodeTest"}, {"slug": "gradle-build", "element": "generaltools.gradleBuild", "status": "built", "rel": "Runs on jvmTest"}, {"slug": "target-and-compatibility-configuration", "element": "generaltools.gradleBuild.targets", "status": "built", "rel": "Runs its classes on every target; -PtestLevel selects its sets"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "3cbbd37", "found": []}, {"repo": "KotlinBottools", "sha": "f7d4309", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "OrganizationPage", "sha": "34321bf", "found": []}, {"repo": "MyGameTools", "sha": "a8589e9", "found": []}, {"repo": "MyGameServer", "sha": "cb146a8", "found": []}], "outside": [], "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "212a5a5", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 49, "tests": 406}},
+  "figureStamps": [{"sha": "212a5a5", "date": "2026-12-04T18:54:46Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 49, "tests": 406}}]
 }
 </script>
 
@@ -869,7 +876,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // test-suite — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22), test-suite, unversioned. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), test-suite, unversioned. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities for the JVM, JS and Wasm/JS." {
 
     !identifiers hierarchical
@@ -894,11 +901,10 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
                 // ---- jvmTest: the JVM only ----
                 jvmComponent        = component "component · jvmTest" "2 classes, 3 tests: asURL and the slf4j Logger.time." "kotlin-test on JUnit 5 · com.spartanlabs.testing.component.*" "Internal"
                 jvmDeterministic    = component "deterministic · jvmTest" "1 class, 1 test: capitalizeEveryWord under another JVM default locale." "kotlin-test on JUnit 5 · com.spartanlabs.testing.deterministic.*" "Internal"
-                jvmIntegration      = component "integration · jvmTest" "6 classes, 32 tests: the real logback backend, real files and, with a display, the real screen." "kotlin-test on JUnit 5 · com.spartanlabs.testing.integration.*" "Internal"
+                jvmIntegration      = component "integration · jvmTest" "9 classes, 46 tests: the real logback backend, the log lines of the JVM helpers, real files and, with a display, the real screen." "kotlin-test on JUnit 5 · com.spartanlabs.testing.integration.*" "Internal"
                 jvmNonfunctional    = component "nonfunctional · jvmTest" "1 class, 2 tests: equals and hashCode allocate nothing measurable." "kotlin-test on JUnit 5 · com.spartanlabs.testing.nonfunctional.*" "Internal"
                 jvmSupport          = component "JVM test support" "LogCapture, a logback ListAppender on one named logger, and logback-test.xml." "internal test helper and resource · no tests" "Internal"
                 // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                jvmLogCapture       = component "JVM log-capture tests" "Pin the logger name, level and text of asURL, read and the UserActions functions that run headless." "kotlin-test on JUnit 5 · integration" "Internal,Planned"
                 desktopTests        = component "Desktop module tests" "UserActionsTest and the log capture of UserActions, with their own logback-test.xml and log-capture helper, in the GeneralTools-desktop module." "kotlin-test on JUnit 5" "Internal,Planned"
             }
         }
@@ -925,15 +931,13 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         generaltools.testSuite.jvmDeterministic -> generaltools.misc "capitalizeEveryWord under a Turkish default locale"
         generaltools.testSuite.jvmIntegration -> generaltools.valueCore "divideBy and the arithmetic div at the logback backend"
         generaltools.testSuite.jvmIntegration -> generaltools.queries "Every failure site's WARN line at the logback backend"
-        generaltools.testSuite.jvmIntegration -> generaltools.misc "evaluateList's TRACE lines; read on a real file"
-        generaltools.testSuite.jvmIntegration -> generaltools.desktopEdge "Real files and, with a display, the real screen"
+        generaltools.testSuite.jvmIntegration -> generaltools.misc "evaluateList's TRACE lines, asURL's and read's DEBUG lines; read on a real file"
+        generaltools.testSuite.jvmIntegration -> generaltools.desktopEdge "Every function's log lines; real files and, with a display, the real screen"
         generaltools.testSuite.jvmIntegration -> generaltools.testSuite.jvmSupport "Captures events with LogCapture"
         generaltools.testSuite.jvmNonfunctional -> generaltools.valueCore "Allocated bytes of equals and hashCode, never time"
         generaltools.testSuite.jvmSupport -> logback "Attaches a ListAppender; sets com.spartanlabs to TRACE"
         generaltools.queries -> generaltools.failureSeam "Reports every failure"
         generaltools.failureSeam -> logback "One WARN line per failure, through kotlin-logging and slf4j"
-        generaltools.testSuite.jvmLogCapture -> generaltools.misc "Pins the log lines of asURL and read"
-        generaltools.testSuite.jvmLogCapture -> generaltools.desktopEdge "Pins the log lines of the headless UserActions functions"
         generaltools.testSuite.desktopTests -> generaltools.desktopEdge "Tests UserActions in its own module"
     }
 
@@ -946,7 +950,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             include *
             autoLayout lr
         }
-        component generaltools.testSuite "Components" "test-suite as built at a500e44: the named test sets in each source set." {
+        component generaltools.testSuite "Components" "test-suite as built at 212a5a5: the named test sets in each source set." {
             include *
             autoLayout tb
         }
@@ -1001,7 +1005,7 @@ const flink=f=>`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"7":"../../plans/7-kotlin-multiplatform/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"7":"../../plans/7-kotlin-multiplatform/dashboard.html","20":"../../plans/7-kotlin-multiplatform/20-jvm-logging/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1067,7 +1071,7 @@ const MODEL = {
       "j-int":"generaltools.testSuite.jvmIntegration","ji-vc":"generaltools.testSuite.jvmIntegration","ji-gq":"generaltools.testSuite.jvmIntegration","ji-mi":"generaltools.testSuite.jvmIntegration","ji-de":"generaltools.testSuite.jvmIntegration",
       "j-nf":"generaltools.testSuite.jvmNonfunctional","jn-vc":"generaltools.testSuite.jvmNonfunctional",
       "js-cap":"generaltools.testSuite.jvmSupport","js-xml":"generaltools.testSuite.jvmSupport",
-      "p-cap":"generaltools.testSuite.jvmLogCapture","p-desk":"generaltools.testSuite.desktopTests"},
+      "p-desk":"generaltools.testSuite.desktopTests"},
   structure: {
     h:650,
     lanes:[["COMMONTEST · JVM, JS AND WASM/JS",40,44,"start"],["JVMTEST · THE JVM ONLY",510,44,"start"],["PLANNED",510,562,"start"]],
@@ -1107,7 +1111,7 @@ const MODEL = {
         d:{role:"One box per AxisAlignedBox implementor for a footprint, a defaults-only box among them, so a test runs once per storage form.",vis:"internal test helper · no tests",files:["src/commonTest/kotlin/com/spartanlabs/testing/component/geometry/BoxFixtures.kt"]}},
       {id:"cs-rec",side:"wire",vis:"int",x:268,y:556,w:206,h:44,t:"RecordingKLogger",s:"a KLogger that records its events",
         d:{role:"A KLogger that records the events it would emit, checking the level before it runs the lazy message as a backend does. Not thread-safe; for single-threaded tests.",vis:"internal test helper · no tests",files:["src/commonTest/kotlin/com/spartanlabs/testing/component/generaltools/RecordingKLogger.kt"]}},
-      {id:"jvm",side:"client",vis:"int",container:true,x:510,y:56,w:450,h:480,t:"jvmTest",s:"10 classes · 38 tests · logback as the slf4j backend",
+      {id:"jvm",side:"client",vis:"int",container:true,x:510,y:56,w:450,h:480,t:"jvmTest",s:"13 classes · 52 tests · logback as the slf4j backend",
         d:{role:"The tests that need the JVM: asURL, read, the slf4j Logger.time, the default locale, the real logback backend, the screen and the allocation counter.",vis:"test source set · the JVM only",files:["src/jvmTest/"],threads:["jvmTest"]}},
       {id:"j-comp",side:"client",vis:"int",container:true,x:526,y:96,w:206,h:96,t:"component · 2",s:"3 tests",
         d:{role:"The component set on the JVM.",vis:"test set · com.spartanlabs.testing.component",files:["src/jvmTest/kotlin/com/spartanlabs/testing/component/"],threads:["jvmTest"]}},
@@ -1117,16 +1121,16 @@ const MODEL = {
         d:{role:"The deterministic set on the JVM.",vis:"test set · com.spartanlabs.testing.deterministic",files:["src/jvmTest/kotlin/com/spartanlabs/testing/deterministic/"],threads:["jvmTest"]}},
       {id:"jd-mi",side:"client",vis:"int",x:754,y:136,w:178,h:44,t:"Misc helpers",s:"CapitalizeEveryWordLocaleTest",
         d:{role:"capitalizeEveryWord gives the same result under a Turkish default locale. It changes the JVM default for its duration and puts it back in a finally, safe because JVM tests run one at a time.",vis:"deterministic · jvmTest",files:["src/jvmTest/kotlin/com/spartanlabs/testing/deterministic/generaltools/CapitalizeEveryWordLocaleTest.kt"],threads:["jvmTest"]}},
-      {id:"j-int",side:"client",vis:"int",container:true,x:526,y:204,w:418,h:152,t:"integration · 6 classes",s:"32 tests · logback, real files, the screen",
+      {id:"j-int",side:"client",vis:"int",container:true,x:526,y:204,w:418,h:152,t:"integration · 9 classes",s:"46 tests · logback, real files, the screen",
         d:{role:"The integration set: the real kotlin-logging, slf4j and logback path, real files and, with a display, the real screen.",vis:"test set · com.spartanlabs.testing.integration",files:["src/jvmTest/kotlin/com/spartanlabs/testing/integration/"],threads:["jvmTest"]}},
       {id:"ji-vc",side:"client",vis:"int",x:542,y:248,w:194,h:44,t:"geometry value core",s:"2 classes · 11 tests",
         d:{role:"divideBy's WARN line on the TwoDoubles logger at the logback backend, /= and the arithmetic div throwing by zero without logging.",vis:"integration · jvmTest",files:["src/jvmTest/kotlin/com/spartanlabs/testing/integration/geometry/TwoDoublesDivisionLoggingTest.kt","src/jvmTest/kotlin/com/spartanlabs/testing/integration/geometry/arithmetic/ArithmeticDivisionLoggingTest.kt"],threads:["jvmTest"]}},
       {id:"ji-gq",side:"client",vis:"int",x:746,y:248,w:186,h:44,t:"geometry queries",s:"FailureSitesLoggingTest",
         d:{role:"The eleven expected-failure sites of the geometry package, ten of them the geometry queries' and Point.distanceFrom the eleventh: each keeps its 2.x message and logs exactly one WARN line, without a throwable, on its file's 2.x logger name; successful calls log nothing. 13 tests.",vis:"integration · jvmTest",files:["src/jvmTest/kotlin/com/spartanlabs/testing/integration/geometry/FailureSitesLoggingTest.kt"],threads:["jvmTest"]}},
-      {id:"ji-mi",side:"client",vis:"int",x:542,y:300,w:194,h:44,t:"Misc helpers",s:"2 classes · evaluateList, read",
-        d:{role:"evaluateList's TRACE lines on the Misc logger at the logback backend, and read on a real temporary file. 3 tests.",vis:"integration · jvmTest",files:["src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/EvaluateListLoggingTest.kt","src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/ReadTest.kt"],threads:["jvmTest"]}},
-      {id:"ji-de",side:"client",vis:"int",x:746,y:300,w:186,h:44,t:"desktop edge",s:"UserActionsTest · 5 tests",
-        d:{role:"cropImage, saving and copying images as real files, and two screenshots of the real screen, skipped without a display.",vis:"integration · jvmTest",files:["src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/UserActionsTest.kt"],threads:["jvmTest"]}},
+      {id:"ji-mi",side:"client",vis:"int",x:542,y:300,w:194,h:44,t:"Misc helpers",s:"4 classes · 7 tests",
+        d:{role:"evaluateList's TRACE lines, and asURL's and read's DEBUG lines, on the Misc logger at the logback backend, the path logged before a file that cannot be opened fails; and read on a real temporary file. 7 tests.",vis:"integration · jvmTest",files:["src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/EvaluateListLoggingTest.kt","src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/AsUrlLoggingTest.kt","src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/ReadLoggingTest.kt","src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/ReadTest.kt"],threads:["jvmTest"]}},
+      {id:"ji-de",side:"client",vis:"int",x:746,y:300,w:186,h:44,t:"desktop edge",s:"2 classes · 15 tests",
+        d:{role:"UserActionsTest: cropImage, saving and copying images as real files, and two screenshots of the real screen, skipped without a display. UserActionsLoggingTest: every public function's lines on the UserActions logger, given input that fails after the line where it would drive the screen or the browser; it runs with a display or without.",vis:"integration · jvmTest",files:["src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/UserActionsTest.kt","src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/UserActionsLoggingTest.kt"],threads:["jvmTest"]}},
       {id:"j-nf",side:"client",vis:"int",container:true,x:526,y:368,w:418,h:96,t:"nonfunctional · 1 class",s:"2 tests",
         d:{role:"The nonfunctional set: a measured property, not a behaviour.",vis:"test set · com.spartanlabs.testing.nonfunctional",files:["src/jvmTest/kotlin/com/spartanlabs/testing/nonfunctional/"],threads:["jvmTest"]}},
       {id:"jn-vc",side:"client",vis:"int",x:542,y:408,w:390,h:44,t:"geometry value core",s:"TwoDoublesEqualsAllocationTest · allocated bytes, never time",
@@ -1135,14 +1139,12 @@ const MODEL = {
         d:{role:"Records the events logback receives on one named logger; close() detaches and stops the appender. Used through use { }, a finally or @AfterTest.",vis:"internal test helper · no tests",files:["src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/LogCapture.kt"],threads:["jvmTest"]}},
       {id:"js-xml",side:"wire",vis:"int",x:742,y:476,w:202,h:44,t:"logback-test.xml",s:"com.spartanlabs at TRACE",
         d:{role:"The JVM tests' logback configuration: a console appender, the com.spartanlabs loggers at TRACE, the root at INFO.",vis:"test resource",files:["src/jvmTest/resources/logback-test.xml"],threads:["jvmTest"]}},
-      {id:"p-cap",side:"client",vis:"int",x:510,y:572,w:220,h:56,t:"JVM log-capture tests",s:["asURL, read and the headless","UserActions functions"],
-        d:{role:"Log-capture tests that pin the logger name, the level and the rendered text of asURL, read and the UserActions functions that run headless, when the JVM sources move onto kotlin-logging.",vis:"planned · integration · jvmTest",files:[]}},
-      {id:"p-desk",side:"client",vis:"int",x:740,y:572,w:220,h:56,t:"Desktop module tests",s:["UserActionsTest and its capture,","own logback-test.xml"],
+      {id:"p-desk",side:"client",vis:"int",x:510,y:572,w:220,h:56,t:"Desktop module tests",s:["UserActionsTest and its capture,","own logback-test.xml"],
         d:{role:"The desktop tests in the GeneralTools-desktop module's test source set, with their own logback-test.xml and log-capture helper: no test-fixtures artifact is shared or published.",vis:"planned · the desktop module",files:[]}}
     ]
   },
   threads:{
-    "jvmTest":{side:"client",kind:"test task · JVM",daemon:false,created:"when the jvmTest task runs, alone or under check or allTests: a test JVM on the JUnit Platform",runs:"commonTest and jvmTest compiled for the JVM: 46 classes, 392 tests, one at a time; no parallel execution is configured.",sends:[],note:"logback-classic is the slf4j backend here; logback-test.xml prints the com.spartanlabs loggers at TRACE to the console."},
+    "jvmTest":{side:"client",kind:"test task · JVM",daemon:false,created:"when the jvmTest task runs, alone or under check or allTests: a test JVM on the JUnit Platform",runs:"commonTest and jvmTest compiled for the JVM: 49 classes, 406 tests, one at a time; no parallel execution is configured.",sends:[],note:"logback-classic is the slf4j backend here; logback-test.xml prints the com.spartanlabs loggers at TRACE to the console."},
     "jsNodeTest":{side:"server",kind:"test task · Node.js",daemon:false,created:"when the jsNodeTest task runs; the Kotlin Gradle plugin downloads Node.js on the first run",runs:"commonTest compiled to JS, under Mocha: 36 classes, 354 tests.",sends:[],note:"kotlin-logging writes to standard error with the console level in front, and prints whole doubles without .0."},
     "wasmJsNodeTest":{side:"server",kind:"test task · Node.js",daemon:false,created:"when the wasmJsNodeTest task runs, on the same downloaded Node.js",runs:"commonTest compiled to Wasm/JS, under the Kotlin plugin's own Wasm runner: 36 classes, 354 tests.",sends:[],note:"kotlin-logging writes to standard out and prints doubles as the JVM does."}
   },
@@ -1166,7 +1168,7 @@ const MODEL = {
      rules(s){
        const p=["IN","SET"], R=(outcome,irrelevant)=>({path:p,outcome,irrelevant:irrelevant||[]});
        const web={js:"jsNodeTest",wasm:"wasmJsNodeTest"}, task=web[s.task]||"jvmTest";
-       const jvm={unset:[46,392],component:[32,339],integration:[6,32],deterministic:[5,12],e2e:[2,7],nonfunctional:[1,2]};
+       const jvm={unset:[49,406],component:[32,339],integration:[9,46],deterministic:[5,12],e2e:[2,7],nonfunctional:[1,2]};
        const common={unset:[36,354],component:[30,336],deterministic:[4,11],e2e:[2,7]};
        const C=s.task==="jvm"?jvm:common;
        if(s.set==="unset"){ p.push("ALL"); const [n,m]=C.unset; return R(`No filter: ${task} runs every class it compiles, ${s.task==="jvm"?"commonTest and jvmTest":"commonTest"}: ${n} classes, ${m} tests.`); }

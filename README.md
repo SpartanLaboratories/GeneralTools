@@ -274,8 +274,9 @@ GeneralTools there, wrap kotlin-logging's `Appender` and drop events whose `logg
 
 - **Logger names** are `com.spartanlabs.<package>.<File>`, unchanged from 2.x:
   `com.spartanlabs.geometry.TwoDoubles`, `.Point`, `.Segment`, `.Vectors`, `.Intersections`, and
-  `com.spartanlabs.generaltools.Misc` and `com.spartanlabs.generaltools.UserActions`. The JVM-only
-  helpers (`read`, `asURL`, `Logger.time`, `UserActions`) log through slf4j directly.
+  `com.spartanlabs.generaltools.Misc` and `com.spartanlabs.generaltools.UserActions`. Every logger
+  is a kotlin-logging logger, those of the JVM-only helpers (`read`, `asURL`, `UserActions`) included,
+  so every source set has one logging API. `Logger.time` logs to the slf4j `Logger` you call it on.
 - **Every expected failure logs one WARN line** on its file's logger: `Point.distanceFrom`,
   `Segment.asRay`, `Point.normalized` (and so `Ray.unit`), `segmentIntersectsSegment`,
   `segmentIntersectsBox`, `rayIntersectsBox`, `TwoDoubles.divideBy`. The line is `<exception message>:

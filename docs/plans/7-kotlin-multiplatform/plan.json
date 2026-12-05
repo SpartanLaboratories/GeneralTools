@@ -80,8 +80,8 @@
   "wip": {
     "step": "implementation",
     "since": "2026-12-04T04:14:15Z",
-    "updated": "2026-12-04T04:52:25Z",
-    "detail": "0 of 8 units landed; #26 complete, awaiting its landing; #20 up next.",
+    "updated": "2026-12-04T18:52:55Z",
+    "detail": "1 of 8 units landed; #20 complete, awaiting its landing; #24 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -95,7 +95,7 @@
       "landed"
     ],
     "current": [
-      "kotlin-logging-version.built"
+      "jvm-logging.built"
     ],
     "questions": [],
     "research": null,
@@ -675,7 +675,7 @@
         }
       ]
     },
-    "next": "jvm-logging",
+    "next": "version-catalog",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -984,6 +984,21 @@
       "date": "2026-12-04",
       "column": "built",
       "label": "#26 complete: the review approved"
+    },
+    {
+      "date": "2026-12-04",
+      "column": "built",
+      "label": "#26 landed"
+    },
+    {
+      "date": "2026-12-04",
+      "column": "built",
+      "label": "#20 started"
+    },
+    {
+      "date": "2026-12-04",
+      "column": "built",
+      "label": "#20 complete: the review approved"
     }
   ],
   "rows": [
@@ -1000,320 +1015,9 @@
         "issue": 26,
         "board": "26-kotlin-logging-version/dashboard.html",
         "folder": "26-kotlin-logging-version/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-04T04:52:25Z",
-          "updated": "2026-12-04T05:13:56Z",
-          "detail": "Document: 6 of 6 tasks done; every task done.",
-          "steps": [
-            "sizing",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "approved",
-              "date": "2026-12-04",
-              "at": "2026-12-04T04:52:25Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              },
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "7-kotlin-multiplatform/26-kotlin-logging-version/ca070e8d/tests/index.html",
-              "note": "No findings. The test review found the existing component tests of the failure helper a sound net for the dependency, and the code review confirmed the six version-only lines in the publication comparison. 1100 tests passed across the three targets (392 JVM, 354 JS, 354 Wasm), none failed or skipped, and the API dump check passed."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "fix/issue-26-depend-on-kotlin-logging-8-0-7",
-          "event": {
-            "name": "document",
-            "at": "2026-12-04T05:13:56Z",
-            "note": "6 of 6 tasks done"
-          },
-          "stages": [
-            {
-              "id": "baseline",
-              "name": "Baseline snapshot: resolved versions and publication files before the edit",
-              "state": "done",
-              "rows": [
-                "kotlin-logging-dependency"
-              ],
-              "started": "2026-12-04T04:42:29Z",
-              "finished": "2026-12-04T04:44:27Z",
-              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-            },
-            {
-              "id": "edit",
-              "name": "Edit the dependency and the README, create CHANGELOG.md",
-              "state": "done",
-              "rows": [
-                "kotlin-logging-dependency",
-                "readme-logging",
-                "changelog"
-              ],
-              "finished": "2026-12-04T04:44:27Z",
-              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-            },
-            {
-              "id": "after",
-              "name": "After snapshot: resolved versions and the publication comparison",
-              "state": "done",
-              "rows": [
-                "kotlin-logging-dependency"
-              ],
-              "finished": "2026-12-04T04:44:27Z",
-              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-            },
-            {
-              "id": "build",
-              "name": "Build on every target and the API dumps",
-              "state": "done",
-              "rows": [
-                "kotlin-logging-dependency"
-              ],
-              "finished": "2026-12-04T04:44:27Z",
-              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-            },
-            {
-              "id": "change-set",
-              "name": "Change set check",
-              "state": "done",
-              "rows": [
-                "kotlin-logging-dependency",
-                "readme-logging",
-                "changelog"
-              ],
-              "finished": "2026-12-04T04:44:27Z",
-              "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-04T04:52:25Z",
-                "finished": "2026-12-04T04:54:24Z",
-                "report": "The build-file comment beside the dependency still holds at 8.0.7; no documentation finding."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "finished": "2026-12-04T04:54:24Z",
-                "report": "The build-file comment beside the dependency still holds at 8.0.7; no documentation finding."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-04T04:54:24Z",
-                "finished": "2026-12-04T05:03:24Z",
-                "report": "The as-built record matches the plan with no deviation, CI passed on the code-landing commit, and the parent's impact record names what the move made no longer current and the follow-up on the 3.0.0 CHANGELOG wording. The README line and the CHANGELOG entry under Unreleased are in the code-landing commit; no version moved."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-04T05:03:24Z",
-                "report": "The as-built record matches the plan with no deviation, CI passed on the code-landing commit, and the parent's impact record names what the move made no longer current and the follow-up on the 3.0.0 CHANGELOG wording. The README line and the CHANGELOG entry under Unreleased are in the code-landing commit; no version moved."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-04T05:04:32Z",
-                "finished": "2026-12-04T05:12:40Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-04T05:12:40Z",
-                "finished": "2026-12-04T05:13:56Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-04T04:14:15Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-04T04:14:15Z",
-                "ended": "2026-12-04T04:41:01Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-04T04:14:15Z"
-                },
-                "detail": "Move the kotlin-logging dependency from 8.0.4 to 8.0.7, the organization's one version; update the README's Logging section and start CHANGELOG.md with its Unreleased section.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-04T04:14:15Z"
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-04T04:41:01Z",
-                "ended": "2026-12-04T04:42:29Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-04T04:41:01Z"
-                },
-                "detail": "The plan moves kotlin-logging to 8.0.7 in one build line, names the version in the README and starts CHANGELOG.md, proven by a resolution check and a publication comparison in which only the kotlin-logging version differs.",
-                "branch": "fix/issue-26-depend-on-kotlin-logging-8-0-7"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-04T04:42:29Z",
-                "ended": "2026-12-04T04:44:27Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-04T04:44:27Z",
-                  "note": "change-set reported done; Quality Review next"
-                },
-                "detail": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md.",
-                "stages": [
-                  {
-                    "id": "baseline",
-                    "name": "Baseline snapshot: resolved versions and publication files before the edit",
-                    "state": "done",
-                    "rows": [
-                      "kotlin-logging-dependency"
-                    ],
-                    "started": "2026-12-04T04:42:29Z",
-                    "finished": "2026-12-04T04:44:27Z",
-                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-                  },
-                  {
-                    "id": "edit",
-                    "name": "Edit the dependency and the README, create CHANGELOG.md",
-                    "state": "done",
-                    "rows": [
-                      "kotlin-logging-dependency",
-                      "readme-logging",
-                      "changelog"
-                    ],
-                    "finished": "2026-12-04T04:44:27Z",
-                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-                  },
-                  {
-                    "id": "after",
-                    "name": "After snapshot: resolved versions and the publication comparison",
-                    "state": "done",
-                    "rows": [
-                      "kotlin-logging-dependency"
-                    ],
-                    "finished": "2026-12-04T04:44:27Z",
-                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-                  },
-                  {
-                    "id": "build",
-                    "name": "Build on every target and the API dumps",
-                    "state": "done",
-                    "rows": [
-                      "kotlin-logging-dependency"
-                    ],
-                    "finished": "2026-12-04T04:44:27Z",
-                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-                  },
-                  {
-                    "id": "change-set",
-                    "name": "Change set check",
-                    "state": "done",
-                    "rows": [
-                      "kotlin-logging-dependency",
-                      "readme-logging",
-                      "changelog"
-                    ],
-                    "finished": "2026-12-04T04:44:27Z",
-                    "report": "Before the edit every classpath resolved kotlin-logging 8.0.4; after it, 8.0.7 on all seven. The publication comparison shows exactly six one-line version hunks (the POM and module file of the jvm, js and wasmJs publications), nothing under the root publication and no artifact digest changed. The build is green with 392 JVM, 354 JS and 354 Wasm tests, the API dumps and the Yarn lock unchanged. The change set is build.gradle.kts and README.md at one line each, and the new CHANGELOG.md."
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-04T04:44:27Z",
-                "ended": "2026-12-04T04:52:25Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-04T04:44:27Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "approved",
-                    "date": "2026-12-04",
-                    "at": "2026-12-04T04:52:25Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    },
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "7-kotlin-multiplatform/26-kotlin-logging-version/ca070e8d/tests/index.html",
-                    "note": "No findings. The test review found the existing component tests of the failure helper a sound net for the dependency, and the code review confirmed the six version-only lines in the publication comparison. 1100 tests passed across the three targets (392 JVM, 354 JS, 354 Wasm), none failed or skipped, and the API dump check passed."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "kotlin-logging-dependency": "The kotlin-logging dependency",
-            "readme-logging": "The README's Logging section",
-            "changelog": "CHANGELOG.md"
-          },
-          "recon": {
-            "remediation": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            }
-          }
-        },
         "dates": {
           "created": "2026-11-21",
-          "landed": null
+          "landed": "2026-12-04"
         },
         "tests": {
           "base": "36713b5",
@@ -2058,9 +1762,36 @@
               "from": "2026-12-04T04:44:27Z",
               "to": "2026-12-04T04:52:25Z",
               "ms": 478000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-04T04:52:25Z",
+              "to": "2026-12-04T05:15:38Z",
+              "ms": 1393000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-04T05:15:38Z",
+              "to": "2026-12-04T05:16:12Z",
+              "ms": 34000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-04T05:16:12Z",
+              "to": "2026-12-04T05:16:22Z",
+              "ms": 10000
             }
           ],
-          "activeMs": 2290000,
+          "activeMs": 3727000,
           "untimed": 1,
           "rows": 3,
           "asBuilt": {
@@ -2079,7 +1810,11 @@
             }
           ],
           "sized": "2026-12-04T04:14:15Z",
-          "merged": null
+          "merged": "2026-12-04T05:16:22Z"
+        },
+        "landing": {
+          "pr": 33,
+          "merge": "b8d27582839986853d1d442470fa07ce7a7accae"
         }
       },
       "gap": {
@@ -2154,8 +1889,8 @@
         "link": "architecture.md#112-remaining-units-and-landing-order"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "Under way as #26: it moves kotlin-logging from 8.0.4 to 8.0.7, the organization's one version, brings the README's Logging section to it and starts `CHANGELOG.md` with its Unreleased section. Its own board holds the detail."
+        "state": "landed",
+        "summary": "#26 landed through PR #33 as b8d2758: kotlin-logging is 8.0.7, still an exact `implementation` dependency of `commonMain`; the README's Logging section names 8.0.7, and `CHANGELOG.md` starts with its `[Unreleased]` section and this change's entry. Built as planned, with no deviation; its own board holds the detail."
       }
     },
     {
@@ -2174,6 +1909,748 @@
         "dates": {
           "created": "2026-11-11",
           "landed": null
+        },
+        "board": "20-jvm-logging/dashboard.html",
+        "folder": "20-jvm-logging/",
+        "live": {
+          "step": "document",
+          "since": "2026-12-05T12:04:51Z",
+          "updated": "2026-12-05T12:06:56Z",
+          "detail": "Document: 6 of 6 tasks done; every task done.",
+          "steps": [
+            "sizing",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-04",
+              "at": "2026-12-04T06:12:08Z",
+              "findings": {
+                "test": 2,
+                "code": 0
+              },
+              "severity": {
+                "minor": 1,
+                "other": 1
+              },
+              "route": "re-plan-then-remediation",
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/ca070e8d/tests/index.html",
+              "note": "The code matches the plan and every test passes (ten test classes run), but two test findings stand. The four rewritten log calls of the display-bound `UserActions` functions have no capture test, although three of those functions can be called safely; and the three pinned functions of `UserActions.kt` are tested on their success path only, so a log call moved behind its operation would go unnoticed. Both touch the capture tests and the `UserActions` logger."
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "date": "2026-12-04",
+              "at": "2026-12-04T18:52:55Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "severity": {
+                "minor": 0,
+                "other": 0
+              },
+              "report": "build/reports/tests/index.html",
+              "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/949b5d33/tests/index.html",
+              "note": "Both earlier test findings are closed: the capture tests pin level, logger name, text and placement of the desktop file's calls with or without a display, act on nothing and leave no file behind; the seven tests added at remediation ran in a Quality Review for the first time, and none of the 406 JVM tests fails, two screenshot tests skipped for want of a display."
+            }
+          ],
+          "qaMax": 3,
+          "status": "building",
+          "branch": "fix/issue-20-kotlin-logging-jvm-sources",
+          "event": {
+            "name": "document",
+            "at": "2026-12-05T12:06:56Z",
+            "note": "6 of 6 tasks done"
+          },
+          "plan": {
+            "state": "re-pass",
+            "from": "qa",
+            "pass": 1,
+            "since": "2026-12-04T06:12:08Z"
+          },
+          "stages": [
+            {
+              "id": "baseline",
+              "name": "Baseline readings before the first edit: the logger reading of source and classes, and the publication files",
+              "state": "done",
+              "rows": [
+                "misc-jvm-logger",
+                "user-actions-logger"
+              ],
+              "started": "2026-12-04T05:54:13Z",
+              "finished": "2026-12-04T05:55:04Z",
+              "report": "Baseline taken on the unchanged sources. The source reading lists four LoggerFactory lines (MiscJvm.kt:15 and :18, UserActions.kt:4 and :17) and the JVM main classes hold two that reference org/slf4j/LoggerFactory (MiscKt__MiscJvmKt.class, UserActionsKt.class), the red reading the change must clear. The eight generated publication files are kept outside the repository for the later comparison; the JVM jar is 63398 bytes and the JVM sources jar 34365."
+            },
+            {
+              "id": "capture-tests",
+              "name": "Add the three log-capture test classes and run them on the unchanged sources",
+              "state": "done",
+              "rows": [
+                "log-capture-tests"
+              ],
+              "started": "2026-12-04T05:55:04Z",
+              "finished": "2026-12-04T05:55:43Z",
+              "report": "The three log-capture classes are added to the integration tests, beside LogCapture and EvaluateListLoggingTest, and run on the unchanged sources: seven of seven pass (AsUrlLoggingTest 2, ReadLoggingTest 2, UserActionsLoggingTest 3), none skipped. They pin the logger name, level and text that the change must keep."
+            },
+            {
+              "id": "edit",
+              "name": "Move the two JVM files onto kotlin-logging, then the README and the CHANGELOG",
+              "state": "done",
+              "rows": [
+                "misc-jvm-logger",
+                "user-actions-logger",
+                "readme-logging",
+                "changelog"
+              ],
+              "started": "2026-12-04T05:55:43Z",
+              "finished": "2026-12-04T05:56:31Z",
+              "report": "MiscJvm.kt and UserActions.kt now hold private kotlin-logging loggers under their 2.x names, and their thirteen log calls are lambda calls of the same level rendering the same text; Logger.time keeps its slf4j receiver and import. The README's Logging section says every logger is a kotlin-logging logger, and CHANGELOG.md has the entry under [Unreleased], Changed. The diff is 10 lines in MiscJvm.kt, 24 in UserActions.kt, 5 in README.md and 4 in CHANGELOG.md."
+            },
+            {
+              "id": "after",
+              "name": "After readings: the capture tests again, the logger reading, the publication comparison, the API check and the build",
+              "state": "done",
+              "rows": [
+                "log-capture-tests",
+                "misc-jvm-logger",
+                "user-actions-logger",
+                "logger-time"
+              ],
+              "started": "2026-12-04T05:56:31Z",
+              "finished": "2026-12-04T05:57:13Z",
+              "report": "The three capture classes pass again, seven of seven. The logger reading is clear: no LoggerFactory line in the main sources and no JVM main class referencing org/slf4j/LoggerFactory. The publication comparison shows exactly three hunks, all in jvm/module.json: the JVM jar 63398 to 64441 bytes in both its variants and the JVM sources jar 34365 to 34383, with their digests; every POM and the other publications are identical. checkKotlinAbi passed with api/ and kotlin-js-store/ unchanged, and jvmTest ran 399 tests in 49 classes, none failing, erroring or skipped."
+            }
+          ],
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-04T18:55:15Z",
+                "finished": "2026-12-04T19:03:57Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-04T19:03:57Z",
+                "finished": "2026-12-04T19:14:57Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan with the build",
+                "state": "done",
+                "started": "2026-12-04T19:14:57Z",
+                "finished": "2026-12-04T19:31:35Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-04T19:31:35Z",
+                "finished": "2026-12-04T19:32:33Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-04T19:32:33Z",
+                "finished": "2026-12-04T19:49:01Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-04T19:49:01Z",
+                "finished": "2026-12-05T12:06:56Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-04T05:22:43Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-04T05:22:43Z",
+                "ended": "2026-12-04T05:52:39Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "sized",
+                  "at": "2026-12-04T05:22:43Z"
+                },
+                "detail": "Sized; the plan starts.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-04T05:22:43Z"
+                }
+              }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-04T05:52:39Z",
+                "ended": "2026-12-04T05:54:13Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-04T05:52:39Z"
+                },
+                "detail": "The plan moves the two JVM files onto kotlin-logging loggers of the same names with every call in the lazy form, pins seven log events at the logback backend, and proves the move by a source and bytecode reading that is red today.",
+                "branch": "fix/issue-20-kotlin-logging-jvm-sources"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-04T05:54:13Z",
+                "ended": "2026-12-04T05:58:37Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-04T05:57:13Z",
+                  "note": "after reported done; Quality Review next"
+                },
+                "detail": "The three capture classes pass again, seven of seven. The logger reading is clear: no LoggerFactory line in the main sources and no JVM main class referencing org/slf4j/LoggerFactory. The publication comparison shows exactly three hunks, all in jvm/module.json: the JVM jar 63398 to 64441 bytes in both its variants and the JVM sources jar 34365 to 34383, with their digests; every POM and the other publications are identical. checkKotlinAbi passed with api/ and kotlin-js-store/ unchanged, and jvmTest ran 399 tests in 49 classes, none failing, erroring or skipped.",
+                "stages": [
+                  {
+                    "id": "baseline",
+                    "name": "Baseline readings before the first edit: the logger reading of source and classes, and the publication files",
+                    "state": "done",
+                    "rows": [
+                      "misc-jvm-logger",
+                      "user-actions-logger"
+                    ],
+                    "started": "2026-12-04T05:54:13Z",
+                    "finished": "2026-12-04T05:55:04Z",
+                    "report": "Baseline taken on the unchanged sources. The source reading lists four LoggerFactory lines (MiscJvm.kt:15 and :18, UserActions.kt:4 and :17) and the JVM main classes hold two that reference org/slf4j/LoggerFactory (MiscKt__MiscJvmKt.class, UserActionsKt.class), the red reading the change must clear. The eight generated publication files are kept outside the repository for the later comparison; the JVM jar is 63398 bytes and the JVM sources jar 34365."
+                  },
+                  {
+                    "id": "capture-tests",
+                    "name": "Add the three log-capture test classes and run them on the unchanged sources",
+                    "state": "done",
+                    "rows": [
+                      "log-capture-tests"
+                    ],
+                    "started": "2026-12-04T05:55:04Z",
+                    "finished": "2026-12-04T05:55:43Z",
+                    "report": "The three log-capture classes are added to the integration tests, beside LogCapture and EvaluateListLoggingTest, and run on the unchanged sources: seven of seven pass (AsUrlLoggingTest 2, ReadLoggingTest 2, UserActionsLoggingTest 3), none skipped. They pin the logger name, level and text that the change must keep."
+                  },
+                  {
+                    "id": "edit",
+                    "name": "Move the two JVM files onto kotlin-logging, then the README and the CHANGELOG",
+                    "state": "done",
+                    "rows": [
+                      "misc-jvm-logger",
+                      "user-actions-logger",
+                      "readme-logging",
+                      "changelog"
+                    ],
+                    "started": "2026-12-04T05:55:43Z",
+                    "finished": "2026-12-04T05:56:31Z",
+                    "report": "MiscJvm.kt and UserActions.kt now hold private kotlin-logging loggers under their 2.x names, and their thirteen log calls are lambda calls of the same level rendering the same text; Logger.time keeps its slf4j receiver and import. The README's Logging section says every logger is a kotlin-logging logger, and CHANGELOG.md has the entry under [Unreleased], Changed. The diff is 10 lines in MiscJvm.kt, 24 in UserActions.kt, 5 in README.md and 4 in CHANGELOG.md."
+                  },
+                  {
+                    "id": "after",
+                    "name": "After readings: the capture tests again, the logger reading, the publication comparison, the API check and the build",
+                    "state": "done",
+                    "rows": [
+                      "log-capture-tests",
+                      "misc-jvm-logger",
+                      "user-actions-logger",
+                      "logger-time"
+                    ],
+                    "started": "2026-12-04T05:56:31Z",
+                    "finished": "2026-12-04T05:57:13Z",
+                    "report": "The three capture classes pass again, seven of seven. The logger reading is clear: no LoggerFactory line in the main sources and no JVM main class referencing org/slf4j/LoggerFactory. The publication comparison shows exactly three hunks, all in jvm/module.json: the JVM jar 63398 to 64441 bytes in both its variants and the JVM sources jar 34365 to 34383, with their digests; every POM and the other publications are identical. checkKotlinAbi passed with api/ and kotlin-js-store/ unchanged, and jvmTest ran 399 tests in 49 classes, none failing, erroring or skipped."
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-04T05:58:37Z",
+                "ended": "2026-12-04T06:12:08Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-04T05:58:37Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-04",
+                    "at": "2026-12-04T06:12:08Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 1
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/ca070e8d/tests/index.html",
+                    "note": "The code matches the plan and every test passes (ten test classes run), but two test findings stand. The four rewritten log calls of the display-bound `UserActions` functions have no capture test, although three of those functions can be called safely; and the three pinned functions of `UserActions.kt` are tested on their success path only, so a log call moved behind its operation would go unnoticed. Both touch the capture tests and the `UserActions` logger."
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-04T18:39:10Z",
+                "ended": "2026-12-04T18:52:55Z",
+                "endedBy": "qa-pass",
+                "to": "document",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-04T18:39:10Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "approved",
+                    "date": "2026-12-04",
+                    "at": "2026-12-04T18:52:55Z",
+                    "findings": {
+                      "test": 0,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 0
+                    },
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/949b5d33/tests/index.html",
+                    "note": "Both earlier test findings are closed: the capture tests pin level, logger name, text and placement of the desktop file's calls with or without a display, act on nothing and leave no file behind; the seven tests added at remediation ran in a Quality Review for the first time, and none of the 406 JVM tests fails, two screenshot tests skipped for want of a display."
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-04T06:12:08Z",
+                "ended": "2026-12-04T18:39:10Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-04T18:39:10Z",
+                  "note": "2 of 2 sub-steps done"
+                },
+                "detail": "The desktop file's capture class holds ten tests that pin nine of its ten logging functions, each on a failure that follows its log line; the fourteen capture tests pass on the unchanged and the changed sources, with a display and without, and the JVM tests read 406 with none failing.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "name": "Amend the plan: capture tests for the four display-bound functions and failure-path tests for the three pinned ones",
+                      "state": "done",
+                      "started": "2026-12-04T06:12:35Z",
+                      "finished": "2026-12-04T18:35:37Z",
+                      "report": "The plan now pins seven of the ten logging functions of the desktop file, each on a failure that follows its log line and on a machine with or without a display, in ten tests of one class; only the three unused private helpers stay unpinned."
+                    },
+                    {
+                      "name": "Add the capture tests and update the as-built record",
+                      "state": "done",
+                      "started": "2026-12-04T18:35:37Z",
+                      "finished": "2026-12-04T18:39:10Z",
+                      "report": "The desktop file's capture class holds ten tests that pin nine of its ten logging functions, each on a failure that follows its log line; the fourteen capture tests pass on the unchanged and the changed sources, with a display and without, and the JVM tests read 406 with none failing."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-04",
+                    "at": "2026-12-04T06:12:08Z",
+                    "findings": {
+                      "test": 2,
+                      "code": 0
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 1
+                    },
+                    "route": "re-plan-then-remediation",
+                    "report": "build/reports/tests/index.html",
+                    "reportCopy": "7-kotlin-multiplatform/20-jvm-logging/ca070e8d/tests/index.html",
+                    "note": "The code matches the plan and every test passes (ten test classes run), but two test findings stand. The four rewritten log calls of the display-bound `UserActions` functions have no capture test, although three of those functions can be called safely; and the three pinned functions of `UserActions.kt` are tested on their success path only, so a log call moved behind its operation would go unnoticed. Both touch the capture tests and the `UserActions` logger."
+                  }
+                ]
+              }
+            ],
+            "document": [
+              {
+                "since": "2026-12-04T18:52:55Z",
+                "ended": "2026-12-04T19:50:11Z",
+                "endedBy": "halted",
+                "to": "document",
+                "event": {
+                  "name": "document",
+                  "at": "2026-12-04T19:49:38Z",
+                  "note": "5 of 6 tasks done"
+                },
+                "detail": "Document: 5 of 6 tasks done; Document commit current.",
+                "document": {
+                  "tasks": [
+                    {
+                      "id": "documentation-review",
+                      "name": "Documentation review",
+                      "state": "done",
+                      "started": "2026-12-04T18:55:15Z",
+                      "finished": "2026-12-04T19:03:57Z"
+                    },
+                    {
+                      "id": "reconcile-documentation",
+                      "name": "Reconcile documentation",
+                      "state": "done",
+                      "started": "2026-12-04T19:03:57Z",
+                      "finished": "2026-12-04T19:14:57Z"
+                    },
+                    {
+                      "id": "reconcile-plan",
+                      "name": "Reconcile the plan with the build",
+                      "state": "done",
+                      "started": "2026-12-04T19:14:57Z",
+                      "finished": "2026-12-04T19:31:35Z"
+                    },
+                    {
+                      "id": "readme-changelog",
+                      "name": "README and CHANGELOG",
+                      "state": "done",
+                      "started": "2026-12-04T19:31:35Z",
+                      "finished": "2026-12-04T19:32:33Z"
+                    },
+                    {
+                      "id": "state-boards",
+                      "name": "State boards",
+                      "state": "done",
+                      "started": "2026-12-04T19:32:33Z",
+                      "finished": "2026-12-04T19:49:01Z"
+                    },
+                    {
+                      "id": "document-landing",
+                      "name": "Document commit",
+                      "state": "current",
+                      "started": "2026-12-04T19:49:01Z"
+                    }
+                  ]
+                },
+                "held": true
+              }
+            ]
+          },
+          "rowNames": {
+            "misc-jvm-logger": "The logger of `MiscJvm.kt`",
+            "user-actions-logger": "The logger of `UserActions.kt`",
+            "log-capture-tests": "Log-capture tests of the JVM helpers",
+            "readme-logging": "The README's Logging section",
+            "changelog": "The CHANGELOG entry",
+            "logger-time": "`Logger.time` on slf4j's `Logger`"
+          }
+        },
+        "tests": {
+          "updated": "2026-12-04T18:52:55Z",
+          "added": [
+            {
+              "class": "AsUrlLoggingTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/AsUrlLoggingTest.kt",
+              "tests": 2,
+              "rows": [
+                "log-capture-tests",
+                "misc-jvm-logger"
+              ],
+              "stage": "capture-tests",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z"
+              }
+            },
+            {
+              "class": "ReadLoggingTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/ReadLoggingTest.kt",
+              "tests": 2,
+              "rows": [
+                "log-capture-tests",
+                "misc-jvm-logger"
+              ],
+              "stage": "capture-tests",
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z"
+              }
+            },
+            {
+              "class": "UserActionsLoggingTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/UserActionsLoggingTest.kt",
+              "tests": 10,
+              "rows": [
+                "log-capture-tests",
+                "user-actions-logger"
+              ],
+              "stage": "capture-tests",
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z",
+                "note": "Its seven tests added at remediation ran in a Quality Review for the first time here; Quality Review 1 ran the class at its first three."
+              }
+            }
+          ],
+          "amended": [],
+          "relevant": [
+            {
+              "class": "AsUrlTest",
+              "module": "GeneralTools",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z"
+              }
+            },
+            {
+              "class": "ReadTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z"
+              }
+            },
+            {
+              "class": "UserActionsTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 2,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z",
+                "note": "Its two screenshot tests skipped: the run had no display."
+              }
+            },
+            {
+              "class": "EvaluateListLoggingTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z"
+              }
+            },
+            {
+              "class": "FailureSitesLoggingTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z"
+              }
+            },
+            {
+              "class": "TwoDoublesDivisionLoggingTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z"
+              }
+            },
+            {
+              "class": "ArithmeticDivisionLoggingTest",
+              "module": "GeneralTools",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 2,
+                "at": "2026-12-04T18:52:55Z"
+              }
+            }
+          ],
+          "other": {
+            "byModule": {
+              "GeneralTools": {
+                "component": 339,
+                "integration": 32,
+                "deterministic": 12,
+                "e2e": 7,
+                "nonfunctional": 2
+              }
+            }
+          },
+          "rowNames": {
+            "misc-jvm-logger": "The logger of `MiscJvm.kt`",
+            "user-actions-logger": "The logger of `UserActions.kt`",
+            "log-capture-tests": "Log-capture tests of the JVM helpers"
+          }
+        },
+        "run": {
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-04T05:22:43Z",
+              "to": "2026-12-04T05:52:39Z",
+              "ms": 1796000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-04T05:52:39Z",
+              "to": "2026-12-04T05:54:13Z",
+              "ms": 94000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-04T05:54:13Z",
+              "to": "2026-12-04T05:58:37Z",
+              "ms": 264000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-04T05:58:37Z",
+              "to": "2026-12-04T06:12:08Z",
+              "ms": 811000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-04T06:12:08Z",
+              "to": "2026-12-04T18:39:10Z",
+              "ms": 44822000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-04T18:39:10Z",
+              "to": "2026-12-04T18:52:55Z",
+              "ms": 825000
+            }
+          ],
+          "activeMs": 48612000,
+          "untimed": 1,
+          "rows": 6,
+          "asBuilt": {
+            "amended": 3,
+            "deviated": 1,
+            "as-planned": 2
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-04T06:12:08Z",
+              "findings": {
+                "test": 2,
+                "code": 0
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "approved",
+              "at": "2026-12-04T18:52:55Z",
+              "findings": {
+                "test": 0,
+                "code": 0
+              },
+              "route": null
+            }
+          ],
+          "sized": "2026-12-04T05:22:43Z",
+          "merged": null
         }
       },
       "gap": {
@@ -2247,8 +2724,8 @@
         "link": "architecture.md#112-remaining-units-and-landing-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #20."
+        "state": "complete",
+        "summary": "#20's run: Quality Review 2 approved; it is not merged yet. `MiscJvm.kt` and `UserActions.kt` log through private kotlin-logging loggers under their 2.x names, their thirteen calls lambda calls of the same level and text, and `Logger.time` keeps its slf4j receiver; the README's Logging section and a `CHANGELOG.md` entry under `[Unreleased]` say so. Fourteen log-capture tests pin ten of the calls at the logback backend, the API dumps are unchanged, and the publication differs only in the JVM jar's and sources jar's size and digests. The capture tests grew from seven to fourteen at remediation; its own board holds the detail."
       }
     },
     {
@@ -3348,7 +3825,44 @@
       }
     ],
     "source": "impact.md",
-    "link": "impact.md"
+    "link": "impact.md",
+    "units": [
+      {
+        "unit": "kotlin-logging-version",
+        "basis": "as-built",
+        "summary": "An internal dependency moves: kotlin-logging 8.0.7 in place of 8.0.4, in the runtime variants and runtime-scope POM entries only, with no public API change. Both API dumps and the Yarn lock are unchanged, and of the published files only six version lines differ: the jars and klibs are byte-identical.",
+        "release": {
+          "bump": "none",
+          "version": null,
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release."
+        },
+        "source": "26-kotlin-logging-version/final-implementation.md",
+        "link": "26-kotlin-logging-version/final-implementation.md#3-measurements",
+        "changes": []
+      },
+      {
+        "unit": "jvm-logging",
+        "basis": "plan",
+        "summary": "No public declaration changes and both API dumps stay as committed. A consumer's backend receives the same events from `asURL`, `read` and `UserActions`, with the same logger names, levels and texts; only the event's unformatted message and argument array change shape, and a program that uses only these functions now prints kotlin-logging's startup line once.",
+        "release": {
+          "bump": "none",
+          "version": null,
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch until the release landing."
+        },
+        "source": "20-jvm-logging/plan.md",
+        "link": "20-jvm-logging/plan.md#requirements",
+        "changes": []
+      }
+    ],
+    "changes": [
+      {
+        "unit": "kotlin-logging-version",
+        "when": "#26 landing",
+        "none": true,
+        "why": "It moved an internal, runtime-only dependency as the adoption table planned it: no consumer's coordinate, API surface, adaptation or conversion step changed, and no version moved.",
+        "ref": "impact.md#51-unit-1-kotlin-logging-version-26"
+      }
+    ]
   },
   "tests": null,
   "roadmap": null,

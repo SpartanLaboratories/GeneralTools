@@ -659,9 +659,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s">145 lines · UserActions.kt</div></div>
   <div class="kpi-tile"><div class="l">Functions</div><div class="v">7 public</div><div class="s">9 private, 7 of them called by no public function</div></div>
   <div class="kpi-tile"><div class="l">Threads</div><div class="v">0 started</div><div class="s">screenshotBrowser sleeps the caller's 1.6 s</div></div>
-  <div class="kpi-tile"><div class="l">Externals</div><div class="v">5</div><div class="s">AWT · the default browser · files · commons-io · slf4j</div></div>
-  <div class="kpi-tile"><div class="l">Tests</div><div class="v">1 class</div><div class="s">integration · 5 tests, 2 skipped without a display</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">4</div><div class="s">2 on the roadmap · 2 unscheduled · none labelled</div></div>
+  <div class="kpi-tile"><div class="l">Externals</div><div class="v">5</div><div class="s">AWT · the default browser · files · commons-io · kotlin-logging</div></div>
+  <div class="kpi-tile"><div class="l">Tests</div><div class="v">2 classes</div><div class="s">integration · 15 tests, 2 skipped without a display</div></div>
+  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">7</div><div class="s">2 on the roadmap · 5 unscheduled · 1 bug</div></div>
 </section>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -746,11 +746,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <div class="callout"><b>The page stays open</b> in the default browser after <code>openInBrowser</code> and <code>screenshotBrowser</code>.</div>
         <div class="callout"><b>A Graphics left undisposed</b>: <code>cropImage</code> draws through the new image's <code>graphics</code> and never calls <code>dispose()</code>.</div></div>
       <div class="card ph2"><h3>Rules</h3>
-        <div class="callout"><b>No state between calls</b>: every capture builds its own <code>Robot</code>; the only state is the file's logger.</div>
+        <div class="callout"><b>No state between calls</b>: every capture builds its own <code>Robot</code>; the only state is the file's logger, <code>com.spartanlabs.generaltools.UserActions</code> from kotlin-logging, its 2.x name, each call lazy.</div>
         <div class="callout"><b>It uses no other declaration of the library</b>, and imports <code>java.awt.Rectangle</code> explicitly, which keeps the library's own <code>Rectangle</code> out of the file.</div>
         <div class="callout"><b>Seven private input helpers have no caller</b>: <code>click</code>, <code>typeKey</code>, <code>shiftType</code>, <code>typeText</code>, <code>typeCharacters</code>, <code>typeRandomKey</code>, <code>typeRandomKeys</code>.</div></div>
       <div class="card"><h3>Planned <small>drawn dashed · <a data-board="7">its plan</a></small></h3>
-        <ol class="steps"><li data-part="generaltools.desktopEdge.logNext">the file's logger from kotlin-logging, same name, each call lazy, levels and texts unchanged</li><li data-part="generaltools.gradleBuild.moduleLayout"><code>UserActions.kt</code> in the <code>GeneralTools-desktop</code> module, same package and facade; commons-io <code>implementation</code> there, and <code>GeneralTools-core</code> as its <code>api</code> dependency</li></ol></div>
+        <ol class="steps"><li data-part="generaltools.gradleBuild.moduleLayout"><code>UserActions.kt</code> in the <code>GeneralTools-desktop</code> module, same package and facade; commons-io <code>implementation</code> there, and <code>GeneralTools-core</code> as its <code>api</code> dependency</li></ol></div>
     </div>
     <div class="legend"><span><i class="ph1"></i>start · a call, in order</span><span><i class="ph2"></i>run · the rules that hold</span><span><i class="ph3"></i>after · what a call leaves behind</span><span><i class="pln"></i>planned, not built</span></div>
   </section>
@@ -776,11 +776,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li>None: closed top-level functions on <code>UserActionsKt</code> <span class="badge">Stable Core</span>, JVM only.</li>
         <li>Screen areas are four <code>Int</code>s; no geometry type of the library appears in a signature.</li>
       </ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>1 class</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>2 classes</small></h3>
       <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
+        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">2</span>
       </div>
-      <p><code>UserActionsTest</code> in <code>com.spartanlabs.testing.integration.generaltools</code>, on the JVM: real files written and copied, and two screenshot tests skipped when the JVM is headless. <code>openInBrowser</code> and <code>screenshotBrowser</code> have no test. Report: build/reports/tests/allTests/index.html.</p></div>
+      <p><code>UserActionsTest</code> and <code>UserActionsLoggingTest</code> in <code>com.spartanlabs.testing.integration.generaltools</code>, on the JVM: real files written and copied, two screenshot tests skipped when the JVM is headless, and every public function's log lines at the logback backend, given input that fails after the line where it would drive the screen or the browser. No test opens a browser or checks what <code>screenshotBrowser</code> captures. Report: build/reports/tests/allTests/index.html.</p></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <ul>
         <li>Version <code>3.0.0</code>, unreleased; Maven Central's latest is <code>2.2.0</code>.</li>
@@ -800,7 +800,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="guarantee-card"><h3>On your classpath</h3>
       <ul>
         <li><code>org.apache.directory.studio:org.apache.commons.io:2.4</code> — <code>implementation</code>: at run time only.</li>
-        <li><code>org.slf4j:slf4j-api:2.0.16</code> — the artifact's <code>api</code> dependency on the JVM; the file logs through it directly. AWT and ImageIO come from the JDK.</li>
+        <li><code>io.github.oshai:kotlin-logging:8.0.7</code> — <code>implementation</code>: the file's logger, at run time only; on the JVM it hands each line to slf4j. AWT and ImageIO come from the JDK.</li>
       </ul></div>
   </div>
 </section>
@@ -808,17 +808,20 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-11-22</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-04</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="8"><span data-unit="todo">kotlin-logging 8.0.7</span><span data-unit="todo">kotlin-logging in the JVM sources</span><span data-unit="todo">Version catalog</span><span data-unit="todo">Convention plugins and Dokka javadoc jars</span><span data-unit="todo">Java floor 17, guarded in check</span><span data-unit="todo">Module split: core, desktop and the umbrella</span><span data-unit="todo">Review of the seven built units</span><span data-unit="todo">Release 3.0.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="8"><span data-unit="landed">kotlin-logging 8.0.7</span><span data-unit="current">kotlin-logging in the JVM sources</span><span data-unit="todo">Version catalog</span><span data-unit="todo">Convention plugins and Dokka javadoc jars</span><span data-unit="todo">Java floor 17, guarded in check</span><span data-unit="todo">Module split: core, desktop and the umbrella</span><span data-unit="todo">Review of the seven built units</span><span data-unit="todo">Release 3.0.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
             <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/20" target="_blank" rel="noopener">#20</a><span><a data-board="20">Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)</a></span><span class="tags"><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/21" target="_blank" rel="noopener">#21</a><span><a data-board="21">Split the multiplatform build into a core module and a module per device family before 3.0.0 ships</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul>
-          <p class="more">6 more of its issues — #8, #17, #23, #24, #25, #26 — touch other systems.</p></li>
+          <p class="more">6 more of its issues — #8, #17, #23, #24, #25, #31 — touch other systems; #26, unit 1, has landed.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>2 open · 2026-11-22</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>5 open · 2026-12-04</small></h3>
       <ul class="issues">
+        <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/28" target="_blank" rel="noopener">#28</a><span><a data-board="28">screenshotBrowser captures a fixed area after a fixed delay, not the browser content area</a></span><span class="tags"><span class="badge bug">bug</span><span class="badge">open</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/36" target="_blank" rel="noopener">#36</a><span><a data-board="36">Declare the checked exceptions of the JVM helpers with @Throws</a></span><span class="tags"><span class="badge">open</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/34" target="_blank" rel="noopener">#34</a><span><a data-board="34">Remove or expose the unused input helpers of UserActions</a></span><span class="tags"><span class="badge">open</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/22" target="_blank" rel="noopener">#22</a><span><a data-board="22">Group imports as the Commenting page sets out</a></span><span class="tags"><span class="badge">open</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">Add a screenshotArea overload that takes an AxisAlignedBox</a></span><span class="tags"><span class="badge">open</span></span></li>
       </ul></div>
@@ -826,9 +829,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       <ul class="docs">
         <li><a href="../../plans/7-kotlin-multiplatform/architecture.md">architecture.md</a> — S9, the desktop edge; S14, the desktop module; 7.4, its boundaries (this board's source)</li>
         <li><a href="../../plans/7-kotlin-multiplatform/plan-commonize.md">plan-commonize.md</a> — why the file stays in the JVM source set</li>
-        <li><a href="../../plans/7-kotlin-multiplatform/plan-logging.md">plan-logging.md</a> — the file kept on slf4j for now</li>
+        <li><a href="../../plans/7-kotlin-multiplatform/plan-logging.md">plan-logging.md</a> — the logging unit, which left this file on slf4j</li>
         <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
         <li>Plans that shaped the system: <a data-issue="7">#7</a> Kotlin Multiplatform</li>
+        <li>The issue board that amended it: <a href="https://github.com/SpartanLaboratories/GeneralTools/issues/20" target="_blank" rel="noopener">#20</a> <a data-board="20">Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)</a> — unit 2: the file's logger from kotlin-logging under the same name, each call lazy, its levels and texts unchanged, and its log lines pinned by <code>UserActionsLoggingTest</code> · <a href="../../plans/7-kotlin-multiplatform/20-jvm-logging/plan.md">plan</a> · <a href="../../plans/7-kotlin-multiplatform/20-jvm-logging/final-implementation.md">as built</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -843,9 +847,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "desktop-edge",
   "version": "3.0.0",
-  "asIs": {"ref": "feat/issue-7-kotlin-multiplatform", "sha": "a500e44", "date": "2026-11-22T23:05:21Z"},
-  "lastAmended": {"issue": 7, "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)", "sha": "a500e44"},
-  "written": {"sha": "a500e44"}
+  "asIs": {"ref": "fix/issue-20-kotlin-logging-jvm-sources", "sha": "212a5a5", "date": "2026-12-04T18:54:46Z"},
+  "lastAmended": {"issue": 20, "title": "Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)", "sha": "212a5a5"},
+  "written": {"sha": "212a5a5"},
+  "surface": {"computed": {"sha": "212a5a5", "from": "git"}, "referenceSite": null, "modules": [{"module": "GeneralTools", "explicitApi": true, "version": "3.0.0", "dump": {"path": "api/GeneralTools.api", "lines": 337, "classes": 25, "members": 262}}], "types": [{"name": "cropImage", "kind": "fun", "mods": "", "system": "desktop-edge", "set": "jvmMain", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 22, "ref": "GeneralTools/com.spartanlabs.generaltools/crop-image.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "to", "kind": "fun", "mods": "infix", "system": "desktop-edge", "set": "jvmMain", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 41, "ref": "GeneralTools/com.spartanlabs.generaltools/to.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "saveTo", "kind": "fun", "mods": "infix", "system": "desktop-edge", "set": "jvmMain", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 45, "ref": "GeneralTools/com.spartanlabs.generaltools/save-to.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "screenshotBrowser", "kind": "fun", "mods": "", "system": "desktop-edge", "set": "jvmMain", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 53, "ref": "GeneralTools/com.spartanlabs.generaltools/screenshot-browser.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "openInBrowser", "kind": "fun", "mods": "", "system": "desktop-edge", "set": "jvmMain", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 62, "ref": "GeneralTools/com.spartanlabs.generaltools/open-in-browser.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "screenshotArea", "kind": "fun", "mods": "", "system": "desktop-edge", "set": "jvmMain", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 70, "ref": "GeneralTools/com.spartanlabs.generaltools/screenshot-area.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}, {"name": "screenshotFull", "kind": "fun", "mods": "", "system": "desktop-edge", "set": "jvmMain", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 77, "ref": "GeneralTools/com.spartanlabs.generaltools/screenshot-full.html", "tier": null, "tierFrom": null, "tierLine": null, "tierText": null, "gate": null, "optIn": null, "supportedExtension": false, "supers": [], "inDump": true, "nested": [], "members": null, "implementers": [], "plugs": [], "returnedBy": [], "hooks": []}], "functions": [{"name": "cropImage", "kind": "fun", "system": "desktop-edge", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 22, "inDump": true}, {"name": "to", "kind": "fun", "system": "desktop-edge", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 41, "inDump": true}, {"name": "saveTo", "kind": "fun", "system": "desktop-edge", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 45, "inDump": true}, {"name": "screenshotBrowser", "kind": "fun", "system": "desktop-edge", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 53, "inDump": true}, {"name": "openInBrowser", "kind": "fun", "system": "desktop-edge", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 62, "inDump": true}, {"name": "screenshotArea", "kind": "fun", "system": "desktop-edge", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 70, "inDump": true}, {"name": "screenshotFull", "kind": "fun", "system": "desktop-edge", "file": "src/jvmMain/kotlin/generaltools/UserActions.kt", "line": 77, "inDump": true}], "taken": []},
+  "consumers": {"computed": {"sha": "212a5a5", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-04T19:46:09Z", "inside": [{"slug": "test-suite", "element": "generaltools.testSuite", "status": "built", "rel": "UserActionsTest, its screenshots needing a display; UserActionsLoggingTest pins the log lines"}, {"slug": "module-layout-and-published-shape", "element": "generaltools.gradleBuild.moduleLayout", "status": "planned", "rel": "Would place UserActions.kt in GeneralTools-desktop"}, {"slug": "test-suite", "element": "generaltools.testSuite", "status": "built", "rel": "Tests UserActions on real files and the real screen, and pins its log lines"}, {"slug": "target-and-compatibility-configuration", "element": "generaltools.gradleBuild.targets", "status": "built", "rel": "Declares commons-io 2.4: implementation, jvmMain"}, {"slug": "module-layout-and-published-shape", "element": "generaltools.gradleBuild.moduleLayout", "status": "planned", "rel": "Will build UserActions.kt in GeneralTools-desktop"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "3cbbd37", "found": []}, {"repo": "KotlinBottools", "sha": "f7d4309", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "OrganizationPage", "sha": "34321bf", "found": []}, {"repo": "MyGameTools", "sha": "a8589e9", "found": []}, {"repo": "MyGameServer", "sha": "cb146a8", "found": []}], "outside": [{"kind": "person", "name": "Consumer", "rel": "Captures, opens and saves with"}, {"kind": "person", "name": "Consumer", "rel": "screenshotFull(), screenshotArea(…)"}, {"kind": "person", "name": "Consumer", "rel": "screenshotBrowser(address)"}, {"kind": "person", "name": "Consumer", "rel": "openInBrowser(address)"}, {"kind": "person", "name": "Consumer", "rel": "cropImage, image to name, file saveTo name"}, {"kind": "person", "name": "Consumer", "rel": "Captures, opens and saves, on the JVM"}], "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "212a5a5", "from": "git"}, "source": {"files": 1, "lines": 146}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": {"lines": 337, "classes": 25, "members": 262}, "tests": null},
+  "figureStamps": [{"sha": "212a5a5", "date": "2026-12-04T18:54:46Z", "source": {"files": 1, "lines": 146}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": {"lines": 337, "classes": 25, "members": 262}, "tests": null}]
 }
 </script>
 
@@ -854,7 +862,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="text/plain" id="dsl">
 // desktop-edge — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/desktop-edge/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22), version 3.0.0, unreleased. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop helpers on the JVM." {
 
     !identifiers hierarchical
@@ -865,7 +873,6 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         browser  = softwareSystem "Default browser" "The system's default browser, outside the JVM." "External"
         files    = softwareSystem "File system" "Where images are written and files copied." "External"
         commonsIo = softwareSystem "commons-io" "org.apache.directory.studio:org.apache.commons.io 2.4: FileUtils.copyFile; an implementation dependency." "External"
-        slf4j    = softwareSystem "slf4j" "org.slf4j:slf4j-api 2.0.16, which the file logs through directly." "External"
 
         generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built and published as one artifact." {
             desktopEdge = container "Desktop edge" "Drives a desktop from the JVM: screenshots of the screen, an area or a browser page, opening a page in the browser, and cropping and saving images." "Kotlin/JVM · jvmMain · 3.0.0" {
@@ -878,10 +885,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
 
                 // ---- internals ----
                 inputs    = component "Input helpers, unused" "click, typeKey, shiftType, typeText, typeCharacters, typeRandomKey and typeRandomKeys: private, and no public function calls them." "private functions" "Internal"
-                log       = component "UserActions logger" "private val log = LoggerFactory.getLogger(com.spartanlabs.generaltools.UserActions): DEBUG, INFO and TRACE at ten sites." "private val" "Internal"
-
-                // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                logNext   = component "UserActions logger on kotlin-logging" "The file's logger obtained from kotlin-logging under the same name, each call in the lazy form, levels and texts unchanged." "planned" "Internal,Planned"
+                log       = component "UserActions logger" "private val log = KotlinLogging.logger(com.spartanlabs.generaltools.UserActions): DEBUG, INFO and TRACE at ten sites, each call in the lazy form." "private val" "Internal"
             }
             failureSeam = container "Failure and logging seam" "One logging API for every file and one way to report an expected failure." "Kotlin Multiplatform · common code · internal"
             testSuite   = container "Test suite" "The tests by named test set, in commonTest and jvmTest." "Kotlin Multiplatform · tests"
@@ -909,13 +913,12 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         awt -> browser "Opens the page"
         generaltools.desktopEdge.images -> files "ImageIO.write PNG; copyFile"
         generaltools.desktopEdge.images -> commonsIo "FileUtils.copyFile"
-        generaltools.desktopEdge.log -> slf4j "LoggerFactory.getLogger(name)"
+        generaltools.desktopEdge.log -> generaltools.failureSeam "Obtained under the seam's logger convention"
 
         // Tests
-        generaltools.testSuite -> generaltools.desktopEdge "UserActionsTest; screenshots need a display"
+        generaltools.testSuite -> generaltools.desktopEdge "UserActionsTest, its screenshots needing a display; UserActionsLoggingTest pins the log lines"
 
         // Planned
-        generaltools.desktopEdge.logNext -> generaltools.failureSeam "Would follow the seam's convention"
         generaltools.gradleBuild.moduleLayout -> generaltools.desktopEdge "Would place UserActions.kt in GeneralTools-desktop"
     }
 
@@ -930,7 +933,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.desktopEdge "Components" "The desktop edge as built at a500e44; its planned logger drawn dashed." {
+        component generaltools.desktopEdge "Components" "The desktop edge as built at 212a5a5." {
             include *
             autoLayout tb
         }
@@ -988,7 +991,7 @@ const flink=f=>`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"7":"../../plans/7-kotlin-multiplatform/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"7":"../../plans/7-kotlin-multiplatform/dashboard.html","20":"../../plans/7-kotlin-multiplatform/20-jvm-logging/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1046,7 +1049,7 @@ const MODEL = {
   // The board's colour groups: blue the screen and input through Robot, purple the browser through Desktop, teal image files and the logger.
   sides:{server:"screen and input · Robot",client:"the browser · Desktop",wire:"files and logging",consumer:"the consumer's code",external:"outside the library"},
   // Map node id → DSL element id, so the component map and the C4 tab cross-reference each other.
-  c4:{ua:"generaltools.desktopEdge",capture:"generaltools.desktopEdge.capture",pageShot:"generaltools.desktopEdge.pageShot",browse:"generaltools.desktopEdge.browse",images:"generaltools.desktopEdge.images",log:"generaltools.desktopEdge.log",inputs:"generaltools.desktopEdge.inputs",logNext:"generaltools.desktopEdge.logNext"},
+  c4:{ua:"generaltools.desktopEdge",capture:"generaltools.desktopEdge.capture",pageShot:"generaltools.desktopEdge.pageShot",browse:"generaltools.desktopEdge.browse",images:"generaltools.desktopEdge.images",log:"generaltools.desktopEdge.log",inputs:"generaltools.desktopEdge.inputs"},
   structure: {
     h:500,
     lanes:[["USERACTIONSKT · jvmMain",40,44,"start"]],
@@ -1062,12 +1065,10 @@ const MODEL = {
         d:{role:"openInBrowser(address) hands the address to the system's default browser through java.awt.Desktop; the page opens outside the JVM and nothing waits for it. One DEBUG event per call.",vis:"public · top-level function",files:["src/jvmMain/kotlin/generaltools/UserActions.kt"],threads:[]}},
       {id:"images",side:"wire",vis:"pub",x:60,y:200,w:580,h:70,t:"Image files",s:["cropImage · BufferedImage.to(name) · File.saveTo(name)","ImageIO writes PNG · commons-io copies"],
         d:{role:"cropImage draws the area into a new TYPE_INT_ARGB image. image to name writes <name>.png with ImageIO.write and returns the File, ignoring ImageIO's Boolean. file saveTo name copies the file's bytes, unconverted, to <name>.png with FileUtils.copyFile.",vis:"public · top-level functions",files:["src/jvmMain/kotlin/generaltools/UserActions.kt"],threads:[]}},
-      {id:"log",side:"wire",vis:"int",x:660,y:200,w:280,h:70,t:"UserActions logger",s:["slf4j · …generaltools.UserActions","ten sites: DEBUG, INFO, TRACE"],
-        d:{role:"private val log = LoggerFactory.getLogger(\"com.spartanlabs.generaltools.UserActions\"), the 2.x name: six DEBUG sites, one INFO and three TRACE, the TRACE ones in the input helpers no public function calls.",vis:"internal · private val",files:["src/jvmMain/kotlin/generaltools/UserActions.kt"],threads:[]}},
+      {id:"log",side:"wire",vis:"int",x:660,y:200,w:280,h:70,t:"UserActions logger",s:["kotlin-logging · …generaltools.UserActions","ten sites: DEBUG, INFO, TRACE"],
+        d:{role:"private val log = KotlinLogging.logger(\"com.spartanlabs.generaltools.UserActions\"), the 2.x name, each call in the lazy form: six DEBUG sites, one INFO and three TRACE, the TRACE ones in the input helpers no public function calls.",vis:"internal · private val",files:["src/jvmMain/kotlin/generaltools/UserActions.kt"],threads:[]}},
       {id:"inputs",side:"server",vis:"int",x:60,y:296,w:580,h:70,t:"Input helpers, unused",s:["click · typeKey · shiftType · typeText","typeCharacters · typeRandomKey · typeRandomKeys: no caller"],
-        d:{role:"Seven private functions that move and click the mouse or press keys through a new Robot. No public function calls any of them, so no consumer can reach them. typeText is documented as correct only for upper-case input.",vis:"internal · private functions",files:["src/jvmMain/kotlin/generaltools/UserActions.kt"],threads:[]}},
-      {id:"logNext",side:"wire",vis:"int",x:660,y:296,w:280,h:70,t:"Logger on kotlin-logging",s:["planned · same name, lazy calls"],
-        d:{role:"Planned: the file obtains a kotlin-logging logger of the same name, each call in the lazy form with its level and text unchanged, with log-capture tests for the functions that run headless.",vis:"planned · logger",files:[],threads:[]}}
+        d:{role:"Seven private functions that move and click the mouse or press keys through a new Robot. No public function calls any of them, so no consumer can reach them. typeText is documented as correct only for upper-case input.",vis:"internal · private functions",files:["src/jvmMain/kotlin/generaltools/UserActions.kt"],threads:[]}}
     ]
   },
   // The desktop edge starts no thread of its own: every call runs, and blocks, on the caller's thread.

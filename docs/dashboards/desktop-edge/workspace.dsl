@@ -1,6 +1,6 @@
 // desktop-edge — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/desktop-edge/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22), version 3.0.0, unreleased. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop helpers on the JVM." {
 
     !identifiers hierarchical
@@ -11,7 +11,6 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         browser  = softwareSystem "Default browser" "The system's default browser, outside the JVM." "External"
         files    = softwareSystem "File system" "Where images are written and files copied." "External"
         commonsIo = softwareSystem "commons-io" "org.apache.directory.studio:org.apache.commons.io 2.4: FileUtils.copyFile; an implementation dependency." "External"
-        slf4j    = softwareSystem "slf4j" "org.slf4j:slf4j-api 2.0.16, which the file logs through directly." "External"
 
         generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built and published as one artifact." {
             desktopEdge = container "Desktop edge" "Drives a desktop from the JVM: screenshots of the screen, an area or a browser page, opening a page in the browser, and cropping and saving images." "Kotlin/JVM · jvmMain · 3.0.0" {
@@ -24,10 +23,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
 
                 // ---- internals ----
                 inputs    = component "Input helpers, unused" "click, typeKey, shiftType, typeText, typeCharacters, typeRandomKey and typeRandomKeys: private, and no public function calls them." "private functions" "Internal"
-                log       = component "UserActions logger" "private val log = LoggerFactory.getLogger(com.spartanlabs.generaltools.UserActions): DEBUG, INFO and TRACE at ten sites." "private val" "Internal"
-
-                // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                logNext   = component "UserActions logger on kotlin-logging" "The file's logger obtained from kotlin-logging under the same name, each call in the lazy form, levels and texts unchanged." "planned" "Internal,Planned"
+                log       = component "UserActions logger" "private val log = KotlinLogging.logger(com.spartanlabs.generaltools.UserActions): DEBUG, INFO and TRACE at ten sites, each call in the lazy form." "private val" "Internal"
             }
             failureSeam = container "Failure and logging seam" "One logging API for every file and one way to report an expected failure." "Kotlin Multiplatform · common code · internal"
             testSuite   = container "Test suite" "The tests by named test set, in commonTest and jvmTest." "Kotlin Multiplatform · tests"
@@ -55,13 +51,12 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         awt -> browser "Opens the page"
         generaltools.desktopEdge.images -> files "ImageIO.write PNG; copyFile"
         generaltools.desktopEdge.images -> commonsIo "FileUtils.copyFile"
-        generaltools.desktopEdge.log -> slf4j "LoggerFactory.getLogger(name)"
+        generaltools.desktopEdge.log -> generaltools.failureSeam "Obtained under the seam's logger convention"
 
         // Tests
-        generaltools.testSuite -> generaltools.desktopEdge "UserActionsTest; screenshots need a display"
+        generaltools.testSuite -> generaltools.desktopEdge "UserActionsTest, its screenshots needing a display; UserActionsLoggingTest pins the log lines"
 
         // Planned
-        generaltools.desktopEdge.logNext -> generaltools.failureSeam "Would follow the seam's convention"
         generaltools.gradleBuild.moduleLayout -> generaltools.desktopEdge "Would place UserActions.kt in GeneralTools-desktop"
     }
 
@@ -76,7 +71,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.desktopEdge "Components" "The desktop edge as built at a500e44; its planned logger drawn dashed." {
+        component generaltools.desktopEdge "Components" "The desktop edge as built at 212a5a5." {
             include *
             autoLayout tb
         }

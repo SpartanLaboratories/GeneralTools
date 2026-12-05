@@ -1631,7 +1631,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "kotlin-logging 8.0.7",
   "issueTitle": "Depend on kotlin-logging 8.0.7",
   "function": "GeneralTools depends on kotlin-logging 8.0.4, while the organization logs through one version, 8.0.7. This unit, the first of the remaining Kotlin Multiplatform units, moves the dependency to 8.0.7, still a runtime-only (`implementation`) dependency of the JVM variant; brings the README's Logging section to that version; and creates `CHANGELOG.md` with its `[Unreleased]` section, to which each later unit adds its entry. Its proof is a publication comparison in which only the kotlin-logging version differs, both API dumps unchanged.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-04T04:14:15Z",
   "parent": {
     "issue": 7,
@@ -1644,7 +1644,523 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "sha": "36713b5",
     "date": "2026-11-22"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "b8d27582839986853d1d442470fa07ce7a7accae",
+    "merge": "b8d27582839986853d1d442470fa07ce7a7accae",
+    "pr": 33,
+    "date": "2026-12-04",
+    "at": "2026-12-04T05:16:22Z",
+    "footprint": {
+      "computed": {
+        "base": "36713b5",
+        "merge": "b8d2758",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 40,
+        "add": 25845,
+        "del": 761,
+        "byKind": {
+          "build": {
+            "files": 1,
+            "add": 1,
+            "del": 1
+          },
+          "documents": {
+            "files": 5,
+            "add": 453,
+            "del": 1
+          },
+          "boards": {
+            "files": 34,
+            "add": 25391,
+            "del": 759
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 37,
+          "add": 25831,
+          "del": 759,
+          "kinds": {
+            "documents": 440,
+            "boards": 26150
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 12,
+              "add": 17862,
+              "del": 569,
+              "kinds": {
+                "documents": 440,
+                "boards": 17991
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/7-kotlin-multiplatform/",
+                  "files": 9,
+                  "add": 15408,
+                  "del": 279,
+                  "kinds": {
+                    "documents": 440,
+                    "boards": 15247
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/",
+                      "files": 5,
+                      "add": 10262,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 404,
+                        "boards": 9858
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 25,
+              "add": 7969,
+              "del": 190,
+              "kinds": {
+                "boards": 8159
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/failure-and-logging-seam/",
+                  "files": 3,
+                  "add": 771,
+                  "del": 35,
+                  "kinds": {
+                    "boards": 806
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/gradle-build/",
+                  "files": 3,
+                  "add": 764,
+                  "del": 24,
+                  "kinds": {
+                    "boards": 788
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/geometry-queries/",
+                  "files": 3,
+                  "add": 764,
+                  "del": 19,
+                  "kinds": {
+                    "boards": 783
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/misc-helpers/",
+                  "files": 3,
+                  "add": 764,
+                  "del": 19,
+                  "kinds": {
+                    "boards": 783
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/box-model/",
+                  "files": 3,
+                  "add": 763,
+                  "del": 19,
+                  "kinds": {
+                    "boards": 782
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/geometry-value-core/",
+                  "files": 3,
+                  "add": 763,
+                  "del": 19,
+                  "kinds": {
+                    "boards": 782
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/color/",
+                  "files": 1,
+                  "add": 735,
+                  "del": 1,
+                  "kinds": {
+                    "boards": 736
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/desktop-edge/",
+                  "files": 1,
+                  "add": 735,
+                  "del": 1,
+                  "kinds": {
+                    "boards": 736
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-suite/",
+                  "files": 1,
+                  "add": 735,
+                  "del": 1,
+                  "kinds": {
+                    "boards": 736
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/dashboard.html",
+          "add": 6805,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/dashboard.html",
+          "add": 2410,
+          "del": 95,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/plan.js",
+          "add": 1528,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/plan.json",
+          "add": 1525,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/plan.js",
+          "add": 1350,
+          "del": 92,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/plan.json",
+          "add": 1350,
+          "del": 92,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 1222,
+          "del": 98,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 1150,
+          "del": 30,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/failure-and-logging-seam/index.html",
+          "add": 760,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/gradle-build/index.html",
+          "add": 757,
+          "del": 18,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/geometry-queries/index.html",
+          "add": 755,
+          "del": 14,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/misc-helpers/index.html",
+          "add": 755,
+          "del": 14,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/box-model/index.html",
+          "add": 754,
+          "del": 14,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/geometry-value-core/index.html",
+          "add": 754,
+          "del": 14,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/color/index.html",
+          "add": 735,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/desktop-edge/index.html",
+          "add": 735,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-suite/index.html",
+          "add": 735,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 616,
+          "del": 96,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 616,
+          "del": 96,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/plan.md",
+          "add": 322,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/final-implementation.md",
+          "add": 82,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/impact.md",
+          "add": 36,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 15,
+          "del": 15,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 12,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/failure-and-logging-seam/workspace.dsl",
+          "add": 5,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/box-model/state.json",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/geometry-queries/state.json",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/geometry-value-core/state.json",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/misc-helpers/state.json",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/failure-and-logging-seam/state.json",
+          "add": 6,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/gradle-build/state.json",
+          "add": 4,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/gradle-build/workspace.dsl",
+          "add": 3,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/box-model/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/geometry-queries/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/geometry-value-core/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/misc-helpers/workspace.dsl",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build.gradle.kts",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "build",
+          "system": "gradle-build"
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "gradle-build",
@@ -1664,10 +2180,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-04T04:52:25Z",
-    "updated": "2026-12-04T05:13:56Z",
-    "detail": "Document: 6 of 6 tasks done; every task done.",
+    "step": "landed",
+    "since": "2026-12-04T05:16:22Z",
+    "updated": "2026-12-04T05:16:22Z",
+    "detail": "Landed in PR #33.",
     "steps": [
       "sizing",
       "plan",
@@ -1680,9 +2196,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -1747,9 +2261,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-04T05:13:56Z",
-      "note": "6 of 6 tasks done"
+      "name": "landed",
+      "at": "2026-12-04T05:16:22Z"
     },
     "history": {
       "sizing": [
@@ -1895,6 +2408,96 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-04T04:52:25Z",
+          "ended": "2026-12-04T05:15:38Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-04T05:13:56Z",
+            "note": "6 of 6 tasks done"
+          },
+          "detail": "Document: 6 of 6 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-04T04:52:25Z",
+                "finished": "2026-12-04T04:54:24Z",
+                "report": "The build-file comment beside the dependency still holds at 8.0.7; no documentation finding."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "finished": "2026-12-04T04:54:24Z",
+                "report": "The build-file comment beside the dependency still holds at 8.0.7; no documentation finding."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-04T04:54:24Z",
+                "finished": "2026-12-04T05:03:24Z",
+                "report": "The as-built record matches the plan with no deviation, CI passed on the code-landing commit, and the parent's impact record names what the move made no longer current and the follow-up on the 3.0.0 CHANGELOG wording. The README line and the CHANGELOG entry under Unreleased are in the code-landing commit; no version moved."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-04T05:03:24Z",
+                "report": "The as-built record matches the plan with no deviation, CI passed on the code-landing commit, and the parent's impact record names what the move made no longer current and the follow-up on the 3.0.0 CHANGELOG wording. The README line and the CHANGELOG entry under Unreleased are in the code-landing commit; no version moved."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-04T05:04:32Z",
+                "finished": "2026-12-04T05:12:40Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-04T05:12:40Z",
+                "finished": "2026-12-04T05:13:56Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-04T05:15:38Z",
+          "ended": "2026-12-04T05:16:12Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-04T05:15:38Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-04T05:16:12Z",
+          "ended": "2026-12-04T05:16:22Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-04T05:16:12Z",
+            "note": "merging PR #33"
+          },
+          "detail": "Merge: merging it in PR #33."
+        }
       ]
     },
     "next": null,
@@ -1995,6 +2598,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-04",
       "ref": "plan.md",
       "note": "One line of the build, one line of the README and a new `CHANGELOG.md`, proved by the resolved version on seven classpaths and a publication comparison in which only the kotlin-logging version differs; no version moves."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-04",
+      "ref": "PR #33",
+      "note": "merged as b8d2758"
     }
   ],
   "trail": [
@@ -2058,6 +2668,23 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-04",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-04",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-04",
+      "column": "built",
+      "label": "Merge: merging it in PR #33",
+      "ref": "PR #33"
+    },
+    {
+      "date": "2026-12-04",
+      "column": "built",
+      "label": "Landed in PR #33, merge b8d2758",
+      "ref": "PR #33"
     }
   ],
   "rows": [
@@ -2097,32 +2724,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`commonMain` declares `io.github.oshai:kotlin-logging:8.0.7` at `build.gradle.kts:74`, still an exact version and `implementation`; only the version moved, and no other build line changed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "kotlin-logging resolved to 8.0.4 on all seven classpaths before the edit and to 8.0.7 on all seven after it: the compile and runtime classpaths of `jvm`, `js` and `wasmJs`, and the JVM test runtime classpath.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The publication comparison showed exactly six one-line version hunks, in the POM and module file of the `jvm`, `js` and `wasmJs` publications, nothing under the root publication and no artifact digest changed, so the dependency kept its run-time-only place.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Both API dumps and the Yarn lock were unchanged, and the build was green on every target with 392 JVM, 354 JS and 354 Wasm tests.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "build.gradle.kts"
-        ],
-        "tests": "none added or amended; the whole build passed with 392 tests in `jvmTest` and 354 in each of `jsNodeTest` and `wasmJsNodeTest`",
-        "verified": "Check A read 8.0.7 on all seven classpaths; check B gave six version-only hunks; `api` and `kotlin-js-store` unchanged; `git diff --stat` shows `build.gradle.kts` at one line."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2216,6 +2817,32 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md Requirements, Root cause, Dependency declaration, Regression test, Risks",
         "link": "plan.md#dependency-declaration"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`commonMain` declares `io.github.oshai:kotlin-logging:8.0.7` at `build.gradle.kts:74`, still an exact version and `implementation`; only the version moved, and no other build line changed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "kotlin-logging resolved to 8.0.4 on all seven classpaths before the edit and to 8.0.7 on all seven after it: the compile and runtime classpaths of `jvm`, `js` and `wasmJs`, and the JVM test runtime classpath.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The publication comparison showed exactly six one-line version hunks, in the POM and module file of the `jvm`, `js` and `wasmJs` publications, nothing under the root publication and no artifact digest changed, so the dependency kept its run-time-only place.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both API dumps and the Yarn lock were unchanged, and the build was green on every target with 392 JVM, 354 JS and 354 Wasm tests.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "build.gradle.kts"
+        ],
+        "tests": "none added or amended; the whole build passed with 392 tests in `jvmTest` and 354 in each of `jsNodeTest` and `wasmJsNodeTest`",
+        "verified": "Check A read 8.0.7 on all seven classpaths; check B gave six version-only hunks; `api` and `kotlin-js-store` unchanged; `git diff --stat` shows `build.gradle.kts` at one line."
       }
     },
     {
@@ -2243,20 +2870,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#81-this-repository"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`README.md:269` names kotlin-logging 8.0.7, changed in place character for character; no other line of the Logging section changed.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "README.md"
-        ],
-        "tests": "none: documentation",
-        "verified": "`git diff --stat` shows `README.md` at one line changed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2291,6 +2904,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md README",
         "link": "plan.md#readme"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`README.md:269` names kotlin-logging 8.0.7, changed in place character for character; no other line of the Logging section changed.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "README.md"
+        ],
+        "tests": "none: documentation",
+        "verified": "`git diff --stat` shows `README.md` at one line changed."
       }
     },
     {
@@ -2318,24 +2945,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#81-this-repository"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`CHANGELOG.md` was created at the repository root in the Keep a Changelog layout, without a Semantic Versioning sentence, with an `[Unreleased]` section.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Its first entry, under `Changed`, records kotlin-logging 8.0.7 in place of 8.0.4 as an internal dependency that consumers get at run time only, with no public API change.",
-            "state": "as-planned"
-          }
-        ],
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "tests": "none: documentation",
-        "verified": "The change set is `build.gradle.kts` and `README.md` at one line each, and the new `CHANGELOG.md`."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2380,6 +2989,24 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md Changelog, Risks",
         "link": "plan.md#changelog"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`CHANGELOG.md` was created at the repository root in the Keep a Changelog layout, without a Semantic Versioning sentence, with an `[Unreleased]` section.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Its first entry, under `Changed`, records kotlin-logging 8.0.7 in place of 8.0.4 as an internal dependency that consumers get at run time only, with no public API change.",
+            "state": "as-planned"
+          }
+        ],
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "tests": "none: documentation",
+        "verified": "The change set is `build.gradle.kts` and `README.md` at one line each, and the new `CHANGELOG.md`."
       }
     }
   ],

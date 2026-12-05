@@ -14,3 +14,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   directly. Logger names, levels and message texts are unchanged, and `Logger.time` keeps its slf4j receiver. A
   program that uses only `asURL`, `read` or `UserActions` now prints kotlin-logging's one startup line on first use;
   the [migration notes](README.md#300-migration-notes) give the switch that turns it off (Issue #20).
+- The build keeps the version of every dependency and plugin in the version catalog `gradle/libs.versions.toml`, in
+  place of literals in `build.gradle.kts`. No version changes, and no published file or API dump changes
+  (Issue #24).

@@ -1,14 +1,16 @@
 # The version of every dependency and plugin the build uses, written once and read by the build scripts through
 # the generated `libs` accessors. The toolchain resolver's version stays in settings.gradle.kts: a settings file
-# cannot read a catalog.
+# cannot use a catalog's plugins.
 
 [versions]
 commons-io = "2.4"
 kotlin = "2.4.21"
-# The Kotlin floor, as major.minor.patch: its major.minor is the language and API pin, and the whole version is
-# the published kotlin-stdlib requirement.
+# The Kotlin floor, as major.minor.patch. The oldest consumers, Kotlin 2.2.0 (MyGameTools) and Kotlin 2.1.20
+# (MyGameClient through gametools), can read language and API 2.2. The floor's major.minor is the language and API
+# pin, and the whole version is the kotlin-stdlib requirement that common code publishes (the web targets also require
+# the compiler's own stdlib).
 kotlin-floor = "2.2.0"
-# An exact version, never a range.
+# The organization's one kotlin-logging version: exact, never a range.
 kotlin-logging = "8.0.7"
 logback = "1.5.13"
 slf4j = "2.0.16"

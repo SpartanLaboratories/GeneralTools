@@ -297,9 +297,9 @@ files only, level 4. Level 2 is untouched: no declaration or KDoc changes.
 
   ```markdown
   Dependency and plugin versions live in the version catalog, `gradle/libs.versions.toml`, and the build scripts read them
-  from it: to move a version or add a dependency, edit the catalog. The one exception is the toolchain resolver's version
-  in `settings.gradle.kts`, which a settings file cannot take from a catalog. After a Kotlin Gradle plugin bump (the
-  catalog's `kotlin` entry), run `./gradlew kotlinUpgradeYarnLock` and commit `kotlin-js-store/`.
+  from it: to move a version or add a dependency, edit the catalog. The one exception is the toolchain resolver's plugin
+  version in `settings.gradle.kts`, because a settings file cannot use a catalog's plugins. After a Kotlin Gradle plugin
+  bump (the catalog's `kotlin` entry), run `./gradlew kotlinUpgradeYarnLock` and commit `kotlin-js-store/`.
   ```
 
   Nothing else in the README changes. `README.md:115` ("Set `version` in `build.gradle.kts`") stays true, because the

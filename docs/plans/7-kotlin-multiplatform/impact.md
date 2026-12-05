@@ -280,6 +280,15 @@ Not adopted, by design:
   [the unit's follow-ups](20-jvm-logging/consequences.md#follow-ups).
 - At the release landing, from `jvm-logging` (#20): the CHANGELOG's `[3.0.0]` section folds the unit's entry
   into the logging wording. See [the unit's follow-ups](20-jvm-logging/consequences.md#follow-ups).
+- At `convention-plugins` (#25) and `module-split` (#21), from `version-catalog` (#24): the build units that follow read
+  the catalog by the entry names the unit built. `convention-plugins` adds the `dokka` version and plugin alias, reads
+  `kotlin-floor`, `kotlin-stdlib-floor` and `logback-classic`, and takes the derivation of the language pin into the
+  convention with the pins; `module-split` adds the `kotlin-jvm` plugin alias. See
+  [the unit's plan](24-version-catalog/plan.md#what-later-units-read).
+- At `java-floor` (#23), from `version-catalog` (#24): until then the toolchain resolver's plugin version, in
+  `settings.gradle.kts`, is the one version outside the catalog, because a settings file cannot use a catalog's plugins.
+  `java-floor` removes the resolver, the comment above it and the README sentence that names the exception. See
+  [the unit's plan](24-version-catalog/plan.md#what-later-units-read).
 - **Device-family modules.** `-android` and `-web` modules join beside `GeneralTools-desktop` when
   those families exist, each as a new artifact that depends on the core in API scope. A web or
   Android family does not join the JVM-only umbrella.
@@ -379,5 +388,45 @@ its surroundings is in [`20-jvm-logging/consequences.md`](20-jvm-logging/consequ
 - [`final-implementation.md`](final-implementation.md) (`:148-149`): "the private slf4j logger and its class initializer
   live in the part class `MiscKt__MiscJvmKt`". The logger there is now a kotlin-logging logger; the class initializer
   still lives in that part class.
+
+**Closed.** Nothing in section 4 is closed by the unit.
+
+### 5.3 Unit 3, `version-catalog` (#24)
+
+[SpartanLaboratories/GeneralTools#24](https://github.com/SpartanLaboratories/GeneralTools/issues/24) moved the version of
+every dependency and plugin that `build.gradle.kts` declares into `gradle/libs.versions.toml`, with no value changing,
+named the catalog in the README's Build & test section and added its entry to `CHANGELOG.md`. Its plan is
+[`24-version-catalog/plan.md`](24-version-catalog/plan.md) and its as-built record is
+[`24-version-catalog/final-implementation.md`](24-version-catalog/final-implementation.md). What it leaves open is in
+section 4.1, each item naming the unit.
+
+**No longer current.** These statements describe the baseline `29dd4ff` or what the unit would do, and stay as written
+(line numbers as at `391938e`):
+
+- [`architecture.md`](architecture.md) section 3.1, "Build" (`:224-244`): the plugins and every dependency "each with a
+  literal version", the floors as "three values in the script", and "`gradle/` holds only the wrapper". The build reads
+  each of those versions from the catalog, the script holds two floor values (`languageFloor`, derived from the catalog's
+  `kotlin-floor`, and `jvmFloor`), and `gradle/` holds the catalog beside the wrapper.
+- [`architecture.md`](architecture.md) S11, "Owns" (`:798-801`), and section 11.2, row 3 (`:1583`): the catalog owns Dokka
+  2.3.0, and the unit adds "the version of every dependency and plugin". The catalog holds what the build uses today: the
+  `dokka` version and plugin alias arrive with `convention-plugins` (#25), and the `kotlin-jvm` plugin alias with
+  `module-split` (#21).
+- [`architecture.md`](architecture.md) S11, "Not" (`:806-809`), and section 8.2, "Version literals" (`:1373`): "a settings
+  file cannot read a catalog". The reason as built is the one Gradle documents, that a settings file cannot use a catalog's
+  plugins, and the resolver is a plugin
+  ([the unit's deviation](24-version-catalog/final-implementation.md#the-reason-the-resolvers-version-stays-outside-the-catalog)).
+  The verdict stands: the version stays a literal until `java-floor` removes the resolver.
+- [`research/build-logic-and-version-catalog.md`](research/build-logic-and-version-catalog.md) section 6.2 (`:398-427`)
+  sketches the catalog with `dokka`, `kotlin-jvm` and `foojay` entries and names the publishing plugin's alias
+  `maven-publish`, with the version `vanniktech-publish`; [`research/README.md`](research/README.md), "Build structure"
+  (`:1132-1135`), lists Dokka 2.3.0 among the catalog's versions. The built catalog has none of those three entries yet (the
+  resolver's version stays in the settings file) and names the plugin and its version `vanniktech-maven-publish`, so that
+  the alias is not read as Gradle's core `maven-publish` plugin.
+- [`plan-kmp-build.md`](plan-kmp-build.md) (`:260`, `:273-274`, `:313`): the build script as the `kmp-build` unit wrote it,
+  with the plugin versions and the floors as literals and `stdlibFloor`. It stays as the record of what that unit built.
+- The plan of `kotlin-logging-version` ([`26-kotlin-logging-version/plan.md`](26-kotlin-logging-version/plan.md),
+  `:99-102`) and its [as-built record](26-kotlin-logging-version/final-implementation.md#1-what-was-built) (`:20-21`,
+  `:75`): `build.gradle.kts:74` as `implementation("io.github.oshai:kotlin-logging:8.0.7")`. The line reads
+  `implementation(libs.kotlin.logging)`, and 8.0.7 is the catalog's `kotlin-logging` entry.
 
 **Closed.** Nothing in section 4 is closed by the unit.

@@ -8,7 +8,7 @@
   "title": "kotlin-logging in the JVM sources",
   "issueTitle": "Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)",
   "function": "The organization's logging rule, which is being written into the organization policy, is that all Kotlin code logs through kotlin-logging, in JVM code as well, with slf4j underneath on the JVM. A library then has one logging API in every source set, and code that later moves from a JVM source set into shared code needs no change. Two JVM files still obtain their logger from slf4j while the common code logs through kotlin-logging, so the library has two logging APIs (#20). Nothing pins their logger names, levels and texts, which the module split will move unchanged. This unit, the second of the remaining Kotlin Multiplatform units, replaces the slf4j loggers of `MiscJvm.kt` and `UserActions.kt` with kotlin-logging loggers of the same names, each call in the lazy form with the same level and the same rendered text; `Logger.time` keeps its slf4j receiver. New log-capture tests pin name, level and text for `asURL`, `read` and the `UserActions` functions that run headless, and the README's Logging section and the CHANGELOG follow. What it leaves provable: no main source file obtains a logger from slf4j, the JVM dump and the publication files are unchanged, and the capture tests pass against the logback backend.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-04T05:22:43Z",
   "parent": {
     "issue": 7,
@@ -21,7 +21,657 @@
     "sha": "b8d2758",
     "date": "2026-12-03"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "391938eb2c5ce0a01d69e886d5b3dc0cd0ab0da2",
+    "merge": "391938eb2c5ce0a01d69e886d5b3dc0cd0ab0da2",
+    "pr": 37,
+    "date": "2026-12-05",
+    "at": "2026-12-05T12:11:15Z",
+    "footprint": {
+      "computed": {
+        "base": "b8d2758",
+        "merge": "391938e",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 45,
+        "add": 18683,
+        "del": 2257,
+        "byKind": {
+          "code": {
+            "files": 5,
+            "add": 404,
+            "del": 26
+          },
+          "documents": {
+            "files": 7,
+            "add": 1697,
+            "del": 3
+          },
+          "boards": {
+            "files": 33,
+            "add": 16582,
+            "del": 2228
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 38,
+          "add": 18272,
+          "del": 2229,
+          "kinds": {
+            "documents": 1691,
+            "boards": 18810
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 17,
+              "add": 18004,
+              "del": 1960,
+              "kinds": {
+                "documents": 1691,
+                "boards": 18273
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/7-kotlin-multiplatform/",
+                  "files": 14,
+                  "add": 17251,
+                  "del": 1741,
+                  "kinds": {
+                    "documents": 1691,
+                    "boards": 17301
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/",
+                      "files": 7,
+                      "add": 12035,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 1637,
+                        "boards": 10398
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/",
+                      "files": 3,
+                      "add": 2091,
+                      "del": 210,
+                      "kinds": {
+                        "boards": 2301
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 21,
+              "add": 268,
+              "del": 269,
+              "kinds": {
+                "boards": 537
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/test-suite/",
+                  "files": 3,
+                  "add": 53,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 104
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/misc-helpers/",
+                  "files": 3,
+                  "add": 45,
+                  "del": 53,
+                  "kinds": {
+                    "boards": 98
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/desktop-edge/",
+                  "files": 3,
+                  "add": 47,
+                  "del": 47,
+                  "kinds": {
+                    "boards": 94
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/failure-and-logging-seam/",
+                  "files": 3,
+                  "add": 43,
+                  "del": 42,
+                  "kinds": {
+                    "boards": 85
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/gradle-build/",
+                  "files": 1,
+                  "add": 2,
+                  "del": 2,
+                  "kinds": {
+                    "boards": 4
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/box-model/",
+                  "files": 1,
+                  "add": 1,
+                  "del": 1,
+                  "kinds": {
+                    "boards": 2
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/color/",
+                  "files": 1,
+                  "add": 1,
+                  "del": 1,
+                  "kinds": {
+                    "boards": 2
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/geometry-queries/",
+                  "files": 1,
+                  "add": 1,
+                  "del": 1,
+                  "kinds": {
+                    "boards": 2
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/geometry-value-core/",
+                  "files": 1,
+                  "add": 1,
+                  "del": 1,
+                  "kinds": {
+                    "boards": 2
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "src/",
+          "files": 5,
+          "add": 404,
+          "del": 26,
+          "kinds": {
+            "code": 430
+          },
+          "system": null,
+          "systems": 3,
+          "children": [
+            {
+              "path": "src/jvmTest/",
+              "files": 3,
+              "add": 274,
+              "del": 0,
+              "kinds": {
+                "code": 274
+              },
+              "system": "test-suite",
+              "children": [
+                {
+                  "path": "src/jvmTest/kotlin/",
+                  "files": 3,
+                  "add": 274,
+                  "del": 0,
+                  "kinds": {
+                    "code": 274
+                  },
+                  "system": "test-suite",
+                  "children": [
+                    {
+                      "path": "src/jvmTest/kotlin/com/",
+                      "files": 3,
+                      "add": 274,
+                      "del": 0,
+                      "kinds": {
+                        "code": 274
+                      },
+                      "system": "test-suite"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "src/jvmMain/",
+              "files": 2,
+              "add": 130,
+              "del": 26,
+              "kinds": {
+                "code": 156
+              },
+              "system": null,
+              "systems": 2,
+              "children": [
+                {
+                  "path": "src/jvmMain/kotlin/",
+                  "files": 2,
+                  "add": 130,
+                  "del": 26,
+                  "kinds": {
+                    "code": 156
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "src/jvmMain/kotlin/generaltools/",
+                      "files": 2,
+                      "add": 130,
+                      "del": 26,
+                      "kinds": {
+                        "code": 156
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/dashboard.html",
+          "add": 6985,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/plan.js",
+          "add": 1708,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/plan.json",
+          "add": 1705,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/dashboard.html",
+          "add": 1024,
+          "del": 510,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/plan.js",
+          "add": 1024,
+          "del": 510,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/plan.json",
+          "add": 1024,
+          "del": 510,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/dashboard.html",
+          "add": 697,
+          "del": 70,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/plan.js",
+          "add": 697,
+          "del": 70,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/plan.json",
+          "add": 697,
+          "del": 70,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/plan.md",
+          "add": 765,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/superseded/plan-2026-12-04.md",
+          "add": 596,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 251,
+          "del": 73,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 251,
+          "del": 73,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 251,
+          "del": 73,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/final-implementation.md",
+          "add": 166,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/UserActionsLoggingTest.kt",
+          "add": 163,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-suite"
+        },
+        {
+          "path": "src/jvmMain/kotlin/generaltools/UserActions.kt",
+          "add": 97,
+          "del": 18,
+          "bin": false,
+          "kind": "code",
+          "system": "desktop-edge"
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/consequences.md",
+          "add": 110,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 49,
+          "del": 45,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-suite/index.html",
+          "add": 42,
+          "del": 40,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/misc-helpers/index.html",
+          "add": 33,
+          "del": 37,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/desktop-edge/index.html",
+          "add": 35,
+          "del": 34,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/ReadLoggingTest.kt",
+          "add": 60,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-suite"
+        },
+        {
+          "path": "docs/dashboards/failure-and-logging-seam/index.html",
+          "add": 29,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/impact.md",
+          "add": 53,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "src/jvmTest/kotlin/com/spartanlabs/testing/integration/generaltools/AsUrlLoggingTest.kt",
+          "add": 51,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "test-suite"
+        },
+        {
+          "path": "src/jvmMain/kotlin/generaltools/MiscJvm.kt",
+          "add": 33,
+          "del": 8,
+          "bin": false,
+          "kind": "code",
+          "system": "misc-helpers"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 10,
+          "del": 10,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 9,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/failure-and-logging-seam/workspace.dsl",
+          "add": 8,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/desktop-edge/workspace.dsl",
+          "add": 5,
+          "del": 10,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/misc-helpers/state.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/misc-helpers/workspace.dsl",
+          "add": 5,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-suite/workspace.dsl",
+          "add": 5,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/failure-and-logging-seam/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/desktop-edge/state.json",
+          "add": 7,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-suite/state.json",
+          "add": 6,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 4,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/gradle-build/index.html",
+          "add": 2,
+          "del": 2,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/box-model/index.html",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/color/index.html",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/geometry-queries/index.html",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/geometry-value-core/index.html",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "misc-helpers",
@@ -65,10 +715,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-05T12:04:51Z",
-    "updated": "2026-12-05T12:06:56Z",
-    "detail": "Document: 6 of 6 tasks done; every task done.",
+    "step": "landed",
+    "since": "2026-12-05T12:11:15Z",
+    "updated": "2026-12-05T12:11:15Z",
+    "detail": "Landed in PR #37.",
     "steps": [
       "sizing",
       "plan",
@@ -81,9 +731,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -149,9 +797,8 @@
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-05T12:06:56Z",
-      "note": "6 of 6 tasks done"
+      "name": "landed",
+      "at": "2026-12-05T12:11:15Z"
     },
     "history": {
       "sizing": [
@@ -438,6 +1085,92 @@
             ]
           },
           "held": true
+        },
+        {
+          "since": "2026-12-05T12:04:51Z",
+          "ended": "2026-12-05T12:10:36Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-05T12:06:56Z",
+            "note": "6 of 6 tasks done"
+          },
+          "detail": "Document: 6 of 6 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-04T18:55:15Z",
+                "finished": "2026-12-04T19:03:57Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-04T19:03:57Z",
+                "finished": "2026-12-04T19:14:57Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan with the build",
+                "state": "done",
+                "started": "2026-12-04T19:14:57Z",
+                "finished": "2026-12-04T19:31:35Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-04T19:31:35Z",
+                "finished": "2026-12-04T19:32:33Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-04T19:32:33Z",
+                "finished": "2026-12-04T19:49:01Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-04T19:49:01Z",
+                "finished": "2026-12-05T12:06:56Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-05T12:10:36Z",
+          "ended": "2026-12-05T12:11:07Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-05T12:10:36Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-05T12:11:07Z",
+          "ended": "2026-12-05T12:11:15Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-05T12:11:07Z",
+            "note": "merging PR #37"
+          },
+          "detail": "Merge: merging it in PR #37."
         }
       ]
     },
@@ -563,6 +1296,13 @@
       "date": "2026-12-04",
       "ref": "plan.md",
       "note": "Two JVM files move onto kotlin-logging loggers of the same names, their thirteen calls in the lazy form, and three capture test classes pin seven events at the logback backend; the README and a CHANGELOG entry follow. Proved by a source and bytecode reading that is red today, unchanged API dumps and a publication comparison in which only the JVM jar's and sources jar's size and digests differ; no version moves."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-05",
+      "ref": "PR #37",
+      "note": "merged as 391938e"
     }
   ],
   "trail": [
@@ -681,6 +1421,23 @@
       "date": "2026-12-05",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "Merge: merging it in PR #37",
+      "ref": "PR #37"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "Landed in PR #37, merge 391938e",
+      "ref": "PR #37"
     }
   ],
   "rows": [
@@ -721,42 +1478,6 @@
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`MiscJvm.kt` got a private kotlin-logging logger, `KotlinLogging.logger(\"com.spartanlabs.generaltools.Misc\")`, its type inferred, in place of the slf4j logger; `import org.slf4j.LoggerFactory` went and `import org.slf4j.Logger` stayed for `Logger.time`, and after the change the logger reading found no `LoggerFactory` line in the main sources and no JVM main class referencing it",
-            "state": "as-planned",
-            "ref": "final-implementation.md#1-what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#1-what-was-built",
-              "heading": "1. What was built",
-              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
-              "hash": "1ceebdb4ca85"
-            }
-          },
-          {
-            "text": "The three calls of `asURL` and `read` became `log.debug { ... }` lambda calls with the plan's texts, each in its place before the operation that can fail, and the KDoc of both functions now says what each logs, at which level and on which logger; `AsUrlLoggingTest` and `ReadLoggingTest` passed before the edit and after it",
-            "state": "amended",
-            "ref": "final-implementation.md#1-what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#1-what-was-built",
-              "heading": "1. What was built",
-              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
-              "hash": "1ceebdb4ca85"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `asURL` and `read` was written out: `@param`, `@return` and `@throws` tags and one line saying what each logs, at which level, on which logger and before which operation; the plan changed only the logger, its import and the call lines",
-            "why": "A public function carries @param, @return and @throws tags and states its behavioural contract, and these functions also log, so their documentation now says which logger, level and place each writes to, which is what a consumer's backend rules key on; two descriptions that promised behaviour the code does not have were corrected with the rest",
-            "when": "Document step, Reconcile documentation",
-            "link": "../architecture.md#112-remaining-units-and-landing-order"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -818,6 +1539,42 @@
         ],
         "source": "plan.md Requirements, Root cause, The source files, Risks",
         "link": "plan.md#the-source-files"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`MiscJvm.kt` got a private kotlin-logging logger, `KotlinLogging.logger(\"com.spartanlabs.generaltools.Misc\")`, its type inferred, in place of the slf4j logger; `import org.slf4j.LoggerFactory` went and `import org.slf4j.Logger` stayed for `Logger.time`, and after the change the logger reading found no `LoggerFactory` line in the main sources and no JVM main class referencing it",
+            "state": "as-planned",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
+              "hash": "1ceebdb4ca85"
+            }
+          },
+          {
+            "text": "The three calls of `asURL` and `read` became `log.debug { ... }` lambda calls with the plan's texts, each in its place before the operation that can fail, and the KDoc of both functions now says what each logs, at which level and on which logger; `AsUrlLoggingTest` and `ReadLoggingTest` passed before the edit and after it",
+            "state": "amended",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
+              "hash": "1ceebdb4ca85"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `asURL` and `read` was written out: `@param`, `@return` and `@throws` tags and one line saying what each logs, at which level, on which logger and before which operation; the plan changed only the logger, its import and the call lines",
+            "why": "A public function carries @param, @return and @throws tags and states its behavioural contract, and these functions also log, so their documentation now says which logger, level and place each writes to, which is what a consumer's backend rules key on; two descriptions that promised behaviour the code does not have were corrected with the rest",
+            "when": "Document step, Reconcile documentation",
+            "link": "../architecture.md#112-remaining-units-and-landing-order"
+          }
+        ]
       }
     },
     {
@@ -857,42 +1614,6 @@
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`UserActions.kt` got a private kotlin-logging logger, `KotlinLogging.logger(\"com.spartanlabs.generaltools.UserActions\")`, in place of the slf4j logger, with the same import change; besides its KDoc and one line comment in `screenshotBrowser`, no other line changed, and the file kept its CRLF line endings",
-            "state": "amended",
-            "ref": "final-implementation.md#1-what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#1-what-was-built",
-              "heading": "1. What was built",
-              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
-              "hash": "1ceebdb4ca85"
-            }
-          },
-          {
-            "text": "The ten calls became lambda calls of the same level, six at DEBUG, one at INFO and three at TRACE, with the plan's texts; `UserActionsLoggingTest` passed its ten tests before the edit and after it, with a display and headless, pinning seven of the file's ten logging functions, all but the three unused private helpers",
-            "state": "as-planned",
-            "ref": "final-implementation.md#1-what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#1-what-was-built",
-              "heading": "1. What was built",
-              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
-              "hash": "1ceebdb4ca85"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of the seven public functions that log was written out, with `@param`, `@return` and `@throws` tags and one line saying what each logs, at which level and on which logger; `screenshotBrowser`'s description now says it waits a fixed 1.6 s and captures a fixed area, `to`'s that it writes `$fileName.png`, and the note on the private `typeText` that only lowercase ASCII letters give the intended key; the plan changed only the logger, its import and the call lines",
-            "why": "A public function carries @param, @return and @throws tags and states its behavioural contract, and these functions also log, so their documentation now says which logger, level and place each writes to, which is what a consumer's backend rules key on; two descriptions that promised behaviour the code does not have were corrected with the rest",
-            "when": "Document step, Reconcile documentation",
-            "link": "../architecture.md#112-remaining-units-and-landing-order"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -956,6 +1677,42 @@
         ],
         "source": "plan.md The source files, What no committed test pins, Risks",
         "link": "plan.md#the-source-files"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`UserActions.kt` got a private kotlin-logging logger, `KotlinLogging.logger(\"com.spartanlabs.generaltools.UserActions\")`, in place of the slf4j logger, with the same import change; besides its KDoc and one line comment in `screenshotBrowser`, no other line changed, and the file kept its CRLF line endings",
+            "state": "amended",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
+              "hash": "1ceebdb4ca85"
+            }
+          },
+          {
+            "text": "The ten calls became lambda calls of the same level, six at DEBUG, one at INFO and three at TRACE, with the plan's texts; `UserActionsLoggingTest` passed its ten tests before the edit and after it, with a display and headless, pinning seven of the file's ten logging functions, all but the three unused private helpers",
+            "state": "as-planned",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
+              "hash": "1ceebdb4ca85"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of the seven public functions that log was written out, with `@param`, `@return` and `@throws` tags and one line saying what each logs, at which level and on which logger; `screenshotBrowser`'s description now says it waits a fixed 1.6 s and captures a fixed area, `to`'s that it writes `$fileName.png`, and the note on the private `typeText` that only lowercase ASCII letters give the intended key; the plan changed only the logger, its import and the call lines",
+            "why": "A public function carries @param, @return and @throws tags and states its behavioural contract, and these functions also log, so their documentation now says which logger, level and place each writes to, which is what a consumer's backend rules key on; two descriptions that promised behaviour the code does not have were corrected with the rest",
+            "when": "Document step, Reconcile documentation",
+            "link": "../architecture.md#112-remaining-units-and-landing-order"
+          }
+        ]
       }
     },
     {
@@ -1001,65 +1758,6 @@
           "link": "plan.md#what-fails-at-the-baseline"
         }
       ],
-      "asBuilt": {
-        "state": "deviated",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`AsUrlLoggingTest` and `ReadLoggingTest` were added to the integration tests, two tests each, one on a success and one on an input that fails after the log line, reading the logger name, level and formatted message of each event at the logback backend through the unchanged `LogCapture` and `logback-test.xml`; both group their imports under region comments",
-            "state": "amended",
-            "ref": "final-implementation.md#1-what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#1-what-was-built",
-              "heading": "1. What was built",
-              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
-              "hash": "1ceebdb4ca85"
-            }
-          },
-          {
-            "text": "`UserActionsLoggingTest` was added with ten tests, its imports grouped the same way: `cropImage`, `to` and `saveTo` each on a success and on an input that fails after its log line, `openInBrowser`, `screenshotBrowser` and `screenshotArea` on an input that fails after it, and `screenshotFull` with a display or without one; the fourteen capture tests passed on the unchanged sources and after the change, with a display and headless, and `jvmTest` ran 406 tests in 49 classes, none failing, again after the KDoc and the import grouping",
-            "state": "amended",
-            "ref": "final-implementation.md#3-measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#3-measurements",
-              "heading": "3. Measurements",
-              "paragraph": "Each reading was taken in the main checkout, in sequence, on the baseline sources (`b8d2758`) and then on the changed ones, except the one section 2 names, on Windows 11 with Gradle 9.0.0 launched on JDK 23.0.2 and the 17 toolchain compiling and running the tests. The machine has a display; the headless runs force `java.awt.headless=true` on the test JVM with the init script of check D, kept outside the repository. The checks are those of The proof.",
-              "hash": "779c34a95674"
-            }
-          },
-          {
-            "text": "The four display-bound `UserActions` functions got capture tests as well, none of which opens a browser, moves the mouse, presses a key or clicks; only the log calls of the three unused private helpers have no committed capture test",
-            "state": "deviated",
-            "ref": "final-implementation.md#4-acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#4-acceptance",
-              "heading": "4. Acceptance",
-              "paragraph": "Each requirement is that of `plan.md`.",
-              "hash": "58005bb128f9"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`UserActionsLoggingTest` holds ten tests instead of three: it also pins `openInBrowser`, `screenshotBrowser`, `screenshotArea` and `screenshotFull`, and runs each pinned call that takes an input on one that fails after its log line, so seven of the ten logging functions of the file are pinned, all but the three unused private helpers",
-            "why": "Quality Review 1 found the rewritten calls of the display-bound functions without a capture test, though three of them can be called safely, and the pinned functions tested on their success path only, so a log call moved behind its operation would go unnoticed; the plan was amended to pin both",
-            "when": "Quality Review 1, remediation",
-            "link": "plan.md#the-capture-tests"
-          },
-          {
-            "what": "The run of the capture tests on the unchanged sources, with a display and headless, was made in an export of `b8d2758` outside the repository, with the three test files added and nothing else changed; every other reading was taken in the checkout",
-            "why": "The checkout's sources already held the change; the export's JVM main classes still referenced slf4j's `LoggerFactory`, so it compiled the unchanged sources",
-            "when": "Quality Review 1, remediation",
-            "link": "plan.md#the-proof"
-          },
-          {
-            "what": "The three capture test classes group their imports under region comments, in the order the Commenting page sets out; the imports themselves are the plan's",
-            "why": "The import convention applies to the files added now; regrouping the two existing sources is left to a change of its own (#22), so they keep their imports as they were",
-            "when": "Document step, Reconcile documentation",
-            "link": "plan.md#not-in-this-fix"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1125,6 +1823,65 @@
         ],
         "source": "plan.md Regression test, Risks",
         "link": "plan.md#the-capture-tests"
+      },
+      "asBuilt": {
+        "state": "deviated",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`AsUrlLoggingTest` and `ReadLoggingTest` were added to the integration tests, two tests each, one on a success and one on an input that fails after the log line, reading the logger name, level and formatted message of each event at the logback backend through the unchanged `LogCapture` and `logback-test.xml`; both group their imports under region comments",
+            "state": "amended",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Seven files changed or were added, each as `plan.md` gives it except where section 2 says otherwise.",
+              "hash": "1ceebdb4ca85"
+            }
+          },
+          {
+            "text": "`UserActionsLoggingTest` was added with ten tests, its imports grouped the same way: `cropImage`, `to` and `saveTo` each on a success and on an input that fails after its log line, `openInBrowser`, `screenshotBrowser` and `screenshotArea` on an input that fails after it, and `screenshotFull` with a display or without one; the fourteen capture tests passed on the unchanged sources and after the change, with a display and headless, and `jvmTest` ran 406 tests in 49 classes, none failing, again after the KDoc and the import grouping",
+            "state": "amended",
+            "ref": "final-implementation.md#3-measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#3-measurements",
+              "heading": "3. Measurements",
+              "paragraph": "Each reading was taken in the main checkout, in sequence, on the baseline sources (`b8d2758`) and then on the changed ones, except the one section 2 names, on Windows 11 with Gradle 9.0.0 launched on JDK 23.0.2 and the 17 toolchain compiling and running the tests. The machine has a display; the headless runs force `java.awt.headless=true` on the test JVM with the init script of check D, kept outside the repository. The checks are those of The proof.",
+              "hash": "779c34a95674"
+            }
+          },
+          {
+            "text": "The four display-bound `UserActions` functions got capture tests as well, none of which opens a browser, moves the mouse, presses a key or clicks; only the log calls of the three unused private helpers have no committed capture test",
+            "state": "deviated",
+            "ref": "final-implementation.md#4-acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#4-acceptance",
+              "heading": "4. Acceptance",
+              "paragraph": "Each requirement is that of `plan.md`.",
+              "hash": "58005bb128f9"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`UserActionsLoggingTest` holds ten tests instead of three: it also pins `openInBrowser`, `screenshotBrowser`, `screenshotArea` and `screenshotFull`, and runs each pinned call that takes an input on one that fails after its log line, so seven of the ten logging functions of the file are pinned, all but the three unused private helpers",
+            "why": "Quality Review 1 found the rewritten calls of the display-bound functions without a capture test, though three of them can be called safely, and the pinned functions tested on their success path only, so a log call moved behind its operation would go unnoticed; the plan was amended to pin both",
+            "when": "Quality Review 1, remediation",
+            "link": "plan.md#the-capture-tests"
+          },
+          {
+            "what": "The run of the capture tests on the unchanged sources, with a display and headless, was made in an export of `b8d2758` outside the repository, with the three test files added and nothing else changed; every other reading was taken in the checkout",
+            "why": "The checkout's sources already held the change; the export's JVM main classes still referenced slf4j's `LoggerFactory`, so it compiled the unchanged sources",
+            "when": "Quality Review 1, remediation",
+            "link": "plan.md#the-proof"
+          },
+          {
+            "what": "The three capture test classes group their imports under region comments, in the order the Commenting page sets out; the imports themselves are the plan's",
+            "why": "The import convention applies to the files added now; regrouping the two existing sources is left to a change of its own (#22), so they keep their imports as they were",
+            "when": "Document step, Reconcile documentation",
+            "link": "plan.md#not-in-this-fix"
+          }
+        ]
       }
     },
     {
@@ -1152,19 +1909,6 @@
           "link": "../architecture.md#81-this-repository"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The Logging section says that every logger is a kotlin-logging logger, those of the JVM-only helpers `read`, `asURL` and `UserActions` included",
-            "state": "as-planned"
-          },
-          {
-            "text": "The Logging section says that `Logger.time` logs to the slf4j `Logger` it is called on",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1207,6 +1951,19 @@
         "risks": [],
         "source": "plan.md README",
         "link": "plan.md#readme"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The Logging section says that every logger is a kotlin-logging logger, those of the JVM-only helpers `read`, `asURL` and `UserActions` included",
+            "state": "as-planned"
+          },
+          {
+            "text": "The Logging section says that `Logger.time` logs to the slf4j `Logger` it is called on",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1234,15 +1991,6 @@
           "link": "../architecture.md#81-this-repository"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "One entry under `[Unreleased]`, `Changed`, records the change and links the README's migration notes",
-            "state": "as-planned"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1277,6 +2025,15 @@
         ],
         "source": "plan.md Changelog, Risks",
         "link": "plan.md#changelog"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "One entry under `[Unreleased]`, `Changed`, records the change and links the README's migration notes",
+            "state": "as-planned"
+          }
+        ]
       }
     },
     {
@@ -1313,30 +2070,6 @@
           "link": "../architecture.md#82-adoption-verdicts"
         }
       ],
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`Logger.time`'s declaration and its `import org.slf4j.Logger` were left unchanged and no build line changed, and `checkKotlinAbi` passed with both API dumps as committed; only its KDoc changed, which now states its parameters and its contract: it runs the action once on the calling thread and logs `\"<actionName> took <n>ms\"` at INFO on the receiver",
-            "state": "amended",
-            "ref": "final-implementation.md#4-acceptance",
-            "excerpt": {
-              "ref": "final-implementation.md#4-acceptance",
-              "heading": "4. Acceptance",
-              "paragraph": "Each requirement is that of `plan.md`.",
-              "hash": "58005bb128f9"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The KDoc of `Logger.time` now states its parameters and its contract, running the action once on the calling thread and logging its duration at INFO on the receiver; the plan left `Logger.time` untouched",
-            "why": "A public function carries @param, @return and @throws tags and states its behavioural contract, and these functions also log, so their documentation now says which logger, level and place each writes to, which is what a consumer's backend rules key on; two descriptions that promised behaviour the code does not have were corrected with the rest",
-            "when": "Document step, Reconcile documentation",
-            "link": "../architecture.md#112-remaining-units-and-landing-order"
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -1362,11 +2095,35 @@
         ],
         "source": "plan.md Not in this fix, Requirements",
         "link": "plan.md#not-in-this-fix"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`Logger.time`'s declaration and its `import org.slf4j.Logger` were left unchanged and no build line changed, and `checkKotlinAbi` passed with both API dumps as committed; only its KDoc changed, which now states its parameters and its contract: it runs the action once on the calling thread and logs `\"<actionName> took <n>ms\"` at INFO on the receiver",
+            "state": "amended",
+            "ref": "final-implementation.md#4-acceptance",
+            "excerpt": {
+              "ref": "final-implementation.md#4-acceptance",
+              "heading": "4. Acceptance",
+              "paragraph": "Each requirement is that of `plan.md`.",
+              "hash": "58005bb128f9"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The KDoc of `Logger.time` now states its parameters and its contract, running the action once on the calling thread and logging its duration at INFO on the receiver; the plan left `Logger.time` untouched",
+            "why": "A public function carries @param, @return and @throws tags and states its behavioural contract, and these functions also log, so their documentation now says which logger, level and place each writes to, which is what a consumer's backend rules key on; two descriptions that promised behaviour the code does not have were corrected with the rest",
+            "when": "Document step, Reconcile documentation",
+            "link": "../architecture.md#112-remaining-units-and-landing-order"
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "No public declaration changes: both loggers are private, and both API dumps stay as committed. A consumer's logging backend receives the same events from `asURL`, `read` and `UserActions`, with the same logger names, levels, rendered texts and caller frames; only the event's unformatted message and its argument array change shape. A program that uses only these functions now prints kotlin-logging's startup line once.",
     "release": {
       "bump": "none",
@@ -1426,8 +2183,8 @@
     ],
     "api": [],
     "conversion": [],
-    "source": "plan.md Requirements, Root cause, The proof, Risks",
-    "link": "plan.md#requirements",
+    "source": "consequences.md",
+    "link": "consequences.md#what-a-consumer-sees",
     "changes": [
       {
         "what": "New KDoc on the nine public functions that log and on `Logger.time`, which `built-units-review` (#30) audits from and `convention-plugins` (#25) runs Dokka over",
@@ -1435,7 +2192,41 @@
         "when": "Document step, Reconcile documentation",
         "entry": "downstream.3"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "b8d2758",
+        "merge": "391938e",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "api/GeneralTools.api",
+          "module": "GeneralTools",
+          "changed": false,
+          "before": {
+            "lines": 337,
+            "classes": 25,
+            "members": 262
+          },
+          "after": {
+            "lines": 337,
+            "classes": 25,
+            "members": 262
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "updated": "2026-12-04T18:52:55Z",

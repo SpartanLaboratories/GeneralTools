@@ -10,11 +10,11 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
-    // One Kotlin Multiplatform module replaces kotlin("jvm") + java-library (java-library is an error in a
-    // multiplatform project on Gradle 8.7+). kotlin-dsl is still not used: this is a library, not a Gradle plugin,
-    // and kotlin-dsl's gradleApi() bundles an SLF4J provider that conflicts with logback on the test classpath.
-    kotlin("multiplatform") version "2.4.21"
-    id("com.vanniktech.maven.publish") version "0.37.0"
+    // A Kotlin Multiplatform library module: java-library cannot be applied with it (an error on Gradle 8.7+), and
+    // kotlin-dsl is not applied because its gradleApi() bundles an SLF4J provider that conflicts with logback on the
+    // test classpath.
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 group = "io.github.spartanlaboratories"
@@ -25,9 +25,8 @@ repositories {
 }
 
 //region Compatibility floors
-// The oldest consumers: Kotlin 2.2.0 (MyGameTools) and Kotlin 2.1.20 (MyGameClient via gametools) can read language/API 2.2.
-val languageFloor = KotlinVersion.KOTLIN_2_2
-val stdlibFloor = "2.2.0"
+// One catalog version, kotlin-floor, is both the language/API pin (its major.minor) and common code's kotlin-stdlib requirement.
+val languageFloor = KotlinVersion.fromVersion(libs.versions.kotlin.floor.get().substringBeforeLast('.'))
 val jvmFloor = 17
 //endregion
 
@@ -38,8 +37,9 @@ kotlin {
     explicitApi()
 
     //region Pins
-    // Metadata and API checks follow the floor on every target. The js/wasmJs ABI version still follows this compiler (2.4),
-    // which is why web consumers need Kotlin 2.4; coreLibrariesVersion is NOT lowered because the web compilers reject an older stdlib klib.
+    // Metadata and API checks follow the floor on every target. The js/wasmJs ABI version follows the compiler instead
+    // (the catalog's kotlin version), so web consumers need that version's major.minor or newer; coreLibrariesVersion is
+    // NOT lowered because the web compilers reject an older stdlib klib.
     compilerOptions {
         languageVersion.set(languageFloor)
         apiVersion.set(languageFloor)
@@ -69,9 +69,9 @@ kotlin {
 
         val commonMain by getting {
             dependencies {
-                api("org.jetbrains.kotlin:kotlin-stdlib:$stdlibFloor")
-                // Runtime-only on the JVM variant; kotlin-logging's jvm artifact does not bring slf4j - jvmMain's api(slf4j-api) supplies it.
-                implementation("io.github.oshai:kotlin-logging:8.0.7")   // exact version, no range; internal use only, never api
+                api(libs.kotlin.stdlib.floor)
+                // Runtime-only on the JVM variant; kotlin-logging's jvm artifact does not bring slf4j - jvmMain's api(libs.slf4j.api) supplies it.
+                implementation(libs.kotlin.logging)   // internal use only, never api
             }
         }
         val jsMain by getting { dependencies { api(webStdlib) } }
@@ -79,14 +79,14 @@ kotlin {
         val jvmMain by getting {
             dependencies {
                 // The library only needs the slf4j API - consumers choose their own logging backend.
-                api("org.slf4j:slf4j-api:2.0.16")
-                implementation("org.apache.directory.studio:org.apache.commons.io:2.4")   // Files Utility
+                api(libs.slf4j.api)
+                implementation(libs.commons.io)   // Files Utility
             }
         }
         val commonTest by getting { dependencies { implementation(kotlin("test")) } }
         val jvmTest by getting {
             // Logback is only needed to actually see log output while running the JVM tests.
-            dependencies { implementation("ch.qos.logback:logback-classic:1.5.13") }
+            dependencies { implementation(libs.logback.classic) }
         }
     }
     //endregion

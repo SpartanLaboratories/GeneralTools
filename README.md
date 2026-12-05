@@ -96,7 +96,11 @@ named levels on every target; an unknown level fails the build, and left unset e
 ./gradlew jvmTest -PtestLevel=integration     # a JVM-only level: skip the web test tasks, which still start Node
 ```
 
-After a Kotlin Gradle plugin bump, run `./gradlew kotlinUpgradeYarnLock` and commit `kotlin-js-store/`.
+Dependency and plugin versions live in the version catalog, `gradle/libs.versions.toml`, and the build scripts read
+them from it: to move a version or add a dependency, edit the catalog. The one exception is the toolchain
+resolver's plugin version in `settings.gradle.kts`, because a settings file cannot use a catalog's plugins. After a
+Kotlin Gradle plugin bump (the catalog's `kotlin` entry), run `./gradlew kotlinUpgradeYarnLock` and commit
+`kotlin-js-store/`.
 
 The library compiles in Kotlin's strict explicit API mode: every declaration reachable from outside the module
 states `public`, and every public function or property whose type would be inferred states its type. Test source

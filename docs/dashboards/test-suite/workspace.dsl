@@ -1,5 +1,5 @@
 // test-suite — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22), test-suite, unversioned. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), test-suite, unversioned. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities for the JVM, JS and Wasm/JS." {
 
     !identifiers hierarchical
@@ -24,11 +24,10 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
                 // ---- jvmTest: the JVM only ----
                 jvmComponent        = component "component · jvmTest" "2 classes, 3 tests: asURL and the slf4j Logger.time." "kotlin-test on JUnit 5 · com.spartanlabs.testing.component.*" "Internal"
                 jvmDeterministic    = component "deterministic · jvmTest" "1 class, 1 test: capitalizeEveryWord under another JVM default locale." "kotlin-test on JUnit 5 · com.spartanlabs.testing.deterministic.*" "Internal"
-                jvmIntegration      = component "integration · jvmTest" "6 classes, 32 tests: the real logback backend, real files and, with a display, the real screen." "kotlin-test on JUnit 5 · com.spartanlabs.testing.integration.*" "Internal"
+                jvmIntegration      = component "integration · jvmTest" "9 classes, 46 tests: the real logback backend, the log lines of the JVM helpers, real files and, with a display, the real screen." "kotlin-test on JUnit 5 · com.spartanlabs.testing.integration.*" "Internal"
                 jvmNonfunctional    = component "nonfunctional · jvmTest" "1 class, 2 tests: equals and hashCode allocate nothing measurable." "kotlin-test on JUnit 5 · com.spartanlabs.testing.nonfunctional.*" "Internal"
                 jvmSupport          = component "JVM test support" "LogCapture, a logback ListAppender on one named logger, and logback-test.xml." "internal test helper and resource · no tests" "Internal"
                 // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                jvmLogCapture       = component "JVM log-capture tests" "Pin the logger name, level and text of asURL, read and the UserActions functions that run headless." "kotlin-test on JUnit 5 · integration" "Internal,Planned"
                 desktopTests        = component "Desktop module tests" "UserActionsTest and the log capture of UserActions, with their own logback-test.xml and log-capture helper, in the GeneralTools-desktop module." "kotlin-test on JUnit 5" "Internal,Planned"
             }
         }
@@ -55,15 +54,13 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         generaltools.testSuite.jvmDeterministic -> generaltools.misc "capitalizeEveryWord under a Turkish default locale"
         generaltools.testSuite.jvmIntegration -> generaltools.valueCore "divideBy and the arithmetic div at the logback backend"
         generaltools.testSuite.jvmIntegration -> generaltools.queries "Every failure site's WARN line at the logback backend"
-        generaltools.testSuite.jvmIntegration -> generaltools.misc "evaluateList's TRACE lines; read on a real file"
-        generaltools.testSuite.jvmIntegration -> generaltools.desktopEdge "Real files and, with a display, the real screen"
+        generaltools.testSuite.jvmIntegration -> generaltools.misc "evaluateList's TRACE lines, asURL's and read's DEBUG lines; read on a real file"
+        generaltools.testSuite.jvmIntegration -> generaltools.desktopEdge "Every function's log lines; real files and, with a display, the real screen"
         generaltools.testSuite.jvmIntegration -> generaltools.testSuite.jvmSupport "Captures events with LogCapture"
         generaltools.testSuite.jvmNonfunctional -> generaltools.valueCore "Allocated bytes of equals and hashCode, never time"
         generaltools.testSuite.jvmSupport -> logback "Attaches a ListAppender; sets com.spartanlabs to TRACE"
         generaltools.queries -> generaltools.failureSeam "Reports every failure"
         generaltools.failureSeam -> logback "One WARN line per failure, through kotlin-logging and slf4j"
-        generaltools.testSuite.jvmLogCapture -> generaltools.misc "Pins the log lines of asURL and read"
-        generaltools.testSuite.jvmLogCapture -> generaltools.desktopEdge "Pins the log lines of the headless UserActions functions"
         generaltools.testSuite.desktopTests -> generaltools.desktopEdge "Tests UserActions in its own module"
     }
 
@@ -76,7 +73,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             include *
             autoLayout lr
         }
-        component generaltools.testSuite "Components" "test-suite as built at a500e44: the named test sets in each source set." {
+        component generaltools.testSuite "Components" "test-suite as built at 212a5a5: the named test sets in each source set." {
             include *
             autoLayout tb
         }

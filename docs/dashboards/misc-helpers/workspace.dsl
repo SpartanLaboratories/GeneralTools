@@ -1,6 +1,6 @@
 // misc-helpers — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/misc-helpers/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop helpers on the JVM." {
 
     !identifiers hierarchical
@@ -26,10 +26,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
 
                 // ---- internals ----
                 commonLog = component "Misc logger, common" "private val log = KotlinLogging.logger(com.spartanlabs.generaltools.Misc): TRACE in evaluateList." "private val · Misc.kt" "Internal"
-                jvmLog    = component "Misc logger, JVM" "private val log = LoggerFactory.getLogger(com.spartanlabs.generaltools.Misc): DEBUG in asURL and read." "private val · MiscJvm.kt" "Internal"
-
-                // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                jvmLogNext = component "Misc logger, JVM, on kotlin-logging" "The JVM file's logger obtained from kotlin-logging under the same name, each call in the lazy form; Logger.time keeps its slf4j receiver." "planned" "Internal,Planned"
+                jvmLog    = component "Misc logger, JVM" "private val log = KotlinLogging.logger(com.spartanlabs.generaltools.Misc): DEBUG in asURL and read, each call in the lazy form." "private val · MiscJvm.kt" "Internal"
             }
             failureSeam = container "Failure and logging seam" "One logging API for every file and one way to report an expected failure." "Kotlin Multiplatform · common code · internal"
             testSuite   = container "Test suite" "The tests by named test set, in commonTest and jvmTest." "Kotlin Multiplatform · tests"
@@ -55,15 +52,14 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
 
         // Out of the system
         generaltools.misc.commonLog -> generaltools.failureSeam "Obtained under the seam's logger convention"
-        generaltools.misc.jvmLog -> slf4j "LoggerFactory.getLogger(name)"
+        generaltools.misc.jvmLog -> generaltools.failureSeam "Obtained under the seam's logger convention"
         generaltools.misc.time -> slf4j "info(text) on the caller's Logger"
         generaltools.misc.readFn -> files "Reads the whole file"
 
         // Tests
-        generaltools.testSuite -> generaltools.misc "Six test classes in three sets"
+        generaltools.testSuite -> generaltools.misc "Eight test classes in three sets"
 
         // Planned
-        generaltools.misc.jvmLogNext -> generaltools.failureSeam "Would follow the seam's convention"
         generaltools.gradleBuild.moduleLayout -> generaltools.misc "Would place both files in GeneralTools-core"
     }
 
@@ -78,7 +74,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.misc "Components" "The misc helpers as built at 91d893f; the planned JVM logger drawn dashed." {
+        component generaltools.misc "Components" "The misc helpers as built at 212a5a5: both files log through kotlin-logging under one name." {
             include *
             autoLayout tb
         }

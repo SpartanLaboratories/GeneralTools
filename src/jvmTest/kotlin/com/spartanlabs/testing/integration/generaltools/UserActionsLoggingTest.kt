@@ -1,6 +1,7 @@
 package com.spartanlabs.testing.integration.generaltools
 
-import ch.qos.logback.classic.Level
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.generaltools.cropImage
 import com.spartanlabs.generaltools.openInBrowser
 import com.spartanlabs.generaltools.saveTo
@@ -8,15 +9,26 @@ import com.spartanlabs.generaltools.screenshotArea
 import com.spartanlabs.generaltools.screenshotBrowser
 import com.spartanlabs.generaltools.screenshotFull
 import com.spartanlabs.generaltools.to
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.awt.image.BufferedImage
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.nio.file.Files
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import ch.qos.logback.classic.Level
+// 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
 import kotlin.test.assertFailsWith
+//endregion
 
 /**
  * Level 3 (Integration) coverage for the logging of the `UserActions` functions through the real kotlin-logging ->

@@ -251,7 +251,9 @@ Not adopted, by design:
   the project site, the Pages workflow and the branding. 3.0.0 ships the Dokka javadoc jars only.
 - [SpartanLaboratories/GeneralTools#22](https://github.com/SpartanLaboratories/GeneralTools/issues/22),
   after 3.0.0 on `master`: the existing Kotlin files' imports regrouped, as one change with no other
-  edit. The files the remaining units add follow the grouping from the start.
+  edit. The files the remaining units add follow the grouping from the start. `jvm-logging` (#20) leaves the
+  imports of `MiscJvm.kt` and `UserActions.kt` as they were and groups those of its three test files; see
+  [the unit's neighbouring issues](20-jvm-logging/consequences.md#neighbouring-issues).
 - [SpartanLaboratories/GeneralTools#26](https://github.com/SpartanLaboratories/GeneralTools/issues/26),
   at the release landing: the CHANGELOG's `[3.0.0]` section words the logging dependency for a reader who
   has never seen kotlin-logging 8.0.4. The unit's entry records the move from 8.0.4 to 8.0.7, and 8.0.4
@@ -259,6 +261,25 @@ Not adopted, by design:
   `release` turns `[Unreleased]` into `[3.0.0]`; the entry of #26 is folded into them there, so the
   released section does not mention 8.0.4. See
   [the unit's plan](26-kotlin-logging-version/plan.md#risks), "The CHANGELOG wording".
+- [SpartanLaboratories/GeneralTools#28](https://github.com/SpartanLaboratories/GeneralTools/issues/28):
+  `screenshotBrowser` captures a fixed area after a fixed delay. `jvm-logging` (#20) states that behaviour in
+  its KDoc and leaves the change to #28. See
+  [the unit's neighbouring issues](20-jvm-logging/consequences.md#neighbouring-issues).
+- [SpartanLaboratories/GeneralTools#34](https://github.com/SpartanLaboratories/GeneralTools/issues/34):
+  remove or expose the five unused private input helpers of `UserActions`, three of whose log calls
+  (`jvm-logging`, #20) no test pins. See [the unit's follow-ups](20-jvm-logging/consequences.md#follow-ups).
+- [SpartanLaboratories/GeneralTools#35](https://github.com/SpartanLaboratories/GeneralTools/issues/35):
+  `UserActionsTest` leaves three temporary base files behind on every run, which the capture tests of
+  `jvm-logging` (#20) avoid for their own. See [the unit's follow-ups](20-jvm-logging/consequences.md#follow-ups).
+- [SpartanLaboratories/GeneralTools#36](https://github.com/SpartanLaboratories/GeneralTools/issues/36):
+  declare the checked exceptions of the JVM helpers with `@Throws`, so a Java caller can catch them by type;
+  the KDoc `@throws` tags that `jvm-logging` (#20) adds state them. See
+  [the unit's follow-ups](20-jvm-logging/consequences.md#follow-ups).
+- At `module-split` (#21), from `jvm-logging` (#20): weigh a guard, independent of the file layout, that keeps
+  slf4j's `LoggerFactory` out of the main sources. See
+  [the unit's follow-ups](20-jvm-logging/consequences.md#follow-ups).
+- At the release landing, from `jvm-logging` (#20): the CHANGELOG's `[3.0.0]` section folds the unit's entry
+  into the logging wording. See [the unit's follow-ups](20-jvm-logging/consequences.md#follow-ups).
 - **Device-family modules.** `-android` and `-web` modules join beside `GeneralTools-desktop` when
   those families exist, each as a new artifact that depends on the core in API scope. A web or
   Android family does not join the JVM-only umbrella.
@@ -327,5 +348,36 @@ and its as-built record is
   the README names 8.0.7 and `CHANGELOG.md` exists.
 - [`architecture.md`](architecture.md) section 8.1, "CHANGELOG" (`:1246`): "`CHANGELOG.md` does not exist". It
   exists, created by the unit; each later landing adds its entry under `[Unreleased]`.
+
+**Closed.** Nothing in section 4 is closed by the unit.
+
+### 5.2 Unit 2, `jvm-logging` (#20)
+
+[SpartanLaboratories/GeneralTools#20](https://github.com/SpartanLaboratories/GeneralTools/issues/20) moved the loggers of
+`MiscJvm.kt` and `UserActions.kt` onto kotlin-logging, under the same names, levels and message texts, pinned their
+events with log-capture tests, documented the functions that log, and updated the README's Logging section and
+`CHANGELOG.md`. Its plan is [`20-jvm-logging/plan.md`](20-jvm-logging/plan.md), its as-built record is
+[`20-jvm-logging/final-implementation.md`](20-jvm-logging/final-implementation.md), and what it leaves open and does to
+its surroundings is in [`20-jvm-logging/consequences.md`](20-jvm-logging/consequences.md).
+
+**No longer current.** These statements describe the baseline `29dd4ff` or what the unit would do, and stay as written
+(line numbers as at `b8d2758`):
+
+- [`architecture.md`](architecture.md) section 3.1, the Logging paragraph (`:257-260`): "Two files still obtain an slf4j
+  logger". They no longer do; the paragraph stays as the record of the baseline.
+- [`architecture.md`](architecture.md) section 11.2, row 2 (`:1582`): "The publication files are unchanged". The module
+  file lists each jar's size and digests, so the `jvm` module file differs in the entries of the JVM jar and of its
+  sources jar; the POMs and every dependency, variant and attribute line are unchanged
+  ([the unit's check B](20-jvm-logging/final-implementation.md#3-measurements)).
+- [`architecture.md`](architecture.md) S10 (`:790-792`), its section 11.2, row 2, and section 3.1 of this document (the
+  `jvm-logging` bullet on the capture tests): the capture tests cover "the `UserActions` functions that run headless".
+  The unit pins ten of the thirteen log calls, those of `asURL`, `read`, `cropImage`, `to`, `saveTo` and the four
+  functions that drive the screen or the browser, the last four on inputs that fail after their log line, with a display
+  and without one; only the calls of the three unused private helpers are unpinned.
+- Section 5.1 above, in its note on section 3.1 of the architecture: that its "sentence on the two files that still
+  obtain an slf4j logger is still current". It is not.
+- [`final-implementation.md`](final-implementation.md) (`:148-149`): "the private slf4j logger and its class initializer
+  live in the part class `MiscKt__MiscJvmKt`". The logger there is now a kotlin-logging logger; the class initializer
+  still lives in that part class.
 
 **Closed.** Nothing in section 4 is closed by the unit.

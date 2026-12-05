@@ -1,5 +1,5 @@
 // GeneralTools — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04): one Kotlin Multiplatform module at the repository root, published as one artifact, 3.0.0 unreleased (Maven Central's latest 2.2.0), for the jvm, js and wasmJs targets; the Gradle build (Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21) with its two built parts. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04): one Kotlin Multiplatform module at the repository root, published as one artifact, 3.0.0 unreleased (Maven Central's latest 2.2.0), for the jvm, js and wasmJs targets; the Gradle build (Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21) with its two built parts. Code is authoritative on any conflict.
 // The Gradle build's six planned parts are tagged Planned and drawn dashed; they are not built. The build's own pieces (the wrapper, the settings, the publishing block, the Yarn lock) are the container itself, not components.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built, tested and published as one artifact by one Gradle build." {
 
@@ -20,7 +20,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
 
         generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small string, list and timing utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop-automation helpers on the JVM only, built and published as one artifact by one Gradle build." {
             // ---- the library: one artifact, every system in it ----
-            failureSeam = container "Failure and logging seam" "The internal KLogger.failure helper: one WARN line on the calling file's logger and a Result.failure carrying an IllegalArgumentException; the common code's kotlin-logging loggers under their 2.x names." "Kotlin Multiplatform · commonMain · internal" "Internal"
+            failureSeam = container "Failure and logging seam" "The internal KLogger.failure helper: one WARN line on the calling file's logger and a Result.failure carrying an IllegalArgumentException; every file's kotlin-logging logger under its 2.x name." "Kotlin Multiplatform · commonMain · internal" "Internal"
             valueCore   = container "Geometry value core" "TwoDoubles, Point and Dimensions with their equality contract, subclassing behind an opt-in marker, and the import-gated arithmetic operators." "Kotlin Multiplatform · commonMain · 3.0.0"
             boxModel    = container "Box model" "AxisAlignedBox with its primitive accessors and operator contains, in three storage forms: Rectangle, ImmutableRectangle and CenteredBox." "Kotlin Multiplatform · commonMain · 3.0.0"
             queries     = container "Geometry queries" "Vector algebra on Point, Segment, Ray and the segment and ray intersection tests against segments and boxes." "Kotlin Multiplatform · commonMain · 3.0.0"
@@ -29,7 +29,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
             desktopEdge = container "Desktop edge" "Screenshots, the browser and image files through AWT, ImageIO and commons-io, on the facade UserActionsKt." "Kotlin/JVM · jvmMain · 3.0.0"
 
             // ---- inside the repository only ----
-            testSuite   = container "Test suite" "The tests by named test set: commonTest on the JVM, JS and Wasm/JS, jvmTest on the JVM only; 46 classes." "kotlin-test · JUnit Platform · Mocha" "Internal"
+            testSuite   = container "Test suite" "The tests by named test set: commonTest on the JVM, JS and Wasm/JS, jvmTest on the JVM only; 49 classes." "kotlin-test · JUnit Platform · Mocha" "Internal"
             gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library as one Kotlin Multiplatform module: the wrapper, the settings, the root build script with its two built parts and its publishing block, the committed Yarn lock, and CI." "Gradle 9.0.0 · Kotlin Gradle plugin 2.4.21 · vanniktech 0.37.0" "Internal" {
                 // ---- built ----
                 targets  = component "Target and compatibility configuration" "The jvm, js and wasmJs targets, language and API 2.2 with kotlin-stdlib 2.2.0, jvmToolchain(17), the dependencies of each source set, the -PtestLevel filter on every test task, and CI on Temurin 17." "Gradle Kotlin DSL · GitHub Actions workflow" "Internal"
@@ -60,17 +60,17 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         generaltools.queries -> generaltools.failureSeam "Reports every failure: ten sites in five functions"
         generaltools.boxModel -> generaltools.valueCore "Built on Point and Dimensions; ImmutableRectangle reuses the equality helpers"
         generaltools.valueCore -> generaltools.failureSeam "divideBy and distanceFrom report their failures through it"
-        generaltools.misc -> generaltools.failureSeam "Misc.kt obtains its logger under the seam's convention"
+        generaltools.misc -> generaltools.failureSeam "Misc.kt and MiscJvm.kt obtain their logger under the seam's convention"
 
         // ---- as built: what the library reaches outside ----
         generaltools.failureSeam -> klogging "warn { } on the calling file's KLogger"
         klogging -> backend "JVM: slf4j under the logger name; JS and Wasm/JS: the console"
-        generaltools.misc -> backend "MiscJvm.kt logs through slf4j; Logger.time logs on the caller's Logger"
+        generaltools.misc -> backend "Logger.time logs on the caller's slf4j Logger"
         generaltools.misc -> files "read reads the whole file"
         generaltools.desktopEdge -> awt "Robot captures the screen; Desktop.browse opens a page"
         awt -> browser "Opens the page"
         generaltools.desktopEdge -> files "Writes PNGs with ImageIO; copies files with commons-io"
-        generaltools.desktopEdge -> backend "Logs through slf4j"
+        generaltools.desktopEdge -> generaltools.failureSeam "UserActions.kt obtains its logger under the seam's convention"
 
         // ---- as built: the tests ----
         generaltools.testSuite -> generaltools.failureSeam "Tests failure() in isolation"
@@ -78,8 +78,8 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         generaltools.testSuite -> generaltools.boxModel "Tests the box forms and their accessors"
         generaltools.testSuite -> generaltools.queries "Tests the vector algebra, Segment, Ray, the intersection tests and their WARN lines"
         generaltools.testSuite -> generaltools.colorValue "Tests Color"
-        generaltools.testSuite -> generaltools.misc "Tests the common and JVM helpers"
-        generaltools.testSuite -> generaltools.desktopEdge "Tests UserActions on real files and the real screen"
+        generaltools.testSuite -> generaltools.misc "Tests the common and JVM helpers and pins their log lines"
+        generaltools.testSuite -> generaltools.desktopEdge "Tests UserActions on real files and the real screen, and pins its log lines"
         generaltools.testSuite -> logback "Captures the library's log events at the slf4j backend on the JVM"
 
         // ---- as built: the build ----
@@ -118,7 +118,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
             include *
             autoLayout lr
         }
-        component generaltools.gradleBuild "Build" "The Gradle build as built at 91d893f: two parts built, six planned (dashed)." {
+        component generaltools.gradleBuild "Build" "The Gradle build as built at 212a5a5: two parts built, six planned (dashed)." {
             include *
             autoLayout tb
         }

@@ -1,11 +1,23 @@
 package com.spartanlabs.testing.integration.generaltools
 
-import ch.qos.logback.classic.Level
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.generaltools.asURL
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.net.MalformedURLException
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import ch.qos.logback.classic.Level
+// 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+//endregion
 
 /**
  * Level 3 (Integration) coverage for the logging of `asURL` through the real kotlin-logging -> slf4j -> logback

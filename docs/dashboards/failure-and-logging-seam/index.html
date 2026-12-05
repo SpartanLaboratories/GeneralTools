@@ -643,7 +643,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <header>
   <div class="crumbs"><a href="../index.html">GeneralTools</a> › failure-and-logging-seam</div>
   <h1>Failure and logging seam</h1>
-  <p class="function">Give every file one logging API and report every expected failure the same way: the internal <code>KLogger.failure</code> helper logs one WARN line on the calling file's own logger and returns a <code>Result.failure</code> carrying an <code>IllegalArgumentException</code> with the same message; the common code obtains its loggers from kotlin-logging under their 2.x names.</p>
+  <p class="function">Give every file one logging API and report every expected failure the same way: the internal <code>KLogger.failure</code> helper logs one WARN line on the calling file's own logger and returns a <code>Result.failure</code> carrying an <code>IllegalArgumentException</code> with the same message; every file that logs obtains its logger from kotlin-logging under its 2.x name.</p>
   <div class="chips">
     <span class="chip" id="chip-version" hidden></span>
     <span class="chip"><span class="ck">platform</span> <b>Kotlin Multiplatform · common code</b></span>
@@ -658,7 +658,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s">30 lines · Failure.kt; its convention in 8 files</div></div>
   <div class="kpi-tile"><div class="l">Types</div><div class="v">0 public</div><div class="s">1 internal function · nothing in either API dump</div></div>
   <div class="kpi-tile"><div class="l">Threads</div><div class="v">0 started</div><div class="s">every call on the caller's thread</div></div>
-  <div class="kpi-tile"><div class="l">Failure sites</div><div class="v">12</div><div class="s">in 5 files · 6 kotlin-logging loggers, 2 slf4j</div></div>
+  <div class="kpi-tile"><div class="l">Failure sites</div><div class="v">12</div><div class="s">in 5 files · 8 kotlin-logging loggers, in every file that logs</div></div>
   <div class="kpi-tile"><div class="l">Tests</div><div class="v">4 classes</div><div class="s">component 1 · integration 3 · 35 tests</div></div>
   <div class="kpi-tile"><div class="l">Open issues</div><div class="v">5</div><div class="s">4 on the roadmap · 1 unscheduled · none labelled</div></div>
 </section>
@@ -738,16 +738,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="lgrid">
       <div class="card ph1"><h3>A file's logger <small>created once, on first use of the file</small></h3>
         <ol class="steps"><li>first call into the file's code</li><li>its top-level <code>private val log</code> is initialised</li><li>kotlin-logging prints its startup line once per process</li></ol>
-        <div class="callout"><b>Names kept from 2.x.</b> <code>com.spartanlabs.geometry.TwoDoubles</code>, <code>.Point</code>, <code>.Segment</code>, <code>.Vectors</code>, <code>.Intersections</code> and <code>com.spartanlabs.generaltools.Misc</code>, so a consumer's backend rules still match. The startup line is turned off with <code>-Dkotlin-logging.logStartupMessage=false</code>; the library does not set it.</div></div>
+        <div class="callout"><b>Names kept from 2.x.</b> <code>com.spartanlabs.geometry.TwoDoubles</code>, <code>.Point</code>, <code>.Segment</code>, <code>.Vectors</code>, <code>.Intersections</code>, <code>com.spartanlabs.generaltools.Misc</code> (held by <code>Misc.kt</code> and <code>MiscJvm.kt</code>) and <code>.UserActions</code>, so a consumer's backend rules still match. The startup line is turned off with <code>-Dkotlin-logging.logStartupMessage=false</code>; the library does not set it.</div></div>
       <div class="card ph2"><h3>A failure report, in order <small>Failure.kt</small></h3>
         <ol class="steps"><li><code>IllegalArgumentException(message)</code></li><li><code>warn { }</code>: WARN enabled?</li><li><code>message</code>, or <code>"message: detail"</code></li><li>one event, no throwable</li><li><code>Result.failure</code> returned</li></ol>
         <div class="callout"><b>The exception carries <code>message</code> alone</b>: the detail never reaches it, so the text a caller sees is the 2.x exception message, byte for byte.</div></div>
       <div class="card ph2"><h3>Rules</h3>
         <div class="callout"><b>Only <code>Result</code>-returning functions report here.</b> The throwing members (<code>/=</code>, the arithmetic <code>div</code>, <code>Color.fromHex</code>, <code>trimIfLongerThan</code>) throw and log nothing.</div>
         <div class="callout"><b>No public signature names kotlin-logging</b>, and no public <code>inline</code> function logs: <code>onException</code> cannot reach a file-private logger and leaves logging to its caller.</div>
-        <div class="callout"><b>Two files are not on the convention yet.</b> <code>MiscJvm.kt</code> and <code>UserActions.kt</code> obtain slf4j loggers (<code>com.spartanlabs.generaltools.Misc</code>, <code>.UserActions</code>) and log through slf4j directly.</div></div>
+        <div class="callout"><b>Every main source file that logs is on the convention</b>, the two JVM files included: no file obtains an slf4j logger. Only <code>Logger.time</code> names slf4j, as the receiver its caller passes.</div></div>
       <div class="card"><h3>Planned <small>drawn dashed · <a data-board="7">its plan</a></small></h3>
-        <ol class="steps"><li data-part="generaltools.failureSeam.jvmFiles"><code>MiscJvm.kt</code> and <code>UserActions.kt</code> on the convention, same names, lazy form</li><li data-part="generaltools.gradleBuild.moduleLayout"><code>Failure.kt</code> moves unchanged into <code>GeneralTools-core</code></li></ol></div>
+        <ol class="steps"><li data-part="generaltools.gradleBuild.moduleLayout"><code>Failure.kt</code> moves unchanged into <code>GeneralTools-core</code></li></ol></div>
     </div>
     <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · a report and the rules that hold</span><span><i class="pln"></i>planned, not built</span></div>
   </section>
@@ -783,7 +783,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       <ul>
         <li>Version <code>3.0.0</code>, unreleased; nothing of the seam is in a published API.</li>
         <li>Held from 2.x: every exception message byte for byte, and the logger names. Changed in 3.0.0, and in the migration notes: each line now reads <code>&lt;message&gt;: &lt;function&gt;: &lt;values&gt;</code>.</li>
-        <li>Checked: the integration tests pin each site's logger, level and text; <code>checkKotlinAbi</code> keeps the helper out of the dumps. 3.0.0 is a major with clean breaks, no deprecation cycle.</li>
+        <li>Checked: the integration tests pin each site's logger, level and text, and the JVM files' lines on their 2.x loggers; <code>checkKotlinAbi</code> keeps the helper out of the dumps. 3.0.0 is a major with clean breaks, no deprecation cycle.</li>
       </ul></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
       <ul>
@@ -798,7 +798,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="guarantee-card"><h3>On your classpath</h3>
       <ul>
         <li><code>io.github.oshai:kotlin-logging:8.0.7</code> — <code>implementation</code>: at run time only, never on a consumer's compile classpath.</li>
-        <li>On the JVM it needs <code>org.slf4j:slf4j-api:2.0.16</code>, which the library declares <code>api</code> for <code>Logger.time</code>; bring an slf4j backend to see the lines.</li>
+        <li>On the JVM it hands every line, the two JVM files' included, to <code>org.slf4j:slf4j-api:2.0.16</code>, which the library declares <code>api</code> for <code>Logger.time</code>; bring an slf4j backend to see the lines.</li>
       </ul></div>
   </div>
 </section>
@@ -808,9 +808,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="cards">
     <div class="card"><h3>Roadmap <small>1 item · 2026-12-04</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="8"><span data-unit="current">kotlin-logging 8.0.7</span><span data-unit="todo">kotlin-logging in the JVM sources</span><span data-unit="todo">Version catalog</span><span data-unit="todo">Convention plugins and Dokka javadoc jars</span><span data-unit="todo">Java floor 17, guarded in check</span><span data-unit="todo">Module split: core, desktop and the umbrella</span><span data-unit="todo">Review of the seven built units</span><span data-unit="todo">Release 3.0.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="8"><span data-unit="landed">kotlin-logging 8.0.7</span><span data-unit="current">kotlin-logging in the JVM sources</span><span data-unit="todo">Version catalog</span><span data-unit="todo">Convention plugins and Dokka javadoc jars</span><span data-unit="todo">Java floor 17, guarded in check</span><span data-unit="todo">Module split: core, desktop and the umbrella</span><span data-unit="todo">Review of the seven built units</span><span data-unit="todo">Release 3.0.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/26" target="_blank" rel="noopener">#26</a><span><a data-board="26">Depend on kotlin-logging 8.0.7</a></span><span class="tags"><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/26" target="_blank" rel="noopener">#26</a><span><a data-board="26">Depend on kotlin-logging 8.0.7</a> <small>unit 1 · landed</small></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/20" target="_blank" rel="noopener">#20</a><span><a data-board="20">Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)</a></span><span class="tags"><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/21" target="_blank" rel="noopener">#21</a><span><a data-board="21">Split the multiplatform build into a core module and a module per device family before 3.0.0 ships</a></span><span class="tags"><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/GeneralTools/issues/30" target="_blank" rel="noopener">#30</a><span><a data-board="30">Review the seven built units of 3.0.0 against the test sets, their plans and the documentation standard</a> <small>unit 7 · reviews the logging unit: the helper, its sites and their tests</small></span><span class="tags"><span class="badge">open</span></span></li>
@@ -828,7 +828,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><a href="../../plans/7-kotlin-multiplatform/research/kotlin-logging-adoption.md">kotlin-logging-adoption.md</a> — the research behind adopting kotlin-logging</li>
         <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
         <li>Plans that shaped the system: <a data-issue="7">#7</a> Kotlin Multiplatform, its logging unit</li>
-        <li>The issue board that amended it: <a href="https://github.com/SpartanLaboratories/GeneralTools/issues/26" target="_blank" rel="noopener">#26</a> <a data-board="26">Depend on kotlin-logging 8.0.7</a> — the one kotlin-logging version moved from 8.0.4 to 8.0.7, still implementation only · <a href="../../plans/7-kotlin-multiplatform/26-kotlin-logging-version/plan.md">plan</a> · <a href="../../plans/7-kotlin-multiplatform/26-kotlin-logging-version/final-implementation.md">as built</a></li>
+        <li>The issue board that amended it: <a href="https://github.com/SpartanLaboratories/GeneralTools/issues/20" target="_blank" rel="noopener">#20</a> <a data-board="20">Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)</a> — unit 2: <code>MiscJvm.kt</code> and <code>UserActions.kt</code> on the convention, their 2.x names kept, each call lazy; the seam's own code is unchanged · <a href="../../plans/7-kotlin-multiplatform/20-jvm-logging/plan.md">plan</a> · <a href="../../plans/7-kotlin-multiplatform/20-jvm-logging/final-implementation.md">as built</a></li>
+        <li>Earlier: <a href="https://github.com/SpartanLaboratories/GeneralTools/issues/26" target="_blank" rel="noopener">#26</a> <a data-board="26">Depend on kotlin-logging 8.0.7</a> — the one kotlin-logging version moved from 8.0.4 to 8.0.7, still implementation only · <a href="../../plans/7-kotlin-multiplatform/26-kotlin-logging-version/final-implementation.md">as built</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -843,12 +844,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "failure-and-logging-seam",
   "version": "3.0.0",
-  "asIs": {"ref": "fix/issue-26-depend-on-kotlin-logging-8-0-7", "sha": "91d893f", "date": "2026-12-04T04:56:14Z"},
-  "lastAmended": {"issue": 26, "title": "Depend on kotlin-logging 8.0.7", "sha": "91d893f"},
-  "written": {"sha": "91d893f"},
-  "consumers": {"computed": {"sha": "91d893f", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-04T05:10:20Z", "inside": [{"slug": "geometry-queries", "element": "generaltools.queries", "status": "built", "rel": "Reports 10 failure sites through"}, {"slug": "geometry-value-core", "element": "generaltools.valueCore", "status": "built", "rel": "Reports divideBy and distanceFrom through"}, {"slug": "geometry-queries", "element": "generaltools.queries", "status": "built", "rel": "Three files hold a logger"}, {"slug": "geometry-value-core", "element": "generaltools.valueCore", "status": "built", "rel": "TwoDoubles.kt and Point.kt hold a logger"}, {"slug": "misc-helpers", "element": "generaltools.misc", "status": "built", "rel": "Misc.kt holds a logger"}, {"slug": "test-suite", "element": "generaltools.testSuite", "status": "built", "rel": "FailureTest; log capture through logback"}, {"slug": "misc-helpers", "element": "generaltools.misc", "status": "built", "rel": "MiscJvm.kt would log through it"}, {"slug": "desktop-edge", "element": "generaltools.desktopEdge", "status": "built", "rel": "UserActions.kt would log through it"}, {"slug": "module-layout-and-published-shape", "element": "generaltools.gradleBuild.moduleLayout", "status": "planned", "rel": "Would place Failure.kt in GeneralTools-core"}, {"slug": "geometry-queries", "element": "generaltools.queries", "status": "built", "rel": "Reports every failure: ten sites in five functions"}, {"slug": "geometry-value-core", "element": "generaltools.valueCore", "status": "built", "rel": "divideBy and distanceFrom report their failures through it"}, {"slug": "misc-helpers", "element": "generaltools.misc", "status": "built", "rel": "Misc.kt obtains its logger under the seam's convention"}, {"slug": "test-suite", "element": "generaltools.testSuite", "status": "built", "rel": "Tests failure() in isolation"}, {"slug": "target-and-compatibility-configuration", "element": "generaltools.gradleBuild.targets", "status": "built", "rel": "Declares kotlin-logging 8.0.7: implementation, commonMain"}, {"slug": "module-layout-and-published-shape", "element": "generaltools.gradleBuild.moduleLayout", "status": "planned", "rel": "Will place Failure.kt in GeneralTools-core"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "3cbbd37", "found": []}, {"repo": "KotlinBottools", "sha": "f7d4309", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "OrganizationPage", "sha": "34321bf", "found": []}, {"repo": "MyGameTools", "sha": "a8589e9", "found": []}, {"repo": "MyGameServer", "sha": "cb146a8", "found": []}], "outside": [], "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}},
-  "figures": {"computed": {"sha": "91d893f", "from": "git"}, "source": {"files": 1, "lines": 30}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": {"lines": 337, "classes": 25, "members": 262}, "tests": null},
-  "figureStamps": [{"sha": "91d893f", "date": "2026-12-04T04:56:14Z", "source": {"files": 1, "lines": 30}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": {"lines": 337, "classes": 25, "members": 262}, "tests": null}]
+  "asIs": {"ref": "fix/issue-20-kotlin-logging-jvm-sources", "sha": "212a5a5", "date": "2026-12-04T18:54:46Z"},
+  "lastAmended": {"issue": 20, "title": "Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)", "sha": "212a5a5"},
+  "written": {"sha": "212a5a5"},
+  "consumers": {"computed": {"sha": "212a5a5", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-04T19:46:08Z", "inside": [{"slug": "geometry-queries", "element": "generaltools.queries", "status": "built", "rel": "Reports 10 failure sites through"}, {"slug": "geometry-value-core", "element": "generaltools.valueCore", "status": "built", "rel": "Reports divideBy and distanceFrom through"}, {"slug": "geometry-queries", "element": "generaltools.queries", "status": "built", "rel": "Three files hold a logger"}, {"slug": "geometry-value-core", "element": "generaltools.valueCore", "status": "built", "rel": "TwoDoubles.kt and Point.kt hold a logger"}, {"slug": "misc-helpers", "element": "generaltools.misc", "status": "built", "rel": "Misc.kt holds a logger"}, {"slug": "misc-helpers", "element": "generaltools.misc", "status": "built", "rel": "MiscJvm.kt holds a logger"}, {"slug": "desktop-edge", "element": "generaltools.desktopEdge", "status": "built", "rel": "UserActions.kt holds a logger"}, {"slug": "test-suite", "element": "generaltools.testSuite", "status": "built", "rel": "FailureTest; log capture through logback"}, {"slug": "test-suite", "element": "generaltools.testSuite", "status": "built", "rel": "Pins the JVM files' log lines through logback"}, {"slug": "module-layout-and-published-shape", "element": "generaltools.gradleBuild.moduleLayout", "status": "planned", "rel": "Would place Failure.kt in GeneralTools-core"}, {"slug": "geometry-queries", "element": "generaltools.queries", "status": "built", "rel": "Reports every failure: ten sites in five functions"}, {"slug": "geometry-value-core", "element": "generaltools.valueCore", "status": "built", "rel": "divideBy and distanceFrom report their failures through it"}, {"slug": "misc-helpers", "element": "generaltools.misc", "status": "built", "rel": "Misc.kt and MiscJvm.kt obtain their logger under the seam's convention"}, {"slug": "desktop-edge", "element": "generaltools.desktopEdge", "status": "built", "rel": "UserActions.kt obtains its logger under the seam's convention"}, {"slug": "test-suite", "element": "generaltools.testSuite", "status": "built", "rel": "Tests failure() in isolation"}, {"slug": "target-and-compatibility-configuration", "element": "generaltools.gradleBuild.targets", "status": "built", "rel": "Declares kotlin-logging 8.0.7: implementation, commonMain"}, {"slug": "module-layout-and-published-shape", "element": "generaltools.gradleBuild.moduleLayout", "status": "planned", "rel": "Will place Failure.kt in GeneralTools-core"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "3cbbd37", "found": []}, {"repo": "KotlinBottools", "sha": "f7d4309", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "OrganizationPage", "sha": "34321bf", "found": []}, {"repo": "MyGameTools", "sha": "a8589e9", "found": []}, {"repo": "MyGameServer", "sha": "cb146a8", "found": []}], "outside": [], "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "212a5a5", "from": "git"}, "source": {"files": 1, "lines": 30}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": {"lines": 337, "classes": 25, "members": 262}, "tests": null},
+  "figureStamps": [{"sha": "91d893f", "date": "2026-12-04T04:56:14Z", "source": {"files": 1, "lines": 30}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": {"lines": 337, "classes": 25, "members": 262}, "tests": null}, {"sha": "212a5a5", "date": "2026-12-04T18:54:46Z", "source": {"files": 1, "lines": 30}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": {"lines": 337, "classes": 25, "members": 262}, "tests": null}]
 }
 </script>
 
@@ -857,14 +858,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="text/plain" id="dsl">
 // failure-and-logging-seam — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/failure-and-logging-seam/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
+// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop helpers on the JVM." {
 
     !identifiers hierarchical
 
     model {
         consumer  = person "Consumer" "A Kotlin project on the JVM, JS or Wasm/JS that calls the library and configures its own logging."
-        klogging  = softwareSystem "kotlin-logging" "io.github.oshai:kotlin-logging 8.0.7, the multiplatform logging facade the common code logs through; an implementation dependency." "External"
+        klogging  = softwareSystem "kotlin-logging" "io.github.oshai:kotlin-logging 8.0.7, the multiplatform logging facade every file logs through; an implementation dependency." "External"
         backend   = softwareSystem "Logging backend" "The consumer's slf4j binding on the JVM; the console at one global level on JS and Wasm/JS." "External"
 
         generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built and published as one artifact." {
@@ -873,10 +874,8 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
                 // ---- internals (the seam has no public surface) ----
                 helper     = component "KLogger.failure" "internal fun <T> KLogger.failure(message, detail): one lazy WARN line on the receiver logger, then Result.failure(IllegalArgumentException(message))." "internal extension function · Failure.kt" "Internal"
                 convention = component "Logger convention" "private val log = KotlinLogging.logger(name) in six common files, each named com.spartanlabs.<package>.<File> as in 2.x." "per-file private val" "Internal"
+                jvmFiles   = component "JVM files on the convention" "MiscJvm.kt and UserActions.kt obtain kotlin-logging loggers under their 2.x names, com.spartanlabs.generaltools.Misc and .UserActions, each call in the lazy form." "per-file private val · jvmMain" "Internal"
                 pin        = component "kotlin-logging 8.0.7" "implementation(io.github.oshai:kotlin-logging:8.0.7) in commonMain: an exact version, never api." "build dependency · build.gradle.kts" "Internal"
-
-                // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                jvmFiles   = component "JVM files on the convention" "MiscJvm.kt and UserActions.kt obtain kotlin-logging loggers of the same names, each call in the lazy form, levels and texts unchanged." "planned" "Internal,Planned"
             }
             valueCore   = container "Geometry value core" "TwoDoubles, Point and Dimensions." "Kotlin Multiplatform · common code"
             queries     = container "Geometry queries" "Vector algebra, Segment, Ray and the intersection tests." "Kotlin Multiplatform · common code"
@@ -899,19 +898,21 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         generaltools.queries -> generaltools.failureSeam.convention "Three files hold a logger"
         generaltools.valueCore -> generaltools.failureSeam.convention "TwoDoubles.kt and Point.kt hold a logger"
         generaltools.misc -> generaltools.failureSeam.convention "Misc.kt holds a logger"
+        generaltools.misc -> generaltools.failureSeam.jvmFiles "MiscJvm.kt holds a logger"
+        generaltools.desktopEdge -> generaltools.failureSeam.jvmFiles "UserActions.kt holds a logger"
 
         // Inside the seam
         generaltools.failureSeam.helper -> klogging "warn { } on the calling file's KLogger"
         generaltools.failureSeam.convention -> klogging "KotlinLogging.logger(name)"
+        generaltools.failureSeam.jvmFiles -> klogging "KotlinLogging.logger(name)"
         generaltools.failureSeam.pin -> klogging "Pins 8.0.7, implementation"
         klogging -> backend "JVM: slf4j under the logger name; JS and Wasm/JS: the console"
 
         // Tests
         generaltools.testSuite -> generaltools.failureSeam.helper "FailureTest; log capture through logback"
+        generaltools.testSuite -> generaltools.failureSeam.jvmFiles "Pins the JVM files' log lines through logback"
 
         // Planned
-        generaltools.misc -> generaltools.failureSeam.jvmFiles "MiscJvm.kt would log through it"
-        generaltools.desktopEdge -> generaltools.failureSeam.jvmFiles "UserActions.kt would log through it"
         generaltools.gradleBuild.moduleLayout -> generaltools.failureSeam "Would place Failure.kt in GeneralTools-core"
     }
 
@@ -926,7 +927,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.failureSeam "Components" "The failure and logging seam as built at 91d893f; its planned parts drawn dashed." {
+        component generaltools.failureSeam "Components" "The failure and logging seam as built at 212a5a5: its convention in every main source file." {
             include *
             autoLayout tb
         }
@@ -983,7 +984,7 @@ const flink=f=>`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>`;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"7":"../../plans/7-kotlin-multiplatform/dashboard.html","26":"../../plans/7-kotlin-multiplatform/26-kotlin-logging-version/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"7":"../../plans/7-kotlin-multiplatform/dashboard.html","20":"../../plans/7-kotlin-multiplatform/20-jvm-logging/dashboard.html","26":"../../plans/7-kotlin-multiplatform/26-kotlin-logging-version/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1048,7 +1049,7 @@ const MODEL = {
     notes:[
       {x:700,y:82,lines:["kotlin-logging hands each event on:","JVM: slf4j, under the logger name","JS, Wasm/JS: the console,","at one global level (INFO by default)"]},
       {x:700,y:200,lines:["The 12 failure sites:","Intersections.kt 8 · Point.kt 1","Segment.kt 1 · TwoDoubles.kt 1","Vectors.kt 1"]},
-      {x:700,y:432,lines:["Today both files obtain slf4j","loggers and log through slf4j."]}
+      {x:700,y:432,lines:["Both JVM files log through kotlin-logging;","Logger.time alone names slf4j."]}
     ],
     nodes:[
       {id:"seam",side:"server",vis:"int",container:true,x:40,y:56,w:620,h:250,t:"Failure and logging seam",s:"internal · no public member",
@@ -1059,8 +1060,8 @@ const MODEL = {
         d:{role:"Each common file that logs holds private val log = KotlinLogging.logger(\"com.spartanlabs.<package>.<File>\"), the name it logged under in 2.x, so a consumer's backend rules keep matching.",vis:"internal · per-file private val",files:["src/commonMain/kotlin/generaltools/Misc.kt","src/commonMain/kotlin/geometry/Intersections.kt","src/commonMain/kotlin/geometry/Point.kt","src/commonMain/kotlin/geometry/Segment.kt","src/commonMain/kotlin/geometry/TwoDoubles.kt","src/commonMain/kotlin/geometry/Vectors.kt"],threads:[]}},
       {id:"pin",side:"wire",vis:"int",x:60,y:196,w:280,h:64,t:"kotlin-logging 8.0.7",s:["implementation · commonMain","an exact version, never api"],
         d:{role:"implementation(\"io.github.oshai:kotlin-logging:8.0.7\") in commonMain: runtime-only on the JVM variant, never on a consumer's compile classpath.",vis:"build dependency",files:["build.gradle.kts"],threads:[]}},
-      {id:"jvmFiles",side:"client",vis:"int",x:40,y:414,w:620,h:64,t:"JVM files on the convention",s:["planned · MiscJvm.kt and UserActions.kt: kotlin-logging loggers of the same names, each call lazy"],
-        d:{role:"Planned: the two JVM files give up their slf4j loggers for kotlin-logging loggers of the same names, com.spartanlabs.generaltools.Misc and .UserActions, each call in the lazy form with its level and text unchanged. Logger.time keeps its slf4j receiver.",vis:"planned · JVM source set",files:["src/jvmMain/kotlin/generaltools/MiscJvm.kt","src/jvmMain/kotlin/generaltools/UserActions.kt"],threads:[]}}
+      {id:"jvmFiles",side:"client",vis:"int",x:40,y:414,w:620,h:64,t:"JVM files on the convention",s:["MiscJvm.kt and UserActions.kt: kotlin-logging loggers under their 2.x names, each call lazy"],
+        d:{role:"The two JVM files hold private val log = KotlinLogging.logger(name) under their 2.x names, com.spartanlabs.generaltools.Misc and .UserActions, each call in the lazy form with its level and text as in 2.x. They report no failure through the helper: their functions throw. Logger.time keeps its slf4j receiver, the caller's own logger.",vis:"internal · JVM source set",files:["src/jvmMain/kotlin/generaltools/MiscJvm.kt","src/jvmMain/kotlin/generaltools/UserActions.kt"],threads:[]}}
     ]
   },
   // The seam starts no thread: every call runs on the caller's thread (architecture 7.4).

@@ -1,7 +1,10 @@
 {
   "slug": "test-suite",
   "version": null,
-  "asIs": {"ref": "feat/issue-7-kotlin-multiplatform", "sha": "a500e44", "date": "2026-11-22T23:05:21Z"},
-  "lastAmended": {"issue": 7, "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)", "sha": "a500e44"},
-  "written": {"sha": "a500e44"}
+  "asIs": {"ref": "fix/issue-20-kotlin-logging-jvm-sources", "sha": "212a5a5", "date": "2026-12-04T18:54:46Z"},
+  "lastAmended": {"issue": 20, "title": "Log through kotlin-logging in the JVM sources as well (MiscJvm.kt, UserActions.kt)", "sha": "212a5a5"},
+  "written": {"sha": "212a5a5"},
+  "consumers": {"computed": {"sha": "212a5a5", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-04T19:38:27Z", "inside": [{"slug": "gradle-build", "element": "generaltools.gradleBuild", "status": "built", "rel": "Runs on jvmTest, jsNodeTest and wasmJsNodeTest"}, {"slug": "gradle-build", "element": "generaltools.gradleBuild", "status": "built", "rel": "Runs on jvmTest"}, {"slug": "target-and-compatibility-configuration", "element": "generaltools.gradleBuild.targets", "status": "built", "rel": "Runs its classes on every target; -PtestLevel selects its sets"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "3cbbd37", "found": []}, {"repo": "KotlinBottools", "sha": "f7d4309", "found": []}, {"repo": "SpartanGraphics", "sha": "d90f9e4", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "OrganizationPage", "sha": "34321bf", "found": []}, {"repo": "MyGameTools", "sha": "a8589e9", "found": []}, {"repo": "MyGameServer", "sha": "cb146a8", "found": []}], "outside": [], "scanned": {"read": 7, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}},
+  "figures": {"computed": {"sha": "212a5a5", "from": "git"}, "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 49, "tests": 406}},
+  "figureStamps": [{"sha": "212a5a5", "date": "2026-12-04T18:54:46Z", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 49, "tests": 406}}]
 }

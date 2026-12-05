@@ -1,0 +1,26 @@
+# The version of every dependency and plugin the build uses, written once and read by the build scripts through
+# the generated `libs` accessors. The toolchain resolver's version stays in settings.gradle.kts: a settings file
+# cannot read a catalog.
+
+[versions]
+commons-io = "2.4"
+kotlin = "2.4.21"
+# The Kotlin floor, as major.minor.patch: its major.minor is the language and API pin, and the whole version is
+# the published kotlin-stdlib requirement.
+kotlin-floor = "2.2.0"
+# An exact version, never a range.
+kotlin-logging = "8.0.7"
+logback = "1.5.13"
+slf4j = "2.0.16"
+vanniktech-maven-publish = "0.37.0"
+
+[libraries]
+commons-io = { module = "org.apache.directory.studio:org.apache.commons.io", version.ref = "commons-io" }
+kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kotlin-logging" }
+kotlin-stdlib-floor = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin-floor" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+vanniktech-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-maven-publish" }

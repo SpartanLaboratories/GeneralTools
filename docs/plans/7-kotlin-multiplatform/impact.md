@@ -430,3 +430,7 @@ section 4.1, each item naming the unit.
   `implementation(libs.kotlin.logging)`, and 8.0.7 is the catalog's `kotlin-logging` entry.
 
 **Closed.** Nothing in section 4 is closed by the unit.
+
+### 5.4 Unit 4, `convention-plugins` (#25)
+
+What the unit changes for the units after it: [Sibling units](25-convention-plugins/consequences.md#sibling-units).

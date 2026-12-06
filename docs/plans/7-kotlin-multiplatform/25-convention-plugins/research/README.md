@@ -87,6 +87,13 @@ The facts about this repository that the question rests on were read from the re
 Kotlin 2.2.0 (`./gradlew --version`), the JUnit 5.10.1 that the library's `jvmTest` resolves through `kotlin-test-junit5`
 2.4.21 (`./gradlew dependencies --configuration jvmTestRuntimeClasspath`), and a catalog with no JUnit entry.
 
+**Did not hold in the build.** The wiring that [How `check` runs them](#how-check-runs-them) recommends, a dependency of
+`check` on the whole of `:build-logic:test` when `-PtestLevel` is unset or names `deterministic`, keeps a selection to its
+sets only while every test of `build-logic` is in the deterministic set. The build has `build-logic` tests in the
+component and integration sets as well, so `check` depends on a task of `build-logic` for each selected set, and on
+`:build-logic:test` only when none is selected
+([`plan.md`, The build's own tests (step 3)](../plan.md#the-builds-own-tests-step-3)).
+
 ## Summary of findings
 
 ### `build-logic`'s own tests

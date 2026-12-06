@@ -4,6 +4,10 @@ import org.gradle.api.provider.Provider
 import org.gradle.plugin.use.PluginDependency
 //endregion
 
+// The build's shared configuration: the three generaltools.* convention plugins and their helpers in
+// com.spartanlabs.generaltools.build. The root settings.gradle.kts includes this build under pluginManagement, so it is
+// built before the main build's scripts compile. The main build's `check` runs its tests by test set.
+
 plugins {
     `kotlin-dsl`
 }
@@ -28,10 +32,10 @@ dependencies {
 tasks.test { useJUnitPlatform() }
 
 //region The test sets
-// A test task for each named test set, `<set>Test`, runs the tests of that set alone: `check` runs those of the sets
-// -PtestLevel selects, and `test` runs every set. The seven names are those of `testLevels` in TestLevels.kt, written
-// here again because a build script cannot read its own build's sources; a set missing here fails every run that
-// selects it.
+// A test task for each named test set, `<set>Test`, runs the tests of that set alone: the main build's `check` runs
+// those of the sets -PtestLevel selects, and `test` runs every set. The seven names are those of `testLevels` in
+// TestLevels.kt, written here again because a build script cannot read its own build's sources; a set missing here
+// fails every run that selects it.
 // A set with no tests passes, as it does on the module's test tasks.
 listOf("gating", "component", "integration", "deterministic", "e2e", "nonfunctional", "uat").forEach { set ->
     tasks.register<Test>("${set}Test") {

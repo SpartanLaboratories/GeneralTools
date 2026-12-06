@@ -61,8 +61,10 @@ mavenPublishing {
 }
 
 //region Rehearsal repository
-// A file repository under the root project's build directory: a rehearsal publishes the signed set to it, in Maven layout,
-// and uploads nothing. One task empties it at the start of every invocation that publishes to it.
+// A file repository under the root project's build directory: a rehearsal publishes the signed set to it, in Maven
+// layout. Its publications are signed like every publication (signAllPublications() above), so a rehearsal needs the
+// signing properties, though it uploads nothing. One task empties it at the start of every invocation that publishes
+// to it.
 publishing {
     repositories {
         maven {

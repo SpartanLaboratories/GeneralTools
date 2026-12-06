@@ -1,8 +1,8 @@
 package com.spartanlabs.generaltools.build
 
 /**
- * The values the build's conventions share, written once. Internal tooling: it is not part of the library's API, and it
- * is public only because module scripts, which compile as another Kotlin module, read these constants.
+ * The values the build's conventions share, written once: compile-time constants that the conventions and module
+ * scripts can read. Internal tooling: not part of the library's API.
  */
 object GeneralToolsBuild {
     /**

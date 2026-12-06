@@ -20,8 +20,7 @@ internal val Project.rehearsalDirectory: Provider<Directory>
 /**
  * The task that empties [rehearsalDirectory], so a rehearsal holds only the publications of its own invocation. It is
  * one task for the whole build, registered on the root project by the first project that asks and returned unchanged to
- * every later one: a task for each project would empty the shared directory while another project's publications were
- * already in it. Running it deletes the directory, and nothing else, and logs one lifecycle line.
+ * every later one. Running it deletes the directory, and nothing else, and logs one lifecycle line.
  *
  * @return the shared task; a task of another type already holding its name is a programmer error that Gradle rejects.
  */

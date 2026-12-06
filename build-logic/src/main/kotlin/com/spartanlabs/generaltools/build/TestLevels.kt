@@ -1,11 +1,9 @@
 package com.spartanlabs.generaltools.build
 
+// build-logic/build.gradle.kts ("The test sets") lists these again: a set added here is added there too.
 /**
  * The seven named test sets, in the order `-PtestLevel`'s failure message lists them. Each is a package segment,
  * `com.spartanlabs.testing.<set>`, under which a set's tests sit.
- *
- * build-logic's build script lists them again and registers a test task for each, because a build script cannot read
- * its own build's sources: a set added here is added there too.
  */
 internal val testLevels: List<String> =
     listOf("gating", "component", "integration", "deterministic", "e2e", "nonfunctional", "uat")
@@ -19,8 +17,7 @@ internal val testLevels: List<String> =
  * @param raw the property's value, or `null` when it is not set.
  * @param known the names the property may hold, in the order the failure message lists them.
  * @return the requested names, empty when none is requested; or a failure holding an [IllegalArgumentException] that
- * names every requested name that is not in [known]. An unknown name is an expected failure of the caller's input, so it
- * is returned as a [Result], never thrown.
+ * names every requested name that is not in [known]; never thrown.
  */
 internal fun parseTestLevels(raw: String?, known: List<String>): Result<List<String>> {
     val requested = raw.orEmpty().split(',').map(String::trim).filter(String::isNotEmpty).distinct()
@@ -30,8 +27,8 @@ internal fun parseTestLevels(raw: String?, known: List<String>): Result<List<Str
 }
 
 /**
- * The test tasks of `build-logic` that `check` runs for a selection of test sets. `build-logic` registers `<set>Test`
- * for each named set, beside `test`, which runs every set.
+ * The test tasks of `build-logic` that the `check` of a project applying `generaltools.test-sets` runs for a selection
+ * of test sets. `build-logic` registers `<set>Test` for each named set, beside `test`, which runs every set.
  *
  * Pure: the same selection always gives the same tasks.
  *

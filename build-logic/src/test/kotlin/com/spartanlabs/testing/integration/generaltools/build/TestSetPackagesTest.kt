@@ -50,12 +50,14 @@ class TestSetPackagesTest {
             var index = 1
             while (index < poolCount) {
                 when (val tag = input.readUnsignedByte()) {
-                    1 -> utf8[index] = input.readUTF()                       // CONSTANT_Utf8
+                    1 -> utf8[index] = input.readUTF()   // CONSTANT_Utf8
                     7 -> classNameIndex[index] = input.readUnsignedShort()   // CONSTANT_Class
-                    8, 16, 19, 20 -> input.skipBytes(2)
-                    15 -> input.skipBytes(3)
+                    8, 16, 19, 20 -> input.skipBytes(2)   // String, MethodType, Module, Package: one u2
+                    15 -> input.skipBytes(3)   // MethodHandle: u1 + u2
+                    // Integer, Float, Fieldref, Methodref, InterfaceMethodref, NameAndType, Dynamic,
+                    // InvokeDynamic: 4 bytes
                     3, 4, 9, 10, 11, 12, 17, 18 -> input.skipBytes(4)
-                    5, 6 -> { input.skipBytes(8); index++ }                  // a long or a double takes two entries
+                    5, 6 -> { input.skipBytes(8); index++ }   // a long or a double takes two entries
                     else -> error("Unknown constant-pool tag $tag in $classFile")
                 }
                 index++

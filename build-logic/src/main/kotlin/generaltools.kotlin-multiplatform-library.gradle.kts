@@ -24,8 +24,8 @@ import org.gradle.api.tasks.testing.Test
 // the shared dependencies and the platform's publication. A module adds only its own dependencies, coordinates and POM text.
 
 plugins {
-    // The Kotlin plugin comes first: the publishing plugin's configure(...) below needs it applied. java-library cannot be
-    // applied beside it (an error on Gradle 8.7 and later).
+    // configure(...) below needs the Kotlin plugin applied; the plugins block applies it before the body runs.
+    // java-library cannot be applied beside it (an error on Gradle 8.7 and later).
     id("org.jetbrains.kotlin.multiplatform")
     id("generaltools.published-library")
     id("generaltools.test-sets")
@@ -39,8 +39,7 @@ val jvmFloor = GeneralToolsBuild.JAVA_FLOOR
 
 kotlin {
     jvmToolchain(jvmFloor)
-    // Strict explicit API: a declaration is public only on purpose, because the library exports to three targets. Test
-    // source sets are not subject to it.
+    // Strict explicit API: a declaration is public only on purpose. Test source sets are not subject to it.
     explicitApi()
 
     //region Pins
@@ -72,6 +71,8 @@ kotlin {
 
     //region Dependencies by source set
     sourceSets {
+        // The web targets take the compiler's stdlib, which their compilers require (see Pins); common code keeps the
+        // floor's.
         val webStdlib = "org.jetbrains.kotlin:kotlin-stdlib:$coreLibrariesVersion"
 
         val commonMain by getting { dependencies { api(project.catalog.library("kotlin-stdlib-floor")) } }

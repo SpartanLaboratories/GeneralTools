@@ -14,26 +14,30 @@ private const val CATALOG_NAME = "libs"
 private const val CATALOG_FILE = "gradle/libs.versions.toml"
 
 /**
- * The version catalog `libs`, read through Gradle's string API, because a precompiled script plugin cannot use the
- * generated accessors. Each lookup that misses names the alias it missed.
+ * The version catalog `libs`, looked up by alias; a lookup that misses fails naming the alias it missed.
  *
- * Internal tooling: it is not part of the library's API.
+ * Internal tooling: not part of the library's API.
+ *
+ * @param delegate the catalog the lookups read.
  */
 internal class Catalog(private val delegate: VersionCatalog) {
 
     /**
+     * The version the catalog holds under [alias].
+     *
      * @param alias the name of an entry of the catalog's `[versions]` table.
      * @return the required version of [alias].
-     * @throws GradleException when the catalog has no such version. A missing alias is a build-configuration error, not
-     * an expected failure, so it is thrown at configuration, naming the alias and the catalog file.
+     * @throws GradleException when the catalog has no such version; the message names the alias and the catalog file.
      */
     fun version(alias: String): String =
         delegate.findVersion(alias).orElseThrow { missing("version", alias) }.requiredVersion
 
     /**
+     * The library the catalog holds under [alias], with its version.
+     *
      * @param alias the name of an entry of the catalog's `[libraries]` table.
      * @return the library [alias] with its version, ready to pass to a dependency declaration.
-     * @throws GradleException when the catalog has no such library, as for [version].
+     * @throws GradleException when the catalog has no such library; the message names the alias and the catalog file.
      */
     fun library(alias: String): Provider<MinimalExternalModuleDependency> =
         delegate.findLibrary(alias).orElseThrow { missing("library", alias) }

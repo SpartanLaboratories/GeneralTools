@@ -13,11 +13,13 @@
   [`research/`](research/README.md).
 - **Branch:** `feat/issue-25-convention-plugins`, cut from the integration branch `feat/issue-7-kotlin-multiplatform`, which
   it lands into by its own pull request (not `master`). This plan is committed in the same commit as its first step.
-- **What this plans:** two steps in one pull request, one commit each. Step 1 moves the build's shared configuration out of
-  `build.gradle.kts` into an included `build-logic` build (three convention plugins and plain Kotlin beside them), makes
+- **What this plans:** three steps in one pull request, one commit each. Step 1 moves the build's shared configuration out
+  of `build.gradle.kts` into an included `build-logic` build (three convention plugins and plain Kotlin beside them), makes
   the one module apply it, and moves the group and the version to `gradle.properties`; no published file changes. Step 2
   replaces the four empty javadoc jars with Dokka's output, generated with `failOnWarning`, and defines the rehearsal
-  repository; only the four javadoc jars change.
+  repository; only the four javadoc jars change. Step 3 gives each test set of `build-logic`'s own tests a task of its
+  own, so that `check` runs exactly the sets `-PtestLevel` selects, and tests the catalog helper, the rehearsal helpers
+  and the rehearsal wiring; nothing published changes.
 - **Status:** planning only.
 - **Version:** none moves. The branch carries the unreleased `3.0.0`, and the CHANGELOG entries go under `[Unreleased]`.
 - **Baseline:** `feat/issue-7-kotlin-multiplatform` at `1f95fd8` (the branch adds only research documents above it). Line
@@ -45,25 +47,36 @@
    `filter.isFailOnNoMatchingTests = false`; the include pattern `com.spartanlabs.testing.<set>.*` on every
    `AbstractTestTask`. `jvmTest`, `jsNodeTest` and `wasmJsNodeTest` still run 406, 354 and 354 tests, and
    `-PtestLevel=deterministic,e2e` runs 19, 18 and 18.
-5. **The parsing has tests, and `check` runs them.** `parseTestLevels(raw: String?, known: List<String>): Result<List<String>>`
-   is a plain Kotlin function in `build-logic`, its body moved unchanged from `build.gradle.kts:100-106`. A test class in
-   the `deterministic` set holds its rules. The module's `check` depends on `build-logic`'s `test`, added by the test-set
-   convention only when `-PtestLevel` is unset or selects `deterministic`, so `./gradlew build` and CI run the tests with
-   no workflow change; `./gradlew :build-logic:test` runs them alone.
+5. **The parsing has tests, and `check` runs them by set.** `parseTestLevels(raw: String?, known: List<String>):
+   Result<List<String>>` is a plain Kotlin function in `build-logic`, its body moved unchanged from
+   `build.gradle.kts:100-106`. A test class in the `deterministic` set holds its rules. `./gradlew build` and CI run
+   `build-logic`'s tests with no workflow change, and `./gradlew :build-logic:test` runs them alone. In step 1 the module's
+   `check` depends on `build-logic`'s `test` when `-PtestLevel` is unset or selects `deterministic`. From step 3
+   `build-logic` has a test task for each of the seven sets, `<set>Test`, beside `test`, which runs every set; `check`
+   depends on `test` when `-PtestLevel` is unset and on `<set>Test` for each set it selects, so a selection runs
+   `build-logic`'s tests of the selected sets and no others, as it does the library's.
 6. **One catalog, read three ways.** The catalog gains `junit`, `junit-bom`, `junit-jupiter` and `junit-platform-launcher`
-   (step 1) and `dokka` as a version and a plugin alias (step 2). The conventions read it through its string API behind one
-   helper that names a missing alias; `build-logic`'s build script turns the plugin aliases into its dependencies, so each
-   plugin version exists once; the module script keeps the generated `libs` accessors.
+   (step 1), `dokka` as a version and a plugin alias (step 2), and `mockk` as a version and a library (step 3). The
+   conventions read it through its string API behind one helper that names a missing alias; `build-logic`'s build script
+   turns the plugin aliases into its dependencies, so each plugin version exists once; the module script keeps the
+   generated `libs` accessors.
 7. **The API reference (step 2).** The javadoc jar of each of the four publications holds Dokka 2.3.0's output in V2 mode, with
    `failOnWarning` on every Dokka publication, in place of the empty jar. Dokka is not part of `check`, and CI does not run
    it. The as-built KDoc passes `failOnWarning`, or its comment-only corrections land first as their own commit.
 8. **The rehearsal repository (step 2).** The publishing convention defines a signed file repository named `rehearsal` under
    the root project's `build/` directory. One shared task empties it at the start of every invocation that publishes to it.
    Nothing is uploaded.
-9. **Documents.** The README's Build & test section says where the shared configuration lives, how `build-logic`'s tests
-   run, and names the Dokka task and the rehearsal task; Releasing step 1 says the version is set in `gradle.properties`;
-   `CHANGELOG.md` has an entry per step under `[Unreleased]`.
-10. **Nothing else.** CI (`.github/workflows/Build.yml`), the Gradle wrapper (9.0.0), the sources and tests of the library
+9. **The helpers have tests (step 3).** The catalog helper's lookups, a hit and a miss of each kind with the exact failure
+   text, and a project without the catalog `libs`, are component-set tests, with Gradle's catalog types mocked by MockK.
+   The rehearsal helpers (one cleanup task on the root project for every project that asks, deleting the rehearsal
+   directory and nothing else; a task of another type under its name rejected) and the publishing convention's rehearsal
+   wiring (the cleanup ahead of every task that publishes to the rehearsal repository, and of none that publishes to Maven
+   Central) are integration-set tests on Gradle's own project model, built by `ProjectBuilder`, with no keyring.
+10. **Documents.** The README's Build & test section says where the shared configuration lives, how `build-logic`'s tests
+    run and how `-PtestLevel` selects them, and names the Dokka task and the rehearsal task; Releasing step 1 says the
+    version is set in `gradle.properties`; `CHANGELOG.md` has an entry under `[Unreleased]` for step 1 and one for step 2,
+    and step 3 brings step 1's up to date.
+11. **Nothing else.** CI (`.github/workflows/Build.yml`), the Gradle wrapper (9.0.0), the sources and tests of the library
     (save comment-only KDoc corrections, if Dokka reports any), `api/` and `kotlin-js-store/` are untouched.
 
 ## Current state
@@ -126,9 +139,33 @@ The build as it stands, by `git log` on the three files: the multiplatform move 
 - **`checkSigningConfiguration`** exists in the build today (`./gradlew tasks --all`), with the four
   `sign<Publication>Publication` tasks.
 
+The facts below were observed on Gradle 9.0.0, on JDK 23, in a throwaway build outside the repository that includes a copy
+of `build-logic` as step 2 leaves it, with step 3's changes applied:
+
+- **`-PtestLevel` does not filter `build-logic`'s own `test`.** `./gradlew :build-logic:test -PtestLevel=component` runs
+  every test of `build-logic`: the property reaches the included build, but nothing there applies the test-set convention.
+  So a selection reaches `build-logic`'s tests only through the tasks `check` depends on.
+- **A failing task of `build-logic` fails `check`, and a missing one fails the task graph.** When `check` depends on a task
+  of `build-logic` that does not exist, the run stops with `Could not determine the dependencies of task ':check'.` and
+  `Task with path ':<name>' not found in project ':build-logic'.`
+- **`--dry-run` skips the tasks of the root build only.** `./gradlew check --dry-run` marks the module's tasks `SKIPPED`
+  and runs the `build-logic` tasks that `check` depends on, so a failing `build-logic` test fails a dry run too.
+- **A test task whose filter matches no test passes** when the filter sets `isFailOnNoMatchingTests = false`: a set's
+  task with no tests of that set, such as `gatingTest`, passes.
+- **`ProjectBuilder` is on `build-logic`'s test classpath** through the Gradle API that `kotlin-dsl` adds; no dependency
+  is declared for it. It gives each test's root project a Gradle user home of its own under the project directory, so a
+  test reads nothing of `~/.gradle/gradle.properties` and runs as it does in CI, with no keyring.
+- **The publishing convention applies by its id under `ProjectBuilder`.** Applied to two child projects of one root, it
+  registers one `deleteRehearsalRepository`, on the root, and makes the publish-to-rehearsal task of each child's
+  publication depend on it. Where a task of another type holds the name, `sharedRehearsalCleanup` throws
+  `InvalidUserDataException`, whose message names the task, and so does a second registration under the name.
+- **MockK 1.14.13**, the newest release (Maven Central's `maven-metadata.xml`), compiles and runs against `build-logic`'s
+  embedded Kotlin 2.2.0. On JDK 23 the JVM writes to the test's standard error that an agent was loaded dynamically
+  (MockK's ByteBuddy agent) and that a future release will disallow it by default; the tests pass.
+
 ### Verified outside-world facts this unit rests on
 
-Each is read at its source in the research this unit cites.
+Each is read at its source, in the research this unit cites or at the page linked.
 
 | Fact | Source |
 |---|---|
@@ -140,6 +177,7 @@ Each is read at its source in the research this unit cites.
 | A file repository under `build/` gives the full Maven layout with signatures and checksums, needs no credentials and touches no `~/.m2`; signing is required for a version without `-SNAPSHOT`, with the keyring-file properties; the plugin's tests publish the same way | [`kmp-maven-central-publishing.md`](../research/kmp-maven-central-publishing.md) F2, F3, F8, pitfalls 5-7; [`published-shape-after-the-split.md`](../research/published-shape-after-the-split.md) §5 item 10, §6.6 |
 | The test-set filter on every `AbstractTestTask` reaches `jvmTest`, `jsNodeTest` and `wasmJsNodeTest` | [`kmp-test-levels-and-names.md`](../research/kmp-test-levels-and-names.md) F3, F6 |
 | Gradle 9.0.0 needs an explicit `junit-platform-launcher` runtime dependency for JUnit 5 outside test suites, and fails a test task that discovers no tests; JUnit 5.14.5 is the newest JUnit 5 release, needs Java 8, and its BOM aligns the launcher; `gradle.includedBuild("build-logic").task(":test")` reaches a build included through `pluginManagement`, from a precompiled script plugin, under the configuration cache; `./gradlew :build-logic:test` runs it alone | [`research/build-logic-tests.md`](research/build-logic-tests.md) §3.1-3.4, claims 1-15; [`research/README.md`](research/README.md) verification results |
+| Gradle's `Provider` is "not intended for implementation by build script or plugin authors"; a provider comes from `ProviderFactory.provider(Callable)`, `Project.provider(Callable)` or a mapping of another provider | [Gradle 9.0.0 Javadoc, `Provider`](https://docs.gradle.org/9.0.0/javadoc/org/gradle/api/provider/Provider.html) |
 
 ## Assumptions
 
@@ -147,14 +185,13 @@ Each is relied on and has not been confirmed in this repository. A false one cha
 
 | # | Assumption | If false |
 |---|---|---|
-| 1 | The as-built KDoc, including the KDoc `jvm-logging` (#20) added, generates no Dokka warning (parent assumption A24). | The comment-only corrections land as their own commit between the two steps, with the check of [Step 2's proof](#step-2-the-api-reference). A warning that is not a KDoc matter stops step 2: report it. |
+| 1 | The as-built KDoc, including the KDoc `jvm-logging` (#20) added, generates no Dokka warning (parent assumption A24). | The comment-only corrections land as their own commit between steps 1 and 2, with the check of [Step 2's proof](#step-2-the-api-reference). A warning that is not a KDoc matter stops step 2: report it. |
 | 2 | The web test tasks behave under the test-set convention as under today's script block: `jsNodeTest` and `wasmJsNodeTest` run 354 tests each, and `-PtestLevel` selects on them (parent assumption A25; the research compiled the web targets and did not run their tests). | The convention is corrected until the counts hold; the filter block is the code that moves, so the fault is in how it moved. |
 | 3 | Precompiled script plugins see the `internal` declarations of `build-logic`'s main sources: both compile in one Kotlin module. | The declarations that the scripts import (`Project.catalog`, `Project.rehearsalDirectory`, `Project.sharedRehearsalCleanup`, `parseTestLevels`) lose `internal`. Nothing else moves; `build-logic` is not API either way. |
 | 4 | The accessors `mavenPublishing {}`, `publishing {}` and `dokka {}` are generated for the convention scripts, because the plugins that contribute them are applied in each script's `plugins {}` block or by a plugin applied there (the research observed `mavenPublishing {}` and `dokka {}`). | A script that lacks one reads it with `extensions.configure<...>("<name>")`. |
 | 5 | Dokka finds the Kotlin Gradle plugin when both are loaded from `build-logic`'s classpath into one project, as the root project is here. The research ran Dokka with the Kotlin plugins on a root's classpath and the modules beneath it; the one-project case was not run. | The pages criterion of step 2's proof fails (a module Dokka cannot read renders two chrome pages and only a configuration-time warning, which `failOnWarning` does not catch). Stop and report; the module split adds `apply false` plugins at the root for the same reason. |
 | 6 | The rehearsal's file names are `<component>-3.0.0.pom`, `.module`, `.jar` or `.klib`, `-sources.jar`, `-javadoc.jar` and a `.asc` beside each, and Dokka writes a page `<package>/-<class-name>/index.html` for each public class, at the jar's root or under one directory named after the module (check J2 reads either). | The proof's file checks name the form they expect; where the form differs, the implementer reads the real listing and checks the same facts against it. |
 | 7 | CI's Linux and Temurin 17 build `build-logic` and run its tests as the maintainer's Windows machine does (Gradle 9.0.0 launched on JDK 23 here); the research ran only the latter. | CI fails on the push; the fault is read from its log. |
-| 8 | A `-PtestLevel` run does not filter `build-logic`'s own `test`: the property reaches the test tasks of the module that applies the convention, and `build-logic`'s `test` is another build's task. This is inferred from the build's structure, not observed. | Nothing in the plan depends on the answer: `build-logic`'s tests are in the `deterministic` set, and the `check` dependency is added only when that set is selected or none is, so a filter that did reach them would select the same tests. |
 
 ## Non-goals
 
@@ -166,9 +203,10 @@ Each is relied on and has not been confirmed in this repository. A false one cha
   after 3.0.0. Dokka's `reportUndocumented` and source links are not set.
 - Regrouping the imports of the existing Kotlin files: [#22](https://github.com/SpartanLaboratories/GeneralTools/issues/22).
   The new Kotlin files follow the organization's grouping from the start.
-- Tests of the convention plugins that drive a build (a TestKit harness): the publication comparison covers what they would.
-- A guard on `check`'s dependency (WebTools' `gradle.parent == null`): the test takes seconds, a nested build ran it
-  correctly, and the guard would skip it silently whenever another build includes this one.
+- Tests that run builds of the convention plugins (a TestKit harness): the publication comparison covers the published
+  shape, and step 3's tests cover the helpers and the rehearsal wiring on Gradle's project model, without running a build.
+- A guard on `check`'s dependency (WebTools' `gradle.parent == null`): the tests take seconds, a nested build ran them
+  correctly, and the guard would skip them silently whenever another build includes this one.
 - Moving the toolchain resolver's version into the catalog: a settings file cannot use a catalog's plugins.
 - The Releasing section beyond its first step, and the CHANGELOG's `[3.0.0]` section: `release` (#31).
 
@@ -179,7 +217,8 @@ Each is relied on and has not been confirmed in this repository. A false one cha
 ```text
 build-logic/
   settings.gradle.kts                      imports ../gradle/libs.versions.toml as `libs`; repositories
-  build.gradle.kts                         kotlin-dsl; plugin markers from the catalog; JUnit for the tests
+  build.gradle.kts                         kotlin-dsl; plugin markers from the catalog; JUnit (and MockK, step 3) for the
+                                           tests; (step 3) a test task for each test set
   src/main/kotlin/
     generaltools.published-library.gradle.kts
     generaltools.kotlin-multiplatform-library.gradle.kts
@@ -187,16 +226,22 @@ build-logic/
     com/spartanlabs/generaltools/build/
       GeneralToolsBuild.kt                 the shared constants
       Catalog.kt                           the string-API helper that names a missing alias
-      TestLevels.kt                        parseTestLevels
+      TestLevels.kt                        parseTestLevels; (step 3) buildLogicTestTasks
       Rehearsal.kt                         (step 2) the rehearsal directory and its one shared cleanup task
   src/test/kotlin/
+    com/spartanlabs/testing/component/generaltools/build/
+      CatalogTest.kt                       (step 3)
+    com/spartanlabs/testing/integration/generaltools/build/
+      SharedRehearsalCleanupTest.kt        (step 3)
+      RehearsalWiringTest.kt               (step 3)
     com/spartanlabs/testing/deterministic/generaltools/build/
       ParseTestLevelsTest.kt
+      BuildLogicTestTasksTest.kt           (step 3)
 ```
 
 The three conventions are precompiled script plugins with no `package` declaration, so each plugin's id is its file name less
-`.gradle.kts`. The plain Kotlin sits in `com.spartanlabs.generaltools.build`, and the test package mirrors it below
-`com.spartanlabs` as `com.spartanlabs.testing.deterministic.generaltools.build`.
+`.gradle.kts`. The plain Kotlin sits in `com.spartanlabs.generaltools.build`, and each test package mirrors it below
+`com.spartanlabs` as `com.spartanlabs.testing.<set>.generaltools.build`, for the set its tests are in.
 
 ### What applies and reads what
 
@@ -205,15 +250,15 @@ flowchart LR
   CAT["gradle/libs.versions.toml"]
 
   subgraph bl["build-logic (included build)"]
-    BLB["build.gradle.kts<br/>kotlin-dsl, plugin markers, JUnit"]
+    BLB["build.gradle.kts<br/>kotlin-dsl, plugin markers, JUnit, MockK,<br/>a test task for each set"]
     KMP["generaltools.kotlin-multiplatform-library"]
     PUB["generaltools.published-library"]
     TST["generaltools.test-sets"]
     CONST["GeneralToolsBuild<br/>constants"]
     CATH["Catalog<br/>string API, names a missing alias"]
-    PARSE["parseTestLevels"]
+    PARSE["parseTestLevels, buildLogicTestTasks"]
     REH["Rehearsal<br/>directory, shared cleanup task"]
-    TEST["ParseTestLevelsTest<br/>deterministic set"]
+    TEST["the tests of build-logic<br/>component, integration, deterministic"]
   end
 
   ROOT["root project<br/>build.gradle.kts"]
@@ -228,14 +273,18 @@ flowchart LR
   REH -- reads --> CONST
   TST -- calls --> PARSE
   TEST -- exercises --> PARSE
+  TEST -- exercises --> CATH
+  TEST -- exercises --> REH
+  TEST -- "applies by id, exercises" --> PUB
   CATH -- reads --> CAT
   BLB -- "markers for the plugin aliases" --> CAT
   ROOT -- "libs accessors" --> CAT
-  TST -. "check depends on :build-logic:test" .-> TEST
+  TST -. "check depends on the selected sets' test tasks" .-> TEST
 ```
 
-An arrow reads "applies", "calls" or "reads". The dotted arrow is a task dependency across builds. Step 1 draws the diagram
-without `Rehearsal`.
+An arrow reads "applies", "calls", "reads" or "exercises". The dotted arrow is a task dependency across builds. Step 1 draws
+the diagram without `Rehearsal`, with `ParseTestLevelsTest` alone exercising `parseTestLevels` and `check` depending on
+`build-logic`'s `test`; step 2 adds `Rehearsal`; step 3 adds the rest.
 
 ### Composition
 
@@ -243,7 +292,7 @@ without `Rehearsal`.
 |---|---|---|---|
 | `generaltools.published-library` | `com.vanniktech.maven.publish`; (step 2) `org.jetbrains.dokka`, applied first | `repositories { mavenCentral() }`; `publishToMavenCentral()`; `signAllPublications()`; the shared POM (URL, inception year, licence, developer, SCM); (step 2) `failOnWarning` on every Dokka publication; the `rehearsal` repository and the dependency of every publish-to-rehearsal task on the shared cleanup task. Applies no Kotlin or Java plugin and states no platform. | (step 2) `GeneralToolsBuild`, `Rehearsal` |
 | `generaltools.kotlin-multiplatform-library` | `org.jetbrains.kotlin.multiplatform`, `generaltools.published-library`, `generaltools.test-sets` | the pins, `explicitApi()`, the targets, `abiValidation()`, the stdlib split, the test dependencies, `useJUnitPlatform()` on every `Test`, `configure(KotlinMultiplatform(javadocJar, sourcesJar))` | catalog: `kotlin-floor`, `kotlin-stdlib-floor`, `logback-classic`; `GeneralToolsBuild.JAVA_FLOOR` and (step 2) `DOKKA_PUBLICATION_TASK` |
-| `generaltools.test-sets` | `lifecycle-base` | `-PtestLevel` parsing, the lifecycle line and the filter on every `AbstractTestTask`; the dependency of `check` on `:build-logic:test` | `parseTestLevels` |
+| `generaltools.test-sets` | `lifecycle-base` | `-PtestLevel` parsing, the lifecycle line and the filter on every `AbstractTestTask`; the dependency of `check` on `build-logic`'s tests: in step 1 on `:build-logic:test` when `-PtestLevel` is unset or selects `deterministic`; from step 3 on `:build-logic:test` when it is unset and on `:build-logic:<set>Test` for each set it selects | `parseTestLevels`; (step 3) `buildLogicTestTasks` |
 | the module (`build.gradle.kts`) | `generaltools.kotlin-multiplatform-library` | kotlin-logging, slf4j-api, commons-io; `coordinates(...)`; the POM name and description | `libs` accessors |
 
 The Kotlin plugin is applied before the publishing plugin because `configure(KotlinMultiplatform(...))` checks the Kotlin
@@ -268,6 +317,37 @@ convention, and from step 2 Dokka, applied there, resolves its own tooling from 
   apply Dokka with the jars still empty, run it, correct any KDoc it reports, take the before-state, then switch the jars and
   add the rehearsal repository.
 
+Step 3 follows them: [the build's own tests](#the-builds-own-tests-step-3).
+
+### The build's own tests (step 3)
+
+Step 3 changes `build-logic`'s tests and how `check` selects them, and nothing published.
+
+- **A task for each set.** `build-logic`'s build script registers a `Test` task for each of the seven sets, `<set>Test`,
+  over the test source set's classes and runtime classpath, on the JUnit Platform, filtered to
+  `com.spartanlabs.testing.<set>.*`; a set with no tests in `build-logic` passes (`isFailOnNoMatchingTests = false`), as
+  it does on the module's test tasks. `test` is unchanged and runs every set. The seven names are written in the build
+  script as well as in the test-set convention, because a build script cannot read its own build's main sources; a name
+  missing from the build script fails every run that selects it, naming the task it did not find.
+- **`check` runs the selected sets.** `buildLogicTestTasks(selected)`, a pure function beside `parseTestLevels`, maps the
+  selection that `parseTestLevels` returns to task paths in `build-logic`: `:test` when nothing is selected, else
+  `:<set>Test` for each selected set, in order. The test-set convention makes `check` depend on each, in place of step 1's
+  one dependency on `:test`, so a selection runs `build-logic`'s tests of the selected sets and no others. Under step 1's
+  dependency, `-PtestLevel=deterministic` would run every set of `build-logic`'s tests, and `-PtestLevel=component` none.
+- **The helpers' tests**, each in the set its kind of test belongs to:
+  - `CatalogTest`, component set: `Catalog` and `Project.catalog` against MockK mocks of `VersionCatalog`,
+    `VersionConstraint`, `VersionCatalogsExtension` and `Project`. Every call out of the helper is mocked, and nothing of
+    Gradle runs.
+  - `SharedRehearsalCleanupTest` and `RehearsalWiringTest`, integration set: `sharedRehearsalCleanup`,
+    `rehearsalDirectory` and the publishing convention, applied by its id, on Gradle's own project model: a root project
+    and two child projects, built by `ProjectBuilder` in a temporary directory. They read the registered tasks, their
+    dependencies and the delete targets; no task runs, nothing is published, and no keyring is read.
+  - `BuildLogicTestTasksTest`, deterministic set: the mapping from a selection to tasks.
+- **MockK**, the mocking library of the organization's JVM tests, is a test dependency of `build-logic` alone, at the
+  catalog's `mockk` version; it reaches no module and no published file. A hand-written fake of `VersionCatalog` is not
+  used: its `findLibrary` returns a `Provider`, an interface that Gradle documents as not intended for implementation by
+  plugin authors, whose instances come from a project's `ProviderFactory`, which a component test does not have.
+
 ### Failure paths, mutability and visibility
 
 R-29: an expected failure returns a `Result`, a programmer error throws; the one place a `Result` is unwrapped is the
@@ -278,10 +358,12 @@ test-set convention.
 | `parseTestLevels(raw: String?, known: List<String>): Result<List<String>>` (`internal`, pure, returns an immutable list) | An unknown set is an expected failure of the maintainer's input: `Result.failure(IllegalArgumentException("Unknown -PtestLevel $unknown; expected a comma-separated subset of $known"))`, the text unchanged. Nothing throws. | `generaltools.test-sets`: `.getOrElse { throw GradleException(it.message ?: "Invalid -PtestLevel", it) }`, the one place, at configuration |
 | `Catalog.version(alias: String): String`, `Catalog.library(alias: String): Provider<MinimalExternalModuleDependency>` (`internal`, read-only) | A missing alias is a build-configuration error, not an expected failure: it throws a `GradleException` naming the alias and `gradle/libs.versions.toml`. | Not caught: it fails the configuration of the project that applies the convention |
 | `Project.catalog: Catalog` (`internal`) | No catalog named `libs` is a build-configuration error: a `GradleException` that names it. | Not caught |
-| `Project.sharedRehearsalCleanup(): TaskProvider<Delete>` (`internal`; step 2) | Cannot fail for an expected reason: it registers once or returns the registered provider. A different task type already holding the name throws Gradle's own exception, a programmer error. | Not caught |
+| `Project.sharedRehearsalCleanup(): TaskProvider<Delete>` (`internal`; step 2) | Cannot fail for an expected reason: it registers once or returns the registered provider. A different task type already holding the name throws Gradle's own `InvalidUserDataException`, which names the task: a programmer error. | Not caught |
 | `Project.rehearsalDirectory: Provider<Directory>` (`internal`; step 2) | None; lazy. | n/a |
 | `object GeneralToolsBuild` (public constants: module scripts compile as another Kotlin module and read them) | None; `const val`s. | n/a |
-| `tasks.named("check") { dependsOn(gradle.includedBuild("build-logic").task(":test")) }` | An included build not named `build-logic` throws `UnknownDomainObjectException` at configuration: a programmer error, caught by the first run after a rename. | Not caught |
+| `tasks.named("check") { dependsOn(gradle.includedBuild("build-logic").task(":test")) }` (step 1) | An included build not named `build-logic` throws `UnknownDomainObjectException` at configuration: a programmer error, caught by the first run after a rename. | Not caught |
+| `buildLogicTestTasks(selected: List<String>): List<String>` (`internal`, pure, returns an immutable list; step 3) | None: it is given the selection `parseTestLevels` has already checked. | n/a |
+| `tasks.named("check") { buildLogicTestTasks(selectedTestLevels).forEach { path -> dependsOn(buildLogic.task(path)) } }`, with `val buildLogic = gradle.includedBuild("build-logic")` (step 3, in place of step 1's) | An included build not named `build-logic` throws `UnknownDomainObjectException` when the convention is applied. A selected set with no task in `build-logic`, a name added to the convention's list and not to `build-logic`'s build script, fails the task graph with `Task with path ':<set>Test' not found in project ':build-logic'.` Both are programmer errors, caught by the first run that meets them. | Not caught |
 
 `build-logic` is internal tooling, as [section 9.1](../architecture.md#91-openness-by-surface) says of the convention plugins:
 none of it is library API, and no consumer of the published artifacts can reach it. The only declaration that is `public`,
@@ -307,6 +389,8 @@ R-30 for a build: lifecycle events a maintainer needs to read a run, and no log 
 | `conventions-check` | Conventions proof | The published files, the resolved dependencies and the API dumps are unchanged, and the tests and the test-set selection behave as before | check | literals: Scan for version literals; parser-tests: Run the parser tests and probe them; dependency-graph: Compare the resolved graph; published-files: Compare the generated publication files; api-dumps: Check the API dumps; full-build: Run the build and count the tests; selection: Select test sets; unknown-set: Check the failure text; task-graph: Read the task graph; wiring-probe: Probe the check wiring; configuration-cache: Store and reuse the cache; change-set: Read the change set |
 | `api-reference` | The API reference | Each component's javadoc jar holds Dokka's output and a rehearsal repository can hold the signed set | work | dokka-wiring: Add Dokka and its mode; dokka-run: Run Dokka under failOnWarning; kdoc-corrections: Correct the KDoc Dokka reports, if any; before-state: Take the before-state; javadoc-jars: Switch the javadoc jars to Dokka; rehearsal: Define the rehearsal repository; documents: Update the README and the CHANGELOG |
 | `api-reference-check` | API reference proof | Only the javadoc jars change, they hold Dokka's pages, and the rehearsal repository holds the signed components | check | warning-probe: Probe failOnWarning; published-files: Compare the generated publication files; dependency-graph: Compare the resolved graph; api-dumps: Check the API dumps; rehearsal-dry-run: Read the rehearsal task graph; rehearsal: Publish to the rehearsal repository and read it; javadoc-jars: Read the javadoc jars; cleanup: Check that the repository is emptied; full-build: Run the build; change-set: Read the change set |
+| `build-tests` | The build's own tests | Each test set of the build's own tests has a task of its own that check runs when the set is selected, and the catalog helper, the rehearsal helpers and the rehearsal wiring have tests | work | before-state: Read the tasks check runs today; mockk: Add MockK to the catalog and the tests; set-tasks: Register a test task for each set; binding: Make check run the selected sets' tasks; catalog-tests: Test the catalog helper; rehearsal-tests: Test the rehearsal helpers and wiring; documents: Update the README and the CHANGELOG |
+| `build-tests-check` | Build tests proof | Each set's task runs its own tests, each new test fails when the code it covers breaks, check runs exactly the selected sets, and the build still passes | check | set-runs: Run each set's tests and count them; probes: Break each tested helper and read the failure; selection: Read the tasks check runs for each selection; binding-probe: Fail one set's test under two selections; configuration-cache: Store and reuse the cache; full-build: Run the build and count the tests; change-set: Read the change set |
 
 Each check of [the proof](#the-proof) carries its step's id, and the checks run in the order of the table.
 
@@ -316,6 +400,8 @@ Every new Kotlin file groups its imports as `policy/documentation/commenting.md`
 test files use (`//region 1. Organization Internal`, then `// 1.1 Spartan Laboratories`, and so on). The Gradle API counts as
 third party (3.3), and the Kotlin Gradle plugin's and the publishing plugin's imports as the file's intended function (2);
 the grouping of the existing files is not touched. Section markers in the scripts keep the names the old script gave them.
+In a test class, JUnit, MockK and Gradle's test fixture `ProjectBuilder` count as testing (4.3): an import that fits two
+groups goes in the first of 1, 4, then 2 or 3.
 
 ### Step 1
 
@@ -1126,9 +1212,526 @@ is imported for the Java floor, and `JavadocJar` stays, now used by `JavadocJar.
 #### KDoc of the library, only if Dokka reports warnings
 
 If the first Dokka run reports KDoc warnings, each is corrected in place in the source that holds it, and the corrections
-are a commit of their own between the two steps. They are comment-only: no declaration, signature or code line changes, so
+are a commit of their own between steps 1 and 2. They are comment-only: no declaration, signature or code line changes, so
 both API dumps stay as they are. They add no CHANGELOG entry (R-135: a comment-only change adds none). The first run is
 expected to pass (assumption 1), and the files then stay untouched.
+
+#### `README.md` and `CHANGELOG.md`
+
+The text is in [Documentation impact](#documentation-impact).
+
+### Step 3
+
+Step 3 changes `build-logic`'s build script, two of its files, its tests, the catalog, the README and the CHANGELOG. No
+library source, test or API dump changes, and no published file.
+
+#### `gradle/libs.versions.toml`
+
+MockK, in sorted position in both tables:
+
+```diff
+ logback = "1.5.13"
++# The mocking library of build-logic's component tests.
++mockk = "1.14.13"
+ slf4j = "2.0.16"
+```
+
+```diff
+ logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
++mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+ slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+```
+
+#### `build-logic/build.gradle.kts`
+
+MockK joins the test dependencies, and a task for each test set follows `tasks.test`:
+
+```diff
+-    // The tests of the build's own logic: JUnit 5, aligned by its BOM.
++    // The tests of the build's own logic: JUnit 5, aligned by its BOM, and MockK for the mocks of the component tests.
+     testImplementation(platform(libs.junit.bom))
+     testImplementation(libs.junit.jupiter)
++    testImplementation(libs.mockk)
+     testRuntimeOnly(libs.junit.platform.launcher)   // Gradle 9 no longer supplies the launcher
+ }
+ 
+ tasks.test { useJUnitPlatform() }
++
++//region The test sets
++// A test task for each named test set, `<set>Test`, runs the tests of that set alone: `check` runs those of the sets
++// -PtestLevel selects, and `test` runs every set. The seven names are the test-set convention's, written here again
++// because a build script cannot read its own build's sources; a set missing here fails every run that selects it.
++// A set with no tests passes, as it does on the module's test tasks.
++listOf("gating", "component", "integration", "deterministic", "e2e", "nonfunctional", "uat").forEach { set ->
++    tasks.register<Test>("${set}Test") {
++        group = "verification"
++        description = "Runs build-logic's tests in the $set set."
++        testClassesDirs = sourceSets.test.get().output.classesDirs
++        classpath = sourceSets.test.get().runtimeClasspath
++        useJUnitPlatform()
++        filter {
++            includeTestsMatching("com.spartanlabs.testing.$set.*")
++            isFailOnNoMatchingTests = false
++        }
++    }
++}
++//endregion
+```
+
+#### `build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/TestLevels.kt`
+
+`buildLogicTestTasks` follows `parseTestLevels`, after one blank line:
+
+```kotlin
+/**
+ * The test tasks of `build-logic` that `check` runs for a selection of test sets. `build-logic` registers `<set>Test`
+ * for each named set, beside `test`, which runs every set.
+ *
+ * Pure: the same selection always gives the same tasks.
+ *
+ * @param selected the selected sets, as [parseTestLevels] returns them: known names without duplicates, empty when none
+ * is selected.
+ * @return the tasks' paths within `build-logic`: `:test` when [selected] is empty, else `:<set>Test` for each selected
+ * set, in the order given.
+ */
+internal fun buildLogicTestTasks(selected: List<String>): List<String> =
+    if (selected.isEmpty()) listOf(":test") else selected.map { ":${it}Test" }
+```
+
+#### `build-logic/src/main/kotlin/generaltools.test-sets.gradle.kts`
+
+The import, the header comment, a comment on the list of sets and the region of `build-logic`'s tests change; the rest of
+the `-PtestLevel` region does not.
+
+```diff
+ //region 1. Organization Internal
+ // 1.1 Spartan Laboratories
++import com.spartanlabs.generaltools.build.buildLogicTestTasks
+ import com.spartanlabs.generaltools.build.parseTestLevels
+ //endregion
+```
+
+```diff
+-// The test-set convention: -PtestLevel selects test sets on every test task, and `check` runs the tests of build-logic.
++// The test-set convention: -PtestLevel selects test sets on every test task, and `check` runs the tests of build-logic
++// in the selected sets.
+```
+
+```diff
+ //region -PtestLevel
++// The seven named test sets. build-logic's build script lists them again and registers a test task for each, so a set
++// added here is added there too.
+ val testLevels = listOf("gating", "component", "integration", "deterministic", "e2e", "nonfunctional", "uat")
+```
+
+```diff
+ //region The tests of build-logic
+-// build-logic's own tests are deterministic-set tests, so a run that selects other sets leaves them out, like every other
+-// test of the set. The included build is named by its directory, build-logic (settings.gradle.kts keeps it unrenamed).
+-val buildLogicTestSet = "deterministic"
+-
+-if (selectedTestLevels.isEmpty() || buildLogicTestSet in selectedTestLevels) {
+-    tasks.named("check") { dependsOn(gradle.includedBuild("build-logic").task(":test")) }
+-}
++// `check` runs build-logic's tests in the selected sets, through the task that build-logic's build script registers
++// for each set, or in every set through its `test` when none is selected. The included build is named by its
++// directory, build-logic (settings.gradle.kts keeps it unrenamed).
++val buildLogic = gradle.includedBuild("build-logic")
++
++tasks.named("check") {
++    buildLogicTestTasks(selectedTestLevels).forEach { path -> dependsOn(buildLogic.task(path)) }
++}
+ //endregion
+```
+
+#### `build-logic/src/test/kotlin/com/spartanlabs/testing/component/generaltools/build/CatalogTest.kt` (new)
+
+Six tests, on MockK's strict mocks: a call that a test does not stub fails it, so each test also shows which lookup the
+helper makes. The failure texts are asserted whole.
+
+```kotlin
+package com.spartanlabs.testing.component.generaltools.build
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.generaltools.build.Catalog
+import com.spartanlabs.generaltools.build.catalog
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.util.Optional
+// 3.3 Third party
+import org.gradle.api.GradleException
+import org.gradle.api.Project
+import org.gradle.api.artifacts.MinimalExternalModuleDependency
+import org.gradle.api.artifacts.VersionCatalog
+import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.gradle.api.artifacts.VersionConstraint
+import org.gradle.api.provider.Provider
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import io.mockk.every
+import io.mockk.mockk
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
+//endregion
+
+/**
+ * Component-set coverage of [Catalog] and [catalog], with Gradle's catalog types mocked: a lookup that hits returns the
+ * catalog's own entry, and one that misses fails with the text that names what is missing and the catalog file.
+ */
+class CatalogTest {
+    private val kotlinFloor = mockk<VersionConstraint> { every { requiredVersion } returns "2.2.0" }
+
+    private fun projectWith(catalogs: VersionCatalogsExtension): Project =
+        mockk { every { extensions.getByType(VersionCatalogsExtension::class.java) } returns catalogs }
+
+    @Test
+    fun `a version that the catalog holds is its required version`() {
+        val libs = mockk<VersionCatalog> { every { findVersion("kotlin-floor") } returns Optional.of(kotlinFloor) }
+
+        assertEquals("2.2.0", Catalog(libs).version("kotlin-floor"))
+    }
+
+    @Test
+    fun `a version that the catalog lacks fails naming the alias and the file`() {
+        val libs = mockk<VersionCatalog> { every { findVersion("nope") } returns Optional.empty() }
+
+        val failure = assertThrows<GradleException> { Catalog(libs).version("nope") }
+        assertEquals(
+            "The version catalog `libs` has no version `nope`; add it to gradle/libs.versions.toml.",
+            failure.message,
+        )
+    }
+
+    @Test
+    fun `a library that the catalog holds is the catalog's own provider`() {
+        val logback = mockk<Provider<MinimalExternalModuleDependency>>()
+        val libs = mockk<VersionCatalog> { every { findLibrary("logback-classic") } returns Optional.of(logback) }
+
+        assertSame(logback, Catalog(libs).library("logback-classic"))
+    }
+
+    @Test
+    fun `a library that the catalog lacks fails naming the alias and the file`() {
+        val libs = mockk<VersionCatalog> { every { findLibrary("nope") } returns Optional.empty() }
+
+        val failure = assertThrows<GradleException> { Catalog(libs).library("nope") }
+        assertEquals(
+            "The version catalog `libs` has no library `nope`; add it to gradle/libs.versions.toml.",
+            failure.message,
+        )
+    }
+
+    @Test
+    fun `a project's catalog is the version catalog libs`() {
+        val libs = mockk<VersionCatalog> { every { findVersion("kotlin-floor") } returns Optional.of(kotlinFloor) }
+        val catalogs = mockk<VersionCatalogsExtension> { every { find("libs") } returns Optional.of(libs) }
+
+        assertEquals("2.2.0", projectWith(catalogs).catalog.version("kotlin-floor"))
+    }
+
+    @Test
+    fun `a project without the catalog libs fails naming it and the file`() {
+        val catalogs = mockk<VersionCatalogsExtension> { every { find("libs") } returns Optional.empty() }
+
+        val failure = assertThrows<GradleException> { projectWith(catalogs).catalog }
+        assertEquals(
+            "The build has no version catalog `libs`; the conventions read gradle/libs.versions.toml through it.",
+            failure.message,
+        )
+    }
+}
+```
+
+#### `build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/SharedRehearsalCleanupTest.kt` (new)
+
+Four tests on a root project with two child projects, the shape of a build with several published modules, each test on
+fresh projects in its own temporary directory. They read the registered task and its delete targets; none runs it.
+
+```kotlin
+package com.spartanlabs.testing.integration.generaltools.build
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.generaltools.build.GeneralToolsBuild
+import com.spartanlabs.generaltools.build.rehearsalDirectory
+import com.spartanlabs.generaltools.build.sharedRehearsalCleanup
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+// 3.3 Third party
+import org.gradle.api.DefaultTask
+import org.gradle.api.InvalidUserDataException
+import org.gradle.api.Project
+import org.gradle.api.tasks.Delete
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import org.gradle.testfixtures.ProjectBuilder
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
+import org.junit.jupiter.api.io.TempDir
+//endregion
+
+/**
+ * Integration-set coverage of [sharedRehearsalCleanup] and [rehearsalDirectory] on Gradle's own project model: a root
+ * project with two child projects, the shape of a build with several published modules, built by [ProjectBuilder] in a
+ * temporary directory.
+ */
+class SharedRehearsalCleanupTest {
+    @TempDir
+    lateinit var directory: File
+
+    private lateinit var root: Project
+    private lateinit var core: Project
+    private lateinit var desktop: Project
+
+    @BeforeEach
+    fun buildProjects() {
+        root = ProjectBuilder.builder().withProjectDir(directory).withName("root").build()
+        core = child("core")
+        desktop = child("desktop")
+    }
+
+    private fun child(name: String): Project =
+        ProjectBuilder.builder().withParent(root).withName(name).withProjectDir(File(directory, name)).build()
+
+    private fun rootRehearsalDirectory(): File =
+        File(root.layout.buildDirectory.get().asFile, GeneralToolsBuild.REHEARSAL_DIRECTORY)
+
+    @Test
+    fun `two projects that ask get one task, registered on the root project`() {
+        val first = core.sharedRehearsalCleanup()
+        val second = desktop.sharedRehearsalCleanup()
+
+        assertSame(first.get(), second.get())
+        assertEquals(
+            listOf(GeneralToolsBuild.REHEARSAL_CLEANUP_TASK),
+            root.tasks.withType(Delete::class.java).names.toList(),
+        )
+        assertNull(core.tasks.findByName(GeneralToolsBuild.REHEARSAL_CLEANUP_TASK))
+        assertNull(desktop.tasks.findByName(GeneralToolsBuild.REHEARSAL_CLEANUP_TASK))
+    }
+
+    @Test
+    fun `the task deletes the rehearsal directory and nothing else`() {
+        assertEquals(setOf(rootRehearsalDirectory()), core.sharedRehearsalCleanup().get().targetFiles.files)
+    }
+
+    @Test
+    fun `a child project's rehearsal directory is under the root project's build directory`() {
+        assertEquals(rootRehearsalDirectory(), core.rehearsalDirectory.get().asFile)
+        assertEquals(rootRehearsalDirectory(), desktop.rehearsalDirectory.get().asFile)
+    }
+
+    @Test
+    fun `a task of another type under the cleanup's name is rejected`() {
+        root.tasks.register(GeneralToolsBuild.REHEARSAL_CLEANUP_TASK, DefaultTask::class.java)
+
+        val failure = assertThrows<InvalidUserDataException> { core.sharedRehearsalCleanup() }
+        assertTrue(GeneralToolsBuild.REHEARSAL_CLEANUP_TASK in failure.message.orEmpty(), failure.message)
+    }
+}
+```
+
+#### `build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/RehearsalWiringTest.kt` (new)
+
+Three tests. The publishing convention is applied by its id, as a module script applies it, to two child projects, and
+each child gets one Maven publication, `probe`, so that the publishing plugin registers that publication's tasks for each
+repository. The tests read the tasks' dependencies; none runs a task, and signing is configured but never reached.
+
+```kotlin
+package com.spartanlabs.testing.integration.generaltools.build
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.generaltools.build.GeneralToolsBuild
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+// 3.3 Third party
+import org.gradle.api.Project
+import org.gradle.api.Task
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import org.gradle.testfixtures.ProjectBuilder
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+//endregion
+
+/**
+ * Integration-set coverage of the publishing convention's rehearsal repository, with the convention applied by its id
+ * to two child projects of a [ProjectBuilder] root, each with one Maven publication: the repository is the root
+ * project's rehearsal directory, and the shared cleanup runs ahead of every task that publishes to it and of no task
+ * that publishes to Maven Central.
+ */
+class RehearsalWiringTest {
+    @TempDir
+    lateinit var directory: File
+
+    private lateinit var root: Project
+    private lateinit var core: Project
+    private lateinit var desktop: Project
+
+    @BeforeEach
+    fun buildProjects() {
+        root = ProjectBuilder.builder().withProjectDir(directory).withName("root").build()
+        core = publishedChild("core")
+        desktop = publishedChild("desktop")
+    }
+
+    private fun publishedChild(name: String): Project {
+        val project = ProjectBuilder.builder().withParent(root).withName(name)
+            .withProjectDir(File(directory, name)).build()
+        project.pluginManager.apply("generaltools.published-library")
+        project.extensions.configure(PublishingExtension::class.java) {
+            publications.create("probe", MavenPublication::class.java) {
+                groupId = "probe"
+                artifactId = name
+                version = "1"
+            }
+        }
+        return project
+    }
+
+    private fun Project.dependenciesOf(taskName: String): Set<Task> {
+        val task = tasks.getByName(taskName)
+        return task.taskDependencies.getDependencies(task)
+    }
+
+    private fun cleanup(): Task = root.tasks.getByName(GeneralToolsBuild.REHEARSAL_CLEANUP_TASK)
+
+    @Test
+    fun `the rehearsal repository is the root project's rehearsal directory`() {
+        val repository = core.extensions.getByType(PublishingExtension::class.java).repositories
+            .getByName(GeneralToolsBuild.REHEARSAL_REPOSITORY_NAME) as MavenArtifactRepository
+        val expected = File(root.layout.buildDirectory.get().asFile, GeneralToolsBuild.REHEARSAL_DIRECTORY)
+
+        assertEquals(expected, File(repository.url))
+    }
+
+    @Test
+    fun `every task that publishes to the rehearsal repository runs the shared cleanup first`() {
+        assertTrue(cleanup() in core.dependenciesOf("publishProbePublicationToRehearsalRepository"))
+        assertTrue(cleanup() in desktop.dependenciesOf("publishProbePublicationToRehearsalRepository"))
+    }
+
+    @Test
+    fun `a task that publishes to Maven Central does not run the cleanup`() {
+        assertFalse(cleanup() in core.dependenciesOf("publishProbePublicationToMavenCentralRepository"))
+    }
+}
+```
+
+#### `build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/BuildLogicTestTasksTest.kt` (new)
+
+Three tests:
+
+```kotlin
+package com.spartanlabs.testing.deterministic.generaltools.build
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.generaltools.build.buildLogicTestTasks
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+//endregion
+
+/**
+ * Deterministic-set coverage of [buildLogicTestTasks]: the same selection always names the same test tasks of
+ * build-logic, and no selection names the task that runs every set.
+ */
+class BuildLogicTestTasksTest {
+    @Test
+    fun `no selection runs every set through test`() {
+        assertEquals(listOf(":test"), buildLogicTestTasks(emptyList()))
+    }
+
+    @Test
+    fun `each selected set runs its own task, in the order selected`() {
+        assertEquals(
+            listOf(":integrationTest", ":deterministicTest"),
+            buildLogicTestTasks(listOf("integration", "deterministic")),
+        )
+    }
+
+    @Test
+    fun `every named set maps to the task named after it`() {
+        val sets = listOf("gating", "component", "integration", "deterministic", "e2e", "nonfunctional", "uat")
+        val tasks = listOf(
+            ":gatingTest", ":componentTest", ":integrationTest", ":deterministicTest", ":e2eTest", ":nonfunctionalTest",
+            ":uatTest",
+        )
+
+        assertEquals(tasks, buildLogicTestTasks(sets))
+    }
+}
+```
+
+#### `build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/ParseTestLevelsTest.kt`
+
+Two tests follow the eight: a set named in another case is unknown, and an unknown set given with padding is named
+trimmed.
+
+```diff
+             failure.message,
+         )
+     }
++
++    @Test
++    fun `a set named in another case is unknown`() {
++        val failure = assertInstanceOf(
++            IllegalArgumentException::class.java,
++            parseTestLevels("Deterministic", known).exceptionOrNull(),
++        )
++        assertEquals(
++            "Unknown -PtestLevel [Deterministic]; expected a comma-separated subset of [gating, component, deterministic]",
++            failure.message,
++        )
++    }
++
++    @Test
++    fun `a padded unknown set is named trimmed`() {
++        val failure = assertInstanceOf(
++            IllegalArgumentException::class.java,
++            parseTestLevels(" nope ", known).exceptionOrNull(),
++        )
++        assertEquals(
++            "Unknown -PtestLevel [nope]; expected a comma-separated subset of [gating, component, deterministic]",
++            failure.message,
++        )
++    }
+ }
+```
 
 #### `README.md` and `CHANGELOG.md`
 
@@ -1140,18 +1743,22 @@ Four levels, by [R-11](https://github.com/SpartanLaboratories/.github/blob/main/
 
 - **Level 1, inline documentation.**
   - *API contracts:* the new `internal` and public declarations of `build-logic` (`GeneralToolsBuild` and its constants,
-    `Catalog` and `Project.catalog`, `parseTestLevels`, and in step 2 `Project.rehearsalDirectory` and
-    `Project.sharedRehearsalCleanup`) carry KDoc with `@param`, `@return` and `@throws` where they apply, as the files above
-    show.
+    `Catalog` and `Project.catalog`, `parseTestLevels`, in step 2 `Project.rehearsalDirectory` and
+    `Project.sharedRehearsalCleanup`, and in step 3 `buildLogicTestTasks`) carry KDoc with `@param`, `@return` and
+    `@throws` where they apply, as the files above show. Each new test class carries KDoc that names its set and what it
+    covers.
   - *In-editor navigation:* the import grouping and the `//region` markers of every new Kotlin file; the section markers of
-    the old script survive in the multiplatform convention.
+    the old script survive in the multiplatform convention; step 3 adds `//region The test sets` to `build-logic`'s build
+    script.
   - *Comments that explain a non-obvious line:* the launcher line, the Kotlin-plugin-first order, the unrenamed included
-    build, the always-signed rehearsal, the lazy dependency by task name, the repositories kept in the project; comments that
-    moved keep their meaning beside the code they describe.
+    build, the always-signed rehearsal, the lazy dependency by task name, the repositories kept in the project, and (step 3)
+    the seven set names written twice; comments that moved keep their meaning beside the code they describe.
   - *System integration:* the cleanup task deletes a directory and orders itself ahead of every publish-to-rehearsal task;
-    its KDoc and the repository region's comment say so.
-  - *The catalog's header and entry comments* say who reads the file and that the two JUnit libraries take their version from
-    the BOM.
+    its KDoc and the repository region's comment say so. From step 3, `check` depends on `build-logic`'s task for each
+    selected set; the region of `build-logic`'s tests in the test-set convention and the build script's region of the test
+    sets say so, each naming the other side.
+  - *The catalog's header and entry comments* say who reads the file, that the two JUnit libraries take their version from
+    the BOM, and (step 3) what MockK is for.
 - **Level 2, the API reference.** Step 2 makes it: each component's javadoc jar is Dokka's output of the library's KDoc, and
   any KDoc correction Dokka forces improves it.
 - **Level 3.** `README.md`, `CHANGELOG.md` and this plan.
@@ -1226,10 +1833,32 @@ publishes to Maven Central.
 ```
 ````
 
+### README, step 3
+
+The command-block line and the paragraph's last sentence say how `-PtestLevel` reaches `build-logic`'s tests, in the
+section's own word, *level*:
+
+```diff
+-./gradlew :build-logic:test     # the build's own tests: the parsing of -PtestLevel (part of check)
++./gradlew :build-logic:test     # the build's own tests, every level (part of check)
+```
+
+```diff
+ `build.gradle.kts` holds only what is the library's own: its dependencies, its coordinates, and its POM name and
+-description. The group and the version are in `gradle.properties`. The parsing of `-PtestLevel` is a plain function in
+-`build-logic` with tests of its own, in the `deterministic` set: `./gradlew :build-logic:test` runs them, and so do
+-`check` and `build`, unless `-PtestLevel` selects sets that leave out `deterministic`.
++description. The group and the version are in `gradle.properties`. `build-logic` has tests of its own, under the same
++`com.spartanlabs.testing.<level>` packages: `./gradlew :build-logic:test` runs them all,
++`./gradlew :build-logic:<level>Test` runs one level's, and `check` and `build` run those of the levels that
++`-PtestLevel` names, or all of them when it is unset.
+```
+
 ### CHANGELOG
 
 Step 1 adds a `Changed` bullet after the existing three; step 2 adds an `Added` section above `Changed` (Keep a Changelog
-orders `Added` first). Each ends `(Issue #25)` as the existing entries do.
+orders `Added` first); step 3 brings step 1's bullet up to date, since the three steps land as one change. Each ends
+`(Issue #25)` as the existing entries do.
 
 ```markdown
 - The build keeps its shared configuration in convention plugins in the included `build-logic` build, and the group and the
@@ -1245,37 +1874,78 @@ orders `Added` first). Each ends `(Issue #25)` as the existing entries do.
   `build/rehearsal-repo` for a rehearsal that uploads nothing (Issue #25).
 ```
 
+Step 3:
+
+```diff
+ - The build keeps its shared configuration in convention plugins in the included `build-logic` build, and the group and the
+-  version in `gradle.properties`, in place of one script. `./gradlew build` also runs `build-logic`'s own tests. No
+-  published file or API dump changes, and `-PtestLevel` selects as before (Issue #25).
++  version in `gradle.properties`, in place of one script. `./gradlew build` also runs `build-logic`'s own tests, and
++  `-PtestLevel` selects among them by level as it does among the library's, which it selects as before. No published
++  file or API dump changes (Issue #25).
+```
+
 ## Test plan
 
 ### Tests
 
 | Set | Package | Path | Behaviours |
 |---|---|---|---|
-| deterministic | `com.spartanlabs.testing.deterministic.generaltools.build` | `build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/ParseTestLevelsTest.kt` | `parseTestLevels`: null input selects no set; empty and blank input select no set; blank entries between known sets are ignored; duplicates are dropped and the first occurrence's order is kept; known sets mixed with blanks, duplicates and padding come out trimmed, deduplicated and in order; an unknown set is an `IllegalArgumentException` whose message is today's exact text; two unknown sets are both named, in the order given; an unknown set that repeats is named once |
+| deterministic | `com.spartanlabs.testing.deterministic.generaltools.build` | `build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/ParseTestLevelsTest.kt` | `parseTestLevels`: null input selects no set; empty and blank input select no set; blank entries between known sets are ignored; duplicates are dropped and the first occurrence's order is kept; known sets mixed with blanks, duplicates and padding come out trimmed, deduplicated and in order; an unknown set is an `IllegalArgumentException` whose message is today's exact text; two unknown sets are both named, in the order given; an unknown set that repeats is named once; (step 3) a set named in another case is unknown; (step 3) an unknown set given with padding is named trimmed |
+| deterministic (step 3) | `com.spartanlabs.testing.deterministic.generaltools.build` | `build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/BuildLogicTestTasksTest.kt` | `buildLogicTestTasks`: no selection runs every set through `:test`; each selected set runs its own task, in the order selected; every named set maps to the task named after it |
+| component (step 3) | `com.spartanlabs.testing.component.generaltools.build` | `build-logic/src/test/kotlin/com/spartanlabs/testing/component/generaltools/build/CatalogTest.kt` | `Catalog` and `Project.catalog`, on MockK mocks: a version the catalog holds is its required version; a version it lacks fails with the exact text naming the alias and the file; a library it holds is the catalog's own provider; a library it lacks fails with the exact text; a project's catalog is the version catalog `libs`; a project without `libs` fails with the exact text naming it and the file |
+| integration (step 3) | `com.spartanlabs.testing.integration.generaltools.build` | `build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/SharedRehearsalCleanupTest.kt` | `sharedRehearsalCleanup` and `rehearsalDirectory`, on `ProjectBuilder` projects: two projects that ask get one task, registered on the root project and on neither child; the task deletes the rehearsal directory and nothing else; a child project's rehearsal directory is under the root project's build directory; a task of another type under the cleanup's name is rejected with `InvalidUserDataException` naming it |
+| integration (step 3) | `com.spartanlabs.testing.integration.generaltools.build` | `build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/RehearsalWiringTest.kt` | `generaltools.published-library`, applied by its id to two `ProjectBuilder` child projects: the rehearsal repository is the root project's rehearsal directory; every task that publishes to it, in both children, depends on the shared cleanup; a task that publishes to Maven Central does not |
 
-That is eight tests. Nothing else is added to a named test set: nothing observable in the library changes, so no test of its
-behaviour can fail today and pass after, and a harness that drives the conventions is a [non-goal](#non-goals) (the
-publication comparison is the proof of what such tests would cover). The red of the new test is read two ways: before step 1
-`:build-logic:test` does not exist (`project 'build-logic' not found`, read in the before-state of
+Step 1 adds eight tests. Step 3 brings `build-logic`'s tests to twenty-six: six component, seven integration and thirteen
+deterministic. Nothing is added to the library's test sets: nothing observable in the library changes, so no test of its
+behaviour can fail today and pass after, and a harness that runs builds of the conventions is a
+[non-goal](#non-goals) (the publication comparison is the proof of the published shape). The red of step 1's tests is read
+two ways: before step 1 `:build-logic:test` does not exist (`project 'build-logic' not found`, read in the before-state of
 [the proof](#step-1-the-conventions)), and a probe that removes `.distinct()` from the parser fails the three tests that
-depend on it (check B).
+depend on it (check B). Step 3's tests cover code that already works, so their red is read by probes (check P3): each
+breaks the code a test covers and fails that test. The red of the binding is the before-state of
+[step 3's proof](#step-3-the-builds-own-tests): before it, `-PtestLevel=component` runs none of `build-logic`'s tests and
+`-PtestLevel=deterministic` runs all of them.
 
 ### Which suites run, and why
 
-- `:build-logic:test` exercises the moved parser and runs in `check`.
+- **The pre-commit check.** `./gradlew :build-logic:test`, whose tests run in about five seconds, is the change's
+  pre-commit check: it runs every test of `build-logic`, the tests of each function the change puts there (the parser,
+  the catalog helper, the rehearsal helpers and the mapping) and of the rehearsal wiring. What the conventions do to a
+  build is proven by each step's checks in [the proof](#the-proof), which pass before that step is committed.
+- **The gating set keeps no class.** R-12 holds the gating set active only until the work in progress is finished, so no
+  gating test remains at landing, as none remains anywhere in the repository. `:build-logic:gatingTest`, and
+  `-PtestLevel=gating` with it, run no test of `build-logic` and pass (checks [B3 and I3](#step-3-the-builds-own-tests)).
+- `:build-logic:test` exercises the moved parser and runs in `check`. From step 3 it exercises the catalog helper, the
+  rehearsal helpers, the rehearsal wiring and the mapping as well, and `check` runs it when `-PtestLevel` is unset and the
+  selected sets' tasks otherwise.
 - `jvmTest`, `jsNodeTest` and `wasmJsNodeTest` run after step 1 because they are how the test-set convention and the moved
   test configuration are exercised (parent assumption A25): their counts, the selection by `-PtestLevel` and the failure
   text are the proof that the block moved intact. They do not re-check the library's code, and no baseline run is planned.
-  After step 2 `./gradlew build` runs once more, because it is the command CI runs on the changed wiring.
+  After step 2 `./gradlew build` runs once more, because it is the command CI runs on the changed wiring, and after step 3
+  once more for the same reason.
+- Step 3's proof otherwise runs only `build-logic`'s tasks: each set's task by name, and `check --dry-run` for each
+  selection, which skips the library's tasks and runs the `build-logic` tasks it depends on.
 - No other module's suite exists, so R-1025's prohibition has nothing to bar.
 
 ### What cannot be automated
 
-- The convention plugins' behaviour on a build (the published shape, Dokka's pages, the rehearsal repository) is a procedure,
-  not a test: [the proof](#the-proof).
+- The convention plugins' behaviour on a build (the published shape, Dokka's pages, a rehearsal run and its cleanup) is a
+  procedure, not a test: [the proof](#the-proof). From step 3 the cleanup's registration, its delete target and its place
+  ahead of every publish-to-rehearsal task are tested on Gradle's project model, without the keyring; the run itself, which
+  signs, stays check X.
 - The signed rehearsal needs the maintainer's keyring (`signing.keyId`, `signing.password`, `signing.secretKeyRingFile`), so it
   runs on the maintainer's machine and never in CI.
 - CI's Linux and Temurin 17 are not run before the push (assumption 7).
+- Configuration-cache compatibility needs a real build, which a test could run only through a TestKit harness, a
+  [non-goal](#non-goals): checks K, K2 and K3 store and reuse an entry for each step's wiring.
+- The maintainer's selection, `check -PtestLevel=<set>` reaching `:build-logic:<set>Test` and that set's tests, is proven
+  by hand. The mapping from a selection to tasks is tested, but the test-set convention's wiring of `check` is not: a
+  project that `ProjectBuilder` builds includes no other build, so applying the convention to it fails with `Included
+  build 'build-logic' not found`. Checks [B3, I3 and J3](#step-3-the-builds-own-tests) prove it: each set's task and its
+  count, the tasks `check` runs for each selection, and a broken component test failing `check` under the component
+  selection and not under the deterministic one.
 
 ### The proof
 
@@ -1605,6 +2275,21 @@ echo stale > build/rehearsal-repo/stale.txt
 test ! -e build/rehearsal-repo/stale.txt && ls "$R"                           # the four components again
 ```
 
+**K2. The configuration cache** (`cleanup`). An entry for the cleanup task and Dokka's task is stored, then reused:
+
+```sh
+rm -rf .gradle/configuration-cache
+./gradlew --configuration-cache --configuration-cache-problems=fail deleteRehearsalRepository dokkaGeneratePublicationHtml
+./gradlew --configuration-cache --configuration-cache-problems=fail deleteRehearsalRepository dokkaGeneratePublicationHtml
+```
+
+The first run prints `Calculating task graph as no cached configuration is available` and `Configuration cache entry
+stored.`, the second `Reusing configuration cache.` and `Configuration cache entry reused.`. Neither reports a
+configuration-cache problem, and both end `BUILD SUCCESSFUL`. Both run the cleanup's action, which prints `Rehearsal
+repository emptied:` and the root project's `build/rehearsal-repo`, and find `dokkaGeneratePublicationHtml`
+`UP-TO-DATE`, since X has run it. Neither task signs, so the check needs no keyring. Observed with step 2 built (Gradle
+9.0.0, JDK 23): these lines in both runs and no problem, the reused run in about a second.
+
 **F2. The full build** (`full-build`). `rm -rf build/test-results`, `./gradlew build`, and the three counts read 406, 354 and
 354 again. The step-2 wiring, CI's command, is the thing exercised; the library's code is not.
 
@@ -1614,6 +2299,134 @@ test ! -e build/rehearsal-repo/stale.txt && ls "$R"                           # 
 deviation is recorded), and nothing else besides the board files. The KDoc corrections, if there were any, are already in
 their own commit and not listed.
 
+#### Step 3: the build's own tests
+
+Starting from the step-2 commit ([Version control](#version-control)), in the same checkout. The tasks of `build-logic`'s
+tests that `check` runs for a selection are read from a dry run, which skips the module's tasks and runs those of
+`build-logic`:
+
+```sh
+tasks() { ./gradlew check --dry-run --console=plain --no-configuration-cache "$@" 2>&1 \
+            | grep -E '^> Task :build-logic:([a-z0-9]+Test|test)( |$)' | sed 's/^> Task //; s/ .*//'; }
+```
+
+**Before the first edit** (step `before-state`):
+
+```sh
+tasks                                      # :build-logic:test
+tasks -PtestLevel=component                # nothing: no test of build-logic runs
+tasks -PtestLevel=deterministic            # :build-logic:test: every test of build-logic runs
+```
+
+Then make the step-3 edits.
+
+**B3. Each set's tests, by their own task** (`set-runs`).
+
+```sh
+rm -rf build-logic/build/test-results
+./gradlew :build-logic:test :build-logic:componentTest :build-logic:integrationTest :build-logic:deterministicTest \
+          :build-logic:gatingTest
+for t in test componentTest integrationTest deterministicTest; do printf '%s ' "$t"; count "build-logic/build/test-results/$t"; done
+for t in componentTest integrationTest deterministicTest; do
+  printf '%s: ' "$t"; ls "build-logic/build/test-results/$t" | sed -n 's/^TEST-.*\.\([A-Za-z]*\)\.xml$/\1/p' | tr '\n' ' '; echo
+done
+```
+
+The run passes, `gatingTest` with no test in it. The counts read `test 26`, `componentTest 6`, `integrationTest 7` and
+`deterministicTest 13`, and the classes `componentTest: CatalogTest`, `integrationTest: RehearsalWiringTest
+SharedRehearsalCleanupTest` and `deterministicTest: BuildLogicTestTasksTest ParseTestLevelsTest`.
+
+**P3. The probes** (`probes`). Each probe breaks the code that a test covers, the named tests fail and no others, and the
+probe is undone before the next:
+
+```sh
+K=build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/Catalog.kt
+R=build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/Rehearsal.kt
+P=build-logic/src/main/kotlin/generaltools.published-library.gradle.kts
+cp "$K" "$S/Catalog.kt.orig"; cp "$R" "$S/Rehearsal.kt.orig"; cp "$P" "$S/published-library.orig"
+
+sed -i 's/has no \$kind/has no such $kind/' "$K"                       # the miss message, Catalog.kt:42
+./gradlew :build-logic:componentTest     # fails 2 of 6: the version and the library that the catalog lacks
+cp "$S/Catalog.kt.orig" "$K"
+
+sed -i '/if (taskName in tasks.names) return/d' "$R"                   # the reuse branch, Rehearsal.kt:31
+./gradlew :build-logic:integrationTest   # fails 4 of 7: the one-task test, and the three wiring tests, whose second
+                                         # child then registers the task again
+cp "$S/Rehearsal.kt.orig" "$R"
+
+sed -i 's/"To" + GeneralToolsBuild/"Into" + GeneralToolsBuild/' "$P"   # the suffix the wiring picks tasks by, line 80
+./gradlew :build-logic:integrationTest   # fails 1 of 7: every task that publishes to the rehearsal repository runs the
+                                         # shared cleanup first
+cp "$S/published-library.orig" "$P"
+
+cmp "$K" "$S/Catalog.kt.orig" && cmp "$R" "$S/Rehearsal.kt.orig" && cmp "$P" "$S/published-library.orig" \
+  && ./gradlew :build-logic:test         # green again, 26 tests
+```
+
+**I3. The selection** (`selection`). Each prints exactly the tasks in its comment:
+
+```sh
+tasks                                      # :build-logic:test
+tasks -PtestLevel=component                # :build-logic:componentTest
+tasks -PtestLevel=integration              # :build-logic:integrationTest
+tasks -PtestLevel=deterministic            # :build-logic:deterministicTest
+tasks -PtestLevel=component,integration    # :build-logic:componentTest, then :build-logic:integrationTest
+tasks -PtestLevel=gating                   # :build-logic:gatingTest, which passes with no test in it
+```
+
+Against the before-state, a component selection now runs `build-logic`'s component tests, and a deterministic one no
+longer runs the others.
+
+**J3. The binding probe** (`binding-probe`). A failing component test fails `check` when the component set is selected, and
+not when only the deterministic set is:
+
+```sh
+sed -i 's/has no \$kind/has no such $kind/' "$K"
+./gradlew check --dry-run --no-configuration-cache -PtestLevel=component 2>&1 \
+  | grep -F "Execution failed for task ':build-logic:componentTest'"            # one line
+./gradlew check --dry-run --no-configuration-cache -PtestLevel=deterministic   # BUILD SUCCESSFUL
+cp "$S/Catalog.kt.orig" "$K" && cmp "$K" "$S/Catalog.kt.orig"
+```
+
+**K3. The configuration cache** (`configuration-cache`). The new wiring of `check` is stored and reused:
+
+```sh
+rm -rf .gradle/configuration-cache
+./gradlew --configuration-cache check --dry-run -PtestLevel=component 2>&1 | grep -E 'Configuration cache entry (stored|reused)'
+./gradlew --configuration-cache check --dry-run -PtestLevel=component 2>&1 | grep -E 'Configuration cache entry (stored|reused)'
+```
+
+The first prints `stored` and the second `reused`, with no configuration-cache problem report in either output.
+
+**F3. The full build** (`full-build`).
+
+```sh
+rm -rf build/test-results build-logic/build/test-results
+./gradlew build --console=plain 2>&1 | tee "$S/build3.txt"
+grep -F 'BUILD SUCCESSFUL' "$S/build3.txt"
+grep -E '^> Task :build-logic:([a-z0-9]+Test|test)( |$)' "$S/build3.txt"         # :build-logic:test, and no other
+for t in jvmTest jsNodeTest wasmJsNodeTest; do printf '%s ' "$t"; count "build/test-results/$t"; done
+printf 'build-logic '; count build-logic/build/test-results/test
+```
+
+reads `jvmTest 406`, `jsNodeTest 354`, `wasmJsNodeTest 354` and `build-logic 26`.
+
+**L3. The change set** (`change-set`). `git status --porcelain -uall` lists, for step 3, `CHANGELOG.md`, `README.md`,
+`gradle/libs.versions.toml`, `build-logic/build.gradle.kts`, `TestLevels.kt`, `generaltools.test-sets.gradle.kts`,
+`ParseTestLevelsTest.kt`, the four new test classes, this folder's `plan.md`, `consequences.md` and
+`superseded/plan-2026-12-06.md` (and `final-implementation.md`, once a deviation is recorded), and nothing else besides
+the board files. `Catalog.kt`, `Rehearsal.kt` and the publishing convention are not listed: the probes left nothing behind.
+
+**Order of work.**
+
+1. Take the before-state above (`before-state`).
+2. Add the catalog's `mockk` entries and the `testImplementation(libs.mockk)` line (`mockk`); register the set tasks in
+   `build-logic/build.gradle.kts` (`set-tasks`); add `buildLogicTestTasks`, its test class and the test-set convention's
+   change, with `ParseTestLevelsTest`'s two tests beside them (`binding`); add `CatalogTest` (`catalog-tests`); add
+   `SharedRehearsalCleanupTest` and `RehearsalWiringTest` (`rehearsal-tests`); update `README.md` and `CHANGELOG.md`
+   (`documents`).
+3. Run B3, P3, I3, J3, K3, F3 and L3, in that order.
+
 **Observed in a scratch copy of the target layout** (the parent research; Gradle 9.0.0, KGP 2.4.21, Dokka 2.3.0, vanniktech
 0.37.0; nothing published): moving the single module's configuration into a catalog and conventions left all eight POM and
 module files byte-identical, jar and klib hashes included; Dokka's javadoc jars changed only the javadoc jars; the repository's
@@ -1622,14 +2435,23 @@ and `build-logic`'s own tests beside Dokka and the publishing plugin; this proof
 
 ## Risks & edge cases
 
-- **Breaking changes.** None for a consumer: step 1 publishes identical files, step 2 changes four javadoc jars. For the
-  maintainer: `./gradlew build` now compiles `build-logic` and runs its tests, a minute or two on a cold cache; the version
-  is set in `gradle.properties`, not the script (the README says so).
+- **Breaking changes.** None for a consumer: step 1 publishes identical files, step 2 changes four javadoc jars, step 3
+  publishes nothing new. For the maintainer: `./gradlew build` now compiles `build-logic` and runs its tests, a minute or
+  two on a cold cache; the version is set in `gradle.properties`, not the script (the README says so); from step 3 a
+  selection by `-PtestLevel` runs `build-logic`'s tests of the selected sets too, which take seconds.
 - **A renamed `build-logic`.** `gradle.includedBuild("build-logic")` throws `UnknownDomainObjectException` at configuration if
   the included build's name changes. The settings keep the directory name; a rename changes the settings and the convention
   together.
-- **`-PtestLevel` does not reach `build-logic`'s own `test`.** A run that selects sets without `deterministic` leaves the
-  parser tests out of `check`; a run that selects `deterministic` or nothing includes them. The tests take seconds.
+- **The seven set names are written twice.** `build-logic`'s build script lists them as the test-set convention does,
+  because a build script cannot read its own build's sources. A set added to the convention and not to the build
+  script fails every run that selects it, with `Task with path ':<set>Test' not found in project ':build-logic'.`; one
+  added to the build script alone is a task that no selection reaches. The comment beside each list names the other.
+- **`build-logic`'s tests that sit outside the set packages** run in `:build-logic:test` and in no set's task, so a
+  selection never reaches them. Every test of `build-logic` sits in `com.spartanlabs.testing.<set>`, as the named test
+  sets require of every test.
+- **MockK's agent.** The JVM warns, on the test's standard error, that MockK's agent was loaded dynamically and that a
+  future release will disallow it by default (JDK 23 here). The tests pass; a JDK that disallows it would fail
+  `CatalogTest` until the test task loads the agent at start.
 - **Dokka needs the Kotlin plugin in its classloader.** In this single-project build Dokka and the Kotlin plugin both load from
   `build-logic`'s classpath; the module split's root aggregator applies both Kotlin plugins with `apply false` for the same
   reason (assumption 5).
@@ -1646,7 +2468,8 @@ and `build-logic`'s own tests beside Dokka and the publishing plugin; this proof
   publications were in it.
 - **Configuration cache.** The conventions use `configureEach`, `named` and `register`, no `afterEvaluate`; script-level
   values are captured only in configuration-time lambdas, and the cleanup's action captures a `File`. The research stored and
-  reused an entry with the same wiring; check K reads it here.
+  reused an entry with the same wiring. Check K stores and reuses an entry for step 1's build on `checkKotlinAbi`, K2 for
+  step 2's cleanup task and Dokka's task, and K3 for step 3's wiring of `check`.
 - **Platform differences.** The proof runs on Windows with Gradle on JDK 23; CI runs Linux on Temurin 17 (assumption 7).
   `build-logic`'s `test` runs on whichever JVM runs the daemon; JUnit 5.14.5 needs Java 8.
 - **Cross-repo impact.** None. No published file other than the javadoc jars differs, so no consumer (MyGameTools,
@@ -1657,19 +2480,27 @@ and `build-logic`'s own tests beside Dokka and the publishing plugin; this proof
 - **Branch:** `feat/issue-25-convention-plugins`, already cut from `feat/issue-7-kotlin-multiplatform`. One pull request
   targets that integration branch, not `master`.
 - **Commits, in order, one per step.** Each is made from the tree its check leaves, so each commit is a state that was built
-  and checked. The two steps share eight files (the catalog, `gradle.properties`, `README.md`, `CHANGELOG.md`,
+  and checked. Steps 1 and 2 share eight files (the catalog, `gradle.properties`, `README.md`, `CHANGELOG.md`,
   `build-logic/build.gradle.kts`, `GeneralToolsBuild.kt` and both edited conventions), so the step-1 commit is made before
-  step 2's first edit; it cannot be cut out of the finished tree afterwards.
+  step 2's first edit; it cannot be cut out of the finished tree afterwards. Steps 2 and 3 share four (the catalog,
+  `README.md`, `CHANGELOG.md` and `build-logic/build.gradle.kts`), so the step-2 commit is made before step 3's first
+  edit, for the same reason, and from step 2's files alone: `ParseTestLevelsTest.kt` and this `plan.md` belong to step 3
+  and stay out of it, whenever they change.
   1. Once `conventions-check` passes, before step 2 starts: `build: keep the shared build configuration in convention
      plugins`, with `build-logic/` (the nine files), the catalog, `settings.gradle.kts`, `build.gradle.kts`,
      `gradle.properties`, `README.md`, `CHANGELOG.md` and this `plan.md`, so `git log --follow` binds the plan to the change.
   2. Only if Dokka's first run reports warnings, once their check passes ([step 2, order of work 4](#step-2-the-api-reference)),
      before the switch: `docs: correct the KDoc that Dokka reports`, with the corrected source files alone; step 2's other
      edits stay uncommitted. No CHANGELOG entry.
-  3. The rest of step 2: `build: generate the javadoc jars with Dokka and define the rehearsal repository`, with the catalog,
-     `gradle.properties`, the `build-logic` files of step 2 (`Rehearsal.kt` new), `README.md` and `CHANGELOG.md`.
-- **This folder's other documents.** `consequences.md`, and `final-implementation.md` once a deviation is recorded, are
-  committed with the board updates after these commits, not in them.
+  3. The rest of step 2, once `api-reference-check` passes, before step 3 starts: `build: generate the javadoc jars with
+     Dokka and define the rehearsal repository`, with the catalog, `gradle.properties`, the `build-logic` files of step 2
+     (`Rehearsal.kt` new), `README.md` and `CHANGELOG.md`.
+  4. Once `build-tests-check` passes: `build: run build-logic's tests by test set and test its helpers`, with the catalog,
+     `build-logic/build.gradle.kts`, `TestLevels.kt`, `generaltools.test-sets.gradle.kts`, the four new test classes,
+     `ParseTestLevelsTest.kt`, `README.md`, `CHANGELOG.md` and this `plan.md`, so `git log --follow` binds the plan's
+     step 3 to the change.
+- **This folder's other documents.** `consequences.md`, `superseded/plan-2026-12-06.md`, and `final-implementation.md`
+  once a deviation is recorded, are committed with the board updates after these commits, not in them.
 - **No version moves.** The landing into the integration branch releases nothing; `3.0.0` is released once, at the release
   landing.
 - **Closing the issue.** A pull request into a branch other than the default branch closes no issue through its keywords,
@@ -1690,8 +2521,8 @@ and `build-logic`'s own tests beside Dokka and the publishing plugin; this proof
   - *Reads, as `build-logic` dependencies in `build-logic/build.gradle.kts`:* the plugin aliases `kotlin-multiplatform` and
     `vanniktech-maven-publish`, and in step 2 `dokka`; the root script no longer reads a plugin alias.
   - *Adds:* the version `junit` and the libraries `junit-bom`, `junit-jupiter` and `junit-platform-launcher` (step 1); the
-    version `dokka` and the plugin alias `dokka` (step 2). It brings the catalog's header comment up to date with its three
-    readers.
+    version `dokka` and the plugin alias `dokka` (step 2); the version `mockk` and the library `mockk` (step 3). It brings
+    the catalog's header comment up to date with its three readers.
   - *Leaves:* the toolchain resolver's literal in `settings.gradle.kts` and its two sentences (the catalog header's and the
     README's), which `java-floor` removes.
 - **`jvm-logging` (#20, landed).** The Dokka run with `failOnWarning` reads the KDoc that unit added to `MiscJvm.kt` and
@@ -1710,6 +2541,9 @@ and `build-logic`'s own tests beside Dokka and the publishing plugin; this proof
   - *What java-floor adds to `build-logic`:* the registration entry point, a plain Kotlin file beside `Catalog.kt` in
     `com.spartanlabs.generaltools.build`, called from the convention's `jvm` target, and `verifyJavaFloor` registered into
     `check` (which exists, because `generaltools.test-sets` applies `lifecycle-base`).
+  - *Its tests of `build-logic` code* go under `build-logic/src/test/kotlin/com/spartanlabs/testing/<set>/generaltools/build/`,
+    in the set their kind of test belongs to. That set's task, `:build-logic:<set>Test`, `:build-logic:test` and `check`
+    then run them with no change to the build; JUnit 5, MockK and `ProjectBuilder` are already on the test classpath.
   - *What it removes elsewhere:* the toolchain resolver's plugin block in `settings.gradle.kts` (the root settings now also
     hold `pluginManagement { includeBuild("build-logic") }`, which stays and stays first), the settings comment above it, the
     catalog header's and the README's sentences that name the resolver, and the README's toolchain sentence at the top of
@@ -1722,9 +2556,10 @@ and `build-logic`'s own tests beside Dokka and the publishing plugin; this proof
     `implementation(libs.plugins.kotlin.jvm.marker())`. The pins' derivation stays inline in the multiplatform convention
     while it has one reader; the JVM convention is its second, and the two can share it as a plain Kotlin function in
     `com.spartanlabs.generaltools.build`.
-  - *Test sets:* both library conventions apply `generaltools.test-sets`. Applied more than once in a build, its `check`
-    dependency is one `:build-logic:test` task that runs once, and its lifecycle line `Test levels selected: [...]` is then
-    printed once for each library module.
+  - *Test sets:* both library conventions apply `generaltools.test-sets`. Applied more than once in a build, every
+    module's `check` depends on the same tasks of `build-logic` (`:build-logic:test`, or `:build-logic:<set>Test` for each
+    selected set), each of which runs once, and its lifecycle line `Test levels selected: [...]` is then printed once for
+    each library module.
   - *The root aggregator* has its own name, applies both Kotlin plugins with `apply false`, applies Dokka, aggregates with
     `dokka(project(...))` and sets its own `failOnWarning`; the two page-count checks (the root aggregate's, the umbrella
     jar's) arrive with the split. The root then applies no convention: its script becomes the aggregator, and the module's
@@ -1741,14 +2576,17 @@ and `build-logic`'s own tests beside Dokka and the publishing plugin; this proof
     registered on the root project by whichever project first applies `generaltools.published-library`, and every
     publish-to-rehearsal task of every module depends on it. The split must keep it one task for all three modules,
     never one per module, because a task per module would empty the shared directory while another module's
-    publications were in it. Nothing in the split needs to change for that.
+    publications were in it. Nothing in the split needs to change for that, and `SharedRehearsalCleanupTest` and
+    `RehearsalWiringTest` hold the build to it on a root project with two child projects.
   - *`mavenPublishing {}`:* each module declares its own `coordinates(...)`, its POM name and description; the group and
     version stay in `gradle.properties`.
   - *Dokka's mode and `failOnWarning`* are set once (`gradle.properties` and the publishing convention); the aggregate's own
     `failOnWarning` is the root script's.
-- **`built-units-review` (#30).** It audits the new test class against the named test sets: it sits in the deterministic set,
-  at `build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/`, on JUnit 5. It reviews the KDoc
-  and comments of the new `build-logic` files against the documentation standard, and the README's Build & test text.
+- **`built-units-review` (#30).** It audits `build-logic`'s five test classes against the named test sets, all on JUnit 5
+  under `build-logic/src/test/kotlin/com/spartanlabs/testing/<set>/generaltools/build/`, each set run by its own task:
+  `CatalogTest` in the component set, on MockK; `SharedRehearsalCleanupTest` and `RehearsalWiringTest` in the integration
+  set, on `ProjectBuilder`; `ParseTestLevelsTest` and `BuildLogicTestTasksTest` in the deterministic set. It reviews the
+  KDoc and comments of the new `build-logic` files against the documentation standard, and the README's Build & test text.
 - **`release` (#31).** It uses the rehearsal task `publishAllPublicationsToRehearsalRepository` (the full name; never `publish`)
   and the directory `build/rehearsal-repo` under the root project. It rewrites the README's Releasing section: this unit
   corrects only its step 1 (the version is set in `gradle.properties`). It folds the two CHANGELOG entries of this unit, the
@@ -1759,8 +2597,9 @@ and `build-logic`'s own tests beside Dokka and the publishing plugin; this proof
 
 ## Sequencing & follow-ups
 
-- **Order.** Step 1, then step 2, in one pull request. The catalog came first (#24) because `build-logic` reads it; this unit
-  comes before `java-floor` because the floor's constant and its guard live in `build-logic`.
+- **Order.** Step 1, then step 2, then step 3, in one pull request: step 3 tests what the first two built, the rehearsal
+  wiring among it. The catalog came first (#24) because `build-logic` reads it; this unit comes before `java-floor` because
+  the floor's constant and its guard live in `build-logic`.
 - **Landing.** The pull request lands into the integration branch and moves no version. `java-floor` (#23) starts from it.
 - **Follow-ups this unit leaves, each named:**
   - the Dokka job in CI, the site and the branding (#19);

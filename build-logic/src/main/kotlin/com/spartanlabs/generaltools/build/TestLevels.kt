@@ -1,6 +1,16 @@
 package com.spartanlabs.generaltools.build
 
 /**
+ * The seven named test sets, in the order `-PtestLevel`'s failure message lists them. Each is a package segment,
+ * `com.spartanlabs.testing.<set>`, under which a set's tests sit.
+ *
+ * build-logic's build script lists them again and registers a test task for each, because a build script cannot read
+ * its own build's sources: a set added here is added there too.
+ */
+internal val testLevels: List<String> =
+    listOf("gating", "component", "integration", "deterministic", "e2e", "nonfunctional", "uat")
+
+/**
  * Parses `-PtestLevel`: a comma-separated subset of [known]. Entries are trimmed, blank entries are ignored, and
  * duplicates are dropped with the first occurrence's order kept. An unknown level is the failure.
  *
@@ -18,3 +28,17 @@ internal fun parseTestLevels(raw: String?, known: List<String>): Result<List<Str
     return if (unknown.isEmpty()) Result.success(requested)
     else Result.failure(IllegalArgumentException("Unknown -PtestLevel $unknown; expected a comma-separated subset of $known"))
 }
+
+/**
+ * The test tasks of `build-logic` that `check` runs for a selection of test sets. `build-logic` registers `<set>Test`
+ * for each named set, beside `test`, which runs every set.
+ *
+ * Pure: the same selection always gives the same tasks.
+ *
+ * @param selected the selected sets, as [parseTestLevels] returns them: known names without duplicates, empty when none
+ * is selected.
+ * @return the tasks' paths within `build-logic`: `:test` when [selected] is empty, else `:<set>Test` for each selected
+ * set, in the order given.
+ */
+internal fun buildLogicTestTasks(selected: List<String>): List<String> =
+    if (selected.isEmpty()) listOf(":test") else selected.map { ":${it}Test" }

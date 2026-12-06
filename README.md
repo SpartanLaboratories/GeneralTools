@@ -85,7 +85,7 @@ downloads when it is missing; the first JS or Wasm test run also downloads Node.
 ./gradlew allTests              # all three targets, one report
 ./gradlew checkKotlinAbi        # compare the public API with the dumps in api/ (part of check)
 ./gradlew updateKotlinAbi       # rewrite the dumps after an intended API change; commit the diff
-./gradlew :build-logic:test     # the build's own tests: the parsing of -PtestLevel (part of check)
+./gradlew :build-logic:test     # the build's own tests, every level (part of check)
 ```
 
 Tests live in `com.spartanlabs.testing.<level>.<package>`, one folder per level: `gating`, `component`,
@@ -108,9 +108,10 @@ The configuration that a module shares lives in convention plugins in the includ
 `generaltools.published-library` (signing, the POM metadata, Dokka and the rehearsal repository) and
 `generaltools.test-sets` (`-PtestLevel`).
 `build.gradle.kts` holds only what is the library's own: its dependencies, its coordinates, and its POM name and
-description. The group and the version are in `gradle.properties`. The parsing of `-PtestLevel` is a plain function in
-`build-logic` with tests of its own, in the `deterministic` set: `./gradlew :build-logic:test` runs them, and so do
-`check` and `build`, unless `-PtestLevel` selects sets that leave out `deterministic`.
+description. The group and the version are in `gradle.properties`. `build-logic` has tests of its own, under the same
+`com.spartanlabs.testing.<level>` packages: `./gradlew :build-logic:test` runs them all,
+`./gradlew :build-logic:<level>Test` runs one level's, and `check` and `build` run those of the levels that
+`-PtestLevel` names, or all of them when it is unset.
 
 Each component's javadoc jar holds the API reference that Dokka generates from the KDoc. `dokkaGeneratePublicationHtml`
 writes it to `build/dokka/html`, and a KDoc warning, a broken link among them, fails it; `check` does not run it. The

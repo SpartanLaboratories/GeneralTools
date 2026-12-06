@@ -87,4 +87,28 @@ class ParseTestLevelsTest {
             failure.message,
         )
     }
+
+    @Test
+    fun `a set named in another case is unknown`() {
+        val failure = assertInstanceOf(
+            IllegalArgumentException::class.java,
+            parseTestLevels("Deterministic", known).exceptionOrNull(),
+        )
+        assertEquals(
+            "Unknown -PtestLevel [Deterministic]; expected a comma-separated subset of [gating, component, deterministic]",
+            failure.message,
+        )
+    }
+
+    @Test
+    fun `a padded unknown set is named trimmed`() {
+        val failure = assertInstanceOf(
+            IllegalArgumentException::class.java,
+            parseTestLevels(" nope ", known).exceptionOrNull(),
+        )
+        assertEquals(
+            "Unknown -PtestLevel [nope]; expected a comma-separated subset of [gating, component, deterministic]",
+            failure.message,
+        )
+    }
 }

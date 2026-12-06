@@ -18,10 +18,32 @@ dependencies {
     implementation(libs.plugins.vanniktech.maven.publish.marker())
     implementation(libs.plugins.dokka.marker())
 
-    // The tests of the build's own logic: JUnit 5, aligned by its BOM.
+    // The tests of the build's own logic: JUnit 5, aligned by its BOM, and MockK for the mocks of the component tests.
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.mockk)
     testRuntimeOnly(libs.junit.platform.launcher)   // Gradle 9 no longer supplies the launcher
 }
 
 tasks.test { useJUnitPlatform() }
+
+//region The test sets
+// A test task for each named test set, `<set>Test`, runs the tests of that set alone: `check` runs those of the sets
+// -PtestLevel selects, and `test` runs every set. The seven names are those of `testLevels` in TestLevels.kt, written
+// here again because a build script cannot read its own build's sources; a set missing here fails every run that
+// selects it.
+// A set with no tests passes, as it does on the module's test tasks.
+listOf("gating", "component", "integration", "deterministic", "e2e", "nonfunctional", "uat").forEach { set ->
+    tasks.register<Test>("${set}Test") {
+        group = "verification"
+        description = "Runs build-logic's tests in the $set set."
+        testClassesDirs = sourceSets.test.get().output.classesDirs
+        classpath = sourceSets.test.get().runtimeClasspath
+        useJUnitPlatform()
+        filter {
+            includeTestsMatching("com.spartanlabs.testing.$set.*")
+            isFailOnNoMatchingTests = false
+        }
+    }
+}
+//endregion

@@ -85,6 +85,7 @@ downloads when it is missing; the first JS or Wasm test run also downloads Node.
 ./gradlew allTests              # all three targets, one report
 ./gradlew checkKotlinAbi        # compare the public API with the dumps in api/ (part of check)
 ./gradlew updateKotlinAbi       # rewrite the dumps after an intended API change; commit the diff
+./gradlew :build-logic:test     # the build's own tests: the parsing of -PtestLevel (part of check)
 ```
 
 Tests live in `com.spartanlabs.testing.<level>.<package>`, one folder per level: `gating`, `component`,
@@ -96,11 +97,19 @@ named levels on every target; an unknown level fails the build, and left unset e
 ./gradlew jvmTest -PtestLevel=integration     # a JVM-only level: skip the web test tasks, which still start Node
 ```
 
-Dependency and plugin versions live in the version catalog, `gradle/libs.versions.toml`, and the build scripts read
-them from it: to move a version or add a dependency, edit the catalog. The one exception is the toolchain
-resolver's plugin version in `settings.gradle.kts`, because a settings file cannot use a catalog's plugins. After a
-Kotlin Gradle plugin bump (the catalog's `kotlin` entry), run `./gradlew kotlinUpgradeYarnLock` and commit
-`kotlin-js-store/`.
+Dependency and plugin versions live in the version catalog, `gradle/libs.versions.toml`, and the build scripts and the
+convention plugins read them from it: to move a version or add a dependency, edit the catalog. The one exception is
+the toolchain resolver's plugin version in `settings.gradle.kts`, because a settings file cannot use a catalog's
+plugins. After a Kotlin Gradle plugin bump (the catalog's `kotlin` entry), run `./gradlew kotlinUpgradeYarnLock` and
+commit `kotlin-js-store/`.
+
+The configuration that a module shares lives in convention plugins in the included `build-logic` build:
+`generaltools.kotlin-multiplatform-library` (targets, pins, strict explicit API, the API dump check, test dependencies),
+`generaltools.published-library` (signing and the POM metadata) and `generaltools.test-sets` (`-PtestLevel`).
+`build.gradle.kts` holds only what is the library's own: its dependencies, its coordinates, and its POM name and
+description. The group and the version are in `gradle.properties`. The parsing of `-PtestLevel` is a plain function in
+`build-logic` with tests of its own, in the `deterministic` set: `./gradlew :build-logic:test` runs them, and so do
+`check` and `build`, unless `-PtestLevel` selects sets that leave out `deterministic`.
 
 The library compiles in Kotlin's strict explicit API mode: every declaration reachable from outside the module
 states `public`, and every public function or property whose type would be inferred states its type. Test source
@@ -116,7 +125,7 @@ be undone, so the upload and the release are separate steps.
 Put the Central Portal user token and a signing key-ring file in `~/.gradle/gradle.properties`:
 `mavenCentralUsername`, `mavenCentralPassword`, `signing.keyId`, `signing.password`, `signing.secretKeyRingFile`.
 
-1. Set `version` in `build.gradle.kts`, merge to `master`, and run `./gradlew check` (every level, every target).
+1. Set `version` in `gradle.properties`, merge to `master`, and run `./gradlew check` (every level, every target).
 2. `./gradlew publishToMavenCentral` uploads one bundle to the Central Portal and stops; it logs the deployment id.
    Do not use `publishAndReleaseToMavenCentral`: it publishes as soon as validation passes.
 3. In the Portal, wait for the deployment to be `VALIDATED`, then build a throwaway consumer against the staged

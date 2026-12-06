@@ -17,3 +17,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The build keeps the version of every dependency and plugin in the version catalog `gradle/libs.versions.toml`, in
   place of literals in `build.gradle.kts`. No version changes, and no published file or API dump changes
   (Issue #24).
+- The build keeps its shared configuration in convention plugins in the included `build-logic` build, and the group and the
+  version in `gradle.properties`, in place of one script. `./gradlew build` also runs `build-logic`'s own tests. No
+  published file or API dump changes, and `-PtestLevel` selects as before (Issue #25).

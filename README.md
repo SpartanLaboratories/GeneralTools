@@ -105,11 +105,23 @@ commit `kotlin-js-store/`.
 
 The configuration that a module shares lives in convention plugins in the included `build-logic` build:
 `generaltools.kotlin-multiplatform-library` (targets, pins, strict explicit API, the API dump check, test dependencies),
-`generaltools.published-library` (signing and the POM metadata) and `generaltools.test-sets` (`-PtestLevel`).
+`generaltools.published-library` (signing, the POM metadata, Dokka and the rehearsal repository) and
+`generaltools.test-sets` (`-PtestLevel`).
 `build.gradle.kts` holds only what is the library's own: its dependencies, its coordinates, and its POM name and
 description. The group and the version are in `gradle.properties`. The parsing of `-PtestLevel` is a plain function in
 `build-logic` with tests of its own, in the `deterministic` set: `./gradlew :build-logic:test` runs them, and so do
 `check` and `build`, unless `-PtestLevel` selects sets that leave out `deterministic`.
+
+Each component's javadoc jar holds the API reference that Dokka generates from the KDoc. `dokkaGeneratePublicationHtml`
+writes it to `build/dokka/html`, and a KDoc warning, a broken link among them, fails it; `check` does not run it. The
+rehearsal task empties `build/rehearsal-repo` and writes every component to it in Maven layout, signed, so a release can be
+rehearsed with no upload; it needs the signing properties named under Releasing. Name it in full, because `publish` also
+publishes to Maven Central.
+
+```sh
+./gradlew dokkaGeneratePublicationHtml                  # the API reference, in build/dokka/html
+./gradlew publishAllPublicationsToRehearsalRepository   # the signed set in build/rehearsal-repo; uploads nothing
+```
 
 The library compiles in Kotlin's strict explicit API mode: every declaration reachable from outside the module
 states `public`, and every public function or property whose type would be inferred states its type. Test source

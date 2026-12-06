@@ -89,5 +89,10 @@ kotlin {
 tasks.withType<Test>().configureEach { useJUnitPlatform() }   // JVM tests run on the JUnit 5 platform
 
 mavenPublishing {
-    configure(KotlinMultiplatform(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources()))
+    configure(
+        KotlinMultiplatform(
+            javadocJar = JavadocJar.Dokka(GeneralToolsBuild.DOKKA_PUBLICATION_TASK),
+            sourcesJar = SourcesJar.Sources(),
+        ),
+    )
 }

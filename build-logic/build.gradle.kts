@@ -16,6 +16,7 @@ dependencies {
     // The plugins the conventions apply, at the version the catalog holds.
     implementation(libs.plugins.kotlin.multiplatform.marker())
     implementation(libs.plugins.vanniktech.maven.publish.marker())
+    implementation(libs.plugins.dokka.marker())
 
     // The tests of the build's own logic: JUnit 5, aligned by its BOM.
     testImplementation(platform(libs.junit.bom))

@@ -6,6 +6,7 @@
 
 [versions]
 commons-io = "2.4"
+dokka = "2.3.0"
 # The JUnit 5 line that build-logic's own tests run on.
 junit = "5.14.5"
 kotlin = "2.4.21"
@@ -32,5 +33,6 @@ logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "lo
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 
 [plugins]
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 vanniktech-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-maven-publish" }

@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/GeneralTools",
-  "generated": "2026-12-05T13:40:44Z",
-  "asOf": "2026-12-05",
+  "generated": "2026-12-06T20:13:45Z",
+  "asOf": "2026-12-06",
   "tree": {
-    "ref": "fix/issue-24-version-catalog",
-    "sha": "fe0d795"
+    "ref": "feat/issue-25-convention-plugins",
+    "sha": "3eb549b"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -42,7 +42,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "Build logic",
       "slot": 1,
       "top": "Gradle build",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -74,7 +74,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "Publication proof and release set",
       "slot": 1,
       "top": "Gradle build",
-      "status": "planned",
+      "status": "built",
       "board": null
     },
     {
@@ -147,9 +147,9 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "2 of 8 units landed; #24 in progress; #25 up next.",
+      "detail": "3 of 8 units landed; #25 in progress; #23 up next.",
       "since": "2026-12-04T04:14:15Z",
-      "updated": "2026-12-05T12:37:19Z",
+      "updated": "2026-12-05T14:41:31Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -157,13 +157,13 @@ window.dashboardLive&&window.dashboardLive("board",
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 2,
+        "landed": 3,
         "total": 8
       },
       "active": false,
       "chain": {
         "total": 8,
-        "landed": 2,
+        "landed": 3,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -171,17 +171,17 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 24,
-            "slug": "version-catalog",
+            "issue": 25,
+            "slug": "convention-plugins",
             "step": "document"
           }
         ],
         "next": {
-          "issue": 25,
-          "slug": "convention-plugins",
+          "issue": 23,
+          "slug": "java-floor",
           "blockedBy": [
             {
-              "issue": 24
+              "issue": 25
             }
           ]
         },
@@ -202,13 +202,13 @@ window.dashboardLive&&window.dashboardLive("board",
             "n": 3,
             "issue": 24,
             "name": "Version catalog",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 4,
             "issue": 25,
             "name": "Convention plugins and Dokka javadoc jars",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 5,
@@ -257,7 +257,9 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 24,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-05T13:46:13Z",
           "hold": "enables"
         },
         {
@@ -619,7 +621,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 24,
       "title": "Keep dependency and plugin versions in a version catalog",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-21",
       "parent": 7,
       "waitsOn": [
@@ -636,22 +639,22 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 31,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 25,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "7-kotlin-multiplatform/24-version-catalog/dashboard.html",
       "folder": "7-kotlin-multiplatform/24-version-catalog/",
-      "branch": "fix/issue-24-version-catalog",
+      "branch": null,
       "system": "version-catalog",
-      "step": "document",
-      "detail": "Document: 4 of 6 tasks done; State boards current.",
-      "since": "2026-12-05T13:09:42Z",
-      "updated": "2026-12-05T13:34:17Z",
+      "step": "landed",
+      "detail": "Landed in PR #38.",
+      "since": "2026-12-05T13:46:02Z",
+      "updated": "2026-12-05T13:46:02Z",
       "qa": [
         {
           "pass": 1,
@@ -672,15 +675,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 38,
+        "merge": "1f95fd8d72ad155a486f9f5b1ceaf541c913674f",
+        "version": null,
+        "date": "2026-12-05"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Version catalog",
       "run": {
         "visits": [
@@ -728,14 +736,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-05T13:09:23Z",
             "to": "2026-12-05T13:09:42Z",
             "ms": 19000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-05T13:09:42Z",
+            "to": "2026-12-05T13:45:18Z",
+            "ms": 2136000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-05T13:45:18Z",
+            "to": "2026-12-05T13:46:00Z",
+            "ms": 42000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-05T13:46:00Z",
+            "to": "2026-12-05T13:46:02Z",
+            "ms": 2000
           }
         ],
-        "activeMs": 2942000,
+        "activeMs": 5122000,
         "untimed": 1,
         "rows": 11,
         "asBuilt": {
-          "as-planned": 9,
-          "pending": 2
+          "as-planned": 6,
+          "amended": 5
         },
         "qa": [
           {
@@ -750,7 +785,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-05T12:20:40Z",
-        "merged": null
+        "merged": "2026-12-05T13:46:02Z"
       },
       "group": "7",
       "order": 3
@@ -764,8 +799,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 24,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-05T13:46:13Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -781,26 +818,198 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
+      "folder": "7-kotlin-multiplatform/25-convention-plugins/",
+      "branch": "feat/issue-25-convention-plugins",
       "system": "build-logic",
-      "step": null,
-      "detail": "Not started; maps to the existing issue #25.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
+      "step": "document",
+      "detail": "Document: 6 of 7 tasks done; Document commit current.",
+      "since": "2026-12-06T19:04:26Z",
+      "updated": "2026-12-06T20:13:33Z",
+      "qa": [
         {
-          "issue": 24
+          "note": "5 findings (1 minor, 4 other; 5 test), none in the code. The code is correct against the plan; the tests leave gaps: no test reaches the catalog helper's miss branches or the shared cleanup task's reuse branch, the build-logic tests are bound to one test set, no test fixes that set names are case-sensitive, and the configuration cache was not exercised on the API-reference and rehearsal tasks.",
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-06",
+          "at": "2026-12-06T17:26:17Z",
+          "findings": {
+            "test": 5,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 4
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "7-kotlin-multiplatform/25-convention-plugins/ca070e8d/tests/index.html"
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-06",
+          "at": "2026-12-06T18:52:17Z",
+          "findings": {
+            "test": 6,
+            "code": 0
+          },
+          "severity": {
+            "minor": 6,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "note": "6 findings (6 minor; 6 test), none in the code. The code matches the revised plan, and the first review's gaps are closed; six small gaps are left. The rehearsal tests reach child projects only, not the root project the build applies the convention to; no test pins the test classes to their sets' packages; the seven set names are kept in more than one list; and the plan's test plan does not name the pre-commit check, does not record the configuration cache on the API-reference tasks, and does not list the test-set selection among its manual proofs. They are fixed on the spot, with no further review.",
+          "inPlace": "fixed"
         }
       ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Build logic",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan · visit 1",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-05T14:41:31Z",
+            "to": "2026-12-05T14:59:44Z",
+            "ms": 1093000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 2",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-05T16:51:36Z",
+            "to": "2026-12-05T16:54:02Z",
+            "ms": 146000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 50,
+            "from": "2026-12-05T16:54:02Z",
+            "to": "2026-12-05T17:09:18Z",
+            "ms": 916000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 3",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-05T17:09:18Z",
+            "to": "2026-12-05T17:18:11Z",
+            "ms": 533000
+          },
+          {
+            "step": "plan",
+            "label": "Plan · visit 4",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-06T15:47:51Z",
+            "to": "2026-12-06T16:53:49Z",
+            "ms": 3958000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-06T16:53:49Z",
+            "to": "2026-12-06T16:54:57Z",
+            "ms": 68000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-06T16:54:57Z",
+            "to": "2026-12-06T17:11:55Z",
+            "ms": 1018000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-06T17:11:55Z",
+            "to": "2026-12-06T17:26:17Z",
+            "ms": 862000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-06T17:26:17Z",
+            "to": "2026-12-06T18:34:29Z",
+            "ms": 4092000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-06T18:34:29Z",
+            "to": "2026-12-06T18:52:17Z",
+            "ms": 1068000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-06T18:52:17Z",
+            "to": "2026-12-06T19:04:26Z",
+            "ms": 729000
+          }
+        ],
+        "activeMs": 14483000,
+        "untimed": 1,
+        "rows": 13,
+        "asBuilt": {
+          "amended": 6,
+          "as-planned": 4,
+          "deviated": 1,
+          "pending": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-06T17:26:17Z",
+            "findings": {
+              "test": 5,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-06T18:52:17Z",
+            "findings": {
+              "test": 6,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-05T14:41:31Z",
+        "merged": null
+      },
       "group": "7",
       "order": 4
     },
@@ -838,10 +1047,16 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Not started; maps to the existing issue #23.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 25
+        }
+      ],
       "systemName": "Java floor",
       "run": null,
       "group": "7",
@@ -969,8 +1184,10 @@ window.dashboardLive&&window.dashboardLive("board",
         },
         {
           "issue": 24,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-05T13:46:13Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1031,7 +1248,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 24,
           "title": "Keep dependency and plugin versions in a version catalog",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 25,

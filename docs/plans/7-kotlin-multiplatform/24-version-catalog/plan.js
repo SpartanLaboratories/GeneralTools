@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Version catalog",
   "issueTitle": "Keep dependency and plugin versions in a version catalog",
   "function": "The organization's multiplatform policy has every multiplatform library keep the versions of its dependencies and plugins in a version catalog, `gradle/libs.versions.toml` ([Multiplatform libraries: Version catalog](https://github.com/SpartanLaboratories/.github/blob/main/policy/build/multiplatform.md#version-catalog)). GeneralTools becomes a multiplatform library on `feat/issue-7-kotlin-multiplatform`, yet every plugin and dependency version there is a literal in the build script and `gradle/` holds only the wrapper (#24). This unit, the third of the remaining Kotlin Multiplatform units, adds the catalog with the version of every dependency and plugin the build uses and makes the build read each version from it, with no value changing; the README's Build & test section says where the versions live. The toolchain resolver's version stays a literal in `settings.gradle.kts`, which cannot read a catalog, until the Java floor unit removes the resolver. What it leaves provable: every generated POM and module file is byte-identical, both API dumps are unchanged, and the resolver's is the only version literal left outside the catalog.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-05T12:20:40Z",
   "parent": {
     "issue": 7,
@@ -23,7 +23,359 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "391938eb2c5ce0a01d69e886d5b3dc0cd0ab0da2",
     "date": "2026-12-05"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "1f95fd8d72ad155a486f9f5b1ceaf541c913674f",
+    "merge": "1f95fd8d72ad155a486f9f5b1ceaf541c913674f",
+    "pr": 38,
+    "date": "2026-12-05",
+    "at": "2026-12-05T13:46:02Z",
+    "footprint": {
+      "computed": {
+        "base": "391938e",
+        "merge": "1f95fd8",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 27,
+        "add": 16750,
+        "del": 3083,
+        "byKind": {
+          "build": {
+            "files": 3,
+            "add": 45,
+            "del": 16
+          },
+          "documents": {
+            "files": 5,
+            "add": 563,
+            "del": 1
+          },
+          "boards": {
+            "files": 19,
+            "add": 16142,
+            "del": 3066
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 22,
+          "add": 16697,
+          "del": 3066,
+          "kinds": {
+            "documents": 555,
+            "boards": 19208
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 15,
+              "add": 16563,
+              "del": 2937,
+              "kinds": {
+                "documents": 555,
+                "boards": 18945
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/7-kotlin-multiplatform/",
+                  "files": 12,
+                  "add": 15960,
+                  "del": 2787,
+                  "kinds": {
+                    "documents": 555,
+                    "boards": 18192
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/",
+                      "files": 5,
+                      "add": 10340,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 506,
+                        "boards": 9834
+                      },
+                      "system": null
+                    },
+                    {
+                      "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/",
+                      "files": 3,
+                      "add": 2973,
+                      "del": 600,
+                      "kinds": {
+                        "boards": 3573
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 7,
+              "add": 134,
+              "del": 129,
+              "kinds": {
+                "boards": 263
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/gradle-build/",
+                  "files": 3,
+                  "add": 67,
+                  "del": 63,
+                  "kinds": {
+                    "boards": 130
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 1,
+          "add": 28,
+          "del": 0,
+          "kinds": {
+            "build": 28
+          },
+          "system": "version-catalog"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/dashboard.html",
+          "add": 6797,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/dashboard.html",
+          "add": 866,
+          "del": 729,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/plan.js",
+          "add": 866,
+          "del": 729,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/plan.json",
+          "add": 866,
+          "del": 729,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/plan.js",
+          "add": 1520,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/plan.json",
+          "add": 1517,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/dashboard.html",
+          "add": 991,
+          "del": 200,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/plan.js",
+          "add": 991,
+          "del": 200,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/plan.json",
+          "add": 991,
+          "del": 200,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/plan.md",
+          "add": 352,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 201,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 201,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 201,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/final-implementation.md",
+          "add": 154,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/gradle-build/index.html",
+          "add": 54,
+          "del": 51,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 42,
+          "del": 41,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/7-kotlin-multiplatform/impact.md",
+          "add": 49,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build.gradle.kts",
+          "add": 16,
+          "del": 16,
+          "bin": false,
+          "kind": "build",
+          "system": "gradle-build"
+        },
+        {
+          "path": "gradle/libs.versions.toml",
+          "add": 28,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "version-catalog"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 12,
+          "del": 12,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/gradle-build/workspace.dsl",
+          "add": 9,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 6,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/gradle-build/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 5,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 3,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "settings.gradle.kts",
+          "add": 1,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "gradle-build"
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "version-catalog",
@@ -43,10 +395,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-05T13:09:42Z",
-    "updated": "2026-12-05T13:43:41Z",
-    "detail": "Document: 6 of 6 tasks done; every task done.",
+    "step": "landed",
+    "since": "2026-12-05T13:46:02Z",
+    "updated": "2026-12-05T13:46:02Z",
+    "detail": "Landed in PR #38.",
     "steps": [
       "sizing",
       "plan",
@@ -59,9 +411,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -166,9 +516,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-05T13:43:41Z",
-      "note": "6 of 6 tasks done"
+      "name": "landed",
+      "at": "2026-12-05T13:46:02Z"
     },
     "history": {
       "sizing": [
@@ -386,6 +735,97 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-05T13:09:42Z",
+          "ended": "2026-12-05T13:45:18Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-05T13:43:41Z",
+            "note": "6 of 6 tasks done"
+          },
+          "detail": "Document: 6 of 6 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-05T13:09:42Z",
+                "finished": "2026-12-05T13:13:19Z",
+                "report": "The review finds four line comments to correct: two state more than holds (the settings script's one version outside the catalog, and the floor as the whole stdlib requirement), and two in the build script still give the reason for, or repeat, a version that now lives in the catalog. A fifth, above the plugins, tells the history of the move to one multiplatform module and is reworded to its constraints."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-05T13:13:19Z",
+                "finished": "2026-12-05T13:18:40Z",
+                "report": "The build files' comments now agree with the catalog: the floor's reason sits with its value, the resolver's reason reads the same in the catalog and the settings script, the web consumers' requirement is the compiler's major.minor, kotlin-logging's exact version is named as the organization's one version, and no comment quotes a call that moved. Only comments changed, and the build still configures."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-05T13:18:40Z",
+                "finished": "2026-12-05T13:32:39Z",
+                "report": "The as-built record gives the build's state, its measurements on the final tree and four deviations from the plan, all in comment wording and the commit split; the parent folder's impact record gives the unit's section and the follow-ups the later build units take."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-05T13:32:39Z",
+                "finished": "2026-12-05T13:33:42Z",
+                "report": "The README's Build & test section says that dependency and plugin versions live in the version catalog, names the toolchain resolver's plugin version as the one exception, and keeps the Yarn lock step after a Kotlin bump; the CHANGELOG's Unreleased section gets the build's entry, which says no version, published file or API dump changes."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-05T13:33:42Z",
+                "finished": "2026-12-05T13:41:08Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-05T13:41:08Z",
+                "finished": "2026-12-05T13:43:41Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-05T13:45:18Z",
+          "ended": "2026-12-05T13:46:00Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-05T13:45:18Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-05T13:46:00Z",
+          "ended": "2026-12-05T13:46:02Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-05T13:46:02Z"
+          },
+          "detail": "Landed in PR #38."
+        }
       ]
     },
     "next": null,
@@ -487,6 +927,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-05",
       "ref": "plan.md",
       "note": "Seven versions move into `gradle/libs.versions.toml`, and the build script reads both plugins, five libraries and the Kotlin floor through the generated accessors, one floor version feeding the language pin and the `kotlin-stdlib` requirement; the README says where versions live and a CHANGELOG entry follows. Proved by a literal scan that is red today, an unchanged resolved graph, byte-identical publication files and unchanged API dumps; no version moves."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-05",
+      "ref": "PR #38",
+      "note": "merged as 1f95fd8"
     }
   ],
   "trail": [
@@ -585,6 +1032,23 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-05",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "Merge: merging it in PR #38",
+      "ref": "PR #38"
+    },
+    {
+      "date": "2026-12-05",
+      "column": "built",
+      "label": "Landed in PR #38, merge 1f95fd8",
+      "ref": "PR #38"
     }
   ],
   "rows": [
@@ -623,23 +1087,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#not-in-this-fix"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "files": [
-          "gradle/libs.versions.toml"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`gradle/libs.versions.toml` was added with seven versions, five library entries and two plugin aliases, each value the baseline's literal. With its kotlin-logging entry set to 8.0.6, `dependencyInsight` on `jvmRuntimeClasspath` read 8.0.6 (check B), and the entry was set back to 8.0.7."
-          },
-          {
-            "state": "as-planned",
-            "text": "The catalog holds only what the build uses: it has no Dokka version and no Kotlin/JVM plugin alias."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -685,6 +1132,23 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements, gradle/libs.versions.toml, Risks",
         "link": "plan.md#gradlelibsversionstoml-new"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "changes": [],
+        "files": [
+          "gradle/libs.versions.toml"
+        ],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`gradle/libs.versions.toml` was added with seven versions, five library entries and two plugin aliases, each value the baseline's literal. With its kotlin-logging entry set to 8.0.6, `dependencyInsight` on `jvmRuntimeClasspath` read 8.0.6 (check B), and the entry was set back to 8.0.7."
+          },
+          {
+            "state": "as-planned",
+            "text": "The catalog holds only what the build uses: it has no Dokka version and no Kotlin/JVM plugin alias."
+          }
+        ]
       }
     },
     {
@@ -722,19 +1186,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#gradlelibsversionstoml-new"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "files": [
-          "build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`build.gradle.kts` applies both plugins with `alias(libs.plugins.kotlin.multiplatform)` and `alias(libs.plugins.vanniktech.maven.publish)`; check A no longer prints lines 16 and 17, and the resolved graph and the eight publication files are identical to the baseline's."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -769,6 +1220,26 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements, build.gradle.kts, Risks",
         "link": "plan.md#buildgradlekts"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "changes": [
+          {
+            "what": "The comment on the `plugins` block says what the module requires (`java-library` cannot be applied with the multiplatform plugin, and `kotlin-dsl` is not applied because its SLF4J provider conflicts with logback on the test classpath), where it told how the module came to be; the pins comment names the catalog's `kotlin` version",
+            "why": "A comment says what the code requires and does, not how it came about, and a comment that spells out the compiler's version would go stale at the next bump",
+            "when": "Document step, Reconcile documentation",
+            "ref": "final-implementation.md#the-comments-that-describe-the-code"
+          }
+        ],
+        "files": [
+          "build.gradle.kts"
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`build.gradle.kts` applies both plugins with `alias(libs.plugins.kotlin.multiplatform)` and `alias(libs.plugins.vanniktech.maven.publish)`; check A no longer prints lines 16 and 17, and the resolved graph and the eight publication files are identical to the baseline's. The comment on the `plugins` block says what the module requires, and the comment on the pins names the major.minor of the catalog's `kotlin` version in place of Kotlin 2.4."
+          }
+        ]
       }
     },
     {
@@ -798,23 +1269,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "`kotlin-floor = \"2.2.0\"` under `[versions]`, read by the library entry `kotlin-stdlib-floor` and, cut to its major.minor, by `KotlinVersion.fromVersion` for `languageVersion` and `apiVersion`."
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "files": [
-          "build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`stdlibFloor` is gone: `commonMain` declares `kotlin-stdlib` through `libs.kotlin.stdlib.floor`, read from the catalog's `kotlin-floor`, and the generated POMs and module files are byte-identical (check D)."
-          },
-          {
-            "state": "as-planned",
-            "text": "`languageFloor` is `KotlinVersion.fromVersion` over the major.minor of `kotlin-floor`; `checkKotlinAbi` passed with neither API dump rewritten (check E)."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -859,6 +1313,31 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements, build.gradle.kts, Risks",
         "link": "plan.md#buildgradlekts"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "changes": [
+          {
+            "what": "The floor's reason moved from the build script's comment to the catalog's comment on `kotlin-floor`, and the script's floors comment names that one catalog version as the language and API pin and common code's `kotlin-stdlib` requirement",
+            "why": "The reason for a value belongs beside the value, which now lives in the catalog; a comment that spells out a version would go stale at the next bump",
+            "when": "Document step, Reconcile documentation",
+            "ref": "final-implementation.md#the-comments-that-name-a-kotlin-version"
+          }
+        ],
+        "files": [
+          "build.gradle.kts",
+          "gradle/libs.versions.toml"
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`stdlibFloor` is gone: `commonMain` declares `kotlin-stdlib` through `libs.kotlin.stdlib.floor`, read from the catalog's `kotlin-floor`, and the generated POMs and module files are byte-identical (check D). The reason for the floor, the oldest consumers' Kotlin, is stated in the catalog beside `kotlin-floor`, and the line of the script that said so is gone."
+          },
+          {
+            "state": "as-planned",
+            "text": "`languageFloor` is `KotlinVersion.fromVersion` over the major.minor of `kotlin-floor`; `checkKotlinAbi` passed with neither API dump rewritten (check E)."
+          }
+        ]
       }
     },
     {
@@ -889,23 +1368,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "`[libraries]` holds `kotlin-logging`, `slf4j-api`, `commons-io` and `logback-classic`, each with its version under `[versions]`, and the source-set blocks declare them through the accessors, `implementation(libs.kotlin.logging)` and alike."
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "files": [
-          "build.gradle.kts"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "kotlin-logging in `commonMain`, slf4j-api and commons-io in `jvmMain` and logback-classic in `jvmTest` are declared through their library entries, in the same scopes, with their comments kept; check A no longer prints lines 74, 82, 83 or 89."
-          },
-          {
-            "state": "as-planned",
-            "text": "No version changed: the 986-line dependency graph and the eight publication files are identical to the baseline's (checks C and D), and both API dumps and the Yarn lock are unchanged (check E)."
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -958,6 +1420,31 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements, build.gradle.kts, The proof, Risks",
         "link": "plan.md#the-proof"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "changes": [
+          {
+            "what": "The comments on the dependencies were reworded: kotlin-logging's version comment, in the catalog, names it the organization's one kotlin-logging version, exact and never a range; the comment above the dependency quotes `api(libs.slf4j.api)`",
+            "why": "A comment that names a declaration quotes it as the code now writes it, and \"exact, never a range\" had no reason beside it",
+            "when": "Document step, Reconcile documentation",
+            "ref": "final-implementation.md#the-comments-that-name-a-kotlin-version"
+          }
+        ],
+        "files": [
+          "build.gradle.kts",
+          "gradle/libs.versions.toml"
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "text": "kotlin-logging in `commonMain`, slf4j-api and commons-io in `jvmMain` and logback-classic in `jvmTest` are declared through their library entries, in the same scopes; check A no longer prints lines 74, 82, 83 or 89. The comment on kotlin-logging's version is in the catalog, and the comment above the kotlin-logging dependency quotes `api(libs.slf4j.api)`, the declaration as the script now writes it."
+          },
+          {
+            "state": "as-planned",
+            "text": "No version changed: the 986-line dependency graph and the eight publication files are identical to the baseline's (checks C and D), and both API dumps and the Yarn lock are unchanged (check E)."
+          }
+        ]
       }
     },
     {
@@ -987,9 +1474,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "`README.md:99`, the sentence about a Kotlin Gradle plugin bump, becomes a paragraph that says the versions live in the catalog, names the resolver's version in `settings.gradle.kts` as the one exception, and keeps the Yarn lock instruction, naming the catalog's `kotlin` entry."
         }
       ],
-      "asBuilt": {
-        "state": "pending"
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1000,7 +1484,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#documentation-impact",
               "heading": "Documentation impact",
               "paragraph": "Level 1 (the catalog's comments, the build script's comments), level 3 (README, CHANGELOG, this plan) and, through generated files only, level 4. Level 2 is untouched: no declaration or KDoc changes.",
-              "hash": "4913cadaadbe"
+              "hash": "03c915b0c6c2"
             }
           }
         ],
@@ -1024,6 +1508,33 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Documentation impact",
         "link": "plan.md#documentation-impact"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "files": [
+          "README.md"
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "text": "In Build & test, a paragraph stands in place of the sentence about a Kotlin Gradle plugin bump (`README.md:99`): dependency and plugin versions live in `gradle/libs.versions.toml` and the build scripts read them from it, the toolchain resolver's plugin version in `settings.gradle.kts` is the one exception, because a settings file cannot use a catalog's plugins, and the Yarn lock instruction stays, naming the catalog's `kotlin` entry.",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Three build files changed or were added, and two documents, each as `plan.md` gives it except where section 2 says otherwise.",
+              "hash": "30837dc6b13c"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The paragraph gives the resolver's reason as Gradle documents it, that a settings file cannot use a catalog's plugins, where the plan's paragraph said it cannot read a catalog",
+            "why": "The README words the reason as the build's comments do, and those follow Gradle's documentation: the resolver is a settings plugin",
+            "when": "Document step, Reconcile documentation",
+            "ref": "final-implementation.md#the-reason-the-resolvers-version-stays-outside-the-catalog"
+          }
+        ]
       }
     },
     {
@@ -1061,7 +1572,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#documentation-impact",
               "heading": "Documentation impact",
               "paragraph": "Level 1 (the catalog's comments, the build script's comments), level 3 (README, CHANGELOG, this plan) and, through generated files only, level 4. Level 2 is untouched: no declaration or KDoc changes.",
-              "hash": "4913cadaadbe"
+              "hash": "03c915b0c6c2"
             }
           }
         ],
@@ -1085,7 +1596,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "plan.md#documentation-impact"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "changes": [],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The third bullet under `[Unreleased]`, `Changed`, after those of #26 and #20, says that the build keeps the version of every dependency and plugin in `gradle/libs.versions.toml` in place of literals in `build.gradle.kts`, and that no version, published file or API dump changes.",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Three build files changed or were added, and two documents, each as `plan.md` gives it except where section 2 says otherwise.",
+              "hash": "30837dc6b13c"
+            }
+          }
+        ]
       }
     },
     {
@@ -1123,19 +1651,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/README.md#build-structure-convention-plugins-and-the-version-catalog"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "files": [
-          "settings.gradle.kts"
-        ],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The resolver's `version \"1.0.0\"` stays a literal in `settings.gradle.kts`, now on line 3 under one new comment line that says a settings file cannot read a catalog; check A prints it as one of the two permitted lines."
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -1166,6 +1681,33 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md Not in this fix, settings.gradle.kts",
         "link": "plan.md#settingsgradlekts"
+      },
+      "asBuilt": {
+        "state": "amended",
+        "changes": [
+          {
+            "what": "The comment above the resolver, and the catalog's header comment, give the reason as Gradle documents it: a settings file cannot use a catalog's plugins, where the plan said it cannot read a catalog",
+            "why": "Gradle's documentation says a plugin declared in a catalog cannot be used in a settings file or a settings plugin, and the resolver is a settings plugin; \"cannot read a catalog\" says more than the documentation does. The verdict stands",
+            "when": "Document step, Reconcile documentation",
+            "ref": "final-implementation.md#the-reason-the-resolvers-version-stays-outside-the-catalog"
+          }
+        ],
+        "files": [
+          "settings.gradle.kts"
+        ],
+        "statements": [
+          {
+            "state": "amended",
+            "text": "The resolver's `version \"1.0.0\"` stays a literal in `settings.gradle.kts`, now on line 3 under one new comment line that says it is the one plugin version kept outside the catalog because a settings file cannot use a catalog's plugins; check A prints it as one of the two permitted lines.",
+            "ref": "final-implementation.md#the-reason-the-resolvers-version-stays-outside-the-catalog",
+            "excerpt": {
+              "ref": "final-implementation.md#the-reason-the-resolvers-version-stays-outside-the-catalog",
+              "heading": "The reason the resolver's version stays outside the catalog",
+              "paragraph": "Plan: Not in this fix, first bullet (`:47`): \"A settings file cannot read a catalog\"; the header comment of the catalog (`:77-79`) and the comment above the resolver in `settings.gradle.kts` (`:162`), both in Fix, which say the same. · What differs: both comments give the limit as Gradle documents it: a settings file cannot use a catalog's plugins. The settings comment also says \"plugin version\" where the plan's said \"version\". The paragraph that the plan's Documentation impact gives for the README words the reason as the comments do. · Why: Gradle's documentation says that a plugin declared …",
+              "hash": "b52ba356b65a"
+            }
+          }
+        ]
       }
     },
     {
@@ -1193,16 +1735,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#82-adoption-verdicts"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`jvmFloor` stays `17` in `build.gradle.kts`, with no catalog entry: the nine lines the change replaces leave it untouched."
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -1222,6 +1754,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md Not in this fix, build.gradle.kts",
         "link": "plan.md#not-in-this-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "changes": [],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`jvmFloor` stays `17` in `build.gradle.kts`, with no catalog entry: the nine lines the change replaces leave it untouched."
+          }
+        ]
       }
     },
     {
@@ -1249,16 +1791,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#82-adoption-verdicts"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The group and the project's `version = \"3.0.0\"` stay in `build.gradle.kts`; the version line is one of the two check A permits afterwards."
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -1278,6 +1810,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md Not in this fix, Documentation impact",
         "link": "plan.md#not-in-this-fix"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "changes": [],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The group and the project's `version = \"3.0.0\"` stay in `build.gradle.kts`; the version line is one of the two check A permits afterwards."
+          }
+        ]
       }
     },
     {
@@ -1306,16 +1848,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#82-adoption-verdicts"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The wrapper and the CI workflow are unchanged: check F lists only the two build scripts and the new catalog, besides the plan folder and the generated board files."
-          }
-        ]
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -1335,6 +1867,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         "risks": [],
         "source": "plan.md Not in this fix, What does not change",
         "link": "plan.md#what-does-not-change"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "changes": [],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The wrapper and the CI workflow are unchanged: check F lists only the two build scripts and the new catalog, besides the plan folder and the generated board files."
+          }
+        ]
       }
     },
     {
@@ -1403,8 +1945,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "Nothing a consumer reads changes: every generated POM and module file is byte-identical, the resolved dependency graph and both API dumps are unchanged, and no version moves. What changes is where the build keeps its versions: one catalog, whose entry names the later build units read.",
+    "basis": "as-built",
+    "summary": "Nothing a consumer reads changes: every generated POM and module file is byte-identical, the jars and klibs with them, the resolved dependency graph and both API dumps are unchanged, and no version moves. What changes is where the build keeps its versions: one catalog, whose entry names the later build units read.",
     "release": {
       "bump": "none",
       "version": null,
@@ -1432,8 +1974,43 @@ window.dashboardLive&&window.dashboardLive("plan",
     "adaptation": [],
     "api": [],
     "conversion": [],
-    "source": "plan.md",
-    "link": "plan.md#risks"
+    "source": "final-implementation.md",
+    "link": "final-implementation.md#3-measurements",
+    "dump": {
+      "computed": {
+        "base": "391938e",
+        "merge": "1f95fd8",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "api/GeneralTools.api",
+          "module": "GeneralTools",
+          "changed": false,
+          "before": {
+            "lines": 337,
+            "classes": 25,
+            "members": 262
+          },
+          "after": {
+            "lines": 337,
+            "classes": 25,
+            "members": 262
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": []
   },
   "tests": {
     "updated": "2026-12-05T13:09:23Z",

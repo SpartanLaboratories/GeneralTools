@@ -1,13 +1,13 @@
 // GeneralTools — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at GeneralTools fix/issue-24-version-catalog fe0d795 (2026-12-05): one Kotlin Multiplatform module at the repository root, published as one artifact, 3.0.0 unreleased (Maven Central's latest 2.2.0), for the jvm, js and wasmJs targets; the Gradle build (Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21) with its three built parts. Code is authoritative on any conflict.
-// The Gradle build's five planned parts are tagged Planned and drawn dashed; they are not built. The build's own pieces (the wrapper, the settings, the publishing block, the Yarn lock) are the container itself, not components.
+// As-is at GeneralTools feat/issue-25-convention-plugins 3eb549b (2026-12-06): one Kotlin Multiplatform module at the repository root, published as one artifact, 3.0.0 unreleased (Maven Central's latest 2.2.0), for the jvm, js and wasmJs targets; the Gradle build (Gradle 9.0.0, the Kotlin Gradle plugin 2.4.21, Dokka 2.3.0) with its six built parts, its shared configuration in the included build build-logic. Code is authoritative on any conflict.
+// The Gradle build's two planned parts are tagged Planned and drawn dashed; they are not built. The build's own pieces (the wrapper, the settings, the module's publishing block, the Yarn lock) are the container itself, not components.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built, tested and published as one artifact by one Gradle build." {
 
     !identifiers hierarchical
 
     model {
         consumer   = person "Consumer" "A Kotlin project on the JVM, JS or Wasm/JS that depends on io.github.spartanlaboratories:GeneralTools."
-        maintainer = person "Maintainer" "Builds and tests with the Gradle wrapper, accepts an intended API change with updateKotlinAbi, and uploads a release by hand."
+        maintainer = person "Maintainer" "Builds and tests with the Gradle wrapper, accepts an intended API change with updateKotlinAbi, rehearses a release into the rehearsal repository, and uploads a release by hand."
         actions  = softwareSystem "GitHub Actions" "Runs Build.yml on every push: one job on ubuntu-latest with Temurin 17, which runs ./gradlew build and publishes nothing." "External"
         central  = softwareSystem "Maven Central" "Serves the library's dependencies and, through the Central Portal, receives the bundle publishToMavenCentral uploads; its latest GeneralTools is 2.2.0." "External"
         nodejs   = softwareSystem "Node.js and Yarn downloads" "Node.js and Yarn, fetched by the Kotlin Gradle plugin when missing, run the js and wasmJs tests." "External"
@@ -30,17 +30,17 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
 
             // ---- inside the repository only ----
             testSuite   = container "Test suite" "The tests by named test set: commonTest on the JVM, JS and Wasm/JS, jvmTest on the JVM only; 49 classes." "kotlin-test · JUnit Platform · Mocha" "Internal"
-            gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library as one Kotlin Multiplatform module: the wrapper, the settings, the version catalog, the root build script with its two built parts and its publishing block, the committed Yarn lock, and CI." "Gradle 9.0.0 · Kotlin Gradle plugin 2.4.21 · vanniktech 0.37.0" "Internal" {
+            gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library as one Kotlin Multiplatform module: the wrapper, the settings, the version catalog, the included build build-logic with its three convention plugins, the module's own build script, the committed Yarn lock, and CI." "Gradle 9.0.0 · Kotlin Gradle plugin 2.4.21 · vanniktech 0.37.0 · Dokka 2.3.0" "Internal" {
                 // ---- built ----
-                targets  = component "Target and compatibility configuration" "The jvm, js and wasmJs targets, language and API 2.2 with kotlin-stdlib 2.2.0 from the catalog's one Kotlin floor, jvmToolchain(17), the dependencies of each source set at the catalog's versions, the -PtestLevel filter on every test task, and CI on Temurin 17." "Gradle Kotlin DSL · GitHub Actions workflow" "Internal"
-                apiProof = component "API proof harness" "explicitApi() and abiValidation(): checkKotlinAbi, in check, compares every target's public API with the committed JVM and klib dumps under api/; updateKotlinAbi rewrites them." "Kotlin Gradle plugin ABI validation · committed dumps" "Internal"
-                catalog      = component "Version catalog" "gradle/libs.versions.toml: the version of every dependency and plugin the build script declares, written once and read through the generated libs accessors; the foojay resolver's stays a literal in the settings." "Gradle version catalog · TOML" "Internal"
+                targets  = component "Target and compatibility configuration" "Set by the multiplatform-library and test-set conventions, with the module's own dependencies in its script: the jvm, js and wasmJs targets, language and API 2.2 with kotlin-stdlib 2.2.0 from the catalog's one Kotlin floor, jvmToolchain(17), the dependencies of each source set at the catalog's versions, the -PtestLevel filter on every test task, and CI on Temurin 17." "convention plugins · Gradle Kotlin DSL · GitHub Actions workflow" "Internal"
+                apiProof = component "API proof harness" "explicitApi() and abiValidation(), set by the multiplatform-library convention: checkKotlinAbi, in check, compares every target's public API with the committed JVM and klib dumps under api/; updateKotlinAbi rewrites them." "Kotlin Gradle plugin ABI validation · committed dumps" "Internal"
+                catalog      = component "Version catalog" "gradle/libs.versions.toml: the version of every dependency and plugin the build declares, written once; the module script reads it through the generated libs accessors, the conventions through one helper; the foojay resolver's stays a literal in the settings." "Gradle version catalog · TOML" "Internal"
+                buildLogic   = component "Build logic" "The included build build-logic/: the publishing, multiplatform-library and test-set conventions, the shared constants and helpers in plain Kotlin, and 29 tests of its own, run by test set." "Gradle included build · precompiled script plugins" "Internal"
+                apiReference = component "API reference jars" "Dokka 2 with failOnWarning, applied by the publishing convention; its HTML is the javadoc jar of each of the four publications." "Dokka 2" "Internal"
+                releaseSet   = component "Publication proof and release set" "The rehearsal repository at the root project's build/rehearsal-repo, emptied by one shared task before every publish to it: a signed rehearsal that uploads nothing." "publishing convention · Gradle tasks" "Internal"
                 // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                buildLogic   = component "Build logic" "Planned: the included build build-logic/ with the publishing, multiplatform-library, JVM-library and test-set conventions and the shared constants." "Gradle included build · convention plugins" "Internal,Planned"
-                javaFloor    = component "Java floor" "Planned: 17 stated once, driving jvmTarget, -Xjdk-release and the published attribute, with verifyJavaFloor in check and no toolchain requested." "constant · Gradle task" "Internal,Planned"
+                javaFloor    = component "Java floor" "Planned: the build's one Java floor constant driving jvmTarget, -Xjdk-release and the published attribute, with verifyJavaFloor in check and no toolchain requested." "constant · Gradle task" "Internal,Planned"
                 moduleLayout = component "Module layout and published shape" "Planned: GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella at one version, the rewritten root POM and the dependency constraint." "Gradle modules · settings" "Internal,Planned"
-                apiReference = component "API reference jars" "Planned: each published component's javadoc jar from Dokka 2 with failOnWarning, in place of the empty javadoc jars built today." "Dokka 2" "Internal,Planned"
-                releaseSet   = component "Publication proof and release set" "Planned: the publication comparison, the rehearsal repository and the release set of three modules uploaded as one deployment." "publishing convention · root tasks" "Internal,Planned"
             }
         }
 
@@ -85,6 +85,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         // ---- as built: the build ----
         maintainer -> generaltools.gradleBuild.targets "Runs ./gradlew build, or one test task with -PtestLevel"
         maintainer -> generaltools.gradleBuild.apiProof "Runs updateKotlinAbi after an intended API change and commits the dumps"
+        maintainer -> generaltools.gradleBuild.releaseSet "Runs publishAllPublicationsToRehearsalRepository: a signed rehearsal that uploads nothing"
         actions -> generaltools.gradleBuild.targets "Runs Build.yml: ./gradlew build on every push, on Temurin 17"
         generaltools.gradleBuild.targets -> generaltools.gradleBuild.apiProof "Hands the compiled output of every target to checkKotlinAbi, in check"
         generaltools.gradleBuild.targets -> central "Resolves the dependencies of each source set"
@@ -93,20 +94,24 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
         generaltools.gradleBuild.targets -> generaltools.misc "Declares slf4j-api 2.0.16: api, jvmMain, for Logger.time"
         generaltools.gradleBuild.targets -> generaltools.desktopEdge "Declares commons-io 2.4: implementation, jvmMain"
         generaltools.gradleBuild.targets -> generaltools.testSuite "Runs its classes on every target; -PtestLevel selects its sets"
-        generaltools.gradleBuild.targets -> generaltools.gradleBuild.catalog "Reads every plugin and dependency version through the libs accessors"
+        generaltools.gradleBuild.targets -> generaltools.gradleBuild.catalog "Reads every dependency version: the module script through the libs accessors, the conventions through one helper"
+        generaltools.gradleBuild.buildLogic -> generaltools.gradleBuild.targets "Holds its shared settings in the multiplatform-library and test-set conventions, which the module applies"
+        generaltools.gradleBuild.buildLogic -> generaltools.gradleBuild.catalog "Imports it as libs and turns its plugin aliases into dependencies"
+        generaltools.gradleBuild.buildLogic -> generaltools.gradleBuild.apiReference "Applies Dokka with failOnWarning and names its task as the javadoc jars' source"
+        generaltools.gradleBuild.buildLogic -> generaltools.gradleBuild.releaseSet "Defines the rehearsal repository and its one cleanup task"
+        generaltools.gradleBuild.apiReference -> central "Ships Dokka's pages in every javadoc jar of an upload"
         generaltools.gradleBuild -> central "Uploads one signed bundle: publishToMavenCentral, upload only"
 
         // ---- planned (dashed: one end is Planned) ----
-        generaltools.gradleBuild.buildLogic -> generaltools.gradleBuild.catalog "Will read the versions through one helper"
-        generaltools.gradleBuild.buildLogic -> generaltools.gradleBuild.targets "Will take the shared settings: pins, targets, test sets, explicitApi, abiValidation"
         generaltools.gradleBuild.javaFloor -> generaltools.gradleBuild.targets "Will replace jvmToolchain(17) and the foojay resolver"
         generaltools.gradleBuild.moduleLayout -> generaltools.gradleBuild.apiProof "Will give each library module its own dumps"
         generaltools.gradleBuild.moduleLayout -> generaltools.failureSeam "Will place Failure.kt in GeneralTools-core"
         generaltools.gradleBuild.moduleLayout -> generaltools.colorValue "Will place Color.kt in GeneralTools-core"
         generaltools.gradleBuild.moduleLayout -> generaltools.misc "Will place both files in GeneralTools-core"
         generaltools.gradleBuild.moduleLayout -> generaltools.desktopEdge "Will build UserActions.kt in GeneralTools-desktop"
-        generaltools.gradleBuild.apiReference -> central "Will ship Dokka pages in every javadoc jar"
-        generaltools.gradleBuild.releaseSet -> central "Will upload the six components as one deployment"
+        generaltools.gradleBuild.moduleLayout -> generaltools.gradleBuild.buildLogic "Will add the JVM-library convention and make the root an unpublished aggregator"
+        generaltools.gradleBuild.moduleLayout -> generaltools.gradleBuild.apiReference "Will add the umbrella's javadoc jar, the root's Dokka aggregate and two page-count checks"
+        generaltools.gradleBuild.moduleLayout -> generaltools.gradleBuild.releaseSet "Will add the release set, uploaded as one deployment of six components, and the component-set assertion"
     }
 
     views {
@@ -118,7 +123,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers, bui
             include *
             autoLayout lr
         }
-        component generaltools.gradleBuild "Build" "The Gradle build as built at fe0d795: three parts built, five planned (dashed)." {
+        component generaltools.gradleBuild "Build" "The Gradle build as built at 3eb549b: six parts built, two planned (dashed)." {
             include *
             autoLayout tb
         }

@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Each component's javadoc jar holds the API reference that Dokka generates from the KDoc, in place of an empty jar, and
+  generating it fails on a KDoc warning. `publishAllPublicationsToRehearsalRepository` writes the signed set to
+  `build/rehearsal-repo` for a rehearsal that uploads nothing (Issue #25).
+
 ### Changed
 
 - kotlin-logging is 8.0.7, the organization's one kotlin-logging version, in place of 8.0.4. It stays an internal
@@ -17,3 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The build keeps the version of every dependency and plugin in the version catalog `gradle/libs.versions.toml`, in
   place of literals in `build.gradle.kts`. No version changes, and no published file or API dump changes
   (Issue #24).
+- The build keeps its shared configuration in convention plugins in the included `build-logic` build, and the group and the
+  version in `gradle.properties`, in place of one script. `./gradlew build` also runs `build-logic`'s own tests, and
+  `-PtestLevel` selects among them by level as it does among the library's, which it selects as before. No published
+  file or API dump changes (Issue #25).

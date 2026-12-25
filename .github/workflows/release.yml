@@ -1,0 +1,39 @@
+name: Release
+
+# Rehearses a release of this library through the organization's shared workflow: it builds and tests one commit and checks the
+# files that would go to Maven Central, unsigned. It holds no secret and publishes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The full SHA of the commit to release, on the default branch
+        type: string
+        required: true
+      coordinates:
+        description: What the release holds, as group:artifactId:version
+        type: string
+        required: true
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - build.gradle.kts
+
+permissions:
+  contents: read
+
+# One release at a time, and none is cut off by another.
+concurrency:
+  group: release-${{ github.event.pull_request.number || 'default' }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    permissions:
+      contents: read
+    # SpartanLaboratories/.github, pinned to the commit
+    uses: SpartanLaboratories/.github/.github/workflows/library-release.yml@dcdb8b5c8941cf6afe9e66b1487893f46ffaae02
+    with:
+      commit: ${{ inputs.commit || github.sha }}
+      coordinates: ${{ inputs.coordinates || '' }}
+      java-version: "17"

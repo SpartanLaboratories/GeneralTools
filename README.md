@@ -55,22 +55,25 @@ Tests run on the JUnit 5 platform with `kotlin.test`.
 
 ## Releasing
 
-Releases are published to Maven Central **manually** by a maintainer — there is
-no CI publish workflow. With Sonatype (Central Portal) credentials and a GPG
-signing key configured as Gradle properties (`mavenCentralUsername` /
-`mavenCentralPassword`, `signingInMemoryKey` / `signingInMemoryKeyPassword`),
-bump the version in `build.gradle.kts`, then:
+Bump the version in `build.gradle.kts` and merge it. Then start the `Release`
+workflow on `master` with the merge commit and the coordinates. It builds and
+tests that commit and checks the files that would go to Maven Central, and stops
+there unless it is asked to `publish`. A publish signs those files, uploads them
+and makes the tag `X.Y.Z` and its GitHub release. It cannot be undone.
+
+Publishing needs the environment `maven-central` in this repository's settings,
+limited to `master`, with the secrets `MAVEN_CENTRAL_USERNAME`,
+`MAVEN_CENTRAL_PASSWORD` (a Central Portal user token), `SIGNING_KEY` and
+`SIGNING_KEY_PASSWORD`.
+
+To publish from a computer instead, set those values as the Gradle properties
+`mavenCentralUsername`, `mavenCentralPassword`, `signingInMemoryKey` and
+`signingInMemoryKeyPassword`, run the task below, then tag the released commit and
+create its GitHub release.
 
 ```sh
 ./gradlew publishAndReleaseToMavenCentral
 ```
-
-The `Release` workflow rehearses a release first: started with a commit of `master`
-and the coordinates, it builds and tests that commit and checks the files that
-would go to Maven Central, unsigned. It publishes nothing.
-
-Tag the released commit `X.Y.Z` and create a matching GitHub release for the
-record.
 
 ## `Color` quick reference
 

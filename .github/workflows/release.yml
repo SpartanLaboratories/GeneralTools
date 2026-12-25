@@ -1,8 +1,8 @@
 name: Release
 
-# Releases this library through the organization's shared workflow. By default it only rehearses: it builds and tests one commit
-# and checks the files that would go to Maven Central, unsigned. With `publish` it then signs and publishes them, which cannot be
-# undone, and makes the tag and the GitHub release. The secrets stand in the environment `maven-central`.
+# A release of this library, through the organization's shared workflow. By default it rehearses: it builds and tests one commit
+# and checks the files that would go to Maven Central, unsigned. With `releases`, once the commit is published, it makes the tag
+# and the GitHub release. The publish itself runs in SpartanLaboratories/.github (library-publish.yml); no secret stands here.
 on:
   workflow_dispatch:
     inputs:
@@ -14,15 +14,8 @@ on:
         description: What the release holds, as group:artifactId:version
         type: string
         required: true
-      publish:
-        description: Publish to Maven Central. This cannot be undone
-        type: boolean
-        default: false
-      key:
-        description: With publish, the name of this publish in the maintainers' records
-        type: string
       releases:
-        description: 'With publish, the tag and its notes: [{"tag": "1.2.0", "notes": "..."}]'
+        description: 'Once published, the tag to make and its notes, in place of a rehearsal: [{"tag": "1.2.0", "notes": "..."}]'
         type: string
   pull_request:
     paths:
@@ -41,18 +34,11 @@ jobs:
   release:
     name: Release
     permissions:
-      contents: write        # for the tag and the release; the shared workflow's other jobs take less
+      contents: write        # for the tag and the release; the rehearsal takes less
     # SpartanLaboratories/.github, pinned to the commit
-    uses: SpartanLaboratories/.github/.github/workflows/library-release.yml@a130b1ed240f68a3e3b3cd42a5ee29511b249254
+    uses: SpartanLaboratories/.github/.github/workflows/library-release.yml@378402a9bc0b8a33346e72378f3950a5381279ba
     with:
       commit: ${{ inputs.commit || github.sha }}
       coordinates: ${{ inputs.coordinates || '' }}
       java-version: "17"
-      publish: ${{ inputs.publish || false }}
-      key: ${{ inputs.key || '' }}
       releases: ${{ inputs.releases || '' }}
-    secrets:
-      MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
-      MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
-      SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-      SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}

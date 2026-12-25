@@ -55,16 +55,15 @@ Tests run on the JUnit 5 platform with `kotlin.test`.
 
 ## Releasing
 
-Bump the version in `build.gradle.kts` and merge it. Then start the `Release`
-workflow on `master` with the merge commit and the coordinates. It builds and
-tests that commit and checks the files that would go to Maven Central, and stops
-there unless it is asked to `publish`. A publish signs those files, uploads them
-and makes the tag `X.Y.Z` and its GitHub release. It cannot be undone.
+Bump the version in `build.gradle.kts` and merge it. Started on `master` with the
+merge commit and the coordinates, the `Release` workflow rehearses the release: it
+builds and tests that commit and checks the files that would go to Maven Central.
 
-Publishing needs the environment `maven-central` in this repository's settings,
-limited to `master`, with the secrets `MAVEN_CENTRAL_USERNAME`,
-`MAVEN_CENTRAL_PASSWORD` (a Central Portal user token), `SIGNING_KEY` and
-`SIGNING_KEY_PASSWORD`.
+The publish is the workflow
+[Publish a library](https://github.com/SpartanLaboratories/.github/actions/workflows/library-publish.yml)
+of the organization's `.github` repository, which holds the secrets. It cannot be
+undone. After it, the `Release` workflow, started again with `releases`, makes the
+tag `X.Y.Z` and its GitHub release.
 
 To publish from a computer instead, set those values as the Gradle properties
 `mavenCentralUsername`, `mavenCentralPassword`, `signingInMemoryKey` and

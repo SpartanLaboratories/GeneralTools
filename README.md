@@ -65,6 +65,10 @@ bump the version in `build.gradle.kts`, then:
 ./gradlew publishAndReleaseToMavenCentral
 ```
 
+The `Release` workflow rehearses a release first: started with a commit of `master`
+and the coordinates, it builds and tests that commit and checks the files that
+would go to Maven Central, unsigned. It publishes nothing.
+
 Tag the released commit `X.Y.Z` and create a matching GitHub release for the
 record.
 

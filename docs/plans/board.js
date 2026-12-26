@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/GeneralTools",
-  "generated": "2026-12-26T01:34:59Z",
+  "generated": "2026-12-26T06:19:39Z",
   "asOf": "2026-12-26",
   "tree": {
-    "ref": "feat/issue-21-module-split",
-    "sha": "5cf13ed"
+    "ref": "feat/issue-7-kotlin-multiplatform",
+    "sha": "6b22a86"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -50,16 +50,8 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "Module layout and published shape",
       "slot": 1,
       "top": "Gradle build",
-      "status": "planned",
-      "board": null
-    },
-    {
-      "slug": "java-floor",
-      "name": "Java floor",
-      "slot": 1,
-      "top": "Gradle build",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/module-layout-and-published-shape/index.html"
     },
     {
       "slug": "test-suite",
@@ -75,6 +67,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "slot": 1,
       "top": "Gradle build",
       "status": "built",
+      "board": null
+    },
+    {
+      "slug": "java-floor",
+      "name": "Java floor",
+      "slot": 1,
+      "top": "Gradle build",
+      "status": "planned",
       "board": null
     },
     {
@@ -159,7 +159,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "4 of 8 units landed; #21 in progress; #23 up next.",
+      "detail": "4 of 8 units landed; #21 in progress; #41 up next.",
       "since": "2026-12-04T04:14:15Z",
       "updated": "2026-12-25T23:14:38Z",
       "qa": [],
@@ -170,14 +170,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": {
         "state": "partial",
         "landed": 4,
-        "total": 9
+        "total": 8
       },
       "active": false,
       "chain": {
-        "total": 9,
+        "total": 8,
         "landed": 4,
         "dropped": 0,
-        "deferred": 0,
+        "deferred": 1,
         "left": 0,
         "planned": false,
         "done": false,
@@ -185,18 +185,31 @@ window.dashboardLive&&window.dashboardLive("board",
           {
             "issue": 21,
             "slug": "module-split",
-            "step": "plan"
+            "step": "document"
           }
         ],
         "next": {
-          "issue": 23,
-          "slug": "java-floor",
+          "issue": 41,
+          "slug": "build-framework",
           "blockedBy": [
             {
               "issue": 21
             },
             {
-              "issue": 41
+              "issue": 36,
+              "repo": "SpartanLaboratories/.github"
+            },
+            {
+              "issue": 68,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+            },
+            {
+              "issue": 20,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+            },
+            {
+              "issue": 15,
+              "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
             }
           ]
         },
@@ -230,12 +243,6 @@ window.dashboardLive&&window.dashboardLive("board",
             "issue": 21,
             "name": "Module split: core, desktop and the umbrella",
             "state": "current"
-          },
-          {
-            "n": null,
-            "issue": 23,
-            "name": "Java floor 17, guarded in check",
-            "state": "todo"
           },
           {
             "n": 6,
@@ -1112,102 +1119,218 @@ window.dashboardLive&&window.dashboardLive("board",
           "issue": 30,
           "state": "OPEN",
           "hold": "blocks"
-        },
-        {
-          "issue": 23,
-          "state": "OPEN",
-          "hold": "blocks"
         }
       ],
       "board": "7-kotlin-multiplatform/21-module-split/dashboard.html",
       "folder": "7-kotlin-multiplatform/21-module-split/",
-      "branch": null,
+      "branch": "feat/issue-21-module-split",
       "system": "module-layout-and-published-shape",
-      "step": "plan",
-      "detail": "What the change leaves behind is recorded: six published components in place of four, nothing new for a consumer before 3.0.0, the state boards of all nine systems to generate again, what the later units keep and edit, three follow-ups and six known gaps. One follow-up is the release's: the organization now publishes through a workflow of its own, which has to be given the three modules.",
-      "since": "2026-12-25T23:14:38Z",
-      "updated": "2026-12-26T01:18:51Z",
-      "qa": [],
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-26T04:32:43Z",
+      "updated": "2026-12-26T06:19:23Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-26",
+          "at": "2026-12-26T01:43:41Z",
+          "findings": {
+            "documentation": 0,
+            "test": 7,
+            "code": 2
+          },
+          "severity": {
+            "minor": 1,
+            "other": 8
+          },
+          "route": "re-plan-then-remediation"
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-26",
+          "at": "2026-12-26T02:55:19Z",
+          "findings": {
+            "documentation": 0,
+            "test": 3,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 4
+          },
+          "route": "re-plan-then-remediation"
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-26",
+          "at": "2026-12-26T03:59:07Z",
+          "findings": {
+            "documentation": 0,
+            "test": 5,
+            "code": 1
+          },
+          "severity": {
+            "minor": 5,
+            "other": 1
+          },
+          "route": "on-the-spot",
+          "inPlace": "fixed"
+        }
+      ],
       "qaMax": 3,
-      "status": "planning",
+      "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
+        "state": "partial",
         "landed": null,
         "total": null
       },
       "active": true,
       "systemName": "Module layout and published shape",
       "run": {
-        "visits": [],
-        "activeMs": null,
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T23:14:38Z",
+            "to": "2026-12-26T01:21:57Z",
+            "ms": 7639000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-26T01:21:57Z",
+            "to": "2026-12-26T01:22:56Z",
+            "ms": 59000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-26T01:22:56Z",
+            "to": "2026-12-26T01:32:03Z",
+            "ms": 547000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T01:32:03Z",
+            "to": "2026-12-26T01:43:41Z",
+            "ms": 698000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T01:43:41Z",
+            "to": "2026-12-26T02:33:46Z",
+            "ms": 3005000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T02:33:46Z",
+            "to": "2026-12-26T02:55:19Z",
+            "ms": 1293000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T02:55:19Z",
+            "to": "2026-12-26T03:31:00Z",
+            "ms": 2141000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-26T03:31:00Z",
+            "to": "2026-12-26T03:59:07Z",
+            "ms": 1687000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 1",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T03:59:07Z",
+            "to": "2026-12-26T03:59:36Z",
+            "ms": 29000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3 · visit 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-26T04:18:27Z",
+            "to": "2026-12-26T04:32:43Z",
+            "ms": 856000
+          }
+        ],
+        "activeMs": 17954000,
         "untimed": 2,
         "rows": 13,
         "asBuilt": {
-          "pending": 13
+          "as-planned": 5,
+          "amended": 8
         },
-        "qa": [],
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-26T01:43:41Z",
+            "findings": {
+              "documentation": 0,
+              "test": 7,
+              "code": 2
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-26T02:55:19Z",
+            "findings": {
+              "documentation": 0,
+              "test": 3,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-26T03:59:07Z",
+            "findings": {
+              "documentation": 0,
+              "test": 5,
+              "code": 1
+            },
+            "route": "on-the-spot"
+          }
+        ],
         "sized": "2026-12-25T23:14:38Z",
         "merged": null
       },
       "group": "7",
       "order": 5
-    },
-    {
-      "issue": 23,
-      "title": "Set the Java floor apart from the toolchain and guard it in check",
-      "state": "OPEN",
-      "created": "2026-11-21",
-      "parent": 41,
-      "waitsOn": [
-        {
-          "issue": 25,
-          "state": "CLOSED",
-          "stateReason": "COMPLETED",
-          "closedAt": "2026-12-06T20:19:57Z",
-          "build": "pre-built",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 21,
-          "state": "OPEN",
-          "build": "blocking",
-          "locality": "local-repository"
-        },
-        {
-          "issue": 41,
-          "state": "OPEN",
-          "build": "blocking",
-          "locality": "local-repository"
-        }
-      ],
-      "blocks": [],
-      "board": null,
-      "folder": null,
-      "branch": null,
-      "system": "java-floor",
-      "step": null,
-      "detail": "No unit of its own any more: #23 is settled with the build's move onto the build framework (#41), whose plugins bring the floor's setting and its guard. Until #41 lands, one constant, 17, drives the toolchain, the class-file target and the published attribute, and nothing in `check` guards it.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
-      "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
-        {
-          "issue": 21
-        },
-        {
-          "issue": 41
-        }
-      ],
-      "systemName": "Java floor",
-      "run": null,
-      "group": "7",
-      "order": 6
     },
     {
       "issue": 41,
@@ -1267,11 +1390,6 @@ window.dashboardLive&&window.dashboardLive("board",
           "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
           "state": "OPEN",
           "hold": "blocks"
-        },
-        {
-          "issue": 23,
-          "state": "OPEN",
-          "hold": "blocks"
         }
       ],
       "board": null,
@@ -1282,14 +1400,52 @@ window.dashboardLive&&window.dashboardLive("board",
       "detail": "Filed as #41; its run has not started. It starts once #21 has landed and the releases it waits for are out.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 21
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github"
+        },
+        {
+          "issue": 68,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+        },
+        {
+          "issue": 68,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github"
+        }
+      ],
       "systemName": "Build logic",
       "run": null,
       "group": "7",
-      "order": 7
+      "order": 6
     },
     {
       "issue": 30,
@@ -1333,7 +1489,7 @@ window.dashboardLive&&window.dashboardLive("board",
       "systemName": "Test suite",
       "run": null,
       "group": "7",
-      "order": 8
+      "order": 7
     },
     {
       "issue": 31,
@@ -1407,6 +1563,40 @@ window.dashboardLive&&window.dashboardLive("board",
       "reconciliation": null,
       "active": false,
       "systemName": "Publication proof and release set",
+      "run": null,
+      "group": "7",
+      "order": 8
+    },
+    {
+      "issue": 23,
+      "title": "Set the Java floor apart from the toolchain and guard it in check",
+      "state": "OPEN",
+      "created": "2026-11-21",
+      "parent": 41,
+      "waitsOn": [
+        {
+          "issue": 25,
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-06T20:19:57Z",
+          "build": "pre-built",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "java-floor",
+      "step": null,
+      "detail": "No unit of its own any more: #23 is settled with the build's move onto the build framework (#41), whose plugins bring the floor's setting and its guard. Until #41 lands, one constant, 17, drives the toolchain, the class-file target and the published attribute, and nothing in `check` guards it.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "Java floor",
       "run": null,
       "group": "7",
       "order": 9

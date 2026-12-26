@@ -1,6 +1,6 @@
 // failure-and-logging-seam — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/failure-and-logging-seam/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
+// As-is at GeneralTools feat/issue-21-module-split 1a04a3f (2026-12-26), version 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop helpers on the JVM." {
 
     !identifiers hierarchical
@@ -10,22 +10,22 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         klogging  = softwareSystem "kotlin-logging" "io.github.oshai:kotlin-logging 8.0.7, the multiplatform logging facade every file logs through; an implementation dependency." "External"
         backend   = softwareSystem "Logging backend" "The consumer's slf4j binding on the JVM; the console at one global level on JS and Wasm/JS." "External"
 
-        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built and published as one artifact." {
+        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers in a core and a desktop module, published together with an umbrella over both." {
             failureSeam = container "Failure and logging seam" "One logging API for every file and one way to report an expected failure: one WARN line and a Result.failure." "Kotlin Multiplatform · common code · internal" {
 
                 // ---- internals (the seam has no public surface) ----
                 helper     = component "KLogger.failure" "internal fun <T> KLogger.failure(message, detail): one lazy WARN line on the receiver logger, then Result.failure(IllegalArgumentException(message))." "internal extension function · Failure.kt" "Internal"
                 convention = component "Logger convention" "private val log = KotlinLogging.logger(name) in six common files, each named com.spartanlabs.<package>.<File> as in 2.x." "per-file private val" "Internal"
-                jvmFiles   = component "JVM files on the convention" "MiscJvm.kt and UserActions.kt obtain kotlin-logging loggers under their 2.x names, com.spartanlabs.generaltools.Misc and .UserActions, each call in the lazy form." "per-file private val · jvmMain" "Internal"
+                jvmFiles   = component "JVM files on the convention" "MiscJvm.kt and UserActions.kt obtain kotlin-logging loggers under their 2.x names, com.spartanlabs.generaltools.Misc and .UserActions, each call in the lazy form." "per-file private val · core jvmMain, desktop main" "Internal"
                 pin        = component "kotlin-logging 8.0.7" "implementation(io.github.oshai:kotlin-logging:8.0.7) in commonMain: an exact version, never api." "build dependency · build.gradle.kts" "Internal"
             }
             valueCore   = container "Geometry value core" "TwoDoubles, Point and Dimensions." "Kotlin Multiplatform · common code"
             queries     = container "Geometry queries" "Vector algebra, Segment, Ray and the intersection tests." "Kotlin Multiplatform · common code"
             misc        = container "Misc helpers" "The small helpers on the facade MiscKt." "Kotlin Multiplatform · common code and JVM"
             desktopEdge = container "Desktop edge" "Screenshots, the browser and image files, on the JVM." "Kotlin/JVM"
-            testSuite   = container "Test suite" "The tests by named test set, in commonTest and jvmTest." "Kotlin Multiplatform · tests"
+            testSuite   = container "Test suite" "The tests by named test set: the core's commonTest and jvmTest, the desktop module's test." "Kotlin Multiplatform · Kotlin/JVM · tests"
             gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library." "Gradle 9.0.0 · Kotlin 2.4.21" {
-                moduleLayout = component "Module layout and published shape" "GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella." "planned" "Internal,Planned"
+                moduleLayout = component "Module layout and published shape" "GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella, six components published together." "Gradle modules · Kotlin DSL" "Internal"
             }
         }
 
@@ -54,8 +54,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         generaltools.testSuite -> generaltools.failureSeam.helper "FailureTest; log capture through logback"
         generaltools.testSuite -> generaltools.failureSeam.jvmFiles "Pins the JVM files' log lines through logback"
 
-        // Planned
-        generaltools.gradleBuild.moduleLayout -> generaltools.failureSeam "Would place Failure.kt in GeneralTools-core"
+        generaltools.gradleBuild.moduleLayout -> generaltools.failureSeam "Places Failure.kt in GeneralTools-core"
     }
 
     views {
@@ -69,7 +68,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.failureSeam "Components" "The failure and logging seam as built at 212a5a5: its convention in every main source file." {
+        component generaltools.failureSeam "Components" "The failure and logging seam as built at 1a04a3f: its convention in every main source file." {
             include *
             autoLayout tb
         }

@@ -1,0 +1,1041 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "module-layout-and-published-shape",
+  "header": {
+    "trail": "[GeneralTools](at:docs/dashboards) › [Gradle build](at:docs/dashboards/gradle-build) › module-layout-and-published-shape",
+    "name": "Module layout and published shape",
+    "function": "Decide which code ships in which artifact and what a consumer's build resolves: a core for every platform, a module for the desktop, and a source-less umbrella over both under the coordinate 2.x consumers have, at one version, with one copy of every class.",
+    "chips": [
+      {"from": "version"},
+      {"id": "modules", "label": "modules", "value": "**GeneralTools-core · GeneralTools-desktop · GeneralTools**"},
+      {"id": "components", "label": "components", "value": "**6** · one version, **3.0.0**, unreleased"},
+      {"id": "platforms", "label": "platforms", "value": "**jvm · js · wasmJs** · the desktop module and the umbrella on the JVM alone"},
+      {"id": "java", "label": "Java", "value": "**17** or newer, on every JVM variant"},
+      {"id": "visibility", "label": "visibility", "value": "internal · repo; its result is public"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "5 files", "note": "203 lines: three module scripts 181 · settings 13 · gradle.properties 9"},
+    {"id": "modules", "label": "Modules", "value": "3", "note": "1 multiplatform · 1 for the JVM · 1 without source"},
+    {"id": "components", "label": "Components", "value": "6", "note": "4 from the core · 1 from the desktop module · the umbrella"},
+    {"id": "code", "label": "Source files placed", "value": "19", "note": "18 in the core, 17 of them common · 1 in the desktop module"},
+    {"id": "facts", "label": "Listed facts", "value": "116", "note": "of what the six components hold and depend on"},
+    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "4 under the roadmap · 1 unscheduled · none labelled a bug"}
+  ],
+  "sides": {
+    "server": "the core module and its components",
+    "client": "the desktop module",
+    "wire": "the umbrella and the root project",
+    "consumer": "a consumer's build",
+    "external": "outside the repository"
+  },
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership: a module holds the components it publishes. Click a box for its role and files.",
+      "alt": "Component map of the module layout",
+      "map": {
+        "h": 640,
+        "lanes": [
+          {"id": "core", "text": "FOR EVERY PLATFORM", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "jvm", "text": "FOR THE JVM ALONE", "at": {"x": 500, "y": 44}, "align": "start"},
+          {"id": "planned", "text": "PLANNED", "at": {"x": 40, "y": 550}, "align": "start"}
+        ],
+        "notes": [
+          {
+            "id": "reading",
+            "at": {"x": 500, "y": 574},
+            "lines": ["Filled: a consumer meets it. Outline: the build's own.", "Dashed and faded: planned, not built."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "core",
+            "side": "server",
+            "vis": "pub",
+            "container": true,
+            "x": 40,
+            "y": 56,
+            "w": 440,
+            "h": 348,
+            "t": "GeneralTools-core",
+            "s": "Kotlin Multiplatform · common code and the JVM's few functions",
+            "d": {
+              "role": "Colors, geometry and the general helpers, for the JVM, JS and Wasm/JS. Common code, a web build and a JVM program without desktop functions declare it; the desktop module and the umbrella bring it in their API.",
+              "vis": "module · four components",
+              "files": ["GeneralTools-core/build.gradle.kts", "GeneralTools-core/src/"],
+              "threads": ["this repository's Gradle", "a consumer's Gradle", "a consumer's Maven"]
+            }
+          },
+          {
+            "id": "coreroot",
+            "side": "server",
+            "vis": "pub",
+            "x": 56,
+            "y": 108,
+            "w": 196,
+            "h": 56,
+            "t": "GeneralTools-core",
+            "s": ["the root component", "names the variant of a target"],
+            "d": {
+              "role": "The coordinate a Gradle build declares. Its jar holds no class: its module file names, for each platform, the component that holds the variant. Its POM names kotlin-stdlib alone, so a Maven build that declares it alone gets no class.",
+              "vis": "published component",
+              "files": ["GeneralTools-core/build.gradle.kts", "gradle/component-set.txt"],
+              "threads": ["a consumer's Gradle", "a consumer's Maven"]
+            }
+          },
+          {
+            "id": "corejvm",
+            "side": "server",
+            "vis": "pub",
+            "x": 268,
+            "y": 108,
+            "w": 196,
+            "h": 56,
+            "t": "GeneralTools-core-jvm",
+            "s": ["jar with the core's classes", "Java 17 · slf4j-api as api"],
+            "d": {
+              "role": "The JVM jar: the common code and MiscJvm.kt. Its manifest names it com.spartanlabs.generaltools.core; slf4j-api and kotlin-stdlib come with it, kotlin-logging at run time only.",
+              "vis": "published component",
+              "files": ["GeneralTools-core/build.gradle.kts", "GeneralTools-core/api/GeneralTools-core.api"],
+              "threads": ["a consumer's Gradle", "a consumer's Maven", "a JVM on the module path"]
+            }
+          },
+          {
+            "id": "corejs",
+            "side": "server",
+            "vis": "pub",
+            "x": 56,
+            "y": 176,
+            "w": 196,
+            "h": 56,
+            "t": "GeneralTools-core-js",
+            "s": ["klib for JS", "a Kotlin 2.4 consumer"],
+            "d": {
+              "role": "The JS library: the common code alone. Its stdlib is the compiler's, 2.4.21, so a consumer needs Kotlin 2.4.",
+              "vis": "published component",
+              "files": ["GeneralTools-core/build.gradle.kts", "GeneralTools-core/api/GeneralTools-core.klib.api"],
+              "threads": ["a consumer's Gradle"]
+            }
+          },
+          {
+            "id": "corewasm",
+            "side": "server",
+            "vis": "pub",
+            "x": 268,
+            "y": 176,
+            "w": 196,
+            "h": 56,
+            "t": "GeneralTools-core-wasm-js",
+            "s": ["klib for Wasm/JS", "a Kotlin 2.4 consumer"],
+            "d": {
+              "role": "The Wasm/JS library: the common code alone, with the compiler's stdlib, as on JS.",
+              "vis": "published component",
+              "files": ["GeneralTools-core/build.gradle.kts", "GeneralTools-core/api/GeneralTools-core.klib.api"],
+              "threads": ["a consumer's Gradle"]
+            }
+          },
+          {
+            "id": "corecode",
+            "side": "server",
+            "vis": "int",
+            "x": 56,
+            "y": 244,
+            "w": 408,
+            "h": 56,
+            "t": "commonMain · jvmMain",
+            "s": ["17 files in common code, MiscJvm.kt for the JVM", "six systems of the library live here"],
+            "d": {
+              "role": "The failure and logging seam, the geometry value core, the box model, the geometry queries, Color and the misc helpers. The packages are those of 2.x, so no import changes for a consumer.",
+              "vis": "source sets",
+              "files": ["GeneralTools-core/src/commonMain/kotlin/", "GeneralTools-core/src/jvmMain/kotlin/"],
+              "threads": ["this repository's Gradle"]
+            }
+          },
+          {
+            "id": "coreguard",
+            "side": "server",
+            "vis": "pub",
+            "x": 56,
+            "y": 312,
+            "w": 408,
+            "h": 76,
+            "t": "One copy of the classes",
+            "s": ["the JVM variants constrain GeneralTools to this version", "a build that still asks for 2.x gets the umbrella of 3.0.0"],
+            "d": {
+              "role": "GeneralTools 2.x holds these classes in its own jar. The core's JVM variants publish a constraint on GeneralTools at the project's own version: it adds no dependency, and lifts a 2.x request to the umbrella. The desktop module publishes the same one.",
+              "vis": "a published dependency constraint",
+              "files": ["GeneralTools-core/build.gradle.kts", "GeneralTools-desktop/build.gradle.kts"],
+              "threads": ["a consumer's Gradle"]
+            }
+          },
+          {
+            "id": "desktop",
+            "side": "client",
+            "vis": "pub",
+            "container": true,
+            "x": 500,
+            "y": 56,
+            "w": 460,
+            "h": 166,
+            "t": "GeneralTools-desktop",
+            "s": "Kotlin/JVM · screenshots, the browser and image files",
+            "d": {
+              "role": "The desktop functions, on AWT and so for the JVM alone, in one file. A desktop program declares it and gets the core with it. A device family has a module of its own.",
+              "vis": "module · one component",
+              "files": ["GeneralTools-desktop/build.gradle.kts", "GeneralTools-desktop/src/main/kotlin/generaltools/UserActions.kt"],
+              "threads": ["this repository's Gradle", "a consumer's Gradle", "a consumer's Maven"]
+            }
+          },
+          {
+            "id": "desktopjar",
+            "side": "client",
+            "vis": "pub",
+            "x": 516,
+            "y": 108,
+            "w": 206,
+            "h": 98,
+            "t": "GeneralTools-desktop",
+            "s": ["jar with UserActionsKt", "Java 17 · the core as api", "commons-io, kotlin-logging", "at run time only"],
+            "d": {
+              "role": "One jar. Its manifest names it com.spartanlabs.generaltools.desktop. Its module file depends on GeneralTools-core; its POM on GeneralTools-core-jvm, so Maven gets the core's classes through it.",
+              "vis": "published component",
+              "files": ["GeneralTools-desktop/build.gradle.kts", "GeneralTools-desktop/api/GeneralTools-desktop.api"],
+              "threads": ["a consumer's Gradle", "a consumer's Maven", "a JVM on the module path"]
+            }
+          },
+          {
+            "id": "sharedpkg",
+            "side": "client",
+            "vis": "int",
+            "x": 738,
+            "y": 108,
+            "w": 206,
+            "h": 98,
+            "t": "One package, two jars",
+            "s": ["com.spartanlabs.generaltools", "is in both JVM jars: the", "class path takes both, the", "Java module path refuses"],
+            "d": {
+              "role": "UserActions keeps its 2.x package, which the core's JVM jar holds too. On the class path nothing changes; on the Java module path the two jars cannot be resolved together, so a consumer there puts the desktop jar on the class path or uses the core alone.",
+              "vis": "a stated limit",
+              "files": ["GeneralTools-desktop/src/main/kotlin/generaltools/UserActions.kt"],
+              "threads": ["a JVM on the module path"]
+            }
+          },
+          {
+            "id": "umbrella",
+            "side": "wire",
+            "vis": "pub",
+            "container": true,
+            "x": 500,
+            "y": 238,
+            "w": 460,
+            "h": 166,
+            "t": "GeneralTools · the umbrella",
+            "s": "java-library, no source · the coordinate 2.x consumers have",
+            "d": {
+              "role": "The whole library for a JVM build on the one dependency line a 2.x consumer already has. It holds no source and no class, and brings both modules in its API.",
+              "vis": "module · one component",
+              "files": ["GeneralTools/build.gradle.kts"],
+              "threads": ["this repository's Gradle", "a consumer's Gradle", "a consumer's Maven"]
+            }
+          },
+          {
+            "id": "umbrellacomp",
+            "side": "wire",
+            "vis": "pub",
+            "x": 516,
+            "y": 290,
+            "w": 206,
+            "h": 98,
+            "t": "GeneralTools",
+            "s": ["an empty jar", "api: the core and the desktop", "JVM only: no variant for", "JS or Wasm"],
+            "d": {
+              "role": "Its two variants state the JVM platform, so a web build that asks for it is refused here and not at a module behind it. No dump and no Automatic-Module-Name: it has no code.",
+              "vis": "published component",
+              "files": ["GeneralTools/build.gradle.kts", "gradle/component-set.txt"],
+              "threads": ["a consumer's Gradle", "a consumer's Maven"]
+            }
+          },
+          {
+            "id": "folded",
+            "side": "wire",
+            "vis": "pub",
+            "x": 738,
+            "y": 290,
+            "w": 206,
+            "h": 98,
+            "t": "Folded jars",
+            "s": ["sources: both modules' files,", "19, counted", "javadoc: both modules' pages,", "or the task fails"],
+            "d": {
+              "role": "The sources jar is folded from the archives the two modules publish and fails unless it holds as many Kotlin files as their source folders; a path both hold would fail it too. The javadoc jar is Dokka's aggregate of both.",
+              "vis": "the sources and javadoc jars",
+              "files": ["GeneralTools/build.gradle.kts", "build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/Archives.kt"],
+              "threads": ["this repository's Gradle"]
+            }
+          },
+          {
+            "id": "rootproject",
+            "side": "wire",
+            "vis": "int",
+            "container": true,
+            "x": 40,
+            "y": 420,
+            "w": 920,
+            "h": 104,
+            "t": "GeneralTools-build · the root project",
+            "s": "publishes nothing",
+            "d": {
+              "role": "The aggregator. Named apart from the umbrella, so one project alone is called GeneralTools: a composite build puts that project in the component's place.",
+              "vis": "the build's own",
+              "files": ["settings.gradle.kts", "build.gradle.kts"],
+              "threads": ["this repository's Gradle"]
+            }
+          },
+          {
+            "id": "names",
+            "side": "wire",
+            "vis": "int",
+            "x": 56,
+            "y": 464,
+            "w": 288,
+            "h": 48,
+            "t": "settings.gradle.kts",
+            "s": "the three modules, each named as its artifact",
+            "d": {
+              "role": "Includes the three modules. A module's project name is its artifact id, and the publishing plugin derives the core's target artifacts from it.",
+              "vis": "the build's own",
+              "files": ["settings.gradle.kts"],
+              "threads": ["this repository's Gradle"]
+            }
+          },
+          {
+            "id": "oneversion",
+            "side": "wire",
+            "vis": "pub",
+            "x": 356,
+            "y": 464,
+            "w": 288,
+            "h": 48,
+            "t": "gradle.properties",
+            "s": "one group, one version: 3.0.0",
+            "d": {
+              "role": "The six components carry one version, so the constraint, the tag and the changelog each name one number.",
+              "vis": "reaches every coordinate",
+              "files": ["gradle.properties"],
+              "threads": ["this repository's Gradle"]
+            }
+          },
+          {
+            "id": "listing",
+            "side": "wire",
+            "vis": "int",
+            "x": 656,
+            "y": 464,
+            "w": 288,
+            "h": 48,
+            "t": "gradle/component-set.txt",
+            "s": "116 facts of the six components",
+            "d": {
+              "role": "The published shape as text: files, jars, variants, dependencies and constraints. verifyComponentSet compares a rehearsal with it before any upload.",
+              "vis": "the build's own",
+              "files": ["gradle/component-set.txt"],
+              "threads": ["this repository's Gradle"]
+            }
+          },
+          {
+            "id": "corepom",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 560,
+            "w": 440,
+            "h": 56,
+            "t": "The core's POM for plain Maven",
+            "s": ["planned · one dependency, on GeneralTools-core-jvm", "a Maven build on the core alone gets its classes"],
+            "d": {
+              "role": "Planned: the POM of GeneralTools-core rewritten to hold one compile dependency, on GeneralTools-core-jvm. Until then a Maven build that wants the core alone declares GeneralTools-core-jvm.",
+              "vis": "planned · a published POM",
+              "files": [],
+              "threads": []
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "core-public", "mark": {"side": "server", "visibility": "public"}, "text": "public · the core"},
+        {"id": "core-internal", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the core"},
+        {"id": "desktop-public", "mark": {"side": "client", "visibility": "public"}, "text": "public · the desktop module"},
+        {"id": "desktop-internal", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · the desktop module"},
+        {"id": "umbrella-public", "mark": {"side": "wire", "visibility": "public"}, "text": "public · the umbrella and what every component carries"},
+        {"id": "root-internal", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · the root project"},
+        {"id": "planned", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "core": "generaltools.moduleLayout.core",
+        "coreroot": "generaltools.moduleLayout.coreRoot",
+        "corejvm": "generaltools.moduleLayout.coreJvm",
+        "corejs": "generaltools.moduleLayout.coreJs",
+        "corewasm": "generaltools.moduleLayout.coreWasm",
+        "corecode": "generaltools.moduleLayout.core",
+        "coreguard": "generaltools.moduleLayout.coreJvm",
+        "desktop": "generaltools.moduleLayout.desktop",
+        "desktopjar": "generaltools.moduleLayout.desktopJar",
+        "sharedpkg": "generaltools.moduleLayout.desktopJar",
+        "umbrella": "generaltools.moduleLayout.umbrella",
+        "umbrellacomp": "generaltools.moduleLayout.umbrellaComponent",
+        "folded": "generaltools.moduleLayout.umbrellaComponent",
+        "rootproject": "generaltools.moduleLayout.rootProject",
+        "names": "generaltools.moduleLayout.rootProject",
+        "oneversion": "generaltools.moduleLayout.rootProject",
+        "listing": "generaltools.gradleBuild",
+        "corepom": "generaltools.moduleLayout.corePom"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Readers",
+      "title": "Who writes the shape, and who reads it",
+      "lede": "The layout starts no thread: one build writes the files, and a consumer's tools read them.",
+      "groups": [
+        {"id": "writes", "title": "Writes", "threads": ["this repository's Gradle"]},
+        {"id": "reads", "title": "Read", "threads": ["a consumer's Gradle", "a consumer's Maven", "a JVM on the module path"]}
+      ],
+      "threads": [
+        {
+          "name": "this repository's Gradle",
+          "side": "wire",
+          "created": "by ./gradlew, on a JDK 17 to 24",
+          "runs": "Builds the three modules in one invocation: the desktop module against the core, the umbrella from the archives of both; writes the POMs, the Gradle module files and the jars.",
+          "sends": [],
+          "note": "Its working is on the board of the Gradle build.",
+          "start": {"kind": "process", "word": "./gradlew"},
+          "short": "builds the modules; writes each POM, module file and jar"
+        },
+        {
+          "name": "a consumer's Gradle",
+          "side": "consumer",
+          "created": "by the consumer's own build",
+          "runs": "Reads the Gradle module files: picks the variant of the target, applies the constraint, and takes the version.",
+          "sends": [],
+          "note": "It refuses the umbrella and the desktop module on JS and Wasm, and any JVM variant below Java 17.",
+          "start": {"kind": "process", "word": "a Gradle consumer"},
+          "short": "picks a variant by platform and Java version; applies the constraint"
+        },
+        {
+          "name": "a consumer's Maven",
+          "side": "consumer",
+          "created": "by the consumer's own build",
+          "runs": "Reads the POMs alone: no variant, no platform, and no constraint from a dependency.",
+          "sends": [],
+          "note": "A Maven build that wants the core alone names GeneralTools-core-jvm.",
+          "start": {"kind": "process", "word": "a Maven consumer"},
+          "short": "reads the POMs alone"
+        },
+        {
+          "name": "a JVM on the module path",
+          "side": "external",
+          "created": "by a consumer that starts with --module-path",
+          "runs": "Names each jar by its manifest's Automatic-Module-Name.",
+          "sends": [],
+          "note": "No such consumer is known.",
+          "start": {"kind": "cond", "word": "a module-path consumer"},
+          "short": "names each jar by its manifest"
+        }
+      ],
+      "legend": [
+        {"id": "wire", "mark": {"thread": "wire"}, "text": "this repository"},
+        {"id": "consumer", "mark": {"thread": "consumer"}, "text": "a consumer's build"},
+        {"id": "external", "mark": {"thread": "external"}, "text": "a consumer's running program"},
+        {"id": "always", "mark": {"start": "process", "word": "a build"}, "text": "starts with that build"},
+        {"id": "cond", "mark": {"start": "cond", "word": "a module-path …"}, "text": "only for such a consumer"},
+        {"id": "dot", "mark": {"shape": "dot"}, "text": "reads that file (table below)"}
+      ],
+      "after": [
+        {
+          "id": "files",
+          "title": "Which file each one reads",
+          "lede": "What a consumer gets follows from the file its tool reads, not from the module scripts.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [
+                {"id": "file", "text": "File"},
+                {"id": "gradle", "text": "Gradle"},
+                {"id": "maven", "text": "Maven"},
+                {"id": "jvm", "text": "JVM on the module path"}
+              ],
+              "rows": [
+                {"id": "module", "cells": ["the Gradle module file, `.module`: variants, platforms, Java version, constraints", "{dot}", "", ""]},
+                {"id": "pom", "cells": ["the POM: compile and run-time dependencies", "", "{dot}", ""]},
+                {"id": "manifest", "cells": ["the jar's manifest: `Automatic-Module-Name`", "", "", "{dot}"]},
+                {"id": "sources", "cells": ["the sources and javadoc jars, through an IDE", "{dot}", "{dot}", ""]}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "What a build gets",
+      "title": "What a consumer's build gets",
+      "lede": "Pick a kind of build and the line it declares; the way to what arrives lights up.",
+      "alt": "What a dependency line resolves to",
+      "flows": [
+        {
+          "id": "resolve",
+          "label": "a consumer's dependency line",
+          "kicker": "WHAT A BUILD GETS",
+          "runsOn": "the consumer's build",
+          "foot": "one line, in the consumer's build script or POM · Gradle reads module files, Maven reads POMs",
+          "controls": [
+            {"id": "build", "label": "The build", "def": "jvm", "options": [["jvm", "Gradle · JVM"], ["web", "Gradle · JS or Wasm/JS"], ["maven", "Maven"]]},
+            {
+              "id": "line",
+              "label": "It declares",
+              "def": "umbrella",
+              "options": [["umbrella", "GeneralTools"], ["core", "GeneralTools-core"], ["desktop", "GeneralTools-desktop"]]
+            }
+          ],
+          "names": {
+            "jvm": "a Gradle build for the JVM",
+            "web": "a Gradle build for JS or Wasm/JS",
+            "maven": "a Maven build",
+            "umbrella": "GeneralTools:3.0.0",
+            "core": "GeneralTools-core:3.0.0",
+            "desktop": "GeneralTools-desktop:3.0.0"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["one dependency", "line"]},
+            "TOOL": {"c": 1, "r": 0, "k": "d", "t": ["Gradle or", "Maven?"]},
+            "VAR": {"c": 2, "r": 0, "k": "d", "t": ["a variant for", "the platform?"]},
+            "FAIL": {"c": 2, "r": 1, "k": "t", "lvl": "FAILS", "t": ["resolution fails", "in the build"]},
+            "WHICH": {"c": 3, "r": 0, "k": "d", "t": ["which", "component?"]},
+            "POM": {"c": 2, "r": 3, "k": "d", "t": ["whose POM", "is read?"]},
+            "CORE": {"c": 4, "r": 0, "k": "t", "lvl": "GETS", "t": ["the core for", "that platform"]},
+            "DESK": {"c": 4, "r": 1, "k": "t", "lvl": "GETS", "t": ["the desktop jar", "and the core's"]},
+            "ALL": {"c": 4, "r": 2, "k": "t", "lvl": "GETS", "t": ["both JVM jars,", "the whole library"]},
+            "NONE": {"c": 3, "r": 4, "k": "t", "lvl": "NONE", "t": ["no class of", "the library"]}
+          },
+          "edges": [
+            ["IN", "TOOL"],
+            ["TOOL", "VAR", "Gradle"],
+            ["TOOL", "POM", "Maven"],
+            ["VAR", "FAIL", "no"],
+            ["VAR", "WHICH", "yes"],
+            ["WHICH", "CORE", "core"],
+            ["WHICH", "DESK", "desktop"],
+            ["WHICH", "ALL", "umbrella"],
+            ["POM", "DESK", "desktop"],
+            ["POM", "ALL", "umbrella"],
+            ["POM", "NONE", "core"]
+          ],
+          "paths": [
+            {
+              "id": "jvm-umbrella",
+              "when": {"build": "jvm", "line": "umbrella"},
+              "path": ["IN", "TOOL", "VAR", "WHICH", "ALL"],
+              "outcome": "The umbrella brings GeneralTools-core-jvm and GeneralTools-desktop: every class a 2.x consumer had, under the same packages. It needs Java 17.",
+              "irrelevant": []
+            },
+            {
+              "id": "jvm-core",
+              "when": {"build": "jvm", "line": "core"},
+              "path": ["IN", "TOOL", "VAR", "WHICH", "CORE"],
+              "outcome": "The module file sends a JVM build to GeneralTools-core-jvm: colors, geometry and helpers, without AWT or commons-io. It needs Java 17.",
+              "irrelevant": []
+            },
+            {
+              "id": "jvm-desktop",
+              "when": {"build": "jvm", "line": "desktop"},
+              "path": ["IN", "TOOL", "VAR", "WHICH", "DESK"],
+              "outcome": "The desktop jar, and the core in its API, so one line is enough. It needs Java 17.",
+              "irrelevant": []
+            },
+            {
+              "id": "web-core",
+              "when": {"build": "web", "line": "core"},
+              "path": ["IN", "TOOL", "VAR", "WHICH", "CORE"],
+              "outcome": "The module file sends the build to GeneralTools-core-js or GeneralTools-core-wasm-js: the common code. It needs Kotlin 2.4.",
+              "irrelevant": []
+            },
+            {
+              "id": "web-other",
+              "when": {"build": "web", "line": ["umbrella", "desktop"]},
+              "path": ["IN", "TOOL", "VAR", "FAIL"],
+              "outcome": "The umbrella and the desktop module state the JVM platform alone, so Gradle finds no variant and names the component that was asked for. Common code declares the core.",
+              "irrelevant": []
+            },
+            {
+              "id": "maven-umbrella",
+              "when": {"build": "maven", "line": "umbrella"},
+              "path": ["IN", "TOOL", "POM", "ALL"],
+              "outcome": "The umbrella's POM names the core and the desktop module, and the desktop module's POM names GeneralTools-core-jvm: both jars arrive.",
+              "irrelevant": []
+            },
+            {
+              "id": "maven-desktop",
+              "when": {"build": "maven", "line": "desktop"},
+              "path": ["IN", "TOOL", "POM", "DESK"],
+              "outcome": "Its POM names GeneralTools-core-jvm, so the core's classes come with it.",
+              "irrelevant": []
+            },
+            {
+              "id": "maven-core",
+              "when": {"build": "maven", "line": "core"},
+              "path": ["IN", "TOOL", "POM", "NONE"],
+              "outcome": "The root component's POM names kotlin-stdlib alone, and its jar holds no class. A Maven build that wants the core alone declares GeneralTools-core-jvm.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Beside 2.x",
+      "title": "A 2.x artifact beside a new one",
+      "lede": "How a Gradle build that asks for both ends with one copy of every class.",
+      "alt": "Sequence of resolving a 2.x artifact beside a new one",
+      "sequence": {
+        "kicker": "A 2.X ARTIFACT BESIDE A NEW ONE",
+        "lifelines": [
+          {"id": "build", "n": "the consumer's build", "side": "consumer"},
+          {"id": "gradle", "n": "its Gradle", "side": "consumer"},
+          {"id": "coremod", "n": "GeneralTools-core", "side": "server"},
+          {"id": "desk", "n": "GeneralTools-desktop", "side": "client"},
+          {"id": "umb", "n": "GeneralTools", "side": "wire"},
+          {"id": "old", "n": "GeneralTools 2.2.0", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "asks",
+            "from": "build",
+            "to": "gradle",
+            "label": "GeneralTools-core:3.0.0, and a library on 2.2.0",
+            "n": "The build declares the new core; a library it also uses still depends on GeneralTools:2.2.0, whose one jar holds the same classes."
+          },
+          {
+            "id": "reads-core",
+            "from": "gradle",
+            "to": "coremod",
+            "label": "read the module file",
+            "n": "Gradle picks the JVM variant, which GeneralTools-core-jvm holds."
+          },
+          {
+            "id": "constrains",
+            "from": "coremod",
+            "to": "gradle",
+            "label": "constrains GeneralTools to 3.0.0",
+            "ret": true,
+            "n": "A constraint adds no dependency by itself. It applies because GeneralTools is in the graph already, through the other library."
+          },
+          {
+            "id": "picks",
+            "from": "gradle",
+            "to": "gradle",
+            "label": "2.2.0 or 3.0.0: the higher",
+            "self": true,
+            "n": "The constraint requires 3.0.0 and is not strict, so Gradle's usual rule takes the higher version."
+          },
+          {
+            "id": "drops",
+            "from": "gradle",
+            "to": "old",
+            "label": "not taken",
+            "n": "The 2.2.0 jar, with its second copy of the classes, stays off the class path."
+          },
+          {
+            "id": "reads-umbrella",
+            "from": "gradle",
+            "to": "umb",
+            "label": "read the module file of 3.0.0",
+            "n": "The umbrella holds no class: it depends on the core and the desktop module at the same version."
+          },
+          {
+            "id": "reads-desktop",
+            "from": "gradle",
+            "to": "desk",
+            "label": "resolve it with the core",
+            "n": "The desktop functions the other library may call are there again, from their own jar."
+          },
+          {
+            "id": "one-copy",
+            "from": "gradle",
+            "to": "build",
+            "label": "one copy of every class",
+            "ret": true,
+            "n": "Each class comes from one jar. Code compiled against 2.2.0 can still meet one of 3.0.0's breaks, which the README's migration notes list."
+          }
+        ],
+        "phases": [
+          {"id": "ask", "label": "ASK", "from": "asks", "to": "constrains"},
+          {"id": "choose", "label": "CHOOSE", "from": "picks", "to": "drops"},
+          {"id": "resolve", "label": "RESOLVE", "from": "reads-umbrella", "to": "one-copy"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and rules",
+      "lede": "From the sources to six components, what the layout holds to, and what is planned.",
+      "cards": [
+        {
+          "id": "sources-to-components",
+          "title": "Sources to six components",
+          "sub": "one invocation, one version",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "version", "text": "group and version from `gradle.properties`", "phase": "start"},
+                {"id": "modules", "text": "three modules from `settings.gradle.kts`, each named as its artifact", "phase": "start"},
+                {"id": "core", "text": "the core compiled for `jvm`, `js` and `wasmJs`", "phase": "run"},
+                {"id": "desktop", "text": "the desktop module compiled against the core's JVM classes", "phase": "run"},
+                {"id": "dumps", "text": "each module's public API compared with its own dumps", "phase": "run"},
+                {"id": "fold", "text": "the umbrella's sources and javadoc jars folded from both", "phase": "stop"},
+                {"id": "files", "text": "a POM and a module file for each component", "phase": "stop"},
+                {"id": "compare", "text": "a rehearsal compared with `gradle/component-set.txt`", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "one-at-a-time",
+              "kind": "note",
+              "text": "**Nothing goes out alone.** The three modules reach Maven Central in one upload or not at all; that is the [Gradle build](at:docs/dashboards/gradle-build)'s release set."
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules of the layout",
+          "phase": "run",
+          "body": [
+            {
+              "id": "where",
+              "kind": "note",
+              "text": "**A file goes into the core** unless it needs one family of devices. Each such family has a module of its own, with the core in its API, so its programs declare one line."
+            },
+            {"id": "packages", "kind": "note", "text": "**No class changed its package.** An import of 2.x that is not in the list of breaks still holds."},
+            {
+              "id": "names",
+              "kind": "note",
+              "text": "**A project's name is its artifact's.** The root is `GeneralTools-build`, so a composite build has one `GeneralTools` to put in the component's place."
+            },
+            {
+              "id": "umbrella",
+              "kind": "note",
+              "text": "**The umbrella stays empty.** It holds no source, so its jar cannot differ from the modules', and its two folded jars are counted."
+            }
+          ]
+        },
+        {
+          "id": "planned",
+          "title": "Planned",
+          "sub": "[its plan](board:7)",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {
+                  "id": "root-pom",
+                  "text": "the POM of `GeneralTools-core` names `GeneralTools-core-jvm`, so a Maven build on the core alone gets its classes",
+                  "part": "generaltools.moduleLayout.corePom"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start", "mark": {"phase": "start"}, "text": "set · names and version"},
+        {"id": "run", "mark": {"phase": "run"}, "text": "build · and the rules that hold"},
+        {"id": "stop", "mark": {"phase": "stop"}, "text": "publish · the files and their check"},
+        {"id": "planned", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "web", "text": "A JS or Wasm build that declares `GeneralTools` or `GeneralTools-desktop` fails to resolve, naming that component."},
+            {"id": "java", "text": "A JVM build for a Java release below 17 fails to resolve, not at run time."},
+            {
+              "id": "fold",
+              "text": "The umbrella's sources jar fails unless it holds every Kotlin file of both modules; its javadoc jar without a page of each."
+            },
+            {"id": "listing", "text": "A component that differs from `gradle/component-set.txt` fails `verifyComponentSet`, and so every upload."},
+            {"id": "maven-core", "text": "{gap|A Maven build on `GeneralTools-core` alone resolves without an error and gets no class of the library.}"},
+            {
+              "id": "maven-double",
+              "text": "{gap|A Maven build that also brings GeneralTools 2.x holds the classes twice, since Maven reads no constraint.} The README's migration notes say what to declare."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "module",
+              "text": "A new device family is a new module over the core. It joins the umbrella when it is for the JVM, the release set and the listing."
+            },
+            {"id": "consumer", "text": "For a consumer there is none: the coordinates and module names are fixed."},
+            {"id": "tier", "text": "The names and what each component brings are {badge|Stable Core}: they change only in a major."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "no class of its own",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "The library's test classes per module",
+          "rows": [
+            {"id": "core", "name": "GeneralTools-core", "count": 47, "text": "47"},
+            {"id": "desktop", "name": "GeneralTools-desktop", "count": 2, "text": "2"},
+            {"id": "umbrella", "name": "GeneralTools", "count": 0, "text": "0"}
+          ]
+        },
+        {
+          "id": "text",
+          "kind": "text",
+          "text": "The classes are the [test suite](at:docs/dashboards/test-suite)'s, each in the module of what it tests. The shape itself is held by `verifyComponentSet`, which needs a signing key. {gap|No workflow runs it: a change to what is published that the listing does not name shows when it is run by hand, or at an upload.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "version",
+              "text": "Six components, one version: `3.0.0`, not released. The latest on Maven Central is `2.2.0`, one jar named `GeneralTools`."
+            },
+            {"id": "line", "text": "A 2.x consumer on the JVM keeps its dependency line and changes the version."},
+            {
+              "id": "breaks",
+              "text": "`3.0.0` is a major. Every row of the one JVM dump stands in one of the two modules' dumps: moving the files broke nothing of the API."
+            },
+            {"id": "web", "text": "A web consumer needs Kotlin 2.4; a JVM or common-code one Kotlin 2.1.20."},
+            {
+              "id": "module-path",
+              "text": "{gap|On the Java module path the core and the desktop module cannot be resolved together: both jars hold the package `com.spartanlabs.generaltools`.}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "none", "text": "Nothing here runs in a consumer's program: no thread, no state."}]}]
+    },
+    {
+      "id": "resources",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "none", "text": "None: a component holds no resource."}]}]
+    },
+    {
+      "id": "classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "core", "text": "`GeneralTools-core` on the JVM: `kotlin-stdlib:2.2.0` and `slf4j-api:2.0.16` with it, `kotlin-logging:8.0.7` at run time."},
+            {"id": "desktop", "text": "`GeneralTools-desktop`: the core, and at run time `kotlin-logging:8.0.7` and commons-io 2.4."},
+            {"id": "umbrella", "text": "`GeneralTools`: both modules, and no class of its own."},
+            {"id": "js", "text": "On JS and Wasm/JS: `kotlin-stdlib:2.4.21`; on JS also `kotlin-dom-api-compat:2.4.21`."},
+            {"id": "saves", "text": "A program without desktop functions that declares the core gets no commons-io."}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-26",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "generaltools-7",
+              "issue": 7,
+              "repo": "SpartanLaboratories/GeneralTools",
+              "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
+              "board": true,
+              "note": "tracking issue",
+              "badges": [{"id": "open", "text": "open"}],
+              "chain": {
+                "landed": 4,
+                "total": 8,
+                "units": [
+                  {"name": "kotlin-logging 8.0.7", "state": "done"},
+                  {"name": "kotlin-logging in the JVM sources", "state": "done"},
+                  {"name": "Version catalog", "state": "done"},
+                  {"name": "Convention plugins and Dokka javadoc jars", "state": "done"},
+                  {"name": "Module split: core, desktop and the umbrella", "state": "current"},
+                  {"name": "The build on the build framework", "state": "todo"},
+                  {"name": "Review of the seven built units", "state": "todo"},
+                  {"name": "Release 3.0.0", "state": "todo"}
+                ]
+              },
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "generaltools-21",
+                      "issue": 21,
+                      "repo": "SpartanLaboratories/GeneralTools",
+                      "title": "Split the multiplatform build into a core module and a module per device family before 3.0.0 ships",
+                      "board": true,
+                      "note": "the three modules and what they publish",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "generaltools-41",
+                      "issue": 41,
+                      "repo": "SpartanLaboratories/GeneralTools",
+                      "title": "Move the build of 3.0.0 onto the build framework",
+                      "board": true,
+                      "note": "takes what the modules share from the build framework's plugins",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "generaltools-17",
+                      "issue": 17,
+                      "repo": "SpartanLaboratories/GeneralTools",
+                      "title": "Make the root GeneralTools artifact usable from plain Maven",
+                      "board": true,
+                      "note": "the core's POM for plain Maven · settled by #41",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "generaltools-31",
+                      "issue": 31,
+                      "repo": "SpartanLaboratories/GeneralTools",
+                      "title": "Release GeneralTools 3.0.0",
+                      "board": true,
+                      "note": "the first upload of the new coordinates, tried by consumers beforehand",
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {
+                  "id": "more",
+                  "kind": "text",
+                  "role": "more",
+                  "text": "#20, #24, #25 and #26 have landed. The others touch other systems: #8 the geometry, #30 the library's code and tests."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-26",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "generaltools-14",
+              "issue": 14,
+              "repo": "SpartanLaboratories/GeneralTools",
+              "title": "Add a screenshotArea overload that takes an AxisAlignedBox",
+              "board": true,
+              "note": "would put a type of the core in the desktop module's API; the dependency for it is there",
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture",
+              "text": "[architecture.md](file:docs/plans/7-kotlin-multiplatform/architecture.md) — S14, the module layout and published shape; §11.3, the shape asserted; A17 to A26, its assumptions (this board's source, with the code)"
+            },
+            {
+              "id": "research",
+              "text": "[published-shape-after-the-split.md](file:docs/plans/7-kotlin-multiplatform/research/published-shape-after-the-split.md) — the research behind the constraint, the module names and the POMs"
+            },
+            {
+              "id": "built-by",
+              "text": "The issue board that built it: [#21](issue:21) [Split the multiplatform build into a core module and a module per device family before 3.0.0 ships](board:21) — [plan](file:docs/plans/7-kotlin-multiplatform/21-module-split/plan.md) · [as built](file:docs/plans/7-kotlin-multiplatform/21-module-split/final-implementation.md) · [consequences](file:docs/plans/7-kotlin-multiplatform/21-module-split/consequences.md)"
+            },
+            {"id": "readme", "text": "[README](file:README.md) — \"Maven coordinates\" and \"Modules\"; the migration notes to 3.0.0"},
+            {"id": "dsl", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "work-board", "text": "[Repository work board](work-board:) — every planning and development run in the repository"}
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "hints": {
+    "structure": "Click a module or a component for its role, its files and its place in the C4 model.",
+    "threads": "Click a reader for what it takes from the published files."
+  },
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/GeneralTools",
+    "source": "https://github.com/SpartanLaboratories/GeneralTools/blob/1a04a3f980d6aa48da421dc9caa547163eb50025/",
+    "workBoard": "at:docs/plans",
+    "boards": {"7": "at:docs/plans/7-kotlin-multiplatform", "21": "at:docs/plans/7-kotlin-multiplatform/21-module-split"}
+  }
+}

@@ -1,12 +1,12 @@
 // test-suite — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), test-suite, unversioned. Code is authoritative on any conflict.
+// As-is at GeneralTools feat/issue-21-module-split 1a04a3f (2026-12-26), test-suite, unversioned. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities for the JVM, JS and Wasm/JS." {
 
     !identifiers hierarchical
 
     model {
         maintainer = person "Maintainer" "Works on the library and runs its tests through Gradle, every set or one at a time."
-        generaltools = softwareSystem "GeneralTools" "The repository as a software system: one Kotlin Multiplatform library, published as one artifact." {
+        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers in a core and a desktop module, published together with an umbrella over both." {
             gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library; its -PtestLevel filter selects test sets by package on every test task." "Gradle 9.0.0 · Kotlin Gradle plugin 2.4.21" "Internal"
             failureSeam = container "Failure and logging seam" "The internal KLogger.failure helper: one WARN line on the caller's logger and a Result.failure." "Kotlin Multiplatform · commonMain · internal" "Internal"
             valueCore = container "Geometry value core" "TwoDoubles, Point and Dimensions with their equality contract and the import-gated arithmetic." "Kotlin Multiplatform · commonMain"
@@ -14,21 +14,21 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             queries = container "Geometry queries" "Vector algebra on Point, Segment, Ray and the intersection tests." "Kotlin Multiplatform · commonMain"
             colorValue = container "Color" "The validated RGBA value type with its transforms and codecs." "Kotlin Multiplatform · commonMain"
             misc = container "Misc helpers" "The small helpers on the facade MiscKt: common, and asURL, read and Logger.time on the JVM." "Kotlin Multiplatform · commonMain and jvmMain"
-            desktopEdge = container "Desktop edge" "Screenshots, the browser and image files through AWT, ImageIO and commons-io." "Kotlin/JVM · jvmMain"
+            desktopEdge = container "Desktop edge" "Screenshots, the browser and image files through AWT, ImageIO and commons-io." "Kotlin/JVM · GeneralTools-desktop"
             testSuite = container "Test suite" "Each system's behaviour proved on every target it ships on, organised by named test set." "kotlin-test · JUnit Platform on the JVM · Node.js on js and wasmJs" "Internal" {
-                // ---- commonTest: compiled for, and run on, jvm, js and wasmJs ----
+                // ---- GeneralTools-core commonTest: compiled for, and run on, jvm, js and wasmJs ----
                 commonComponent     = component "component · commonTest" "30 classes, 336 tests: each system's behaviour in isolation, pure, nothing mocked." "kotlin-test · com.spartanlabs.testing.component.*" "Internal"
                 commonDeterministic = component "deterministic · commonTest" "4 classes, 11 tests: fixed input-to-output tables, identical on every target." "kotlin-test · com.spartanlabs.testing.deterministic.*" "Internal"
                 commonE2e           = component "e2e · commonTest" "2 classes, 7 tests: a consumer's journey through the real types." "kotlin-test · com.spartanlabs.testing.e2e.*" "Internal"
                 commonSupport       = component "Common test support" "BoxFixtures, one box per implementor, and RecordingKLogger, a KLogger that records what it would emit." "internal test helpers · no tests" "Internal"
-                // ---- jvmTest: the JVM only ----
+                // ---- GeneralTools-core jvmTest: the JVM only ----
                 jvmComponent        = component "component · jvmTest" "2 classes, 3 tests: asURL and the slf4j Logger.time." "kotlin-test on JUnit 5 · com.spartanlabs.testing.component.*" "Internal"
                 jvmDeterministic    = component "deterministic · jvmTest" "1 class, 1 test: capitalizeEveryWord under another JVM default locale." "kotlin-test on JUnit 5 · com.spartanlabs.testing.deterministic.*" "Internal"
-                jvmIntegration      = component "integration · jvmTest" "9 classes, 46 tests: the real logback backend, the log lines of the JVM helpers, real files and, with a display, the real screen." "kotlin-test on JUnit 5 · com.spartanlabs.testing.integration.*" "Internal"
+                jvmIntegration      = component "integration · jvmTest" "7 classes, 31 tests: the real logback backend, the log lines of the misc helpers and a real file." "kotlin-test on JUnit 5 · com.spartanlabs.testing.integration.*" "Internal"
                 jvmNonfunctional    = component "nonfunctional · jvmTest" "1 class, 2 tests: equals and hashCode allocate nothing measurable." "kotlin-test on JUnit 5 · com.spartanlabs.testing.nonfunctional.*" "Internal"
                 jvmSupport          = component "JVM test support" "LogCapture, a logback ListAppender on one named logger, and logback-test.xml." "internal test helper and resource · no tests" "Internal"
-                // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
-                desktopTests        = component "Desktop module tests" "UserActionsTest and the log capture of UserActions, with their own logback-test.xml and log-capture helper, in the GeneralTools-desktop module." "kotlin-test on JUnit 5" "Internal,Planned"
+                // ---- GeneralTools-desktop test: the JVM only ----
+                desktopTests        = component "integration · desktop test" "2 classes, 15 tests: UserActions on real files and, with a display, the real screen, and its log lines; with its own LogCapture and logback-test.xml." "kotlin-test on JUnit 5 · com.spartanlabs.testing.integration.*" "Internal"
             }
         }
         nodejs = softwareSystem "Node.js" "Runs the js and wasmJs tests; the Kotlin Gradle plugin downloads it on the first run." "External"
@@ -55,13 +55,14 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         generaltools.testSuite.jvmIntegration -> generaltools.valueCore "divideBy and the arithmetic div at the logback backend"
         generaltools.testSuite.jvmIntegration -> generaltools.queries "Every failure site's WARN line at the logback backend"
         generaltools.testSuite.jvmIntegration -> generaltools.misc "evaluateList's TRACE lines, asURL's and read's DEBUG lines; read on a real file"
-        generaltools.testSuite.jvmIntegration -> generaltools.desktopEdge "Every function's log lines; real files and, with a display, the real screen"
         generaltools.testSuite.jvmIntegration -> generaltools.testSuite.jvmSupport "Captures events with LogCapture"
         generaltools.testSuite.jvmNonfunctional -> generaltools.valueCore "Allocated bytes of equals and hashCode, never time"
         generaltools.testSuite.jvmSupport -> logback "Attaches a ListAppender; sets com.spartanlabs to TRACE"
         generaltools.queries -> generaltools.failureSeam "Reports every failure"
         generaltools.failureSeam -> logback "One WARN line per failure, through kotlin-logging and slf4j"
-        generaltools.testSuite.desktopTests -> generaltools.desktopEdge "Tests UserActions in its own module"
+        generaltools.testSuite.desktopTests -> generaltools.desktopEdge "Every function's log lines; real files and, with a display, the real screen"
+        generaltools.testSuite.desktopTests -> logback "Its own LogCapture attaches a ListAppender"
+        generaltools.gradleBuild -> generaltools.testSuite.desktopTests "Runs on the desktop module's test"
     }
 
     views {
@@ -73,7 +74,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             include *
             autoLayout lr
         }
-        component generaltools.testSuite "Components" "test-suite as built at 212a5a5: the named test sets in each source set." {
+        component generaltools.testSuite "Components" "test-suite as built at 1a04a3f: the named test sets in each source set." {
             include *
             autoLayout tb
         }

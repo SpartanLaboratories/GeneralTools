@@ -1,6 +1,6 @@
 // misc-helpers — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/misc-helpers/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
+// As-is at GeneralTools feat/issue-21-module-split 1a04a3f (2026-12-26), version 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop helpers on the JVM." {
 
     !identifiers hierarchical
@@ -10,7 +10,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         slf4j    = softwareSystem "slf4j" "org.slf4j:slf4j-api 2.0.16, an api dependency of the JVM variant; the consumer binds the backend." "External"
         files    = softwareSystem "File system" "The local files read reads." "External"
 
-        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built and published as one artifact." {
+        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers in a core and a desktop module, published together with an umbrella over both." {
             misc = container "Misc helpers" "The small general helpers on the one JVM facade MiscKt, split by what they need from the platform." "Kotlin Multiplatform · common code and JVM · 3.0.0" {
 
                 // ---- public surface, common code (Misc.kt) ----
@@ -29,9 +29,9 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
                 jvmLog    = component "Misc logger, JVM" "private val log = KotlinLogging.logger(com.spartanlabs.generaltools.Misc): DEBUG in asURL and read, each call in the lazy form." "private val · MiscJvm.kt" "Internal"
             }
             failureSeam = container "Failure and logging seam" "One logging API for every file and one way to report an expected failure." "Kotlin Multiplatform · common code · internal"
-            testSuite   = container "Test suite" "The tests by named test set, in commonTest and jvmTest." "Kotlin Multiplatform · tests"
+            testSuite   = container "Test suite" "The tests by named test set: the core's commonTest and jvmTest, the desktop module's test." "Kotlin Multiplatform · Kotlin/JVM · tests"
             gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library." "Gradle 9.0.0 · Kotlin 2.4.21" {
-                moduleLayout = component "Module layout and published shape" "GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella." "planned" "Internal,Planned"
+                moduleLayout = component "Module layout and published shape" "GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella, six components published together." "Gradle modules · Kotlin DSL" "Internal"
             }
         }
 
@@ -59,8 +59,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         // Tests
         generaltools.testSuite -> generaltools.misc "Eight test classes in three sets"
 
-        // Planned
-        generaltools.gradleBuild.moduleLayout -> generaltools.misc "Would place both files in GeneralTools-core"
+        generaltools.gradleBuild.moduleLayout -> generaltools.misc "Places both files in GeneralTools-core"
     }
 
     views {
@@ -74,7 +73,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.misc "Components" "The misc helpers as built at 212a5a5: both files log through kotlin-logging under one name." {
+        component generaltools.misc "Components" "The misc helpers as built at 1a04a3f: both files log through kotlin-logging under one name." {
             include *
             autoLayout tb
         }

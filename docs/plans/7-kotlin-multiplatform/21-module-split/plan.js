@@ -9,7 +9,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "kind": "issue",
   "title": "Module split: core, desktop and the umbrella",
   "issueTitle": "Split the multiplatform build into a core module and a module per device family before 3.0.0 ships",
-  "function": "On `feat/issue-7-kotlin-multiplatform` the library is one Gradle module published under one name, so every JVM consumer gets the desktop code, on AWT and commons-io, with the shared types, and the names it is published under cannot change after 3.0.0 without a break (#21). This unit, the fifth of the eight Kotlin Multiplatform units, cuts it into three modules before anything is released: `GeneralTools-core`, multiplatform, with the common code and the general JVM helpers; `GeneralTools-desktop`, for the JVM, with `UserActions`; and `GeneralTools`, an umbrella without sources over both, so that a 2.x consumer keeps its one dependency line. With them come the build conventions they need, one upload that holds all three modules or is refused, and a written list of what they publish that a task compares with the publications. A consumer can rely on this: no package, class, function or behaviour changes; the two JVM jars together hold the classes of the former one; and a Gradle build that still asks for 2.2.0 beside a new artifact gets one copy of every class. Six components take the place of four, and no version moves: `3.0.0` stays unreleased. The Java floor's guard and the root POM for plain Maven come with the build's move onto the build framework (#41).",
+  "function": "On `feat/issue-7-kotlin-multiplatform` the library is one Gradle module published under one name, so every JVM consumer gets the desktop code, on AWT and commons-io, with the shared types, and the names it is published under cannot change after 3.0.0 without a break (#21). This unit, the fifth of the eight Kotlin Multiplatform units, cuts it into three modules before anything is released: `GeneralTools-core`, multiplatform, with the common code and the general JVM helpers; `GeneralTools-desktop`, for the JVM, with `UserActions`; and `GeneralTools`, an umbrella without sources over both, so that a 2.x consumer keeps its one dependency line. With them come the build conventions they need, one upload that holds all three modules or is refused, and a written list of what they publish that every upload is compared with first. A consumer can rely on this: no package, class, function or behaviour changes; the two JVM jars together hold the classes of the former one; and a Gradle build that still asks for 2.2.0 beside a new artifact gets one copy of every class. Six components take the place of four, and no version moves: `3.0.0` stays unreleased. The Java floor's guard and the root POM for plain Maven come with the build's move onto the build framework (#41).",
   "status": "building",
   "sized": "2026-12-25T23:14:38Z",
   "parent": {
@@ -28,8 +28,9 @@ window.dashboardLive&&window.dashboardLive("plan",
     {
       "slug": "module-layout-and-published-shape",
       "name": "Module layout and published shape",
-      "status": "planned",
-      "slot": 1
+      "status": "built",
+      "slot": 1,
+      "board": "docs/dashboards/module-layout-and-published-shape/index.html"
     },
     {
       "slug": "build-logic",
@@ -89,8 +90,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "document",
     "since": "2026-12-26T04:32:43Z",
-    "updated": "2026-12-26T05:54:25Z",
-    "detail": "Document: 5 of 7 stages done; State boards current.",
+    "updated": "2026-12-26T06:20:42Z",
+    "detail": "Document: 7 of 7 stages done; every stage done.",
     "steps": [
       "sizing",
       "interview",
@@ -122,7 +123,9 @@ window.dashboardLive&&window.dashboardLive("plan",
         "id": "before-state",
         "name": "The state before the split",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "split-proof"
+        ],
         "brief": "What the one module builds, tests and publishes is kept outside the repository, to compare the three modules with",
         "kind": "check",
         "steps": [
@@ -148,7 +151,11 @@ window.dashboardLive&&window.dashboardLive("plan",
         "id": "moves",
         "name": "The file moves",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "three-modules",
+          "desktop-tests",
+          "api-dumps"
+        ],
         "brief": "Every file that only moves stands in its module's folder with its content unchanged",
         "kind": "work",
         "steps": [
@@ -179,7 +186,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "id": "build-logic",
         "name": "The build's conventions",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "jvm-library-convention",
+          "release-set",
+          "component-listing",
+          "folded-jars",
+          "build-logic-tests"
+        ],
         "brief": "The build can make a plain Kotlin/JVM library, and uploads its modules only together, once what they publish matches a written list",
         "kind": "work",
         "steps": [
@@ -223,7 +236,14 @@ window.dashboardLive&&window.dashboardLive("plan",
         "id": "modules",
         "name": "The three modules",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "three-modules",
+          "umbrella",
+          "component-listing",
+          "folded-jars",
+          "api-dumps",
+          "desktop-tests"
+        ],
         "brief": "The core, the desktop module and the umbrella build, each with its own dependencies, jars and API dump",
         "kind": "work",
         "steps": [
@@ -284,7 +304,9 @@ window.dashboardLive&&window.dashboardLive("plan",
         "id": "proof",
         "name": "The proof",
         "state": "done",
-        "rows": [],
+        "rows": [
+          "split-proof"
+        ],
         "brief": "The same classes, tests and declarations as before, in six components that are published and uploaded together",
         "kind": "check",
         "steps": [
@@ -371,8 +393,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "open": [],
     "event": {
       "name": "document",
-      "at": "2026-12-26T05:54:25Z",
-      "note": "5 of 7 stages done"
+      "at": "2026-12-26T06:20:42Z",
+      "note": "7 of 7 stages done"
     },
     "history": {
       "sizing": [
@@ -470,7 +492,9 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "before-state",
               "name": "The state before the split",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "split-proof"
+              ],
               "brief": "What the one module builds, tests and publishes is kept outside the repository, to compare the three modules with",
               "kind": "check",
               "steps": [
@@ -496,7 +520,11 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "moves",
               "name": "The file moves",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "three-modules",
+                "desktop-tests",
+                "api-dumps"
+              ],
               "brief": "Every file that only moves stands in its module's folder with its content unchanged",
               "kind": "work",
               "steps": [
@@ -527,7 +555,13 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "build-logic",
               "name": "The build's conventions",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "jvm-library-convention",
+                "release-set",
+                "component-listing",
+                "folded-jars",
+                "build-logic-tests"
+              ],
               "brief": "The build can make a plain Kotlin/JVM library, uploads its modules only together, and compares what they publish with a written list",
               "kind": "work",
               "steps": [
@@ -571,7 +605,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "modules",
               "name": "The three modules",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "three-modules",
+                "umbrella",
+                "component-listing",
+                "folded-jars",
+                "api-dumps",
+                "desktop-tests"
+              ],
               "brief": "The core, the desktop module and the umbrella build, each with its own dependencies, jars and API dump",
               "kind": "work",
               "steps": [
@@ -632,7 +673,9 @@ window.dashboardLive&&window.dashboardLive("plan",
               "id": "proof",
               "name": "The proof",
               "state": "done",
-              "rows": [],
+              "rows": [
+                "split-proof"
+              ],
               "brief": "The same classes, tests and declarations as before, in six components that are published and uploaded together",
               "kind": "check",
               "steps": [
@@ -951,7 +994,7 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "Fix all six, then run a fourth review",
                 "Change nothing now and list the six as follow-ups"
               ],
-              "answer": null,
+              "answer": "Fix all six points, run the tests and checks again, and go on without a fourth review.",
               "asked": "2026-12-26T03:59:36Z",
               "answered": "2026-12-26T04:18:27Z"
             }
@@ -1070,7 +1113,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "Fix all six, then run a fourth review",
           "Change nothing now and list the six as follow-ups"
         ],
-        "answer": null,
+        "answer": "Fix all six points, run the tests and checks again, and go on without a fourth review.",
         "asked": "2026-12-26T03:59:36Z",
         "answered": "2026-12-26T04:18:27Z"
       }
@@ -1122,13 +1165,16 @@ window.dashboardLive&&window.dashboardLive("plan",
         {
           "id": "state-boards",
           "name": "State boards",
-          "state": "current",
-          "started": "2026-12-26T05:54:25Z"
+          "state": "done",
+          "started": "2026-12-26T05:54:25Z",
+          "finished": "2026-12-26T06:19:23Z"
         },
         {
           "id": "document-landing",
           "name": "Document commit",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-26T06:19:23Z",
+          "finished": "2026-12-26T06:20:42Z"
         }
       ]
     }
@@ -1152,7 +1198,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       "column": "verdict",
       "label": "Plan accepted",
       "date": "2026-12-26",
-      "ref": "plan.md"
+      "ref": "plan.md",
+      "note": "Five stages: the state before the split is kept, the files move unchanged, the build's conventions and the three modules follow, and a proof compares the result with the kept state. The plan was amended after Quality Reviews 1 and 2; what that changed stands in the As built column."
     }
   ],
   "trail": [
@@ -1311,6 +1358,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: State boards current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: Document commit current"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Document: every stage done"
     }
   ],
   "rows": [
@@ -1405,7 +1462,50 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The library is built as three modules: `GeneralTools-core`, `GeneralTools-desktop` and the umbrella `GeneralTools`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each module's folder, Gradle project and artifact id carry one name.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root project is named `GeneralTools-build` in `settings.gradle.kts`, and the umbrella is the one project named `GeneralTools`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both web targets set `outputModuleName` to the project's name.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`GeneralTools-core` holds all of `commonMain`, and `MiscJvm.kt` in `jvmMain`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`GeneralTools-desktop` holds `UserActions.kt`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The desktop module has the core in API scope.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No declaration, package, class or behaviour changed: the 32 class files equal the former jar's but for the Kotlin module name each carries, and the same tests pass.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The six components carry `3.0.0`, from `gradle.properties`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "75 files moved in a stage of their own with their content unchanged. The dumps and the build script were edited after the move, and the comments of `LogCapture.kt` later still.",
+            "state": "as-planned"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1427,7 +1527,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-layout",
               "heading": "The layout",
               "paragraph": "The finished repository, down to the files this change adds or moves:",
-              "hash": "118ddc739b6d"
+              "hash": "0c313ad7ae26"
             }
           },
           {
@@ -1437,7 +1537,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-layout",
               "heading": "The layout",
               "paragraph": "The finished repository, down to the files this change adds or moves:",
-              "hash": "118ddc739b6d"
+              "hash": "0c313ad7ae26"
             }
           },
           {
@@ -1507,10 +1607,61 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#stages",
               "heading": "Stages",
               "paragraph": "From the end of `moves` to the end of `modules` the main build is incomplete and builds nothing of the library; `build-logic` is checked on its own in between, with `./gradlew :build-logic:test`. `README.md` and `CHANGELOG.md` are written from Documentation impact after the proof, with the as-built record; they are part of the same change.",
-              "hash": "00a345578f36"
+              "hash": "959cb72befb7"
             }
           }
-        ]
+        ],
+        "defense": "The cut follows what the code needs: only `UserActions.kt` uses AWT and commons-io, and nothing else in the library uses it. The names are fixed before the first multiplatform release, since a published artifact can be neither renamed nor withdrawn. It is a move of files and build scripts, and no source of the library changes with it.",
+        "steps": [
+          {
+            "id": "moves",
+            "what": "Move `UserActions.kt` and its two tests to the desktop module, and everything else, with the API dumps and the build script, to the core.",
+            "files": [
+              "GeneralTools-core/",
+              "GeneralTools-desktop/"
+            ],
+            "check": "Every one of the 75 files is a pure rename",
+            "link": "plan.md#the-moves"
+          },
+          {
+            "id": "settings",
+            "what": "Name the root project `GeneralTools-build` and include the three modules.",
+            "files": [
+              "settings.gradle.kts"
+            ],
+            "check": "`full-build` builds, tests and publishes all three",
+            "link": "plan.md#settings-the-root-projects-name-and-the-modules"
+          },
+          {
+            "id": "core",
+            "what": "Give the core its own coordinates, its module name and the constraint on the umbrella.",
+            "files": [
+              "GeneralTools-core/build.gradle.kts"
+            ],
+            "check": "`publications` compares its metadata with the single module's",
+            "link": "plan.md#generaltools-corebuildgradlekts"
+          },
+          {
+            "id": "desktop",
+            "what": "Add the desktop module on the Kotlin/JVM convention, with the core in API scope.",
+            "files": [
+              "GeneralTools-desktop/build.gradle.kts"
+            ],
+            "check": "`resolve` reads what a build that declares it alone gets",
+            "link": "plan.md#generaltools-desktopbuildgradlekts-new"
+          }
+        ],
+        "tests": [
+          "component, integration, deterministic, e2e and nonfunctional: every test of the library runs as before, 391 on the core's JVM, 354 each on JS and Wasm/JS, and 15 in the desktop module",
+          "integration: `LibraryConventionsTest` reads that a web target names its output after the module"
+        ],
+        "risks": [
+          "The two JVM jars share a package, so a consumer on the Java module path uses one of them and not both",
+          "The core's constraint on the umbrella is written as coordinates, because a project dependency back to the umbrella would be a cycle",
+          "The JS file name a bundler sees follows the artifact; no web artifact is released yet"
+        ],
+        "source": "plan.md Requirements 1 and 3, The layout, The modules",
+        "link": "plan.md#the-layout"
       }
     },
     {
@@ -1586,7 +1737,42 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`GeneralTools` is a module of one build script, without sources.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It has the core and the desktop module in API scope.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It publishes an empty jar, which Gradle and a reader of POMs both resolve.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The one line `io.github.spartanlaboratories:GeneralTools` brings both JVM jars, which together hold every class of the former one.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It applies `java-library` and `generaltools.published-library`, and no Kotlin plugin.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both variants carry the Kotlin platform attribute `jvm`, and a web build that asks for the umbrella is refused there.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both modules publish the constraint, and a build that holds `GeneralTools:2.2.0` beside either of them selects the umbrella of 3.0.0.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README's migration notes say how a Maven build gets one copy.",
+            "state": "as-planned"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1598,7 +1784,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -1608,7 +1794,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -1638,7 +1824,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#what-applies-and-reads-what",
               "heading": "What applies and reads what",
               "paragraph": "`Catalog.languageFloor` derives the language and API version from the catalog's `kotlin-floor`; two conventions read it now, so the derivation stands in one place. `RELEASE_SET` names the three modules once.",
-              "hash": "ace67d0d3362"
+              "hash": "90b8ba0f2b73"
             }
           },
           {
@@ -1648,7 +1834,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -1671,7 +1857,28 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "7eac723fbe3d"
             }
           }
-        ]
+        ],
+        "defense": "A consumer of 2.x keeps one dependency line and gets every class it had. Keeping the coordinate also gives Gradle something to raise: the constraint in both modules makes a build that still asks for 2.x select this umbrella, so no class stands twice. It is a module of one script and no source.",
+        "steps": [
+          {
+            "id": "umbrella",
+            "what": "Add the umbrella on `java-library` and the publishing convention, with both modules in API scope and the platform attribute `jvm` on its two variants.",
+            "files": [
+              "GeneralTools/build.gradle.kts"
+            ],
+            "check": "`resolve` reads each coordinate alone and beside `GeneralTools:2.2.0`, from module files and from POMs",
+            "link": "plan.md#umbrella-the-module-without-sources"
+          }
+        ],
+        "tests": [
+          "No named test set: the umbrella's script runs only in a build of the repository, and `verifyComponentSet` and the proof's `resolve` read what it publishes"
+        ],
+        "risks": [
+          "Maven does not apply the constraint: a build that holds 2.2.0 beside a new artifact keeps two copies of the classes until it follows the migration notes",
+          "A web build that declares the umbrella is refused; it declares `GeneralTools-core`"
+        ],
+        "source": "plan.md Requirements 2 and 4, The umbrella, What a consumer resolves",
+        "link": "plan.md#the-umbrella"
       }
     },
     {
@@ -1711,7 +1918,50 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`generaltools.kotlin-jvm-library` builds the desktop module, in its least form; a test now applies it and reads what it sets.",
+            "state": "amended"
+          },
+          {
+            "text": "It stands until `build-framework` (#41) replaces it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It applies the Kotlin/JVM plugin, the publishing convention and the test-set convention.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`jvmToolchain(17)`, from `GeneralToolsBuild.JAVA_FLOOR`, is all that states the desktop module's Java floor.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It declares `kotlin-stdlib` at the floor in API scope, and the desktop module asks for 2.2.0.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both library conventions read `Catalog.languageFloor`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "A test applies the convention and reads from the module its Java floor, its language floor, its strict explicit API and the check of its API dump.",
+            "why": "Nothing held what the library conventions set: a setting could be lost and every test would still pass. `LibraryConventionsTest` reads both conventions.",
+            "when": "Resolution of Quality Review 2",
+            "ref": "f14e21d",
+            "link": "plan.md#integrationgeneraltoolsbuildlibraryconventionstestkt-new"
+          },
+          {
+            "what": "The build's scripts and helpers say more in comments and KDoc than the plan gives them: what each script holds, what is thrown when a file cannot be read, why the experimental parts of the Kotlin plugin are used.",
+            "why": "A KDoc states all that a caller relies on, failures and threads among it. Only comments, KDoc and markers changed.",
+            "when": "Document",
+            "ref": "6b22a86",
+            "link": "final-implementation.md#22-the-builds-files-say-more-in-comments-and-kdoc"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1723,7 +1973,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#what-applies-and-reads-what",
               "heading": "What applies and reads what",
               "paragraph": "`Catalog.languageFloor` derives the language and API version from the catalog's `kotlin-floor`; two conventions read it now, so the derivation stands in one place. `RELEASE_SET` names the three modules once.",
-              "hash": "ace67d0d3362"
+              "hash": "90b8ba0f2b73"
             }
           },
           {
@@ -1743,7 +1993,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#what-applies-and-reads-what",
               "heading": "What applies and reads what",
               "paragraph": "`Catalog.languageFloor` derives the language and API version from the catalog's `kotlin-floor`; two conventions read it now, so the derivation stands in one place. `RELEASE_SET` names the three modules once.",
-              "hash": "ace67d0d3362"
+              "hash": "90b8ba0f2b73"
             }
           },
           {
@@ -1753,7 +2003,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#generaltoolskotlin-jvm-librarygradlekts-new",
               "heading": "`generaltools.kotlin-jvm-library.gradle.kts` (new)",
               "paragraph": "The declared `kotlin-stdlib` is what keeps the compiler's own out of the published dependencies. `jvmToolchain` sets the class-file target and the published `org.gradle.jvm.version` of a Kotlin/JVM module, so nothing more states the floor.",
-              "hash": "4e21ed9905c3"
+              "hash": "9293880b845d"
             }
           },
           {
@@ -1763,7 +2013,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#generaltoolskotlin-jvm-librarygradlekts-new",
               "heading": "`generaltools.kotlin-jvm-library.gradle.kts` (new)",
               "paragraph": "The declared `kotlin-stdlib` is what keeps the compiler's own out of the published dependencies. `jvmToolchain` sets the class-file target and the published `org.gradle.jvm.version` of a Kotlin/JVM module, so nothing more states the floor.",
-              "hash": "4e21ed9905c3"
+              "hash": "9293880b845d"
             }
           },
           {
@@ -1773,10 +2023,44 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#what-applies-and-reads-what",
               "heading": "What applies and reads what",
               "paragraph": "`Catalog.languageFloor` derives the language and API version from the catalog's `kotlin-floor`; two conventions read it now, so the derivation stands in one place. `RELEASE_SET` names the three modules once.",
-              "hash": "ace67d0d3362"
+              "hash": "90b8ba0f2b73"
             }
           }
-        ]
+        ],
+        "defense": "The desktop module cannot be built without a convention for a plain Kotlin/JVM library, and the build framework's own plugin arrives one unit later. So this one holds only what the desktop module needs, and the language floor both library conventions read stands once, in `Catalog`. It is build tooling, not library API.",
+        "steps": [
+          {
+            "id": "catalog",
+            "what": "Add the Kotlin/JVM plugin to the catalog and to the conventions' classpath.",
+            "files": [
+              "gradle/libs.versions.toml",
+              "build-logic/build.gradle.kts"
+            ],
+            "check": "`:build-logic:test` compiles against it",
+            "link": "plan.md#catalog-the-kotlinjvm-plugin"
+          },
+          {
+            "id": "conventions",
+            "what": "Add `generaltools.kotlin-jvm-library`, and have both library conventions read `Catalog.languageFloor`.",
+            "files": [
+              "build-logic/src/main/kotlin/generaltools.kotlin-jvm-library.gradle.kts",
+              "build-logic/src/main/kotlin/generaltools.kotlin-multiplatform-library.gradle.kts",
+              "build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/Catalog.kt"
+            ],
+            "check": "`jars` reads every class at the language floor",
+            "link": "plan.md#conventions-two-new-and-two-extended"
+          }
+        ],
+        "tests": [
+          "component: `CatalogTest` gains the language floor and the version the Kotlin plugin does not know",
+          "integration: `LibraryConventionsTest` applies both library conventions and reads what they set"
+        ],
+        "risks": [
+          "The Kotlin plugin adds the compiler's own `kotlin-stdlib` unless the module declares one, which a consumer at the floor cannot read",
+          "The convention lives for one unit: `build-framework` (#41) replaces it"
+        ],
+        "source": "plan.md What applies and reads what, What stands here and what the build framework replaces",
+        "link": "plan.md#what-applies-and-reads-what"
       }
     },
     {
@@ -1814,7 +2098,68 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`GeneralToolsBuild.RELEASE_SET` names the three modules once.",
+            "state": "as-planned"
+          },
+          {
+            "text": "An upload asked of any one module registers three modules, stages six publications and uploads once, and only after `verifyComponentSet` has passed.",
+            "state": "amended"
+          },
+          {
+            "text": "Each upload task depends on the other modules' staging tasks and on no upload task.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root's convention refuses an upload of a part before its first task, and one with `--exclude-task` or `--no-rebuild` as well.",
+            "state": "amended"
+          },
+          {
+            "text": "`publish` is refused.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A module that publishes and is not in the set fails its configuration, with its path and the set in the message.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The repository's `Release` workflow, which rehearses for that route, names all three modules; the publish workflow is given them at the release (#31).",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "An upload runs `verifyComponentSet` before it registers or stages any module, so that a difference from the listing uploads nothing.",
+            "why": "The comparison was a task of its own that an upload did not wait for, so a wrong dependency could have been uploaded for good.",
+            "when": "Resolution of Quality Review 1",
+            "ref": "f14e21d",
+            "link": "plan.md#one-upload-of-the-whole-set"
+          },
+          {
+            "what": "An upload with `--exclude-task` is refused as well, because Gradle would run the rest of it without a failure.",
+            "why": "The option takes a publication, a module or the comparison out of an upload, and nothing fails. `requireWholeUpload` takes the place of the planned `modulesMissingFromUpload`.",
+            "when": "Resolution of Quality Review 1",
+            "ref": "f14e21d",
+            "link": "plan.md#one-upload-of-the-whole-set"
+          },
+          {
+            "what": "An upload with `--no-rebuild` is refused, or the option has no effect when Gradle reuses its configuration cache, so the umbrella's jars are never folded from what an earlier build left of the other modules.",
+            "why": "It is the one other option of Gradle that takes tasks out of an upload that then goes through.",
+            "when": "Resolution of Quality Review 2",
+            "ref": "f14e21d",
+            "link": "plan.md#one-upload-of-the-whole-set"
+          },
+          {
+            "what": "`.github/workflows/release.yml` names the three modules, and a pull request that changes a module's build script or `gradle.properties` starts it.",
+            "why": "The branch took `master` in, and the workflow with it. With no module named it asks the root project for a task it does not have, so every rehearsal would fail.",
+            "when": "Document",
+            "ref": "1a04a3f",
+            "link": "final-implementation.md#21-the-release-workflow-names-the-three-modules"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1826,7 +2171,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#what-applies-and-reads-what",
               "heading": "What applies and reads what",
               "paragraph": "`Catalog.languageFloor` derives the language and API version from the catalog's `kotlin-floor`; two conventions read it now, so the derivation stands in one place. `RELEASE_SET` names the three modules once.",
-              "hash": "ace67d0d3362"
+              "hash": "90b8ba0f2b73"
             }
           },
           {
@@ -1836,7 +2181,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#one-upload-of-the-whole-set",
               "heading": "One upload of the whole set",
               "paragraph": "`uploadWithReleaseSet()` makes each module's `publishToMavenCentral` and `publishAndReleaseToMavenCentral` depend on the other modules' `publishAllPublicationsToMavenCentralRepository`. Each staging task brings its module's `prepareMavenCentralPublishing`, so every module is registered and the build's end uploads all of them. The dependency is on the other modules' staging tasks and never on their upload tasks, so no task waits for itself.",
-              "hash": "da56a4cc6e49"
+              "hash": "177dbfd097eb"
             }
           },
           {
@@ -1846,7 +2191,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#one-upload-of-the-whole-set",
               "heading": "One upload of the whole set",
               "paragraph": "`uploadWithReleaseSet()` makes each module's `publishToMavenCentral` and `publishAndReleaseToMavenCentral` depend on the other modules' `publishAllPublicationsToMavenCentralRepository`. Each staging task brings its module's `prepareMavenCentralPublishing`, so every module is registered and the build's end uploads all of them. The dependency is on the other modules' staging tasks and never on their upload tasks, so no task waits for itself.",
-              "hash": "da56a4cc6e49"
+              "hash": "177dbfd097eb"
             }
           },
           {
@@ -1856,7 +2201,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#one-upload-of-the-whole-set",
               "heading": "One upload of the whole set",
               "paragraph": "`uploadWithReleaseSet()` makes each module's `publishToMavenCentral` and `publishAndReleaseToMavenCentral` depend on the other modules' `publishAllPublicationsToMavenCentralRepository`. Each staging task brings its module's `prepareMavenCentralPublishing`, so every module is registered and the build's end uploads all of them. The dependency is on the other modules' staging tasks and never on their upload tasks, so no task waits for itself.",
-              "hash": "da56a4cc6e49"
+              "hash": "177dbfd097eb"
             }
           },
           {
@@ -1866,7 +2211,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#one-upload-of-the-whole-set",
               "heading": "One upload of the whole set",
               "paragraph": "`uploadWithReleaseSet()` makes each module's `publishToMavenCentral` and `publishAndReleaseToMavenCentral` depend on the other modules' `publishAllPublicationsToMavenCentralRepository`. Each staging task brings its module's `prepareMavenCentralPublishing`, so every module is registered and the build's end uploads all of them. The dependency is on the other modules' staging tasks and never on their upload tasks, so no task waits for itself.",
-              "hash": "da56a4cc6e49"
+              "hash": "177dbfd097eb"
             }
           },
           {
@@ -1876,7 +2221,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#one-upload-of-the-whole-set",
               "heading": "One upload of the whole set",
               "paragraph": "`uploadWithReleaseSet()` makes each module's `publishToMavenCentral` and `publishAndReleaseToMavenCentral` depend on the other modules' `publishAllPublicationsToMavenCentralRepository`. Each staging task brings its module's `prepareMavenCentralPublishing`, so every module is registered and the build's end uploads all of them. The dependency is on the other modules' staging tasks and never on their upload tasks, so no task waits for itself.",
-              "hash": "da56a4cc6e49"
+              "hash": "177dbfd097eb"
             }
           },
           {
@@ -1886,10 +2231,44 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#one-upload-of-the-whole-set",
               "heading": "One upload of the whole set",
               "paragraph": "`uploadWithReleaseSet()` makes each module's `publishToMavenCentral` and `publishAndReleaseToMavenCentral` depend on the other modules' `publishAllPublicationsToMavenCentralRepository`. Each staging task brings its module's `prepareMavenCentralPublishing`, so every module is registered and the build's end uploads all of them. The dependency is on the other modules' staging tasks and never on their upload tasks, so no task waits for itself.",
-              "hash": "da56a4cc6e49"
+              "hash": "177dbfd097eb"
             }
           }
-        ]
+        ],
+        "defense": "What is uploaded to Maven Central stays for good, so an umbrella without the modules it depends on must not be possible by calling the wrong task. The set stands in one list, each module's upload stages the others, and a guard at the root stops an invocation that would upload less, before its first task. It is build configuration and touches no published file.",
+        "steps": [
+          {
+            "id": "helpers",
+            "what": "Add `RELEASE_SET`, the wiring of one upload and the question the guard asks.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/GeneralToolsBuild.kt",
+              "build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/ReleaseSet.kt"
+            ],
+            "check": "`RequireWholeUploadTest` and `ReleaseSetWiringTest`",
+            "link": "plan.md#releasesetkt-new"
+          },
+          {
+            "id": "conventions",
+            "what": "Have the publishing convention join the set, and add the root's release-set convention with the guard.",
+            "files": [
+              "build-logic/src/main/kotlin/generaltools.published-library.gradle.kts",
+              "build-logic/src/main/kotlin/generaltools.release-set.gradle.kts"
+            ],
+            "check": "`uploads` reads from dry runs what an upload of each module would hold",
+            "link": "plan.md#generaltoolsrelease-setgradlekts-new"
+          }
+        ],
+        "tests": [
+          "deterministic: `RequireWholeUploadTest`, the guard on lists of tasks",
+          "integration: `ReleaseSetWiringTest`, the upload, the comparison before it and the guard's hook on configured projects"
+        ],
+        "risks": [
+          "The publishing plugin could rename a task the set names; the names stand in `ReleaseSet.kt` alone, and a missing one fails the configuration or the upload",
+          "The organization's publish workflow runs no upload task, so the guard does not see it: it is given the three modules and the six coordinates",
+          "Every module has `dropMavenCentralDeployment`, so it is asked of one module by its path"
+        ],
+        "source": "plan.md Requirement 5, One upload of the whole set",
+        "link": "plan.md#one-upload-of-the-whole-set"
       }
     },
     {
@@ -1929,14 +2308,60 @@ window.dashboardLive&&window.dashboardLive("plan",
           "id": "listing-in-check",
           "name": "The comparison as a part of `check`",
           "verdict": "declined",
-          "why": "Publishing signs, which needs the maintainer's key, so CI could not run it. It stays a task of its own that a rehearsal runs.",
+          "why": "Publishing signs, and CI has no signing key, so CI could not run it. It stays a task of its own that a rehearsal or an upload runs.",
           "wins": "If the comparison needed no signatures.",
           "source": "plan.md, The component listing",
           "link": "plan.md#the-component-listing"
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`gradle/component-set.txt` states the six components, one fact a line.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`verifyComponentSet` publishes every module to the rehearsal repository and fails on a difference in either direction, and on a line that stands twice.",
+            "state": "amended"
+          },
+          {
+            "text": "The listing was written by hand from the design and reviewed line by line.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It stands outside `check`, and an upload runs it by itself. A release through the organization's workflow runs it first, by hand.",
+            "state": "amended"
+          },
+          {
+            "text": "It names no line that only `build-framework` (#41) brings.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "A line that stands twice in the listing fails the task as well.",
+            "why": "The comparison was one of sets, so a repeated line passed unseen.",
+            "when": "Resolution of Quality Review 1",
+            "ref": "f14e21d",
+            "link": "plan.md#the-component-listing"
+          },
+          {
+            "what": "The organization's publish workflow does not run the comparison, so a release runs `verifyComponentSet` before it.",
+            "why": "That workflow uploads files that `publishToMavenLocal` made and runs no upload task of this build.",
+            "when": "Document",
+            "ref": "6b22a86",
+            "link": "plan.md#interfaces-with-sibling-units"
+          },
+          {
+            "what": "A run of `verifyComponentSet` in CI, with a throwaway signing key made for it, is left to `release` (#31).",
+            "why": "The task only looks for a signature beside each file, so a key made for the run may do. Nobody has tried it, and how the build signs is settled with `build-framework` first.",
+            "when": "Document",
+            "ref": "6b22a86",
+            "link": "plan.md#what-cannot-be-automated"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1947,8 +2372,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#the-component-listing",
               "heading": "The component listing",
-              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction; the order of the lines is free.",
-              "hash": "80cdde0fee92"
+              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction. The order of the lines is free, and each stands once: a repeated line fails too.",
+              "hash": "caeb1414765e"
             }
           },
           {
@@ -1957,8 +2382,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#the-component-listing",
               "heading": "The component listing",
-              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction; the order of the lines is free.",
-              "hash": "80cdde0fee92"
+              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction. The order of the lines is free, and each stands once: a repeated line fails too.",
+              "hash": "caeb1414765e"
             }
           },
           {
@@ -1967,18 +2392,18 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#the-component-listing",
               "heading": "The component listing",
-              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction; the order of the lines is free.",
-              "hash": "80cdde0fee92"
+              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction. The order of the lines is free, and each stands once: a repeated line fails too.",
+              "hash": "caeb1414765e"
             }
           },
           {
-            "text": "`verifyComponentSet` stands outside `check`, because publishing signs, which needs the maintainer's key.",
+            "text": "`verifyComponentSet` stands outside `check`, because publishing signs and CI has no signing key.",
             "ref": "plan.md#the-component-listing",
             "excerpt": {
               "ref": "plan.md#the-component-listing",
               "heading": "The component listing",
-              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction; the order of the lines is free.",
-              "hash": "80cdde0fee92"
+              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction. The order of the lines is free, and each stands once: a repeated line fails too.",
+              "hash": "caeb1414765e"
             }
           },
           {
@@ -1987,11 +2412,45 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#the-component-listing",
               "heading": "The component listing",
-              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction; the order of the lines is free.",
-              "hash": "80cdde0fee92"
+              "paragraph": "`gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name. `verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction. The order of the lines is free, and each stands once: a repeated line fails too.",
+              "hash": "caeb1414765e"
             }
           }
-        ]
+        ],
+        "defense": "What is published becomes a text that a reader can review and a task can hold the build to. It is written by hand from the design, because a listing made from the output would agree with any output. It is one text file, one helper file and one root task.",
+        "steps": [
+          {
+            "id": "helpers",
+            "what": "Add the reader of a repository in Maven layout and its comparison with the listing.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/ComponentSet.kt"
+            ],
+            "check": "`ComponentSetTest` runs it on repositories written to disk",
+            "link": "plan.md#componentsetkt-new"
+          },
+          {
+            "id": "listing",
+            "what": "Write the listing from the design, and register `verifyComponentSet` at the root.",
+            "files": [
+              "gradle/component-set.txt",
+              "build-logic/src/main/kotlin/generaltools.release-set.gradle.kts"
+            ],
+            "check": "`full-build` finds the publications equal to it",
+            "link": "plan.md#gradlecomponent-settxt-new"
+          }
+        ],
+        "tests": [
+          "integration: `ComponentSetTest`, 13 cases on real files",
+          "integration: `ReleaseSetWiringTest`, the task publishes every module first and compares",
+          "deterministic: `DocumentedFoldersTest`, which folders of a javadoc jar document something"
+        ],
+        "risks": [
+          "A compiler bump changes the web artifacts' standard library, and the task fails until the listing names it",
+          "CI does not run the comparison, so a difference shows when the maintainer runs it or an upload",
+          "A `-SNAPSHOT` version cannot be uploaded: its files are named by their time, and the listing finds none of them"
+        ],
+        "source": "plan.md Requirement 5, The component listing",
+        "link": "plan.md#the-component-listing"
       }
     },
     {
@@ -2030,7 +2489,58 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The umbrella's sources jar is folded from the sources archives that the two modules publish, without their `META-INF`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Two files at one path fail the jar by Gradle's own default; the script sets no strategy for duplicates.",
+            "state": "amended"
+          },
+          {
+            "text": "The jar's Kotlin files are counted against the modules' source folders: 19.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both `assemble` and `check` build the sources jar, so a dropped file fails `./gradlew build` in CI and a run of `check` alone.",
+            "state": "amended"
+          },
+          {
+            "text": "The umbrella's javadoc jar holds Dokka's aggregate of both modules.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It fails without a page of each module.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A rehearsal or an upload builds it, and `check` does not.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root makes the same reference in `build/dokka/html`, and fails without a page of each module.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The umbrella's script sets no strategy for duplicates: two files at one path fail the sources jar by Gradle's own default.",
+            "why": "Gradle already fails an archive that would hold two files at one path, so the planned setting stated its default again.",
+            "when": "Resolution",
+            "ref": "f14e21d",
+            "link": "plan.md#the-umbrella"
+          },
+          {
+            "what": "`assemble` builds the sources jar too, and that is what makes CI count its files; `check` builds it for a run of `check` alone.",
+            "why": "The plan gave `check` as the reason that CI sees a dropped file. The build is the same; its reason is stated whole.",
+            "when": "Resolution",
+            "ref": "f14e21d",
+            "link": "plan.md#the-umbrella"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -2042,7 +2552,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -2052,7 +2562,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -2062,7 +2572,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -2072,7 +2582,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -2082,7 +2592,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -2092,7 +2602,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -2102,7 +2612,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-umbrella",
               "heading": "The umbrella",
               "paragraph": "`GeneralTools` applies `java-library` and has nothing to compile. `api` on both modules is all a consumer gets from it.",
-              "hash": "ad9077ca08d4"
+              "hash": "2314b9a0069c"
             }
           },
           {
@@ -2115,7 +2625,47 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "b18fd6eb2156"
             }
           }
-        ]
+        ],
+        "defense": "Maven Central asks a sources and a javadoc jar of every component, and the umbrella has no source to make them from. Both are therefore made from the two modules, and each is checked, because an empty reference and a dropped source file fail nothing by themselves.",
+        "steps": [
+          {
+            "id": "helpers",
+            "what": "Add the two checks, of a reference's pages and of the number of folded sources.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/Archives.kt"
+            ],
+            "check": "`ArchivesTest` sees each of them fail",
+            "link": "plan.md#archiveskt-new"
+          },
+          {
+            "id": "umbrella",
+            "what": "Fold the sources jar from the archives the modules publish, and fill the javadoc jar with Dokka's aggregate.",
+            "files": [
+              "GeneralTools/build.gradle.kts"
+            ],
+            "check": "`full-build` passes the count of 19 sources and the page check",
+            "link": "plan.md#generaltoolsbuildgradlekts-new"
+          },
+          {
+            "id": "root",
+            "what": "Make the root script the aggregator of the one API reference, with its page check.",
+            "files": [
+              "build.gradle.kts"
+            ],
+            "check": "`probes` breaks each of the three wirings and reads the failure",
+            "link": "plan.md#root-the-aggregator"
+          }
+        ],
+        "tests": [
+          "integration: `ArchivesTest`, both checks on real folders and jars",
+          "deterministic: `DocumentedFoldersTest`"
+        ],
+        "risks": [
+          "Dokka renders an empty aggregate without a failure if a Kotlin plugin leaves the root's `plugins` block; the page check stops it",
+          "The wiring of the three checks stands in scripts that no test applies"
+        ],
+        "source": "plan.md Requirement 6, The umbrella, The aggregator",
+        "link": "plan.md#the-umbrella"
       }
     },
     {
@@ -2145,7 +2695,34 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The core holds its JVM and klib dumps in `GeneralTools-core/api/`, and the desktop module its JVM dump in `GeneralTools-desktop/api/`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The block of `UserActionsKt` stands in the desktop module's dump, and the two JVM dumps together are the former one.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The klib dump differs in the library's unique name alone.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A script divided the dump, its last empty line kept.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`updateKotlinAbi` was not run, and `checkKotlinAbi` passes on both modules.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`.gitattributes` matches `**/api/*.api`.",
+            "state": "as-planned"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -2157,7 +2734,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-layout",
               "heading": "The layout",
               "paragraph": "The finished repository, down to the files this change adds or moves:",
-              "hash": "118ddc739b6d"
+              "hash": "0c313ad7ae26"
             }
           },
           {
@@ -2177,7 +2754,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-checks",
               "heading": "The checks",
               "paragraph": "Save the script below as `$S/proof.sh` and the two files of the resolution build as `$S/resolve/settings.gradle.kts` and `$S/resolve/build.gradle.kts`, all with LF line endings, after `mkdir -p \"$S/resolve/module-files\" \"$S/resolve/poms\"`. Then:",
-              "hash": "41479430ceab"
+              "hash": "06f4981e4e04"
             }
           },
           {
@@ -2210,7 +2787,39 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "e5971d78f78a"
             }
           }
-        ]
+        ],
+        "defense": "The dumps are the proof that no declaration changed, so they are divided by a script and never written anew: a dump made from the split code would agree with whatever the split did. The two JVM dumps together are the former one.",
+        "steps": [
+          {
+            "id": "dumps",
+            "what": "Divide the JVM dump between the two modules with a script, and change the library's unique name in the klib dump.",
+            "files": [
+              "GeneralTools-core/api/GeneralTools-core.api",
+              "GeneralTools-core/api/GeneralTools-core.klib.api",
+              "GeneralTools-desktop/api/GeneralTools-desktop.api"
+            ],
+            "check": "`checkKotlinAbi` compares both modules' dumps with their code",
+            "link": "plan.md#dumps-divide-the-api-dump"
+          },
+          {
+            "id": "attributes",
+            "what": "Match the dumps in every module's folder.",
+            "files": [
+              ".gitattributes"
+            ],
+            "check": "The dumps stay LF after the move",
+            "link": "plan.md#attributes-the-dumps-line-endings"
+          }
+        ],
+        "tests": [
+          "No named test set: `checkKotlinAbi` runs in every module's `check`, and the proof's `api-dumps` compares them with the former dumps",
+          "integration: `LibraryConventionsTest` reads that both library conventions check their dump"
+        ],
+        "risks": [
+          "`core.autocrlf` could rewrite a dump in its new folder; the pattern `**/api/*.api` keeps it LF"
+        ],
+        "source": "plan.md Requirement 3, dumps, .gitattributes",
+        "link": "plan.md#dumps-divide-the-api-dump"
       }
     },
     {
@@ -2247,7 +2856,63 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The helpers for the release set, the jar and page checks and the listing each have tests in `build-logic`, which has 69 in 12 classes.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each check on the jars, on the listing and on an upload has a test that sees it fail.",
+            "state": "amended"
+          },
+          {
+            "text": "The wiring is tested on `ProjectBuilder` projects named after the three modules, the guard's hook and the comparison's own action among it.",
+            "state": "amended"
+          },
+          {
+            "text": "No TestKit harness was added.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "A test runs the action of `verifyComponentSet` on a repository that differs from its listing.",
+            "why": "A test read what the task depends on, and none that it compares.",
+            "when": "Resolution",
+            "ref": "f14e21d",
+            "link": "plan.md#integrationgeneraltoolsbuildreleasesetwiringtestkt-new"
+          },
+          {
+            "what": "The guard's hook is tested by handing the root's task graph the tasks of an upload, through types that are internal to Gradle.",
+            "why": "The guard was tested as a function alone, so losing its hook would have failed no test.",
+            "when": "Resolution of Quality Review 2",
+            "ref": "f14e21d",
+            "link": "plan.md#integrationgeneraltoolsbuildreleasesetwiringtestkt-new"
+          },
+          {
+            "what": "Both library conventions are applied in one test class, on mocks of the version catalog and of the included `build-logic`.",
+            "why": "What the conventions set was held by no test. It makes six new classes, where five were planned.",
+            "when": "Resolution of Quality Review 2",
+            "ref": "f14e21d",
+            "link": "plan.md#integrationgeneraltoolsbuildlibraryconventionstestkt-new"
+          },
+          {
+            "what": "The wiring of the three jar and page checks has no committed test, because it stands in scripts that run only in a build of the repository.",
+            "why": "The proof breaks each wiring once and reads the failure; the gap is stated in the consequences.",
+            "when": "Resolution",
+            "ref": "f14e21d",
+            "link": "plan.md#what-cannot-be-automated"
+          },
+          {
+            "what": "Three tests of the helpers cover one more case each.",
+            "why": "Quality Review 3 named three edges that they left out.",
+            "when": "Correction of Quality Review 3",
+            "ref": "f14e21d",
+            "link": "final-implementation.md#1-what-was-built"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -2259,7 +2924,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#tests",
               "heading": "Tests",
               "paragraph": "Paths are below `build-logic/src/test/kotlin/com/spartanlabs/testing/`, packages below `com.spartanlabs.testing`, unless a row gives the whole path.",
-              "hash": "da2453c973eb"
+              "hash": "77f29e8439b7"
             }
           },
           {
@@ -2269,7 +2934,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#tests",
               "heading": "Tests",
               "paragraph": "Paths are below `build-logic/src/test/kotlin/com/spartanlabs/testing/`, packages below `com.spartanlabs.testing`, unless a row gives the whole path.",
-              "hash": "da2453c973eb"
+              "hash": "77f29e8439b7"
             }
           },
           {
@@ -2278,8 +2943,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#integrationgeneraltoolsbuildreleasesetwiringtestkt-new",
               "heading": "`integration/generaltools/build/ReleaseSetWiringTest.kt` (new)",
-              "paragraph": "The conventions applied by their ids to `ProjectBuilder` projects named after the three modules.",
-              "hash": "da51a53b990c"
+              "paragraph": "The conventions applied by their ids to `ProjectBuilder` projects named after the three modules. The comparison is run as the task's own action, on a repository and a listing below the root's folder. The guard's hook runs when the test hands the root's task graph a plan that holds the modules' own tasks.",
+              "hash": "ef4a2ed26929"
             }
           },
           {
@@ -2289,10 +2954,35 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#non-goals",
               "heading": "Non-goals",
               "paragraph": "The Java floor's own setting and guard (`-Xjdk-release`, `verifyJavaFloor`; #23), the root POM for plain Maven (#17), the POM's repository address (#40), the annotation from `markers-core`, the Gradle wrapper, and the toolchain and its resolver: `build-framework`. `jvmToolchain(17)` and the resolver stay as they are. · What a plain Maven build that declares `GeneralTools-core` alone resolves until then: one jar without a class. Such a build has to declare `GeneralTools-core-jvm`. Nothing is released from the integration branch in that state. · Source changes: no KDoc, import, log line or test …",
-              "hash": "f1f7fea47c2a"
+              "hash": "418ebe87fd71"
             }
           }
-        ]
+        ],
+        "defense": "The checks this change adds are what stands between a mistake and a release that cannot be withdrawn, so each of them has a test that sees it fail. Plain functions are tested on values, checks on real files, and the wiring on configured projects; the published shape itself is proved by the listing and by the comparison with the single module.",
+        "steps": [
+          {
+            "id": "tests",
+            "what": "Test the helpers, the checks and the wiring, on projects named after the three modules.",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/",
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/",
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/component/generaltools/build/CatalogTest.kt"
+            ],
+            "check": "`own-tests`: `./gradlew :build-logic:test`",
+            "link": "plan.md#tests-the-helpers-and-the-wiring"
+          }
+        ],
+        "tests": [
+          "deterministic: `DocumentedFoldersTest`, `RequireWholeUploadTest`",
+          "integration: `ArchivesTest`, `ComponentSetTest`, `LibraryConventionsTest`, `ReleaseSetWiringTest`, and `RehearsalWiringTest` on projects named after the modules",
+          "component: `CatalogTest`"
+        ],
+        "risks": [
+          "Two test classes use types that are internal to Gradle, so an update of the wrapper may have to adapt them",
+          "No test applies the scripts of the root and the umbrella"
+        ],
+        "source": "plan.md Test plan",
+        "link": "plan.md#tests"
       }
     },
     {
@@ -2330,7 +3020,31 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`UserActionsTest` and `UserActionsLoggingTest` stand in the desktop module unchanged, and all 15 tests pass there.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The desktop module's tests have copies of the core's `LogCapture` and `logback-test.xml`, equal to them; both copies of `LogCapture` say more in their comments than before.",
+            "state": "amended"
+          },
+          {
+            "text": "No shared test-fixtures module was added.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`LogCapture.kt` says more in both modules: its imports stand in a region, `events` is stated to be a live record that is not synchronized, and `attach` names what it takes and returns.",
+            "why": "The desktop module's copy is a new file, which the documentation standard holds for in full, and the core's changes with it so that the two stay equal.",
+            "when": "Document",
+            "ref": "6b22a86",
+            "link": "final-implementation.md#23-logcapturekt-says-more-in-both-modules"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -2365,7 +3079,36 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "6e2d68466a24"
             }
           }
-        ]
+        ],
+        "defense": "The tests move with the code they test and stay as they are, so that a pass means what it meant. About forty lines of support are copied, because sharing them would take a fourth project that is never released.",
+        "steps": [
+          {
+            "id": "desktop",
+            "what": "Move the two test classes of `UserActions`.",
+            "files": [
+              "GeneralTools-desktop/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/"
+            ],
+            "check": "`renames` reads them as pure renames",
+            "link": "plan.md#desktop-core-renames-move-the-files"
+          },
+          {
+            "id": "support",
+            "what": "Copy `LogCapture.kt` and `logback-test.xml` into the desktop module's tests.",
+            "files": [
+              "GeneralTools-desktop/src/test/"
+            ],
+            "check": "`levels`: the integration set runs all 15 tests there",
+            "link": "plan.md#logcapturekt-and-logback-testxml-new"
+          }
+        ],
+        "tests": [
+          "integration: `UserActionsTest` and `UserActionsLoggingTest`, 15 tests, moved"
+        ],
+        "risks": [
+          "A change to `LogCapture` or `logback-test.xml` has to be made in both modules"
+        ],
+        "source": "plan.md Logging, The moves",
+        "link": "plan.md#logging"
       }
     },
     {
@@ -2402,7 +3145,43 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "What the one module built, tested and published was kept outside the repository before the first move.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The script compared the dumps, the metadata, the classes, the sources and the tests, and every check saw what the plan expects.",
+            "state": "as-planned"
+          },
+          {
+            "text": "What each coordinate gives was read from module files and from POMs alone, and is what the plan lists.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Uploads were read from dry runs: each registers three modules and stages six publications. Nothing was uploaded.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each of the three wirings, broken on purpose, failed with its own message, and so did a desktop declaration without its visibility.",
+            "state": "amended"
+          },
+          {
+            "text": "The comparison is a procedure in the plan and no committed test.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "One declaration of the desktop module loses its visibility on purpose, to see the strict explicit API stop it.",
+            "why": "The proof had to show that the new Kotlin/JVM convention holds the desktop module to it as well.",
+            "when": "Resolution",
+            "ref": "f14e21d",
+            "link": "plan.md#the-checks"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -2424,7 +3203,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-checks",
               "heading": "The checks",
               "paragraph": "Save the script below as `$S/proof.sh` and the two files of the resolution build as `$S/resolve/settings.gradle.kts` and `$S/resolve/build.gradle.kts`, all with LF line endings, after `mkdir -p \"$S/resolve/module-files\" \"$S/resolve/poms\"`. Then:",
-              "hash": "41479430ceab"
+              "hash": "06f4981e4e04"
             }
           },
           {
@@ -2434,7 +3213,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-checks",
               "heading": "The checks",
               "paragraph": "Save the script below as `$S/proof.sh` and the two files of the resolution build as `$S/resolve/settings.gradle.kts` and `$S/resolve/build.gradle.kts`, all with LF line endings, after `mkdir -p \"$S/resolve/module-files\" \"$S/resolve/poms\"`. Then:",
-              "hash": "41479430ceab"
+              "hash": "06f4981e4e04"
             }
           },
           {
@@ -2443,8 +3222,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#the-proof",
               "heading": "The proof",
-              "paragraph": "Run every command from the repository root, in one checkout on one machine, in Git Bash. · `S` is an empty directory outside the repository, set once and used by every script. · The publications are signed, so the signing properties have to be in `~/.gradle/gradle.properties`. Never print that file or any credential file. · Never run `publish`, `publishToMavenLocal`, `publishToMavenCentral`, `publishAndReleaseToMavenCentral` or any task with `MavenCentral` in its name without `--dry-run`, nor `updateKotlinAbi`. The script's `dry` function is the only place where such a task is named; it …",
-              "hash": "2dc3d0b72a92"
+              "paragraph": "Run every command from the repository root, in one checkout on one machine, in Git Bash, with the JDK's `javap` on the path. · `S` is an empty directory outside the repository, set once and used by every script. · The publications are signed, so the signing properties have to be in `~/.gradle/gradle.properties`. Never print that file or any credential file. · Never run `publish`, `publishToMavenLocal`, `publishToMavenCentral`, `publishAndReleaseToMavenCentral` or any task with `MavenCentral` in its name without `--dry-run`, nor `updateKotlinAbi`. The script's `dry` function is the only place …",
+              "hash": "1761565d0021"
             }
           },
           {
@@ -2454,7 +3233,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#the-checks",
               "heading": "The checks",
               "paragraph": "Save the script below as `$S/proof.sh` and the two files of the resolution build as `$S/resolve/settings.gradle.kts` and `$S/resolve/build.gradle.kts`, all with LF line endings, after `mkdir -p \"$S/resolve/module-files\" \"$S/resolve/poms\"`. Then:",
-              "hash": "41479430ceab"
+              "hash": "06f4981e4e04"
             }
           },
           {
@@ -2463,11 +3242,37 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#what-cannot-be-automated",
               "heading": "What cannot be automated",
-              "paragraph": "Signing needs the maintainer's key, so the rehearsal, and with it `verifyComponentSet`, runs on the maintainer's machine and not in CI. · The upload itself: nothing short of a release shows the Portal take the deployment. · The published shape against the single module is a procedure, the proof, since it needs the state before the change. · What a consumer's compiler makes of the artifacts is the smoke matrix of `release`.",
-              "hash": "44c391c513a7"
+              "paragraph": "The signed rehearsal, and with it `verifyComponentSet`, in CI. Publishing signs, and CI has no signing key, so both run on the maintainer's machine. The `Release` workflow's rehearsal signs nothing and compares nothing with the listing. The task only looks for a signature beside each file, and the publishing plugin, vanniktech 0.37.0, takes a key in memory (`signingInMemoryKey`), so a throwaway key made for the run may do. Nobody has tried it, and it is left to `release` (Sequencing & follow-ups). · The wiring of the three jar and page checks. It stands in the scripts of the root and the …",
+              "hash": "871ceda2eb7d"
             }
           }
-        ]
+        ],
+        "defense": "A test sees only the tree it runs in, so it cannot see what the split lost. The proof therefore keeps what the one module built before any file moves, and compares. It runs once, on one machine, and uploads nothing.",
+        "steps": [
+          {
+            "id": "before-state",
+            "what": "Build, test and publish the single module to the rehearsal repository, and keep the results outside the repository.",
+            "files": [],
+            "check": "406 JVM and 354 JS and 354 Wasm/JS tests, and four components",
+            "link": "plan.md#before-the-split-build-keep"
+          },
+          {
+            "id": "proof",
+            "what": "Build the three modules, and compare their dumps, metadata, jars, sources and tests with that state; read uploads from dry runs and what a consumer resolves.",
+            "files": [],
+            "check": "Every one of the script's nine checks sees exactly what the plan lists",
+            "link": "plan.md#the-checks"
+          }
+        ],
+        "tests": [
+          "No named test set: a procedure, whose script and expected results stand in the plan"
+        ],
+        "risks": [
+          "Compiling a consumer against the split artifacts, with Gradle and with Maven, is left to the smoke matrix of `release` (#31)",
+          "Nothing short of an upload shows that the Central Portal takes the five new artifact ids"
+        ],
+        "source": "plan.md The proof",
+        "link": "plan.md#the-proof"
       }
     },
     {
@@ -2499,7 +3304,54 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Both were written after the proof and are part of the same change.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The README's first table says which artifact each kind of build declares.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It names Kotlin 2.2 or newer for the JVM and 2.5 or newer for the web.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It describes the three modules and how to build and test them.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The migration notes cover `GeneralTools-core` with Maven, two copies of the classes and the Java module path.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The Releasing section says what the organization's workflows are given, and the steps from a computer run `verifyComponentSet` before the upload.",
+            "state": "amended"
+          },
+          {
+            "text": "The CHANGELOG's section of unreleased work is headed `[Unmerged: #7]`.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The README's Releasing section changes only in what the organization's workflows are given and in the steps from a computer.",
+            "why": "The branch took in `master`'s section on the organization's workflows, so it keeps that route and gains what three modules ask of it.",
+            "when": "Document",
+            "ref": "6b22a86",
+            "link": "plan.md#non-goals"
+          },
+          {
+            "what": "The README's release steps run `verifyComponentSet` before the upload.",
+            "why": "The organization's workflows do not compare what they publish with the listing.",
+            "when": "Document",
+            "ref": "6b22a86",
+            "link": "plan.md#readme"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -2511,7 +3363,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#stages",
               "heading": "Stages",
               "paragraph": "From the end of `moves` to the end of `modules` the main build is incomplete and builds nothing of the library; `build-logic` is checked on its own in between, with `./gradlew :build-logic:test`. `README.md` and `CHANGELOG.md` are written from Documentation impact after the proof, with the as-built record; they are part of the same change.",
-              "hash": "00a345578f36"
+              "hash": "959cb72befb7"
             }
           },
           {
@@ -2521,7 +3373,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#readme",
               "heading": "README",
               "paragraph": "The README changes with this work (R-135), since the artifacts, the modules and the way to build them change. It says:",
-              "hash": "a4811c559226"
+              "hash": "de071f30b5a4"
             }
           },
           {
@@ -2531,7 +3383,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#readme",
               "heading": "README",
               "paragraph": "The README changes with this work (R-135), since the artifacts, the modules and the way to build them change. It says:",
-              "hash": "a4811c559226"
+              "hash": "de071f30b5a4"
             }
           },
           {
@@ -2541,7 +3393,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#readme",
               "heading": "README",
               "paragraph": "The README changes with this work (R-135), since the artifacts, the modules and the way to build them change. It says:",
-              "hash": "a4811c559226"
+              "hash": "de071f30b5a4"
             }
           },
           {
@@ -2551,7 +3403,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#readme",
               "heading": "README",
               "paragraph": "The README changes with this work (R-135), since the artifacts, the modules and the way to build them change. It says:",
-              "hash": "a4811c559226"
+              "hash": "de071f30b5a4"
             }
           },
           {
@@ -2561,7 +3413,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#non-goals",
               "heading": "Non-goals",
               "paragraph": "The Java floor's own setting and guard (`-Xjdk-release`, `verifyJavaFloor`; #23), the root POM for plain Maven (#17), the POM's repository address (#40), the annotation from `markers-core`, the Gradle wrapper, and the toolchain and its resolver: `build-framework`. `jvmToolchain(17)` and the resolver stay as they are. · What a plain Maven build that declares `GeneralTools-core` alone resolves until then: one jar without a class. Such a build has to declare `GeneralTools-core-jvm`. Nothing is released from the integration branch in that state. · Source changes: no KDoc, import, log line or test …",
-              "hash": "f1f7fea47c2a"
+              "hash": "418ebe87fd71"
             }
           },
           {
@@ -2571,10 +3423,31 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#changelog",
               "heading": "CHANGELOG",
               "paragraph": "The section of unreleased work is headed `[Unmerged: #7]`, the form the organization uses while work stands on a tracking issue's branch, so the heading changes and this change's entries join the others.",
-              "hash": "c1cb7662b2c7"
+              "hash": "594335dc2fa1"
             }
           }
-        ]
+        ],
+        "defense": "The coordinates, the build commands and the plain-Maven advice stop being true the moment the split lands, so the two documents change with it. They describe `3.0.0` as it will be read when it is released.",
+        "steps": [
+          {
+            "id": "documents",
+            "what": "Rewrite the README's coordinates, modules, build and test commands and migration rows, and write the two CHANGELOG entries.",
+            "files": [
+              "README.md",
+              "CHANGELOG.md"
+            ],
+            "check": "Read against the published listing and what `resolve` saw",
+            "link": "plan.md#documentation-impact"
+          }
+        ],
+        "tests": [
+          "No named test set: documents"
+        ],
+        "risks": [
+          "`master` has a newer README of its own, whose Releasing section is where both sides change"
+        ],
+        "source": "plan.md Documentation impact",
+        "link": "plan.md#documentation-impact"
       }
     },
     {
@@ -2613,7 +3486,30 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Neither `-Xjdk-release` nor `verifyJavaFloor` is here; both stay with `build-framework` (#41).",
+            "state": "as-planned"
+          },
+          {
+            "text": "The root POM is not rewritten; it stays with `build-framework` (#41).",
+            "state": "as-planned"
+          },
+          {
+            "text": "A Maven build that wants the core alone declares `GeneralTools-core-jvm`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Nothing was released from the integration branch.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`jvmToolchain(17)` and the toolchain resolver are as they were.",
+            "state": "as-planned"
+          }
+        ]
       },
       "verdict": {
         "kind": "leave",
@@ -2625,7 +3521,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#non-goals",
               "heading": "Non-goals",
               "paragraph": "The Java floor's own setting and guard (`-Xjdk-release`, `verifyJavaFloor`; #23), the root POM for plain Maven (#17), the POM's repository address (#40), the annotation from `markers-core`, the Gradle wrapper, and the toolchain and its resolver: `build-framework`. `jvmToolchain(17)` and the resolver stay as they are. · What a plain Maven build that declares `GeneralTools-core` alone resolves until then: one jar without a class. Such a build has to declare `GeneralTools-core-jvm`. Nothing is released from the integration branch in that state. · Source changes: no KDoc, import, log line or test …",
-              "hash": "f1f7fea47c2a"
+              "hash": "418ebe87fd71"
             }
           },
           {
@@ -2635,7 +3531,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#non-goals",
               "heading": "Non-goals",
               "paragraph": "The Java floor's own setting and guard (`-Xjdk-release`, `verifyJavaFloor`; #23), the root POM for plain Maven (#17), the POM's repository address (#40), the annotation from `markers-core`, the Gradle wrapper, and the toolchain and its resolver: `build-framework`. `jvmToolchain(17)` and the resolver stay as they are. · What a plain Maven build that declares `GeneralTools-core` alone resolves until then: one jar without a class. Such a build has to declare `GeneralTools-core-jvm`. Nothing is released from the integration branch in that state. · Source changes: no KDoc, import, log line or test …",
-              "hash": "f1f7fea47c2a"
+              "hash": "418ebe87fd71"
             }
           },
           {
@@ -2645,7 +3541,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#non-goals",
               "heading": "Non-goals",
               "paragraph": "The Java floor's own setting and guard (`-Xjdk-release`, `verifyJavaFloor`; #23), the root POM for plain Maven (#17), the POM's repository address (#40), the annotation from `markers-core`, the Gradle wrapper, and the toolchain and its resolver: `build-framework`. `jvmToolchain(17)` and the resolver stay as they are. · What a plain Maven build that declares `GeneralTools-core` alone resolves until then: one jar without a class. Such a build has to declare `GeneralTools-core-jvm`. Nothing is released from the integration branch in that state. · Source changes: no KDoc, import, log line or test …",
-              "hash": "f1f7fea47c2a"
+              "hash": "418ebe87fd71"
             }
           },
           {
@@ -2655,7 +3551,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#non-goals",
               "heading": "Non-goals",
               "paragraph": "The Java floor's own setting and guard (`-Xjdk-release`, `verifyJavaFloor`; #23), the root POM for plain Maven (#17), the POM's repository address (#40), the annotation from `markers-core`, the Gradle wrapper, and the toolchain and its resolver: `build-framework`. `jvmToolchain(17)` and the resolver stay as they are. · What a plain Maven build that declares `GeneralTools-core` alone resolves until then: one jar without a class. Such a build has to declare `GeneralTools-core-jvm`. Nothing is released from the integration branch in that state. · Source changes: no KDoc, import, log line or test …",
-              "hash": "f1f7fea47c2a"
+              "hash": "418ebe87fd71"
             }
           },
           {
@@ -2665,10 +3561,17 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#non-goals",
               "heading": "Non-goals",
               "paragraph": "The Java floor's own setting and guard (`-Xjdk-release`, `verifyJavaFloor`; #23), the root POM for plain Maven (#17), the POM's repository address (#40), the annotation from `markers-core`, the Gradle wrapper, and the toolchain and its resolver: `build-framework`. `jvmToolchain(17)` and the resolver stay as they are. · What a plain Maven build that declares `GeneralTools-core` alone resolves until then: one jar without a class. Such a build has to declare `GeneralTools-core-jvm`. Nothing is released from the integration branch in that state. · Source changes: no KDoc, import, log line or test …",
-              "hash": "f1f7fea47c2a"
+              "hash": "418ebe87fd71"
             }
           }
-        ]
+        ],
+        "defense": "Both come ready-made with the build framework, one unit later. Building them here on this repository's own conventions would be work that the next unit deletes, and nothing is released from the branch in between.",
+        "risks": [
+          "Until #41 lands, nothing in `check` guards the Java floor",
+          "Until #41 lands, a Maven build that declares `GeneralTools-core` alone gets one jar without a class"
+        ],
+        "source": "plan.md Non-goals",
+        "link": "plan.md#non-goals"
       }
     },
     {
@@ -2697,7 +3600,14 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ],
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "No such test was added; it is weighed at `built-units-review` (#30).",
+            "state": "as-planned"
+          }
+        ]
       },
       "verdict": {
         "kind": "leave",
@@ -2709,16 +3619,22 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#non-goals",
               "heading": "Non-goals",
               "paragraph": "The Java floor's own setting and guard (`-Xjdk-release`, `verifyJavaFloor`; #23), the root POM for plain Maven (#17), the POM's repository address (#40), the annotation from `markers-core`, the Gradle wrapper, and the toolchain and its resolver: `build-framework`. `jvmToolchain(17)` and the resolver stay as they are. · What a plain Maven build that declares `GeneralTools-core` alone resolves until then: one jar without a class. Such a build has to declare `GeneralTools-core-jvm`. Nothing is released from the integration branch in that state. · Source changes: no KDoc, import, log line or test …",
-              "hash": "f1f7fea47c2a"
+              "hash": "418ebe87fd71"
             }
           }
-        ]
+        ],
+        "defense": "The change moves sources and edits none, so it cannot bring slf4j's `LoggerFactory` back. The guard belongs with the review that reads the files at the paths they are released from.",
+        "risks": [
+          "Until the review, nothing but reading keeps `LoggerFactory` out of the main classes"
+        ],
+        "source": "plan.md Non-goals",
+        "link": "plan.md#non-goals"
       }
     }
   ],
   "impact": {
     "basis": "plan",
-    "summary": "Six components take the place of the branch's four, and nothing is new for a consumer before `3.0.0` is published. `GeneralTools` becomes an umbrella without classes that brings the core and the desktop module to a JVM build, so a 2.x consumer keeps its line; common code and web builds declare `GeneralTools-core`. What the artifacts hold is the same, class for class. The maintainer gains one upload for all three modules and a written list of what they publish. The state boards of all nine systems name the old paths and are made again from the landed code.",
+    "summary": "Six components take the place of the branch's four, and nothing is new for a consumer before `3.0.0` is published. `GeneralTools` becomes an umbrella without classes that brings the core and the desktop module to a JVM build, so a 2.x consumer keeps its line; common code and web builds declare `GeneralTools-core`. What the artifacts hold is the same, class for class. The maintainer gains one upload for all three modules and a written list of what they publish, which every upload is compared with first. The state boards of all nine systems name the old paths and are made again from the landed code.",
     "release": {
       "bump": "none",
       "rides": "3.0.0",
@@ -2770,7 +3686,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The maintainer",
         "kind": "operator",
         "effect": "behaviour",
-        "summary": "`./gradlew jvmTest` runs the core's JVM tests alone, and `./gradlew :GeneralTools-desktop:test` those of `UserActions`. `publishToMavenCentral`, asked of any module, uploads all three, and `publish` is refused. `verifyComponentSet` fails on any published dependency, jar, variant or component that `gradle/component-set.txt` does not name; it signs, so it runs outside `check`, and CI does not compare what is published.",
+        "summary": "`./gradlew jvmTest` runs the core's JVM tests alone, and `./gradlew :GeneralTools-desktop:test` those of `UserActions`. `publishToMavenCentral`, asked of any module, compares what is published with `gradle/component-set.txt` first and then uploads all three; `publish`, and an upload with `--exclude-task` or `--no-rebuild`, are refused. The comparison signs, so it runs outside `check`, and CI does not make it. The `Release` workflow rehearses the three modules, unsigned.",
         "system": "publication-proof-and-release-set",
         "link": "consequences.md#what-the-maintainer-sees"
       },
@@ -2786,7 +3702,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The review of the built units (#30)",
         "kind": "system",
         "effect": "additive",
-        "summary": "It finds the library's files at the paths they are released from. Its audit takes in the 52 tests of `build-logic` and the two copies of `LogCapture`, and it weighs the guard that keeps slf4j's `LoggerFactory` out.",
+        "summary": "It finds the library's files at the paths they are released from. Its audit takes in the 69 tests of `build-logic` and the two copies of `LogCapture`, and it weighs the guard that keeps slf4j's `LoggerFactory` out, the outdated labels of the library's test classes, and where the desktop module takes commons-io from.",
         "system": "test-suite",
         "link": "consequences.md#sibling-units"
       },
@@ -2794,7 +3710,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The release (#31)",
         "kind": "system",
         "effect": "behaviour",
-        "summary": "It rehearses with `verifyComponentSet`. The organization now publishes through a workflow of its own, which has to be given the three modules and the six coordinates, and which the build's upload guard does not see; the release step the design describes is settled anew there.",
+        "summary": "It runs `verifyComponentSet` by hand before the publish. The organization now publishes through a workflow of its own, which has to be given the three modules and the six coordinates, and which the build's upload guard and comparison do not see; the release step the design describes is settled anew there. The pull request of this change is the first to start the `Release` workflow with three modules.",
         "system": "publication-proof-and-release-set",
         "link": "consequences.md#sibling-units"
       }
@@ -2825,7 +3741,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       {
         "who": "The maintainer",
         "need": "required",
-        "summary": "A change to what is published is written in `gradle/component-set.txt`, a new module that publishes joins `RELEASE_SET`, and `dropMavenCentralDeployment` is asked of one module by its path. `master`'s release workflow names no module and has to name the three when the branches meet.",
+        "summary": "A change to what is published is written in `gradle/component-set.txt`, a new module that publishes joins `RELEASE_SET`, and `dropMavenCentralDeployment` is asked of one module by its path. A release through the organization's workflow is preceded by `verifyComponentSet` on the same commit.",
         "system": "publication-proof-and-release-set",
         "link": "consequences.md#follow-ups"
       }
@@ -2850,7 +3766,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "plan.md#risks--edge-cases"
       }
     ],
-    "changes": [],
+    "changes": [
+      {
+        "what": "An upload compares what is published with the listing first, and one with `--exclude-task` or `--no-rebuild` is refused.",
+        "why": "Quality Reviews 1 and 2 found ways to upload less, or something else, than the listing states.",
+        "when": "Resolution",
+        "ref": "plan.md#one-upload-of-the-whole-set",
+        "entry": "downstream.5",
+        "system": "publication-proof-and-release-set"
+      },
+      {
+        "what": "`build-logic` hands the review of the built units 69 tests, not 52.",
+        "why": "The fixes of three Quality Reviews added tests of the upload guard, of the comparison and of both library conventions.",
+        "when": "Correction of Quality Review 3",
+        "ref": "final-implementation.md#1-what-was-built",
+        "entry": "downstream.7",
+        "system": "test-suite"
+      },
+      {
+        "what": "The `Release` workflow already names the three modules; the maintainer no longer has to change it when the branches meet.",
+        "why": "The branch took `master` in, and the workflow was fitted to the split with it.",
+        "when": "Document",
+        "ref": "final-implementation.md#21-the-release-workflow-names-the-three-modules",
+        "entry": "adaptation.3",
+        "system": "publication-proof-and-release-set"
+      }
+    ],
     "source": "consequences.md",
     "link": "consequences.md"
   },
@@ -4694,7 +5635,11 @@ window.dashboardLive&&window.dashboardLive("plan",
           "skipped": 0,
           "pass": 3,
           "at": "2026-12-26T03:59:07Z"
-        }
+        },
+        "rows": [
+          "desktop-tests",
+          "three-modules"
+        ]
       },
       {
         "class": "com.spartanlabs.testing.integration.generaltools.UserActionsTest",
@@ -4708,7 +5653,11 @@ window.dashboardLive&&window.dashboardLive("plan",
           "skipped": 0,
           "pass": 3,
           "at": "2026-12-26T03:59:07Z"
-        }
+        },
+        "rows": [
+          "desktop-tests",
+          "three-modules"
+        ]
       },
       {
         "class": "com.spartanlabs.testing.deterministic.generaltools.build.BuildLogicTestTasksTest",
@@ -4823,16 +5772,17 @@ window.dashboardLive&&window.dashboardLive("plan",
     {
       "issue": 30,
       "title": "Review the seven built units of 3.0.0 against the test sets, their plans and the documentation standard",
-      "note": "Weighs a test that keeps slf4j's `LoggerFactory` out of the main classes of both JVM modules without depending on the file layout."
+      "note": "Weighs a test that keeps slf4j's `LoggerFactory` out of the main classes of both JVM modules, brings the labels of the library's 49 test classes to the names of their test sets, and settles where the desktop module takes commons-io from."
     },
     {
       "issue": 31,
       "title": "Release GeneralTools 3.0.0",
-      "note": "Settles the release step anew: the organization's publish workflow is given the three modules and the six coordinates."
+      "note": "Settles the release step anew: the organization's publish workflow is given the three modules and the six coordinates, `verifyComponentSet` runs before it, and a run of that task in CI with a throwaway key is tried."
     },
     {
-      "name": "`master`'s release workflow names the three modules",
-      "note": "`.github/workflows/release.yml` on `master` names no module, so on this layout it asks the root project for a task it does not have. It is changed when the branch takes `master` in, or at the release (#31)."
+      "issue": 19,
+      "title": "Generate API docs with Dokka: javadoc jar and GitHub Pages site",
+      "note": "Gives the API reference the organization's branding, at the root and in each module, and can publish the root's aggregate as the site."
     }
   ],
   "documents": [],
@@ -4840,6 +5790,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     "corrections": [
       {
         "what": "The baseline's branch is `feat/issue-7-kotlin-multiplatform`, not `master`: 56d93e9 is the head of the integration branch that this unit is cut from and lands into. The commit and its date stand as they were.",
+        "when": "2026-12-26"
+      },
+      {
+        "what": "Why `verifyComponentSet` stands outside `check`, in the verdict of the component listing and in the option that was declined for it: CI has no signing key. The board said that signing needs the maintainer's key, but the task only looks for a signature beside each file, and a key made for the run may do.",
         "when": "2026-12-26"
       }
     ]
@@ -4854,6 +5808,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "workBoard": "../../index.html",
     "repoBoard": "../../../dashboards/index.html",
     "boards": {
+      "module-layout-and-published-shape": "../../../dashboards/module-layout-and-published-shape/index.html",
       "test-suite": "../../../dashboards/test-suite/index.html",
       "gradle-build": "../../../dashboards/gradle-build/index.html",
       "failure-and-logging-seam": "../../../dashboards/failure-and-logging-seam/index.html"

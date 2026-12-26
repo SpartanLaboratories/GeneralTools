@@ -1,12 +1,12 @@
 // geometry-queries — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04), geometry-queries 3.0.0. Code is authoritative on any conflict.
+// As-is at GeneralTools feat/issue-21-module-split 1a04a3f (2026-12-26), geometry-queries 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities for the JVM, JS and Wasm/JS." {
 
     !identifiers hierarchical
 
     model {
         consumer = person "Consumer" "A Kotlin project on the JVM, JS or Wasm/JS that measures vectors and tests segments and rays against segments and boxes."
-        generaltools = softwareSystem "GeneralTools" "The repository as a software system: one Kotlin Multiplatform library, published as one artifact." {
+        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers in a core and a desktop module, published together with an umbrella over both." {
             valueCore = container "Geometry value core" "The mutable coordinate-pair value types TwoDoubles, Point and Dimensions with their equality contract." "Kotlin Multiplatform · commonMain"
             boxModel = container "Box model" "AxisAlignedBox with its primitive accessors and operator contains, in three storage forms." "Kotlin Multiplatform · commonMain"
             failureSeam = container "Failure and logging seam" "The internal KLogger.failure helper: one WARN line on the caller's logger and a Result.failure(IllegalArgumentException)." "Kotlin Multiplatform · commonMain · internal" "Internal"
@@ -53,7 +53,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             include *
             autoLayout lr
         }
-        component generaltools.queries "Components" "geometry-queries as built at 91d893f." {
+        component generaltools.queries "Components" "geometry-queries as built at 1a04a3f." {
             include *
             autoLayout tb
         }

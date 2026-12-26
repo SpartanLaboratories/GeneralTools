@@ -1,6 +1,6 @@
 // geometry-value-core — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/geometry-value-core/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04), geometry value core 3.0.0 (unreleased; Maven Central latest 2.2.0). Code is authoritative on any conflict.
+// As-is at GeneralTools feat/issue-21-module-split 1a04a3f (2026-12-26), geometry value core 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS." {
 
     !identifiers hierarchical
@@ -9,7 +9,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         consumer = person "Library consumer" "Kotlin code on the JVM, JS or Wasm/JS that holds points and sizes, moves and compares them in place and, in a file that imports the arithmetic package, adds and scales them."
         backend  = softwareSystem "Logging backend" "The consumer's slf4j backend on the JVM; the console on JS and Wasm/JS." "External"
 
-        generaltools = softwareSystem "GeneralTools" "One Kotlin Multiplatform library module, published as GeneralTools with its jvm, js and wasm-js artifacts." {
+        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers in a core and a desktop module, published together with an umbrella over both." {
             valueCore = container "Geometry value core" "The mutable coordinate-pair value types TwoDoubles, Point and Dimensions with their equality contract, subclassing behind an opt-in marker, and the import-gated arithmetic operators." "Kotlin common code · 3.0.0" {
 
                 // ---- public surface ----
@@ -68,7 +68,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.valueCore "Components" "The geometry value core as built at fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f." {
+        component generaltools.valueCore "Components" "The geometry value core as built at feat/issue-21-module-split 1a04a3f." {
             include *
             autoLayout tb
         }

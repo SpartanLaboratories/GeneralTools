@@ -1,0 +1,44 @@
+name: Release
+
+# A release of this library, through the organization's shared workflow. By default it rehearses: it builds and tests one commit
+# and checks the files that would go to Maven Central, unsigned. With `releases`, once the commit is published, it makes the tag
+# and the GitHub release. The publish itself runs in SpartanLaboratories/.github (library-publish.yml); no secret stands here.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The full SHA of the commit to release, on the default branch
+        type: string
+        required: true
+      coordinates:
+        description: What the release holds, as group:artifactId:version
+        type: string
+        required: true
+      releases:
+        description: 'Once published, the tag to make and its notes, in place of a rehearsal: [{"tag": "1.2.0", "notes": "..."}]'
+        type: string
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - build.gradle.kts
+
+permissions:
+  contents: read
+
+# One release at a time, and none is cut off by another.
+concurrency:
+  group: release-${{ github.event.pull_request.number || 'default' }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    permissions:
+      contents: write        # for the tag and the release; the rehearsal takes less
+    # From main: a change to the shared workflow needs none here. GitHub lets no workflow tag a commit older than a change to this file.
+    uses: SpartanLaboratories/.github/.github/workflows/library-release.yml@main
+    with:
+      commit: ${{ inputs.commit || github.sha }}
+      coordinates: ${{ inputs.coordinates || '' }}
+      java-version: "17"
+      releases: ${{ inputs.releases || '' }}

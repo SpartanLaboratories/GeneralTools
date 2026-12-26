@@ -131,12 +131,20 @@ hold code).
 
 ## Releasing
 
-Releases are published to Maven Central **manually** by a maintainer; there is no CI publish workflow, and
-nothing is uploaded or published until the maintainer explicitly starts the release. A Central release cannot
-be undone, so the upload and the release are separate steps.
+Set `version` in `gradle.properties` and merge it. Started on `master` with the merge commit and the coordinates, the
+`Release` workflow rehearses the release: it builds and tests that commit and checks the files that would go to Maven
+Central.
 
-Put the Central Portal user token and a signing key-ring file in `~/.gradle/gradle.properties`:
+The publish is the workflow
+[Publish a library](https://github.com/SpartanLaboratories/.github/actions/workflows/library-publish.yml) of the
+organization's `.github` repository, which holds the secrets. A maintainer starts it, and it cannot be undone. After it,
+the `Release` workflow, started again with `releases`, makes the tag `X.Y.Z` and its GitHub release, whose notes are the
+migration notes below.
+
+To publish from a computer instead, follow the steps below, in which the upload and the release are separate. Put the
+Central Portal user token and a signing key-ring file in `~/.gradle/gradle.properties`:
 `mavenCentralUsername`, `mavenCentralPassword`, `signing.keyId`, `signing.password`, `signing.secretKeyRingFile`.
+A key in memory does as well, as `signingInMemoryKey` and `signingInMemoryKeyPassword` in place of the last three.
 
 1. Set `version` in `gradle.properties`, merge to `master`, and run `./gradlew check` (every level, every target).
 2. `./gradlew publishToMavenCentral` uploads one bundle to the Central Portal and stops; it logs the deployment id.

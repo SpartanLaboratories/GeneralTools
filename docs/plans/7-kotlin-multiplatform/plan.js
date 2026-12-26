@@ -9,7 +9,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "kind": "tracking",
   "title": "Kotlin Multiplatform",
   "issueTitle": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
-  "function": "GeneralTools ships as a JVM-only jar, so the common code of new Kotlin Multiplatform libraries cannot use its `Color` and geometry types. The issue asks for a multiplatform build with `Color` and the geometry package in common code, the JVM-only helpers kept on the JVM, and a release to Maven Central. The design makes it release `3.0.0`: Kotlin Multiplatform with `jvm`, `js` and `wasmJs` targets, a fixed set of ten API breaks proved against the `2.2.0` API dump, and an immutable box copy that also resolves #8. Seven units of it, from the multiplatform build to the `Misc` and `Color` breaks, are already on the feature branch, built and not yet merged; the board's baseline is the branch as it stands, so they are part of it and are not Rows of this board. This run amended the architecture for six issues that belong on the branch before it merges (#20, #21, #23, #24, #25, #26, with #17 folded into the module split): three modules published at one version, `GeneralTools-core`, `GeneralTools-desktop` and a source-less `GeneralTools` umbrella over both; a version catalog; convention plugins with Dokka javadoc jars; and a Java floor of 17 guarded in `check`. The board's Rows are the eight units of work still to do, in landing order: those six issues, a review of the seven built units, and the release. Each lands into the feature branch, and one merge to master at the end is the 3.0.0 landing.",
+  "function": "GeneralTools ships as a JVM-only jar, so the common code of new Kotlin Multiplatform libraries cannot use its `Color` and geometry types. The issue asks for a multiplatform build with `Color` and the geometry package in common code, the JVM-only helpers kept on the JVM, and a release to Maven Central. The design makes it release `3.0.0`: Kotlin Multiplatform with `jvm`, `js` and `wasmJs` targets, a fixed set of ten API breaks proved against the `2.2.0` API dump, and an immutable box copy that also resolves #8. Seven units of it, from the multiplatform build to the `Misc` and `Color` breaks, are already on the feature branch, built and not yet merged; the board's baseline is the branch as it stands, so they are part of it and are not Rows of this board. The architecture was amended for the work that belongs on the branch before it merges: three modules published at one version, `GeneralTools-core`, `GeneralTools-desktop` and a source-less `GeneralTools` umbrella over both; a version catalog; convention plugins with Dokka javadoc jars; and one logging library at its current version. It was revised on 2026-12-25 for the build's move onto the organization's build framework (#41), which takes over the Java floor of 17 and its guard (#23), the root artifact for plain Maven (#17) and the POM's address (#40). The board's units are the eight pieces of work after the baseline, in landing order: kotlin-logging 8.0.7 (#26), logging in the JVM sources (#20), the version catalog (#24), the convention plugins (#25), the module split (#21), the move onto the build framework (#41), a review of the seven built units (#30) and the release (#31). Each lands into the feature branch, and one merge to master at the end is the 3.0.0 landing.",
   "status": "building",
   "sized": "2026-11-22T02:23:17Z",
   "parent": null,
@@ -803,6 +803,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-11-22",
       "ref": "architecture.md",
       "note": "Each of the eight units' verdicts, with the consequences of the amended design in `impact.md`."
+    },
+    {
+      "column": "verdict",
+      "label": "Architecture revised",
+      "date": "2026-12-25",
+      "ref": "architecture.md#112-remaining-units-and-landing-order",
+      "note": "The remaining units in a new order: the module split first, then the build's move onto the build framework, then the review and the release. The Java floor is no unit of its own any more. What it changed in a unit already decided is recorded in that unit's As built column."
     }
   ],
   "trail": [
@@ -1898,8 +1905,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#81-this-repository",
               "heading": "8.1 This repository",
-              "paragraph": "Build files. The one root script becomes a catalog (S11), a `build-logic` build (S12), a root aggregator script, and one script per module that holds only what is the module's own. `gradle.properties` gains the group, the one version and Dokka's plugin mode. `settings.gradle.kts` includes `build-logic` and the three modules, gives the root project its own name, and loses the toolchain resolver. The Gradle wrapper is untouched. · CI (`.github/workflows/Build.yml`). No change. `./gradlew build` already means `check` on every project, so it runs each module's tests, `checkKotlinAbi`, …",
-              "hash": "a2260274536c"
+              "paragraph": "Build files. The one root script becomes a catalog (S11), a `build-logic` build (S12), a root aggregator script, and one script per module that holds only what is the module's own. `gradle.properties` gains the group, the one version and Dokka's plugin mode. `settings.gradle.kts` includes `build-logic` and the three modules and gives the root project its own name. `build-framework` then replaces the conventions with the framework's plugins, imports the framework's catalog in the settings, and moves the Gradle wrapper from 9.0.0 to the release the framework is tested on. It settles whether the …",
+              "hash": "aa52c658efb2"
             }
           },
           {
@@ -1908,8 +1915,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#112-remaining-units-and-landing-order",
               "heading": "11.2 Remaining units and landing order",
-              "paragraph": "Eight units remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. Six map to an existing issue; the review and the release need an issue each before they are planned.",
-              "hash": "84ef95ae1d23"
+              "paragraph": "Eight units follow the built ones. The first four have landed, and four remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. `build-framework` settles three further issues with its own: #23, #17 and #40.",
+              "hash": "27f58a86ac72"
             }
           }
         ],
@@ -2333,7 +2340,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s8-misc-helpers",
               "heading": "S8. Misc helpers",
               "paragraph": "Responsibility: the small general helpers, split by what they need from the platform. · Placement: the core module: `Misc.kt` (common) and `MiscJvm.kt` (JVM source set), both starting with `@file:JvmMultifileClass` and `@file:JvmName(\"MiscKt\")` (explicit `kotlin.jvm` imports), so every function stays on the facade `MiscKt`: · common: `capitalizeEveryWord`, `evaluateList(list: Iterable<T>, validator: (T) -> Boolean)`, `profile`, `onException` (public `inline`), `forEveryIndexed`, `forEvery`, `trimIfLongerThan`; · JVM: `String.asURL()`, `read(textFile)`, `Logger.time(...)`. · Owns: the …",
-              "hash": "27f79dfdb605"
+              "hash": "538992ceef10"
             }
           },
           {
@@ -2343,7 +2350,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s10-test-suite",
               "heading": "S10. Test suite",
               "paragraph": "Responsibility: prove each system's behaviour on every target it ships on, organised by test set. · Placement: every class is in `com.spartanlabs.testing.<set>.<package>`, one class per file. · Core module: `commonTest` holds the pure tests, which run on all three targets; `jvmTest` holds the tests of `asURL`, `read` and `Logger.time`, the log-capture tests that pin logger names, levels and messages at the logback backend, and the allocation test. · Desktop module (after `module-split`): its `test` source set holds `UserActionsTest` and the log-capture test of `UserActions`. · Each module's …",
-              "hash": "1f7add5e702d"
+              "hash": "8e8b362dda97"
             }
           }
         ],
@@ -2535,8 +2542,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#s11-version-catalog",
               "heading": "S11. Version catalog",
-              "paragraph": "Responsibility: hold the version of every dependency and every plugin once. · Placement: `gradle/libs.versions.toml` (`version-catalog`). · Owns: the versions: Kotlin 2.4.21; the Kotlin floor 2.2.0, which is both the language and API pin and the published `kotlin-stdlib` requirement; Dokka 2.3.0; vanniktech 0.37.0; kotlin-logging 8.0.7; slf4j 2.0.16; logback 1.5.13; commons-io 2.4. It owns the library entries and the plugin aliases built from them. · Read by: module and root scripts through the generated `libs` accessors; the convention plugins through the catalog's string API behind one …",
-              "hash": "1d80d83917fc"
+              "paragraph": "Responsibility: hold the version of every dependency and every plugin once. · Placement: `gradle/libs.versions.toml` (`version-catalog`). · Owns: the versions: Kotlin 2.4.21; the Kotlin floor 2.2.0, which is both the language and API pin and the published `kotlin-stdlib` requirement; Dokka 2.3.0; vanniktech 0.37.0; kotlin-logging 8.0.7; slf4j 2.0.16; logback 1.5.13; commons-io 2.4; JUnit and MockK for `build-logic`'s own tests. It owns the library entries and the plugin aliases built from them. From `build-framework` on it holds what this repository chooses itself (kotlin-logging, slf4j, …",
+              "hash": "5fe3b145b858"
             }
           },
           {
@@ -2545,8 +2552,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#112-remaining-units-and-landing-order",
               "heading": "11.2 Remaining units and landing order",
-              "paragraph": "Eight units remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. Six map to an existing issue; the review and the release need an issue each before they are planned.",
-              "hash": "84ef95ae1d23"
+              "paragraph": "Eight units follow the built ones. The first four have landed, and four remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. `build-framework` settles three further issues with its own: #23, #17 and #40.",
+              "hash": "27f58a86ac72"
             }
           }
         ],
@@ -2574,7 +2581,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "issue": 25,
         "dates": {
           "created": "2026-11-21",
-          "landed": null
+          "landed": "2026-12-06"
         },
         "board": "25-convention-plugins/dashboard.html",
         "folder": "25-convention-plugins/",
@@ -2698,6 +2705,35 @@ window.dashboardLive&&window.dashboardLive("plan",
             "rehearsal-repository": "The rehearsal repository"
           }
         },
+        "landing": {
+          "pr": 39,
+          "merge": "56d93e989e1cd0b931dbcd35798f134d68a198e0"
+        },
+        "dump": {
+          "merge": "56d93e9",
+          "dumps": 1,
+          "changed": false,
+          "lines": [
+            337,
+            337
+          ],
+          "classes": [
+            25,
+            25
+          ],
+          "members": [
+            262,
+            262
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
         "run": {
           "visits": [
             {
@@ -2816,9 +2852,18 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-06T20:19:12Z",
               "to": "2026-12-06T20:19:32Z",
               "ms": 20000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-06T20:19:32Z",
+              "to": "2026-12-06T20:19:45Z",
+              "ms": 13000
             }
           ],
-          "activeMs": 18989000,
+          "activeMs": 19002000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
@@ -2850,31 +2895,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           ],
           "sized": "2026-12-05T14:41:31Z",
           "merged": "2026-12-06T20:19:45Z"
-        },
-        "dump": {
-          "merge": "56d93e9",
-          "dumps": 1,
-          "changed": false,
-          "lines": [
-            337,
-            337
-          ],
-          "classes": [
-            25,
-            25
-          ],
-          "members": [
-            262,
-            262
-          ],
-          "added": {
-            "classes": 0,
-            "members": 0
-          },
-          "removed": {
-            "classes": 0,
-            "members": 0
-          }
         }
       },
       "gap": {
@@ -2933,8 +2953,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#s12-build-logic",
               "heading": "S12. Build logic",
-              "paragraph": "Responsibility: hold every piece of build configuration that more than one module needs, once, as convention plugins the modules apply. · Placement: an included build, `build-logic/`, brought in through `pluginManagement { includeBuild(\"build-logic\") }`. Precompiled script plugins are the entry points; logic that deserves a name or a test is a plain Kotlin class beside them (`convention-plugins`; the JVM-library convention arrives with its first module in `module-split`). · Owns: · a publishing convention: the publishing plugin, signing of every publication, the shared POM metadata, Dokka …",
-              "hash": "09415a245863"
+              "paragraph": "Responsibility: hold every piece of build configuration that more than one module needs, once, as plugins the modules apply. · Placement: two forms, one after the other. · This repository's own conventions, an included build, `build-logic/`, brought in through `pluginManagement { includeBuild(\"build-logic\") }`. Precompiled script plugins are the entry points; logic that deserves a name or a test is a plain Kotlin class beside them (`convention-plugins`; the JVM-library convention arrives with its first module in `module-split`, in the least form that module needs). · The plugins of the …",
+              "hash": "201c3c8ec4aa"
             }
           },
           {
@@ -2943,8 +2963,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#s12-build-logic",
               "heading": "S12. Build logic",
-              "paragraph": "Responsibility: hold every piece of build configuration that more than one module needs, once, as convention plugins the modules apply. · Placement: an included build, `build-logic/`, brought in through `pluginManagement { includeBuild(\"build-logic\") }`. Precompiled script plugins are the entry points; logic that deserves a name or a test is a plain Kotlin class beside them (`convention-plugins`; the JVM-library convention arrives with its first module in `module-split`). · Owns: · a publishing convention: the publishing plugin, signing of every publication, the shared POM metadata, Dokka …",
-              "hash": "09415a245863"
+              "paragraph": "Responsibility: hold every piece of build configuration that more than one module needs, once, as plugins the modules apply. · Placement: two forms, one after the other. · This repository's own conventions, an included build, `build-logic/`, brought in through `pluginManagement { includeBuild(\"build-logic\") }`. Precompiled script plugins are the entry points; logic that deserves a name or a test is a plain Kotlin class beside them (`convention-plugins`; the JVM-library convention arrives with its first module in `module-split`, in the least form that module needs). · The plugins of the …",
+              "hash": "201c3c8ec4aa"
             }
           },
           {
@@ -2953,8 +2973,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#s15-api-reference-jars",
               "heading": "S15. API reference jars",
-              "paragraph": "Responsibility: ship each published component's API reference as its javadoc jar. · Placement: the publishing convention applies Dokka 2 in V2 mode and sets `failOnWarning`; each library convention, and the umbrella's script, names the Dokka publication task as the source of its javadoc jar; the root script aggregates the library modules and sets `failOnWarning` too (`convention-plugins`; the aggregation of two modules and the umbrella's jar arrive with `module-split`). · Owns: the javadoc jars of all six components. Each of the core module's four carries the same Dokka output, with the pages …",
-              "hash": "a31a59bb0382"
+              "paragraph": "Responsibility: ship each published component's API reference as its javadoc jar. · Placement: the publishing convention applies Dokka 2 in V2 mode and sets `failOnWarning`; each library convention, and the umbrella's script, names the Dokka publication task as the source of its javadoc jar; the root script aggregates the library modules and sets `failOnWarning` too (`convention-plugins`; the aggregation of two modules and the umbrella's jar arrive with `module-split`). From `build-framework` on the library modules' jars come from the framework's publishing plugin. It generates the reference …",
+              "hash": "792377c7ae5e"
             }
           },
           {
@@ -2963,8 +2983,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#s16-publication-proof-and-release-set",
               "heading": "S16. Publication proof and release set",
-              "paragraph": "Responsibility: prove the published shape before anything is uploaded, and make an upload hold the whole set or nothing. · Placement: the publishing convention and the root script. The comparison is a procedure, not a task, and every remaining unit that touches the build runs it, from `kotlin-logging-version` on. `convention-plugins` adds the rehearsal repository; `module-split` adds the release set and the component-set assertion; `release` runs the whole (section 11.4). · Owns: · the publication comparison: the generated POM and Gradle module file of every publication, built at one checkout …",
-              "hash": "47a4d7c418e6"
+              "paragraph": "Responsibility: prove the published shape before anything is uploaded, and make an upload hold the whole set or nothing. · Placement: the publishing convention and the root script. The comparison is a procedure, not a task, and every unit that touches the build runs it, from `kotlin-logging-version` on. `convention-plugins` adds the rehearsal repository; `module-split` adds the release set and the component-set assertion; `release` runs the whole (section 11.4). The rehearsal repository, the release set and the assertion stay this repository's own on the build framework, and `build-framework` …",
+              "hash": "eb1fa50351e9"
             }
           }
         ],
@@ -2985,123 +3005,17 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     },
     {
-      "id": "java-floor",
-      "group": "Remaining units",
-      "name": "Java floor 17, guarded in check",
-      "system": "java-floor",
-      "where": "build-logic/, settings.gradle.kts",
-      "unit": {
-        "n": 5,
-        "slug": "java-floor",
-        "blockedBy": [
-          25
-        ],
-        "issue": 23,
-        "dates": {
-          "created": "2026-11-21",
-          "landed": null
-        }
-      },
-      "gap": {
-        "kind": "risk",
-        "summary": "The Java floor and the build's toolchain are one setting, with no `-Xjdk-release` and no guard in `check` (#23). The next toolchain bump would raise the shipped bytecode unnoticed, as 2.2.0 shipped at class-file major 67, usable only from JDK 23.",
-        "evidence": [
-          "`build.gradle.kts:31` — `val jvmFloor = 17`, feeding `jvmToolchain` (:35), `jvmTarget` (:51) and the by-hand attribute (:54)",
-          "`settings.gradle.kts:2` — the foojay toolchain resolver 1.0.0",
-          "`architecture.md` §3.2 — the released 2.2.0 is class-file major 67 and declares `org.gradle.jvm.version` 23"
-        ],
-        "source": "architecture.md",
-        "link": "architecture.md#31-this-repository-at-the-baseline"
-      },
-      "options": [
-        {
-          "id": "release-flag-and-guard",
-          "name": "One constant driving `jvmTarget` and `-Xjdk-release` and the published attribute, no toolchain, and `verifyJavaFloor` in `check`",
-          "verdict": "accepted",
-          "why": "The floor becomes a property of the output, stated once and checked on the classes and the dependencies, whatever JDK runs the build.",
-          "source": "architecture.md S13",
-          "link": "architecture.md#s13-java-floor"
-        },
-        {
-          "id": "toolchain-floor",
-          "name": "`jvmToolchain(17)` as the Java floor",
-          "verdict": "declined",
-          "why": "One setting for two things: the next toolchain bump would raise the shipped bytecode without anyone deciding it, a clean machine must download a JDK, and the dependencies' floor stays unchecked.",
-          "wins": "If the build JDK were fixed at the floor for good.",
-          "source": "architecture.md §10",
-          "link": "architecture.md#10-alternatives-considered"
-        },
-        {
-          "id": "jvmtarget-alone",
-          "name": "`jvmTarget` alone, without `-Xjdk-release`",
-          "verdict": "declined",
-          "why": "It fixes the class-file version but leaves every newer JDK API callable from a newer build JDK, a failure that shows only at run time on Java 17.",
-          "wins": "If the build always ran on JDK 17.",
-          "source": "architecture.md §10",
-          "link": "architecture.md#10-alternatives-considered"
-        }
-      ],
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "One floor constant, 17, drives `jvmTarget` and `-Xjdk-release` inside the `jvm` target and the published `TargetJvmVersion` attribute.",
-            "ref": "architecture.md#s13-java-floor",
-            "excerpt": {
-              "ref": "architecture.md#s13-java-floor",
-              "heading": "S13. Java floor",
-              "paragraph": "Responsibility: make 17 the oldest Java release every JVM artifact runs on, state it once, and fail `check` when the built output or its dependencies break it. · Placement: `build-logic` (`java-floor`): one constant, one registration entry point that every module publishing a JVM variant calls, and the guard task. · Owns: · compile settings, both from the constant: `jvmTarget` and `-Xjdk-release` at the same value. In the multiplatform module they sit inside `jvm { compilerOptions }`, so the flag does not reach the web compilations; in the Kotlin/JVM module on the `kotlin {}` extension. The …",
-              "hash": "677ff2ca441b"
-            }
-          },
-          {
-            "text": "The build requests no toolchain, so the toolchain resolver leaves the settings.",
-            "ref": "architecture.md#s13-java-floor",
-            "excerpt": {
-              "ref": "architecture.md#s13-java-floor",
-              "heading": "S13. Java floor",
-              "paragraph": "Responsibility: make 17 the oldest Java release every JVM artifact runs on, state it once, and fail `check` when the built output or its dependencies break it. · Placement: `build-logic` (`java-floor`): one constant, one registration entry point that every module publishing a JVM variant calls, and the guard task. · Owns: · compile settings, both from the constant: `jvmTarget` and `-Xjdk-release` at the same value. In the multiplatform module they sit inside `jvm { compilerOptions }`, so the flag does not reach the web compilations; in the Kotlin/JVM module on the `kotlin {}` extension. The …",
-              "hash": "677ff2ca441b"
-            }
-          },
-          {
-            "text": "`verifyJavaFloor` runs in `check`, reading the class-file versions of the jar and its runtime classpath and the attribute of every published JVM variant.",
-            "ref": "architecture.md#s13-java-floor",
-            "excerpt": {
-              "ref": "architecture.md#s13-java-floor",
-              "heading": "S13. Java floor",
-              "paragraph": "Responsibility: make 17 the oldest Java release every JVM artifact runs on, state it once, and fail `check` when the built output or its dependencies break it. · Placement: `build-logic` (`java-floor`): one constant, one registration entry point that every module publishing a JVM variant calls, and the guard task. · Owns: · compile settings, both from the constant: `jvmTarget` and `-Xjdk-release` at the same value. In the multiplatform module they sit inside `jvm { compilerOptions }`, so the flag does not reach the web compilations; in the Kotlin/JVM module on the `kotlin {}` extension. The …",
-              "hash": "677ff2ca441b"
-            }
-          }
-        ],
-        "defense": "Build-only: the floor becomes a property of the output, stated once and checked on the classes and their runtime classpath, whatever JDK runs the build. It comes before the split, so the two new modules are created at the floor.",
-        "tests": [
-          "`check`: `verifyJavaFloor`, which fails when the target or the attribute is taken away; a probe calling a JDK 21 API does not compile on a newer JDK"
-        ],
-        "risks": [
-          "`-Xjdk-release` is an unstable compiler flag that needs the compile JDK's `ct.sym`; if a later Kotlin drops or renames it, the guard still holds the class-file version and the published attribute"
-        ],
-        "source": "architecture.md §11.2, unit 5",
-        "link": "architecture.md#112-remaining-units-and-landing-order"
-      },
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #23."
-      }
-    },
-    {
       "id": "module-split",
       "group": "Remaining units",
       "name": "Module split: core, desktop and the umbrella",
       "system": "module-layout-and-published-shape",
       "where": "GeneralTools-core/, GeneralTools-desktop/, GeneralTools/",
       "unit": {
-        "n": 6,
+        "n": 5,
         "slug": "module-split",
         "blockedBy": [
           20,
-          23
+          25
         ],
         "issue": 21,
         "dates": {
@@ -3111,10 +3025,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "board": "21-module-split/dashboard.html",
         "folder": "21-module-split/",
         "live": {
-          "step": "plan",
-          "since": "2026-12-25T23:14:38Z",
-          "updated": "2026-12-26T01:18:51Z",
-          "detail": "What the change leaves behind is recorded: six published components in place of four, nothing new for a consumer before 3.0.0, the state boards of all nine systems to generate again, what the later units keep and edit, three follow-ups and six known gaps. One follow-up is the release's: the organization now publishes through a workflow of its own, which has to be given the three modules.",
+          "step": "branch",
+          "since": "2026-12-26T01:21:57Z",
+          "updated": "2026-12-26T01:21:57Z",
+          "detail": "The plan is accepted: the library becomes a core module, a desktop module and an umbrella that are uploaded together, and no question is left open.",
           "steps": [
             "sizing",
             "interview",
@@ -3136,57 +3050,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "status": "planned",
           "branch": null,
           "event": {
-            "name": "plan-stage",
-            "at": "2026-12-26T01:18:51Z"
-          },
-          "research": {
-            "phase": "complete",
-            "drafted": 0,
-            "since": {
-              "complete": "2026-12-26T00:17:16Z"
-            },
-            "nothing": true
-          },
-          "plan": {
-            "state": "re-pass",
-            "from": "parent",
-            "since": "2026-12-25T23:14:38Z",
-            "stages": [
-              {
-                "id": "re-pass",
-                "state": "done",
-                "started": "2026-12-25T23:14:38Z",
-                "finished": "2026-12-26T00:49:32Z",
-                "report": "The unit's slice of the design holds against the code as built. A trial of the three-module layout builds, tests and publishes the six components as designed. The design now also states who sets the umbrella's platform attribute, what a plain Maven build resolves until the root POM is rewritten, and which changelog section collects the branch's entries."
-              },
-              {
-                "id": "write",
-                "state": "done",
-                "started": "2026-12-26T00:49:32Z",
-                "finished": "2026-12-26T01:07:59Z",
-                "report": "The plan is written in full: the moves, the build's conventions, the three modules, the README and changelog texts, the tests, and a proof that keeps the state before the split and compares it with the state after it."
-              },
-              {
-                "id": "check",
-                "state": "done",
-                "started": "2026-12-26T01:07:59Z",
-                "finished": "2026-12-26T01:10:39Z",
-                "report": "The plan holds: its text alone, applied to the baseline, gives the tree that was built and tested, and its commands gave the results it states. The check made two things exact: a script divides the API dumps, because a dump's last empty line counts, and the texts on uploads and Maven say what the build does.",
-                "result": "accepted"
-              },
-              {
-                "id": "consequences",
-                "state": "done",
-                "started": "2026-12-26T01:10:39Z",
-                "finished": "2026-12-26T01:18:51Z",
-                "report": "What the change leaves behind is recorded: six published components in place of four, nothing new for a consumer before 3.0.0, the state boards of all nine systems to generate again, what the later units keep and edit, three follow-ups and six known gaps. One follow-up is the release's: the organization now publishes through a workflow of its own, which has to be given the three modules."
-              },
-              {
-                "id": "report",
-                "state": "current",
-                "started": "2026-12-26T01:18:51Z"
-              }
-            ]
+            "name": "plan-accepted",
+            "at": "2026-12-26T01:21:57Z"
           },
           "history": {
             "sizing": [
@@ -3195,6 +3060,62 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "ended": "2026-12-25T23:14:38Z",
                 "endedBy": "sized",
                 "to": "plan"
+              }
+            ],
+            "plan": [
+              {
+                "since": "2026-12-25T23:14:38Z",
+                "ended": "2026-12-26T01:21:57Z",
+                "endedBy": "plan-accepted",
+                "to": "branch",
+                "event": {
+                  "name": "plan-stage",
+                  "at": "2026-12-26T01:18:51Z"
+                },
+                "detail": "What the change leaves behind is recorded: six published components in place of four, nothing new for a consumer before 3.0.0, the state boards of all nine systems to generate again, what the later units keep and edit, three follow-ups and six known gaps. One follow-up is the release's: the organization now publishes through a workflow of its own, which has to be given the three modules.",
+                "plan": {
+                  "state": "re-pass",
+                  "from": "parent",
+                  "since": "2026-12-25T23:14:38Z",
+                  "stages": [
+                    {
+                      "id": "re-pass",
+                      "state": "done",
+                      "started": "2026-12-25T23:14:38Z",
+                      "finished": "2026-12-26T00:49:32Z",
+                      "report": "The unit's slice of the design holds against the code as built. A trial of the three-module layout builds, tests and publishes the six components as designed. The design now also states who sets the umbrella's platform attribute, what a plain Maven build resolves until the root POM is rewritten, and which changelog section collects the branch's entries."
+                    },
+                    {
+                      "id": "write",
+                      "state": "done",
+                      "started": "2026-12-26T00:49:32Z",
+                      "finished": "2026-12-26T01:07:59Z",
+                      "report": "The plan is written in full: the moves, the build's conventions, the three modules, the README and changelog texts, the tests, and a proof that keeps the state before the split and compares it with the state after it."
+                    },
+                    {
+                      "id": "check",
+                      "state": "done",
+                      "started": "2026-12-26T01:07:59Z",
+                      "finished": "2026-12-26T01:10:39Z",
+                      "report": "The plan holds: its text alone, applied to the baseline, gives the tree that was built and tested, and its commands gave the results it states. The check made two things exact: a script divides the API dumps, because a dump's last empty line counts, and the texts on uploads and Maven say what the build does.",
+                      "result": "accepted"
+                    },
+                    {
+                      "id": "consequences",
+                      "state": "done",
+                      "started": "2026-12-26T01:10:39Z",
+                      "finished": "2026-12-26T01:18:51Z",
+                      "report": "What the change leaves behind is recorded: six published components in place of four, nothing new for a consumer before 3.0.0, the state boards of all nine systems to generate again, what the later units keep and edit, three follow-ups and six known gaps. One follow-up is the release's: the organization now publishes through a workflow of its own, which has to be given the three modules."
+                    },
+                    {
+                      "id": "report",
+                      "state": "done",
+                      "started": "2026-12-26T01:18:51Z",
+                      "finished": "2026-12-26T01:21:57Z",
+                      "report": "The plan is accepted: the library becomes a core module, a desktop module and an umbrella that are uploaded together, and no question is left open."
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -3214,16 +3135,35 @@ window.dashboardLive&&window.dashboardLive("plan",
                   "label": "Nothing to research; the plan next"
                 }
               ],
-              "milestones": []
+              "milestones": [
+                {
+                  "date": "2026-11-22",
+                  "label": "Gap from the parent's research",
+                  "ref": "../research/README.md#published-shape-after-the-split",
+                  "note": "The parent's verified research on the published shape after the split, the convention plugins and the version catalog. This unit found nothing further to research: a trial of the three-module layout built, tested and published the six components as designed."
+                }
+              ]
             }
           }
         },
         "run": {
-          "visits": [],
-          "activeMs": null,
+          "visits": [
+            {
+              "step": "plan",
+              "label": "Plan",
+              "family": "planning",
+              "shade": 100,
+              "from": "2026-12-25T23:14:38Z",
+              "to": "2026-12-26T01:21:57Z",
+              "ms": 7639000
+            }
+          ],
+          "activeMs": 7639000,
           "untimed": 2,
-          "rows": 0,
-          "asBuilt": {},
+          "rows": 13,
+          "asBuilt": {
+            "pending": 13
+          },
           "qa": [],
           "sized": "2026-12-25T23:14:38Z",
           "merged": null
@@ -3368,7 +3308,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s14-module-layout-and-published-shape",
               "heading": "S14. Module layout and published shape",
               "paragraph": "Responsibility: decide which code ships in which artifact, how the artifacts depend on each other, and what a consumer's build resolves. · Placement: three Gradle modules, each in a folder named after it, each project named after its artifact; the settings file; each module's own script (`module-split`).",
-              "hash": "cebcde00f4d4"
+              "hash": "ee7d47b46c71"
             }
           },
           {
@@ -3378,7 +3318,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s8-misc-helpers",
               "heading": "S8. Misc helpers",
               "paragraph": "Responsibility: the small general helpers, split by what they need from the platform. · Placement: the core module: `Misc.kt` (common) and `MiscJvm.kt` (JVM source set), both starting with `@file:JvmMultifileClass` and `@file:JvmName(\"MiscKt\")` (explicit `kotlin.jvm` imports), so every function stays on the facade `MiscKt`: · common: `capitalizeEveryWord`, `evaluateList(list: Iterable<T>, validator: (T) -> Boolean)`, `profile`, `onException` (public `inline`), `forEveryIndexed`, `forEvery`, `trimIfLongerThan`; · JVM: `String.asURL()`, `read(textFile)`, `Logger.time(...)`. · Owns: the …",
-              "hash": "27f79dfdb605"
+              "hash": "538992ceef10"
             }
           },
           {
@@ -3388,7 +3328,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s9-desktop-edge",
               "heading": "S9. Desktop edge",
               "paragraph": "Responsibility: everything that drives a desktop: the screen, the mouse and keyboard, the browser and image files, through AWT and commons-io. · Placement: built in the single module's JVM source set (`UserActions.kt`, facade `UserActionsKt`). `module-split` moves it to the `GeneralTools-desktop` module (S14), in the unchanged package `com.spartanlabs.generaltools`, so its facade keeps its name and every caller's import and every linked call site stay valid. · Owns: `implementation(commons-io)`, the only place that dependency is visible, and the explicit `java.awt.Rectangle` import, which …",
-              "hash": "b0b544c5e6ac"
+              "hash": "b1b16dd49ec1"
             }
           },
           {
@@ -3398,7 +3338,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s14-module-layout-and-published-shape",
               "heading": "S14. Module layout and published shape",
               "paragraph": "Responsibility: decide which code ships in which artifact, how the artifacts depend on each other, and what a consumer's build resolves. · Placement: three Gradle modules, each in a folder named after it, each project named after its artifact; the settings file; each module's own script (`module-split`).",
-              "hash": "cebcde00f4d4"
+              "hash": "ee7d47b46c71"
             }
           },
           {
@@ -3418,7 +3358,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s14-module-layout-and-published-shape",
               "heading": "S14. Module layout and published shape",
               "paragraph": "Responsibility: decide which code ships in which artifact, how the artifacts depend on each other, and what a consumer's build resolves. · Placement: three Gradle modules, each in a folder named after it, each project named after its artifact; the settings file; each module's own script (`module-split`).",
-              "hash": "cebcde00f4d4"
+              "hash": "ee7d47b46c71"
             }
           },
           {
@@ -3428,7 +3368,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s14-module-layout-and-published-shape",
               "heading": "S14. Module layout and published shape",
               "paragraph": "Responsibility: decide which code ships in which artifact, how the artifacts depend on each other, and what a consumer's build resolves. · Placement: three Gradle modules, each in a folder named after it, each project named after its artifact; the settings file; each module's own script (`module-split`).",
-              "hash": "cebcde00f4d4"
+              "hash": "ee7d47b46c71"
             }
           },
           {
@@ -3438,7 +3378,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#s14-module-layout-and-published-shape",
               "heading": "S14. Module layout and published shape",
               "paragraph": "Responsibility: decide which code ships in which artifact, how the artifacts depend on each other, and what a consumer's build resolves. · Placement: three Gradle modules, each in a folder named after it, each project named after its artifact; the settings file; each module's own script (`module-split`).",
-              "hash": "cebcde00f4d4"
+              "hash": "ee7d47b46c71"
             }
           },
           {
@@ -3448,7 +3388,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#113-break-ledger-and-proof",
               "heading": "11.3 Break ledger and proof",
               "paragraph": "The ledger. Rows are the differences from the committed 2.2.0 baseline in the plugin's listing, the built unit that landed them, and the proof for what the dump cannot show. The build confirmed them: at `29dd4ff` the JVM dump differs from the baseline by exactly these rows.",
-              "hash": "c0522f426e0a"
+              "hash": "f9d7e30e83e5"
             }
           },
           {
@@ -3457,8 +3397,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#s16-publication-proof-and-release-set",
               "heading": "S16. Publication proof and release set",
-              "paragraph": "Responsibility: prove the published shape before anything is uploaded, and make an upload hold the whole set or nothing. · Placement: the publishing convention and the root script. The comparison is a procedure, not a task, and every remaining unit that touches the build runs it, from `kotlin-logging-version` on. `convention-plugins` adds the rehearsal repository; `module-split` adds the release set and the component-set assertion; `release` runs the whole (section 11.4). · Owns: · the publication comparison: the generated POM and Gradle module file of every publication, built at one checkout …",
-              "hash": "47a4d7c418e6"
+              "paragraph": "Responsibility: prove the published shape before anything is uploaded, and make an upload hold the whole set or nothing. · Placement: the publishing convention and the root script. The comparison is a procedure, not a task, and every unit that touches the build runs it, from `kotlin-logging-version` on. `convention-plugins` adds the rehearsal repository; `module-split` adds the release set and the component-set assertion; `release` runs the whole (section 11.4). The rehearsal repository, the release set and the assertion stay this repository's own on the build framework, and `build-framework` …",
+              "hash": "eb1fa50351e9"
             }
           },
           {
@@ -3467,8 +3407,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#81-this-repository",
               "heading": "8.1 This repository",
-              "paragraph": "Build files. The one root script becomes a catalog (S11), a `build-logic` build (S12), a root aggregator script, and one script per module that holds only what is the module's own. `gradle.properties` gains the group, the one version and Dokka's plugin mode. `settings.gradle.kts` includes `build-logic` and the three modules, gives the root project its own name, and loses the toolchain resolver. The Gradle wrapper is untouched. · CI (`.github/workflows/Build.yml`). No change. `./gradlew build` already means `check` on every project, so it runs each module's tests, `checkKotlinAbi`, …",
-              "hash": "a2260274536c"
+              "paragraph": "Build files. The one root script becomes a catalog (S11), a `build-logic` build (S12), a root aggregator script, and one script per module that holds only what is the module's own. `gradle.properties` gains the group, the one version and Dokka's plugin mode. `settings.gradle.kts` includes `build-logic` and the three modules and gives the root project its own name. `build-framework` then replaces the conventions with the framework's plugins, imports the framework's catalog in the settings, and moves the Gradle wrapper from 9.0.0 to the release the framework is tested on. It settles whether the …",
+              "hash": "aa52c658efb2"
             }
           }
         ],
@@ -3487,7 +3427,312 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Not started; maps to the existing issue #21, with #17 folded in."
+        "summary": "#21's run has started; it is not merged yet.",
+        "changes": [
+          {
+            "what": "The root POM's rewrite for plain Maven is not part of this unit; it comes with #41. A Maven build that declares `GeneralTools` or `GeneralTools-desktop` still gets real classes, because the desktop module's POM names `GeneralTools-core-jvm`.",
+            "why": "The build framework's plugins bring the rewrite one unit later, and nothing is released from the branch in between.",
+            "when": "Design revision of 2026-12-25",
+            "ref": "3eccb15",
+            "link": "architecture.md#s14-module-layout-and-published-shape"
+          },
+          {
+            "what": "The Java floor has no guard yet when this unit lands: the new modules take the constant the core module uses, and `verifyJavaFloor` comes with #41.",
+            "why": "The unit that guarded the floor before the split (#23) is now part of the build's move onto the build framework, which follows it.",
+            "when": "Design revision of 2026-12-25",
+            "ref": "3eccb15",
+            "link": "architecture.md#s13-java-floor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-floor",
+      "group": "Remaining units",
+      "name": "Java floor 17, guarded in check",
+      "system": "java-floor",
+      "where": "build-logic/, settings.gradle.kts",
+      "unit": {
+        "n": null,
+        "slug": "java-floor",
+        "blockedBy": [
+          21,
+          41
+        ],
+        "issue": 23,
+        "dates": {
+          "created": "2026-11-21",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "risk",
+        "summary": "The Java floor and the build's toolchain are one setting, with no `-Xjdk-release` and no guard in `check` (#23). The next toolchain bump would raise the shipped bytecode unnoticed, as 2.2.0 shipped at class-file major 67, usable only from JDK 23.",
+        "evidence": [
+          "`build.gradle.kts:31` — `val jvmFloor = 17`, feeding `jvmToolchain` (:35), `jvmTarget` (:51) and the by-hand attribute (:54)",
+          "`settings.gradle.kts:2` — the foojay toolchain resolver 1.0.0",
+          "`architecture.md` §3.2 — the released 2.2.0 is class-file major 67 and declares `org.gradle.jvm.version` 23"
+        ],
+        "source": "architecture.md",
+        "link": "architecture.md#31-this-repository-at-the-baseline"
+      },
+      "options": [
+        {
+          "id": "release-flag-and-guard",
+          "name": "One constant driving `jvmTarget` and `-Xjdk-release` and the published attribute, no toolchain, and `verifyJavaFloor` in `check`",
+          "verdict": "accepted",
+          "why": "The floor becomes a property of the output, stated once and checked on the classes and the dependencies, whatever JDK runs the build.",
+          "source": "architecture.md S13",
+          "link": "architecture.md#s13-java-floor"
+        },
+        {
+          "id": "toolchain-floor",
+          "name": "`jvmToolchain(17)` as the Java floor",
+          "verdict": "declined",
+          "why": "One setting for two things: the next toolchain bump would raise the shipped bytecode without anyone deciding it, a clean machine must download a JDK, and the dependencies' floor stays unchecked.",
+          "wins": "If the build JDK were fixed at the floor for good.",
+          "source": "architecture.md §10",
+          "link": "architecture.md#10-alternatives-considered"
+        },
+        {
+          "id": "jvmtarget-alone",
+          "name": "`jvmTarget` alone, without `-Xjdk-release`",
+          "verdict": "declined",
+          "why": "It fixes the class-file version but leaves every newer JDK API callable from a newer build JDK, a failure that shows only at run time on Java 17.",
+          "wins": "If the build always ran on JDK 17.",
+          "source": "architecture.md §10",
+          "link": "architecture.md#10-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "One floor constant, 17, drives `jvmTarget` and `-Xjdk-release` inside the `jvm` target and the published `TargetJvmVersion` attribute.",
+            "ref": "architecture.md#s13-java-floor",
+            "excerpt": {
+              "ref": "architecture.md#s13-java-floor",
+              "heading": "S13. Java floor",
+              "paragraph": "Responsibility: make 17 the oldest Java release every JVM artifact runs on, state it once, and fail `check` when the built output or its dependencies break it. · Placement: `build-logic` (`java-floor`): one constant, one registration entry point that every module publishing a JVM variant calls, and the guard task. · Owns: · compile settings, both from the constant: `jvmTarget` and `-Xjdk-release` at the same value. In the multiplatform module they sit inside `jvm { compilerOptions }`, so the flag does not reach the web compilations; in the Kotlin/JVM module on the `kotlin {}` extension. The …",
+              "hash": "677ff2ca441b"
+            }
+          },
+          {
+            "text": "The build requests no toolchain, so the toolchain resolver leaves the settings.",
+            "ref": "architecture.md#s13-java-floor",
+            "excerpt": {
+              "ref": "architecture.md#s13-java-floor",
+              "heading": "S13. Java floor",
+              "paragraph": "Responsibility: make 17 the oldest Java release every JVM artifact runs on, state it once, and fail `check` when the built output or its dependencies break it. · Placement: `build-logic` (`java-floor`): one constant, one registration entry point that every module publishing a JVM variant calls, and the guard task. · Owns: · compile settings, both from the constant: `jvmTarget` and `-Xjdk-release` at the same value. In the multiplatform module they sit inside `jvm { compilerOptions }`, so the flag does not reach the web compilations; in the Kotlin/JVM module on the `kotlin {}` extension. The …",
+              "hash": "677ff2ca441b"
+            }
+          },
+          {
+            "text": "`verifyJavaFloor` runs in `check`, reading the class-file versions of the jar and its runtime classpath and the attribute of every published JVM variant.",
+            "ref": "architecture.md#s13-java-floor",
+            "excerpt": {
+              "ref": "architecture.md#s13-java-floor",
+              "heading": "S13. Java floor",
+              "paragraph": "Responsibility: make 17 the oldest Java release every JVM artifact runs on, state it once, and fail `check` when the built output or its dependencies break it. · Placement: `build-logic` (`java-floor`): one constant, one registration entry point that every module publishing a JVM variant calls, and the guard task. · Owns: · compile settings, both from the constant: `jvmTarget` and `-Xjdk-release` at the same value. In the multiplatform module they sit inside `jvm { compilerOptions }`, so the flag does not reach the web compilations; in the Kotlin/JVM module on the `kotlin {}` extension. The …",
+              "hash": "677ff2ca441b"
+            }
+          }
+        ],
+        "defense": "Build-only: the floor becomes a property of the output, stated once and checked on the classes and their runtime classpath, whatever JDK runs the build. It comes before the split, so the two new modules are created at the floor.",
+        "tests": [
+          "`check`: `verifyJavaFloor`, which fails when the target or the attribute is taken away; a probe calling a JDK 21 API does not compile on a newer JDK"
+        ],
+        "risks": [
+          "`-Xjdk-release` is an unstable compiler flag that needs the compile JDK's `ct.sym`; if a later Kotlin drops or renames it, the guard still holds the class-file version and the published attribute"
+        ],
+        "source": "architecture.md §11.2, unit 5",
+        "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "No unit of its own any more: #23 is settled with the build's move onto the build framework (#41), whose plugins bring the floor's setting and its guard. Until #41 lands, one constant, 17, drives the toolchain, the class-file target and the published attribute, and nothing in `check` guards it.",
+        "changes": [
+          {
+            "what": "The Java floor and its guard are part of the build's move onto the build framework (#41) and have no unit of their own.",
+            "why": "The framework's plugins set the floor and guard it, so a guard on this repository's own conventions would be written and replaced before anything is released.",
+            "when": "Design revision of 2026-12-25",
+            "ref": "3eccb15",
+            "link": "architecture.md#s13-java-floor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-framework",
+      "group": "Remaining units",
+      "name": "The build on the organization's build framework",
+      "system": "build-logic",
+      "where": "build-logic/, settings.gradle.kts, gradle/, the three modules' scripts",
+      "unit": {
+        "n": 6,
+        "slug": "build-framework",
+        "issue": 41,
+        "blockedBy": [
+          21,
+          "SpartanLaboratories/.github#36",
+          "SpartanLaboratories/SpartanLabsBuildFramework#68",
+          "SpartanLaboratories/SpartanLabsBuildFramework#20",
+          "SpartanLaboratories/SpartanLabsBuildFramework#15"
+        ],
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "3.0.0 is built by conventions of this repository's own, where the organization has a build framework for the same work (#41). The Java floor and the toolchain are one setting with no guard in `check` (#23), a plain Maven build gets no class from the multiplatform root (#17), and the POM names an address GitHub no longer serves (#40). The library also carries a tier annotation of its own, which the organization now publishes for all its libraries.",
+        "evidence": [
+          "`build-logic/src/main/kotlin/` at 56d93e9 — the three conventions: publishing, multiplatform library and test sets",
+          "`build-logic/src/main/kotlin/generaltools.kotlin-multiplatform-library.gradle.kts:41` at 56d93e9 — `jvmToolchain(jvmFloor)`: one value for the toolchain and the floor",
+          "`build-logic/src/main/kotlin/generaltools.published-library.gradle.kts:55` at 56d93e9 — the `git://` connection",
+          "`architecture.md` §8.2, \"What else the build framework replaces\""
+        ],
+        "source": "architecture.md §8.2",
+        "link": "architecture.md#82-adoption-verdicts"
+      },
+      "options": [
+        {
+          "id": "after-the-split",
+          "name": "The framework's plugins in place of this repository's conventions, after the module split and before the review, with the Java floor, the root POM for plain Maven, the POM's address and `markers-core` in the same unit",
+          "verdict": "accepted",
+          "why": "Each of them comes with the framework's plugins, and nothing is released in between. Apart from the split, each comparison of the published files shows one change: the modules, then the tools under them.",
+          "source": "architecture.md §11.2",
+          "link": "architecture.md#112-remaining-units-and-landing-order"
+        },
+        {
+          "id": "before-the-split",
+          "name": "The build's move before the module split",
+          "verdict": "declined",
+          "why": "The move waits for three releases of the framework, and the split needs none of them. Split first, the library is the case the framework's multiplatform plugin is designed against.",
+          "wins": "If the framework's releases were out when the split started.",
+          "source": "architecture.md §10",
+          "link": "architecture.md#10-alternatives-considered"
+        },
+        {
+          "id": "after-the-release",
+          "name": "3.0.0 released on its own conventions, and its build moved afterwards",
+          "verdict": "declined",
+          "why": "The move changes the package of a public annotation and the compiler that writes the web artifacts, so after 3.0.0 it is a major release of its own, for the same consumers.",
+          "wins": "If 3.0.0 could not wait for the framework's releases, or a consumer had to stay on Kotlin 2.1, or on Kotlin 2.4 for the web.",
+          "source": "architecture.md §10",
+          "link": "architecture.md#10-alternatives-considered"
+        },
+        {
+          "id": "floor-and-pom-here-first",
+          "name": "The Java floor and the root POM's rewrite built on this repository's own conventions first",
+          "verdict": "declined",
+          "why": "They would be written, tested and replaced before anything is released.",
+          "wins": "If 3.0.0 were released before the build moved onto the framework.",
+          "source": "architecture.md §10",
+          "link": "architecture.md#10-alternatives-considered"
+        },
+        {
+          "id": "own-annotation",
+          "name": "The library's own `SupportedExtension` kept",
+          "verdict": "declined",
+          "why": "The organization's libraries would mark one tier with two annotations, and replacing it after the release changes a published package.",
+          "wins": "If a consumer had to stay on Kotlin 2.1, which cannot read `markers-core`.",
+          "source": "architecture.md §10",
+          "link": "architecture.md#10-alternatives-considered"
+        }
+      ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The framework's plugins, applied from Maven Central, take the conventions' place: the multiplatform one on the core module, the Kotlin/JVM one on the desktop module and the publishing one on both.",
+            "ref": "architecture.md#s12-build-logic",
+            "excerpt": {
+              "ref": "architecture.md#s12-build-logic",
+              "heading": "S12. Build logic",
+              "paragraph": "Responsibility: hold every piece of build configuration that more than one module needs, once, as plugins the modules apply. · Placement: two forms, one after the other. · This repository's own conventions, an included build, `build-logic/`, brought in through `pluginManagement { includeBuild(\"build-logic\") }`. Precompiled script plugins are the entry points; logic that deserves a name or a test is a plain Kotlin class beside them (`convention-plugins`; the JVM-library convention arrives with its first module in `module-split`, in the least form that module needs). · The plugins of the …",
+              "hash": "201c3c8ec4aa"
+            }
+          },
+          {
+            "text": "The module layout, the umbrella and its jars' check, the constraint, the module names, the release set, the rehearsal repository and the component listing stay this repository's own, fitted to the framework's plugins.",
+            "ref": "architecture.md#s12-build-logic",
+            "excerpt": {
+              "ref": "architecture.md#s12-build-logic",
+              "heading": "S12. Build logic",
+              "paragraph": "Responsibility: hold every piece of build configuration that more than one module needs, once, as plugins the modules apply. · Placement: two forms, one after the other. · This repository's own conventions, an included build, `build-logic/`, brought in through `pluginManagement { includeBuild(\"build-logic\") }`. Precompiled script plugins are the entry points; logic that deserves a name or a test is a plain Kotlin class beside them (`convention-plugins`; the JVM-library convention arrives with its first module in `module-split`, in the least form that module needs). · The plugins of the …",
+              "hash": "201c3c8ec4aa"
+            }
+          },
+          {
+            "text": "The Java floor is the framework's one setting, 17, stated once for all three modules and guarded in `check` by `verifyJavaFloor` (#23).",
+            "ref": "architecture.md#s13-java-floor",
+            "excerpt": {
+              "ref": "architecture.md#s13-java-floor",
+              "heading": "S13. Java floor",
+              "paragraph": "Responsibility: make 17 the oldest Java release every JVM artifact runs on, state it once, and fail `check` when the built output or its dependencies break it. · Placement: the build framework's floor, `javaFloor = 17`, stated once for all three modules (`build-framework`, which settles #23). · Owns: · compile settings, from the one setting: Kotlin and Java compile for that release, and neither may use a newer JDK API. In the multiplatform module that is the `jvm` target alone, so nothing of it reaches the web compilations; · the published attribute: `org.gradle.jvm.version` 17 on every …",
+              "hash": "b05acf09fa58"
+            }
+          },
+          {
+            "text": "The core's root POM holds one compile dependency, on `GeneralTools-core-jvm`, so a plain Maven build on `GeneralTools-core` alone gets classes (#17).",
+            "ref": "architecture.md#s14-module-layout-and-published-shape",
+            "excerpt": {
+              "ref": "architecture.md#s14-module-layout-and-published-shape",
+              "heading": "S14. Module layout and published shape",
+              "paragraph": "Responsibility: decide which code ships in which artifact, how the artifacts depend on each other, and what a consumer's build resolves. · Placement: three Gradle modules, each in a folder named after it, each project named after its artifact; the settings file; each module's own script (`module-split`).",
+              "hash": "ee7d47b46c71"
+            }
+          },
+          {
+            "text": "The POM's repository address is derived from the `https` one, and its licence is named by its SPDX identifier (#40).",
+            "ref": "architecture.md#82-adoption-verdicts",
+            "excerpt": {
+              "ref": "architecture.md#82-adoption-verdicts",
+              "heading": "8.2 Adoption verdicts",
+              "paragraph": "Every existing class or file that uses a mechanism 3.0.0 replaces or sits beside gets an answer. \"In scope\" names the unit; \"follow-up\" names the work and its trigger. The tables down to \"Other files that touch the new surface\" concern the mechanisms of the built units: the units they name are built unless a row says otherwise, and their paths and line numbers are those of tag `2.2.0`. The tables after them concern the mechanisms of the units after the baseline, with paths and line numbers at `29dd4ff`. Four of those units have landed (section 11.2), and the verdicts that name them are …",
+              "hash": "01da107dad46"
+            }
+          },
+          {
+            "text": "`markers-core`'s `SupportedExtension` takes the place of the library's own annotation.",
+            "ref": "architecture.md#s4-geometry-value-core",
+            "excerpt": {
+              "ref": "architecture.md#s4-geometry-value-core",
+              "heading": "S4. Geometry value core",
+              "paragraph": "Responsibility: the mutable coordinate-pair value types, their equality contract, and the import-gated arithmetic on them. · Placement: `commonMain`: · `com.spartanlabs.geometry`: `TwoDoubles.kt`, `Point.kt` holding `Point` and `Dimensions`, and a new internal equality-helper file; · `com.spartanlabs.geometry.arithmetic`: one file, `geometry/arithmetic/Arithmetic.kt`, facade `ArithmeticKt`; · `com.spartanlabs.generaltools`: the opt-in marker and the `SupportedExtension` annotation. · Public shapes (contract with every other system):",
+              "hash": "4293e9c34610"
+            }
+          },
+          {
+            "text": "The differences meant in what is published are listed first, and the comparison has to show those and no others.",
+            "ref": "architecture.md#s16-publication-proof-and-release-set",
+            "excerpt": {
+              "ref": "architecture.md#s16-publication-proof-and-release-set",
+              "heading": "S16. Publication proof and release set",
+              "paragraph": "Responsibility: prove the published shape before anything is uploaded, and make an upload hold the whole set or nothing. · Placement: the publishing convention and the root script. The comparison is a procedure, not a task, and every unit that touches the build runs it, from `kotlin-logging-version` on. `convention-plugins` adds the rehearsal repository; `module-split` adds the release set and the component-set assertion; `release` runs the whole (section 11.4). The rehearsal repository, the release set and the assertion stay this repository's own on the build framework, and `build-framework` …",
+              "hash": "eb1fa50351e9"
+            }
+          }
+        ],
+        "defense": "It changes the tools under the same modules, after the split has changed the modules on the same tools, so each comparison shows one of the two. It waits for three releases of the build framework and for the organization's release process to recognise the framework's publishing plugin, and it lands before the review, because it can change sources and takes conventions away together with their tests.",
+        "tests": [
+          "`check`: the framework's floor guard passes on all three modules, and fails when the floor or the published attribute is taken away",
+          "`verifyComponentSet` reads the whole published shape, the root POM for plain Maven included",
+          "The tests of a convention that is replaced go with it; those of what stays, stay"
+        ],
+        "risks": [
+          "The three releases it waits for set its start; until then the branch has no guard on the Java floor, and nothing is released from it",
+          "Byte identity cannot prove it, because the compiler, every jar and web library, a dependency and the POM's metadata all change",
+          "The web artifacts are then written by Kotlin 2.5.0, so a web consumer needs Kotlin 2.5"
+        ],
+        "source": "architecture.md §11.2, unit 6",
+        "link": "architecture.md#112-remaining-units-and-landing-order"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #41; its run has not started. It starts once #21 has landed and the releases it waits for are out."
       }
     },
     {
@@ -3500,7 +3745,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "n": 7,
         "slug": "built-units-review",
         "blockedBy": [
-          21
+          21,
+          41
         ],
         "issue": 30,
         "dates": {
@@ -3537,8 +3783,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#112-remaining-units-and-landing-order",
               "heading": "11.2 Remaining units and landing order",
-              "paragraph": "Eight units remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. Six map to an existing issue; the review and the release need an issue each before they are planned.",
-              "hash": "84ef95ae1d23"
+              "paragraph": "Eight units follow the built ones. The first four have landed, and four remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. `build-framework` settles three further issues with its own: #23, #17 and #40.",
+              "hash": "27f58a86ac72"
             }
           },
           {
@@ -3547,8 +3793,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#112-remaining-units-and-landing-order",
               "heading": "11.2 Remaining units and landing order",
-              "paragraph": "Eight units remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. Six map to an existing issue; the review and the release need an issue each before they are planned.",
-              "hash": "84ef95ae1d23"
+              "paragraph": "Eight units follow the built ones. The first four have landed, and four remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. `build-framework` settles three further issues with its own: #23, #17 and #40.",
+              "hash": "27f58a86ac72"
             }
           },
           {
@@ -3557,8 +3803,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#112-remaining-units-and-landing-order",
               "heading": "11.2 Remaining units and landing order",
-              "paragraph": "Eight units remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. Six map to an existing issue; the review and the release need an issue each before they are planned.",
-              "hash": "84ef95ae1d23"
+              "paragraph": "Eight units follow the built ones. The first four have landed, and four remain. Each is a sub-issue of #7, branches from the integration branch and lands into it through its own pull request (A13), and is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. `build-framework` settles three further issues with its own: #23, #17 and #40.",
+              "hash": "27f58a86ac72"
             }
           },
           {
@@ -3567,8 +3813,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "architecture.md#81-this-repository",
               "heading": "8.1 This repository",
-              "paragraph": "Build files. The one root script becomes a catalog (S11), a `build-logic` build (S12), a root aggregator script, and one script per module that holds only what is the module's own. `gradle.properties` gains the group, the one version and Dokka's plugin mode. `settings.gradle.kts` includes `build-logic` and the three modules, gives the root project its own name, and loses the toolchain resolver. The Gradle wrapper is untouched. · CI (`.github/workflows/Build.yml`). No change. `./gradlew build` already means `check` on every project, so it runs each module's tests, `checkKotlinAbi`, …",
-              "hash": "a2260274536c"
+              "paragraph": "Build files. The one root script becomes a catalog (S11), a `build-logic` build (S12), a root aggregator script, and one script per module that holds only what is the module's own. `gradle.properties` gains the group, the one version and Dokka's plugin mode. `settings.gradle.kts` includes `build-logic` and the three modules and gives the root project its own name. `build-framework` then replaces the conventions with the framework's plugins, imports the framework's catalog in the settings, and moves the Gradle wrapper from 9.0.0 to the release the framework is tested on. It settles whether the …",
+              "hash": "aa52c658efb2"
             }
           }
         ],
@@ -3584,7 +3830,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #30; its run has not started. It starts once #21 has landed."
+        "summary": "Filed as #30; its run has not started. It starts once #21 and #41 have landed.",
+        "changes": [
+          {
+            "what": "The review comes after the build's move onto the build framework (#41), not directly after the module split.",
+            "why": "The move can change sources, through the tier annotation and through what the framework's checks find, and it takes conventions away together with their tests, so the review reads what ships.",
+            "when": "Design revision of 2026-12-25",
+            "ref": "3eccb15",
+            "link": "architecture.md#112-remaining-units-and-landing-order"
+          }
+        ]
       }
     },
     {
@@ -3601,8 +3856,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           20,
           24,
           25,
-          23,
           21,
+          41,
           30
         ],
         "issue": 31,
@@ -3660,7 +3915,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#114-release-in-detail",
               "heading": "11.4 `release` in detail",
               "paragraph": "The unit has no feature code. It proves the tree that will land, finishes the documents that describe it, and then lands it. The smoke project and the MyGameTools clone live outside the repository and are discarded afterwards.",
-              "hash": "05f2169dfd2f"
+              "hash": "9bc08bf8b509"
             }
           },
           {
@@ -3670,7 +3925,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#114-release-in-detail",
               "heading": "11.4 `release` in detail",
               "paragraph": "The unit has no feature code. It proves the tree that will land, finishes the documents that describe it, and then lands it. The smoke project and the MyGameTools clone live outside the repository and are discarded afterwards.",
-              "hash": "05f2169dfd2f"
+              "hash": "9bc08bf8b509"
             }
           },
           {
@@ -3680,7 +3935,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#114-release-in-detail",
               "heading": "11.4 `release` in detail",
               "paragraph": "The unit has no feature code. It proves the tree that will land, finishes the documents that describe it, and then lands it. The smoke project and the MyGameTools clone live outside the repository and are discarded afterwards.",
-              "hash": "05f2169dfd2f"
+              "hash": "9bc08bf8b509"
             }
           },
           {
@@ -3690,7 +3945,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#114-release-in-detail",
               "heading": "11.4 `release` in detail",
               "paragraph": "The unit has no feature code. It proves the tree that will land, finishes the documents that describe it, and then lands it. The smoke project and the MyGameTools clone live outside the repository and are discarded afterwards.",
-              "hash": "05f2169dfd2f"
+              "hash": "9bc08bf8b509"
             }
           },
           {
@@ -3700,7 +3955,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#114-release-in-detail",
               "heading": "11.4 `release` in detail",
               "paragraph": "The unit has no feature code. It proves the tree that will land, finishes the documents that describe it, and then lands it. The smoke project and the MyGameTools clone live outside the repository and are discarded afterwards.",
-              "hash": "05f2169dfd2f"
+              "hash": "9bc08bf8b509"
             }
           },
           {
@@ -3710,7 +3965,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#114-release-in-detail",
               "heading": "11.4 `release` in detail",
               "paragraph": "The unit has no feature code. It proves the tree that will land, finishes the documents that describe it, and then lands it. The smoke project and the MyGameTools clone live outside the repository and are discarded afterwards.",
-              "hash": "05f2169dfd2f"
+              "hash": "9bc08bf8b509"
             }
           },
           {
@@ -3720,7 +3975,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "architecture.md#114-release-in-detail",
               "heading": "11.4 `release` in detail",
               "paragraph": "The unit has no feature code. It proves the tree that will land, finishes the documents that describe it, and then lands it. The smoke project and the MyGameTools clone live outside the repository and are discarded afterwards.",
-              "hash": "05f2169dfd2f"
+              "hash": "9bc08bf8b509"
             }
           }
         ],
@@ -3739,7 +3994,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending",
-        "summary": "Filed as #31; its run has not started. It starts once #26, #20, #24, #25, #23, #21 and #30 have landed."
+        "summary": "Filed as #31; its run has not started. It starts once #21, #41 and #30 have landed.",
+        "changes": [
+          {
+            "what": "The smoke matrix takes a Kotlin 2.5 multiplatform project in place of a Kotlin 2.4 one, and the Kotlin 2.1.20 JVM project is now the recorded case that fails to compile.",
+            "why": "On the build framework the web artifacts are written by Kotlin 2.5.0, and the core module's API carries `markers-core`, which a Kotlin 2.1.20 compiler cannot read.",
+            "when": "Design revision of 2026-12-25",
+            "ref": "3eccb15",
+            "link": "architecture.md#114-release-in-detail"
+          }
+        ]
       }
     }
   ],
@@ -3766,7 +4030,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "effect": "none",
         "compat": "notable",
-        "summary": "Unaffected until it moves to a MyGameTools release built on 3.0.0; then 27 lines in 8 files follow the rename.",
+        "summary": "Unaffected until it moves to a MyGameTools release built on 3.0.0. By then it compiles with Kotlin 2.2.0 or later, since a 2.1.20 compiler cannot read what 3.0.0 requires, and 27 lines in 8 files follow the rename.",
         "system": null,
         "link": "impact.md#1-who-is-affected"
       },
@@ -3798,7 +4062,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "JS and Wasm consumers",
         "kind": "consumer",
         "effect": "additive",
-        "summary": "The library is usable from `js` and `wasmJs` through `GeneralTools-core`, on Kotlin 2.4 or newer; Kotlin/Wasm is Beta, so the web artifacts carry a weaker practical promise than the JVM ones. The umbrella is JVM-only.",
+        "summary": "The library is usable from `js` and `wasmJs` through `GeneralTools-core`, on Kotlin 2.5 or newer; Kotlin/Wasm is Beta, so the web artifacts carry a weaker practical promise than the JVM ones. The umbrella is JVM-only.",
         "system": null,
         "link": "impact.md#34-platform-floors"
       },
@@ -3822,9 +4086,17 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "MyGameServer, WebTools and SpartanGraphics",
         "kind": "repository",
         "effect": "none",
-        "summary": "Nothing changes for them. SpartanGraphics would declare `GeneralTools-core` in its common code if it adopts the library.",
+        "summary": "Nothing changes for them on their own. SpartanGraphics declares `GeneralTools-core` in its common code once 3.0.0 is published; its `js` target needs Kotlin 2.5 for that.",
         "system": null,
         "link": "impact.md#1-who-is-affected"
+      },
+      {
+        "who": "JVM consumers on Kotlin 2.1",
+        "kind": "consumer",
+        "effect": "breaking",
+        "summary": "They cannot compile against 3.0.0: the core module's API carries an annotation of `markers-core`, which requires `kotlin-stdlib` 2.3.0, and a Kotlin 2.2.0 compiler reads that while a 2.1.20 one does not. Such a consumer stays on 2.2.0; none is known that has to.",
+        "system": null,
+        "link": "impact.md#34-platform-floors"
       }
     ],
     "adaptation": [
@@ -3976,7 +4248,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "surface": "`com.spartanlabs.geometry.arithmetic`",
         "change": "added",
         "tier": "supported-extension",
-        "summary": "`plus`, `minus`, `times` and `div` for `Point` and `Dimensions`, available to a file that imports them, with the `SupportedExtension` annotation that marks the tier.",
+        "summary": "`plus`, `minus`, `times` and `div` for `Point` and `Dimensions`, available to a file that imports them. The `SupportedExtension` annotation that marks the tier is `markers-core`'s, in `com.spartanlabs.annotation`.",
         "system": null,
         "link": "architecture.md#9-extension-and-stability"
       }
@@ -4075,6 +4347,18 @@ window.dashboardLive&&window.dashboardLive("plan",
             "ref": "25-convention-plugins/plan.md#the-builds-own-tests-step-3"
           }
         ]
+      },
+      {
+        "unit": "module-split",
+        "basis": "plan",
+        "summary": "Six components take the place of the branch's four, with the same classes in them: `GeneralTools-core` and its three target artifacts, `GeneralTools-desktop`, and `GeneralTools` as an umbrella without classes. A 2.x consumer keeps its line; common code and web builds declare `GeneralTools-core`. A Maven build that holds 2.2.0 beside a new artifact has to exclude it, and the two JVM jars cannot be used together on the Java module path. The maintainer gains one upload for all three modules and a written list of what they publish.",
+        "release": {
+          "bump": "none",
+          "rides": "3.0.0",
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the two CHANGELOG entries wait in its section of unreleased work."
+        },
+        "source": "21-module-split/consequences.md",
+        "link": "21-module-split/consequences.md#published-artifacts"
       }
     ],
     "changes": [
@@ -4112,6 +4396,34 @@ window.dashboardLive&&window.dashboardLive("plan",
         "none": true,
         "why": "It moved the build into convention plugins and filled the javadoc jars with Dokka's pages as the adoption table and the architecture planned them: no consumer's coordinate, dependency, API surface, adaptation or conversion step changed, and no version moved.",
         "ref": "impact.md#54-unit-4-convention-plugins-25"
+      },
+      {
+        "what": "A web consumer needs Kotlin 2.5 or newer, not 2.4",
+        "why": "The revised design builds 3.0.0 on the build framework (#41), whose compiler is Kotlin 2.5.0, and a web library carries the version of the compiler that wrote it.",
+        "when": "Design revision of 2026-12-25",
+        "ref": "impact.md#34-platform-floors",
+        "entry": "downstream.5"
+      },
+      {
+        "what": "A JVM consumer needs Kotlin 2.2.0 or later; Kotlin 2.1.20 was to read the artifacts too",
+        "why": "The tier annotation comes from `markers-core`, which requires `kotlin-stdlib` 2.3.0.",
+        "when": "Design revision of 2026-12-25",
+        "ref": "impact.md#34-platform-floors",
+        "entry": "downstream.9"
+      },
+      {
+        "what": "SpartanGraphics is to declare `GeneralTools-core` once 3.0.0 is published, where nothing was planned for it",
+        "why": "The order of its work and this one's is now set in one roadmap.",
+        "when": "Design revision of 2026-12-25",
+        "ref": "impact.md#42-in-other-repositories-notes-only-nothing-is-filed-or-changed-from-here",
+        "entry": "downstream.8"
+      },
+      {
+        "what": "The annotation that marks the arithmetic package's tier is `markers-core`'s, not the library's own",
+        "why": "The organization's libraries mark one tier with one annotation, and replacing it after the release would be a major release.",
+        "when": "Design revision of 2026-12-25",
+        "ref": "impact.md#2-adoption-in-this-repository",
+        "entry": "api.12"
       }
     ]
   },
@@ -4186,7 +4498,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     {
       "label": "Architecture",
       "path": "architecture.md",
-      "note": "the amended design: requirements (§2), the baseline (§3), the sixteen systems (§6), alternatives (§10), the seven built units and the eight remaining units in landing order (§11), the release in detail (§11.4), risks (§12)"
+      "note": "the design as revised on 2026-12-25: requirements (§2), the baseline (§3), the sixteen systems (§6), alternatives (§10), the seven built units and the eight units after them in landing order (§11), the release in detail (§11.4), risks (§12)"
     },
     {
       "label": "plan-kmp-build.md",
@@ -4234,9 +4546,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       "note": "the consequences as planned: who is affected, adoption in this repository, the blast radius, the platform floors and the follow-ups"
     },
     {
+      "label": "Superseded architecture, 2026-12-25",
+      "path": "superseded/architecture-2026-12-25.md",
+      "note": "the design the present one replaces: the Java floor a unit of its own before the module split, and the build on this repository's own conventions"
+    },
+    {
       "label": "Superseded architecture",
       "path": "superseded/architecture-2026-11-22.md",
-      "note": "the design the amended architecture replaces"
+      "note": "the design before the amendment of 2026-11-22"
     },
     {
       "label": "Superseded release plan",

@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Convention plugins and Dokka javadoc jars",
   "issueTitle": "Keep the shared build configuration in convention plugins",
   "function": "The organization's multiplatform policy has every multiplatform library keep its shared build configuration in convention plugins, in a `build-logic` build that the repository's settings include ([Multiplatform libraries: Convention plugins](https://github.com/SpartanLaboratories/.github/blob/main/policy/build/multiplatform.md#convention-plugins)). On `feat/issue-7-kotlin-multiplatform` the whole build configuration is in the one `build.gradle.kts`, with nothing a second module could apply; the published javadoc jars are empty, and no repository exists to rehearse a publication against (#25). This unit, the fourth of the remaining Kotlin Multiplatform units, works in two steps. First it adds the included `build-logic` build with the publishing, multiplatform-library and test-set conventions and the shared constants, makes the one module apply them, and moves the group and the version to `gradle.properties`, with no published file changing. Then it ships Dokka's pages as each publication's javadoc jar, generated in Dokka's V2 mode with `failOnWarning`, and defines a file repository the release is rehearsed against. The README's Build & test section says where the shared configuration lives and names the Dokka task, and a CHANGELOG entry records the API reference. What it leaves provable: after the first step every POM and module file is byte-identical, jar and klib hashes included; after the second only the javadoc jars differ, from empty to Dokka pages; the existing KDoc passes `failOnWarning`; and the web test tasks still run 354 tests each, with `-PtestLevel` selecting on every test task.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-05T14:41:31Z",
   "parent": {
     "issue": 7,
@@ -683,9 +683,9 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "merge",
-    "since": "2026-12-06T20:19:32Z",
-    "updated": "2026-12-06T20:20:28Z",
+    "step": "landed",
+    "since": "2026-12-06T20:20:36Z",
+    "updated": "2026-12-06T20:20:36Z",
     "detail": "Landed in PR #39.",
     "steps": [
       "sizing",
@@ -1139,7 +1139,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "open": [],
     "event": {
       "name": "landed",
-      "at": "2026-12-06T20:20:28Z"
+      "at": "2026-12-06T20:20:36Z"
     },
     "history": {
       "sizing": [
@@ -1956,6 +1956,19 @@ window.dashboardLive&&window.dashboardLive("plan",
           },
           "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
         }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-06T20:19:32Z",
+          "ended": "2026-12-06T20:20:36Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-06T20:20:28Z"
+          },
+          "detail": "Landed in PR #39."
+        }
       ]
     },
     "next": null,
@@ -2401,6 +2414,40 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The included `build-logic` build is brought in by `pluginManagement { includeBuild(\"build-logic\") }` in `settings.gradle.kts` and holds the shared build configuration.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Its three conventions, `generaltools.published-library`, `generaltools.kotlin-multiplatform-library` and `generaltools.test-sets`, are precompiled script plugins named by their files.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`com.spartanlabs.generaltools.build` holds the plain Kotlin beside them: `GeneralToolsBuild`, `Catalog`, `parseTestLevels` and, beside it, `buildLogicTestTasks`, and in `Rehearsal.kt` the rehearsal repository's directory and its shared cleanup task.",
+            "state": "amended"
+          },
+          {
+            "text": "`GeneralToolsBuild` is the only public declaration, holding the Java floor, Dokka's publication task and the rehearsal repository's name, directory and cleanup task; `Catalog`, `parseTestLevels`, `buildLogicTestTasks` and the rehearsal helpers are `internal`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The catalog holds JUnit 5.14.5 as `junit-bom`, with `junit-jupiter` and `junit-platform-launcher` taking their version from it, and MockK 1.14.13 for the component tests; `build-logic` runs its tests on the JUnit Platform through `test`, which runs every set, and a task for each of the seven test sets, `gatingTest` to `uatTest`, each filtered to its set's package and passing when the set has no tests.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`build-logic`'s build script registers a test task for each of the seven test sets beside `test`, each filtered to its set's package and passing when the set has no tests; MockK joins its test dependencies, and `buildLogicTestTasks` joins the parser in `TestLevels.kt`.",
+            "why": "Quality Review 1 found build-logic's tests bound to one test set: `-PtestLevel=deterministic` ran all of them and `-PtestLevel=component` none. The revised plan's third step gives each set a task of its own, so a selection runs build-logic's tests of the selected sets and no others, as it does the library's.",
+            "when": "Resolution",
+            "link": "plan.md#the-builds-own-tests-step-3"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2488,40 +2535,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements 1, The layout, Failure paths, Assumptions 3 and 7",
         "link": "plan.md#the-layout"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The included `build-logic` build is brought in by `pluginManagement { includeBuild(\"build-logic\") }` in `settings.gradle.kts` and holds the shared build configuration.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Its three conventions, `generaltools.published-library`, `generaltools.kotlin-multiplatform-library` and `generaltools.test-sets`, are precompiled script plugins named by their files.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`com.spartanlabs.generaltools.build` holds the plain Kotlin beside them: `GeneralToolsBuild`, `Catalog`, `parseTestLevels` and, beside it, `buildLogicTestTasks`, and in `Rehearsal.kt` the rehearsal repository's directory and its shared cleanup task.",
-            "state": "amended"
-          },
-          {
-            "text": "`GeneralToolsBuild` is the only public declaration, holding the Java floor, Dokka's publication task and the rehearsal repository's name, directory and cleanup task; `Catalog`, `parseTestLevels`, `buildLogicTestTasks` and the rehearsal helpers are `internal`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The catalog holds JUnit 5.14.5 as `junit-bom`, with `junit-jupiter` and `junit-platform-launcher` taking their version from it, and MockK 1.14.13 for the component tests; `build-logic` runs its tests on the JUnit Platform through `test`, which runs every set, and a task for each of the seven test sets, `gatingTest` to `uatTest`, each filtered to its set's package and passing when the set has no tests.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`build-logic`'s build script registers a test task for each of the seven test sets beside `test`, each filtered to its set's package and passing when the set has no tests; MockK joins its test dependencies, and `buildLogicTestTasks` joins the parser in `TestLevels.kt`.",
-            "why": "Quality Review 1 found build-logic's tests bound to one test set: `-PtestLevel=deterministic` ran all of them and `-PtestLevel=component` none. The revised plan's third step gives each set a task of its own, so a selection runs build-logic's tests of the selected sets and no others, as it does the library's.",
-            "when": "Resolution",
-            "link": "plan.md#the-builds-own-tests-step-3"
-          }
-        ]
       }
     },
     {
@@ -2558,6 +2571,31 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/README.md#build-structure-convention-plugins-and-the-version-catalog"
         }
       ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`generaltools.published-library` applies the publishing plugin and sets `publishToMavenCentral()`, `signAllPublications()` and the shared POM: URL, inception year, licence, developer and SCM.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It applies the publishing plugin alone and states no platform.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`configure(KotlinMultiplatform(...))` sits in the multiplatform-library convention, after the Kotlin plugin is applied.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`repositories { mavenCentral() }` is declared in the publishing convention, with a comment saying why not in the settings.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`build.gradle.kts` keeps `coordinates(...)` and the POM name and description.",
+            "state": "as-planned"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2642,31 +2680,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements 1-2, Composition",
         "link": "plan.md#composition"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`generaltools.published-library` applies the publishing plugin and sets `publishToMavenCentral()`, `signAllPublications()` and the shared POM: URL, inception year, licence, developer and SCM.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It applies the publishing plugin alone and states no platform.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`configure(KotlinMultiplatform(...))` sits in the multiplatform-library convention, after the Kotlin plugin is applied.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`repositories { mavenCentral() }` is declared in the publishing convention, with a comment saying why not in the settings.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`build.gradle.kts` keeps `coordinates(...)` and the POM name and description.",
-            "state": "as-planned"
-          }
-        ]
       }
     },
     {
@@ -2695,6 +2708,27 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#82-adoption-verdicts"
         }
       ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`generaltools.kotlin-multiplatform-library` applies the Kotlin Multiplatform plugin, then `generaltools.published-library`, then `generaltools.test-sets`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It holds the language and API pins derived from the catalog's `kotlin-floor`, the `jvm`, `js` and `wasmJs` targets, `explicitApi()`, `abiValidation()`, the `kotlin-stdlib` split, the test dependencies and `useJUnitPlatform()`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`GeneralToolsBuild.JAVA_FLOOR`, 17, drives `jvmToolchain`, the `jvm` target's `jvmTarget` and its `TargetJvmVersion` attribute, as the literal did.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`build.gradle.kts` applies only this convention and keeps kotlin-logging, slf4j-api and commons-io.",
+            "state": "as-planned"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2770,27 +2804,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements 1-2, Composition, Interfaces with sibling units",
         "link": "plan.md#composition"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`generaltools.kotlin-multiplatform-library` applies the Kotlin Multiplatform plugin, then `generaltools.published-library`, then `generaltools.test-sets`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It holds the language and API pins derived from the catalog's `kotlin-floor`, the `jvm`, `js` and `wasmJs` targets, `explicitApi()`, `abiValidation()`, the `kotlin-stdlib` split, the test dependencies and `useJUnitPlatform()`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`GeneralToolsBuild.JAVA_FLOOR`, 17, drives `jvmToolchain`, the `jvm` target's `jvmTarget` and its `TargetJvmVersion` attribute, as the literal did.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`build.gradle.kts` applies only this convention and keeps kotlin-logging, slf4j-api and commons-io.",
-            "state": "as-planned"
-          }
-        ]
       }
     },
     {
@@ -2845,6 +2858,64 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#non-goals"
         }
       ],
+      "asBuilt": {
+        "state": "deviated",
+        "statements": [
+          {
+            "text": "`generaltools.test-sets` keeps `-PtestLevel` as it was: the same seven sets, failure text and lifecycle line, and the filter on every `AbstractTestTask`; the seven names come from `testLevels`, one internal list in `TestLevels.kt` that the convention and the tests read, and `build-logic`'s build script keeps its own copy, its comment naming that list.",
+            "state": "amended"
+          },
+          {
+            "text": "`parseTestLevels(raw, known): Result<List<String>>` is an `internal` function in `TestLevels.kt`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The convention unwraps the `Result` in one place, throwing a `GradleException` at configuration.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`ParseTestLevelsTest` holds ten tests in the deterministic set, on JUnit 5: the plan's eight, and two that fix that set names are case-sensitive and that a padded unknown name is reported trimmed.",
+            "state": "amended",
+            "ref": "final-implementation.md#1-what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#1-what-was-built",
+              "heading": "1. What was built",
+              "paragraph": "Each file is as `plan.md` gives it, except where section 2 says otherwise. Each file the plan gives whole matches its text line for line at its step's commit, apart from the three test classes that the first and third readings of section 2 change.",
+              "hash": "3481a3aa8e91"
+            }
+          },
+          {
+            "text": "`check` depends on `:build-logic:test` when `-PtestLevel` is unset, and otherwise on `:build-logic:<set>Test` for each selected set, in the order given, through `buildLogicTestTasks`, whose three tests in the deterministic set fix the mapping; `TestSetPackagesTest`, one test in the integration set, holds every test class of `build-logic` to one set's package, so each runs in its set's task.",
+            "state": "deviated"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`ParseTestLevelsTest` holds ten tests, not eight: one fixes that set names are case-sensitive (`Deterministic` is reported unknown), one that a padded unknown name is reported trimmed.",
+            "why": "The plan's eight tests left two rules of `parseTestLevels` open; the new tests record what it already does, so a change to either rule fails a test. `parseTestLevels` itself is unchanged.",
+            "when": "Resolution"
+          },
+          {
+            "what": "`check` runs `build-logic`'s tests of the selected sets alone: it depends on `:test` only when `-PtestLevel` is unset, else on each selected set's own task, in place of one dependency on `:test` whenever the deterministic set was selected or none was. `BuildLogicTestTasksTest`, three tests in the deterministic set, fixes the mapping from a selection to the tasks.",
+            "why": "Quality Review 1 found build-logic's tests bound to one test set: `-PtestLevel=deterministic` ran all of them and `-PtestLevel=component` none. The revised plan's third step gives each set a task of its own, so a selection runs build-logic's tests of the selected sets and no others, as it does the library's.",
+            "when": "Resolution",
+            "link": "plan.md#the-builds-own-tests-step-3"
+          },
+          {
+            "what": "`TestSetPackagesTest`, one test in the integration set, checks that every top-level test class of `build-logic` sits in one of the seven sets' packages, reading each class's name from its class file rather than its path, so a class under a wrongly cased set fails it.",
+            "why": "Quality Review 2 found no test pinning the test classes to their sets' packages: each set's task passes when it finds no test, so a class outside every set's package would run under `test` alone and in no set's task.",
+            "when": "Correction",
+            "link": "final-implementation.md#a-test-of-where-the-tests-sit"
+          },
+          {
+            "what": "The seven set names are kept in one list, `testLevels` in `TestLevels.kt`, which the convention, `BuildLogicTestTasksTest` and `TestSetPackagesTest` read, in place of a copy in the convention and one in the tests; the build script keeps its own copy, its comment naming the list. `-PtestLevel` accepts the same names in the same order, and the unknown-set text is unchanged.",
+            "why": "Quality Review 2 found the seven set names kept in more than one list. A build script cannot read its own build's sources, so the build script's copy stays.",
+            "when": "Correction",
+            "link": "final-implementation.md#one-list-of-the-seven-sets"
+          }
+        ],
+        "summary": null
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2930,64 +3001,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements 4-5, Tests, Failure paths",
         "link": "plan.md#tests"
-      },
-      "asBuilt": {
-        "state": "deviated",
-        "statements": [
-          {
-            "text": "`generaltools.test-sets` keeps `-PtestLevel` as it was: the same seven sets, failure text and lifecycle line, and the filter on every `AbstractTestTask`; the seven names come from `testLevels`, one internal list in `TestLevels.kt` that the convention and the tests read, and `build-logic`'s build script keeps its own copy, its comment naming that list.",
-            "state": "amended"
-          },
-          {
-            "text": "`parseTestLevels(raw, known): Result<List<String>>` is an `internal` function in `TestLevels.kt`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The convention unwraps the `Result` in one place, throwing a `GradleException` at configuration.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`ParseTestLevelsTest` holds ten tests in the deterministic set, on JUnit 5: the plan's eight, and two that fix that set names are case-sensitive and that a padded unknown name is reported trimmed.",
-            "state": "amended",
-            "ref": "final-implementation.md#1-what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#1-what-was-built",
-              "heading": "1. What was built",
-              "paragraph": "Each file is as `plan.md` gives it, except where section 2 says otherwise. Each file the plan gives whole matches its text line for line at its step's commit, apart from the three test classes that the first and third readings of section 2 change.",
-              "hash": "3481a3aa8e91"
-            }
-          },
-          {
-            "text": "`check` depends on `:build-logic:test` when `-PtestLevel` is unset, and otherwise on `:build-logic:<set>Test` for each selected set, in the order given, through `buildLogicTestTasks`, whose three tests in the deterministic set fix the mapping; `TestSetPackagesTest`, one test in the integration set, holds every test class of `build-logic` to one set's package, so each runs in its set's task.",
-            "state": "deviated"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`ParseTestLevelsTest` holds ten tests, not eight: one fixes that set names are case-sensitive (`Deterministic` is reported unknown), one that a padded unknown name is reported trimmed.",
-            "why": "The plan's eight tests left two rules of `parseTestLevels` open; the new tests record what it already does, so a change to either rule fails a test. `parseTestLevels` itself is unchanged.",
-            "when": "Resolution"
-          },
-          {
-            "what": "`check` runs `build-logic`'s tests of the selected sets alone: it depends on `:test` only when `-PtestLevel` is unset, else on each selected set's own task, in place of one dependency on `:test` whenever the deterministic set was selected or none was. `BuildLogicTestTasksTest`, three tests in the deterministic set, fixes the mapping from a selection to the tasks.",
-            "why": "Quality Review 1 found build-logic's tests bound to one test set: `-PtestLevel=deterministic` ran all of them and `-PtestLevel=component` none. The revised plan's third step gives each set a task of its own, so a selection runs build-logic's tests of the selected sets and no others, as it does the library's.",
-            "when": "Resolution",
-            "link": "plan.md#the-builds-own-tests-step-3"
-          },
-          {
-            "what": "`TestSetPackagesTest`, one test in the integration set, checks that every top-level test class of `build-logic` sits in one of the seven sets' packages, reading each class's name from its class file rather than its path, so a class under a wrongly cased set fails it.",
-            "why": "Quality Review 2 found no test pinning the test classes to their sets' packages: each set's task passes when it finds no test, so a class outside every set's package would run under `test` alone and in no set's task.",
-            "when": "Correction",
-            "link": "final-implementation.md#a-test-of-where-the-tests-sit"
-          },
-          {
-            "what": "The seven set names are kept in one list, `testLevels` in `TestLevels.kt`, which the convention, `BuildLogicTestTasksTest` and `TestSetPackagesTest` read, in place of a copy in the convention and one in the tests; the build script keeps its own copy, its comment naming the list. `-PtestLevel` accepts the same names in the same order, and the unknown-set text is unchanged.",
-            "why": "Quality Review 2 found the seven set names kept in more than one list. A build script cannot read its own build's sources, so the build script's copy stays.",
-            "when": "Correction",
-            "link": "final-implementation.md#one-list-of-the-seven-sets"
-          }
-        ],
-        "summary": null
       }
     },
     {
@@ -3025,6 +3038,36 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`build-logic`'s settings import `gradle/libs.versions.toml` as its own catalog, `libs`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`build-logic`'s build script turns the `kotlin-multiplatform`, `vanniktech-maven-publish` and `dokka` plugin aliases into its dependencies through one `marker()` helper, so each plugin version is written once, in the catalog.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The conventions read `kotlin-floor`, `kotlin-stdlib-floor` and `logback-classic` through `Catalog`, whose failure names the missing alias and the catalog file; `CatalogTest`, six component tests against MockK mocks, fixes a hit and a miss of each kind with the exact failure text, and a project without the catalog `libs`.",
+            "state": "amended"
+          },
+          {
+            "text": "`build.gradle.kts` still reads the catalog through the generated `libs` accessors.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The catalog gains `mockk` as a version and a library, a test dependency of `build-logic` alone, and `CatalogTest`, six component tests on MockK mocks of `VersionCatalog`, `VersionConstraint`, `VersionCatalogsExtension` and `Project`, fixes `Catalog` and `Project.catalog`: each lookup's hit and miss with the exact failure text, and a project without the catalog `libs`.",
+            "why": "Quality Review 1 found no test reaching the catalog helper's miss branches. A hand-written fake is not used, because the library lookup returns a Gradle `Provider`, which plugin authors are not meant to implement.",
+            "when": "Resolution",
+            "link": "plan.md#the-builds-own-tests-step-3"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3101,36 +3144,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements 6, The layout, Failure paths",
         "link": "plan.md#build-logicsrcmainkotlincomspartanlabsgeneraltoolsbuildcatalogkt-new"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`build-logic`'s settings import `gradle/libs.versions.toml` as its own catalog, `libs`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`build-logic`'s build script turns the `kotlin-multiplatform`, `vanniktech-maven-publish` and `dokka` plugin aliases into its dependencies through one `marker()` helper, so each plugin version is written once, in the catalog.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The conventions read `kotlin-floor`, `kotlin-stdlib-floor` and `logback-classic` through `Catalog`, whose failure names the missing alias and the catalog file; `CatalogTest`, six component tests against MockK mocks, fixes a hit and a miss of each kind with the exact failure text, and a project without the catalog `libs`.",
-            "state": "amended"
-          },
-          {
-            "text": "`build.gradle.kts` still reads the catalog through the generated `libs` accessors.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The catalog gains `mockk` as a version and a library, a test dependency of `build-logic` alone, and `CatalogTest`, six component tests on MockK mocks of `VersionCatalog`, `VersionConstraint`, `VersionCatalogsExtension` and `Project`, fixes `Catalog` and `Project.catalog`: each lookup's hit and miss with the exact failure text, and a project without the catalog `libs`.",
-            "why": "Quality Review 1 found no test reaching the catalog helper's miss branches. A hand-written fake is not used, because the library lookup returns a Gradle `Provider`, which plugin authors are not meant to implement.",
-            "when": "Resolution",
-            "link": "plan.md#the-builds-own-tests-step-3"
-          }
-        ]
       }
     },
     {
@@ -3167,6 +3180,19 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#s11-version-catalog"
         }
       ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`group` and `version` are in `gradle.properties`, and the module's script reads them through `project.group` and `project.version`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The version is still the unreleased `3.0.0`.",
+            "state": "as-planned"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3212,19 +3238,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements 2, gradle.properties",
         "link": "plan.md#gradleproperties"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`group` and `version` are in `gradle.properties`, and the module's script reads them through `project.group` and `project.version`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The version is still the unreleased `3.0.0`.",
-            "state": "as-planned"
-          }
-        ]
       }
     },
     {
@@ -3253,6 +3266,32 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#s15-api-reference-jars"
         }
       ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The publishing convention applies Dokka 2.3.0, the catalog's `dokka` entry, in the V2 mode that `gradle.properties` sets.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every Dokka publication sets `failOnWarning`: a throwaway KDoc link to a missing type failed `dokkaGeneratePublicationHtml` with two warnings naming it, and the task passed again once the link was removed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The multiplatform-library convention names `GeneralToolsBuild.DOKKA_PUBLICATION_TASK` as the javadoc jar's source, and the four javadoc jars hold one identical listing of 185 pages: the index, the three package pages and the pages of `Color`, `Point`, `Rectangle`, `TwoDoubles` and `AxisAlignedBox`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Dokka stays out of `check`: `./gradlew build` ran no Dokka task.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Dokka's first run reported no warning, so no KDoc needed correcting and no commit of its own was made.",
+            "state": "as-planned"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3351,32 +3390,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements 7, The two steps, Assumptions 1 and 5",
         "link": "plan.md#the-two-steps"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The publishing convention applies Dokka 2.3.0, the catalog's `dokka` entry, in the V2 mode that `gradle.properties` sets.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every Dokka publication sets `failOnWarning`: a throwaway KDoc link to a missing type failed `dokkaGeneratePublicationHtml` with two warnings naming it, and the task passed again once the link was removed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The multiplatform-library convention names `GeneralToolsBuild.DOKKA_PUBLICATION_TASK` as the javadoc jar's source, and the four javadoc jars hold one identical listing of 185 pages: the index, the three package pages and the pages of `Color`, `Point`, `Rectangle`, `TwoDoubles` and `AxisAlignedBox`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Dokka stays out of `check`: `./gradlew build` ran no Dokka task.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Dokka's first run reported no warning, so no KDoc needed correcting and no commit of its own was made.",
-            "state": "as-planned"
-          }
-        ]
       }
     },
     {
@@ -3421,6 +3434,46 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#build-logicsrcmainkotlincomspartanlabsgeneraltoolsbuildrehearsalkt-new"
         }
       ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The publishing convention defines the file repository `rehearsal` at `build/rehearsal-repo` under the root project.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Every file the rehearsal wrote is signed: none of the four components' files was found without its signature.",
+            "state": "as-planned"
+          },
+          {
+            "text": "One `deleteRehearsalRepository` task, registered once on the root project, runs ahead of all four publish-to-rehearsal tasks, and a second rehearsal removed a planted file and wrote the four components again; `SharedRehearsalCleanupTest`'s five integration tests, on `ProjectBuilder` projects with no keyring, hold the build to one cleanup task on the root project for every project that asks, the root project itself included, as in this build, deleting the rehearsal directory alone, and rejecting a task of another type under its name.",
+            "state": "amended"
+          },
+          {
+            "text": "The tasks that publish to the repository are selected by their name's `ToRehearsalRepository` ending; `RehearsalWiringTest`'s four tests fix the cleanup ahead of every such task in both child projects and of none that publishes to Maven Central, and, on a single-project root that applies the convention as this build's root does, the repository at its own `build/rehearsal-repo` and its publish-to-rehearsal task after the cleanup.",
+            "state": "amended"
+          },
+          {
+            "text": "`publishAllPublicationsToRehearsalRepository` has no Maven Central task in its dry run and wrote exactly `GeneralTools`, `GeneralTools-jvm`, `GeneralTools-js` and `GeneralTools-wasm-js`, each with its POM, module file, main artifact, sources and javadoc jars, each POM and module file identical to the generated one.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`SharedRehearsalCleanupTest` (four tests) and `RehearsalWiringTest` (three) test the shared cleanup task, the rehearsal directory and the publishing convention's rehearsal wiring in the integration set, on a root and two child projects built by `ProjectBuilder`: no task runs, nothing is published and no keyring is read.",
+            "why": "Quality Review 1 found no test reaching the shared cleanup task's reuse branch, which keeps the rehearsal to one cleanup task when several modules publish into it.",
+            "when": "Resolution",
+            "link": "plan.md#the-builds-own-tests-step-3"
+          },
+          {
+            "what": "`SharedRehearsalCleanupTest` gains a fifth test and `RehearsalWiringTest` a fourth, for a root project that publishes: the root asks for the cleanup first and a child's call returns the same task, and the convention applied to a single-project root writes to its own `build/rehearsal-repo`, its publish-to-rehearsal task depending on the cleanup.",
+            "why": "Quality Review 2 found the rehearsal tests reaching child projects only, while this build applies the publishing convention to its root project, where the root project is the project itself.",
+            "when": "Correction",
+            "link": "final-implementation.md#the-rehearsal-tests-on-a-root-project-that-publishes"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3499,46 +3552,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Requirements 8, Rehearsal.kt, Risks",
         "link": "plan.md#risks--edge-cases"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "The publishing convention defines the file repository `rehearsal` at `build/rehearsal-repo` under the root project.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Every file the rehearsal wrote is signed: none of the four components' files was found without its signature.",
-            "state": "as-planned"
-          },
-          {
-            "text": "One `deleteRehearsalRepository` task, registered once on the root project, runs ahead of all four publish-to-rehearsal tasks, and a second rehearsal removed a planted file and wrote the four components again; `SharedRehearsalCleanupTest`'s five integration tests, on `ProjectBuilder` projects with no keyring, hold the build to one cleanup task on the root project for every project that asks, the root project itself included, as in this build, deleting the rehearsal directory alone, and rejecting a task of another type under its name.",
-            "state": "amended"
-          },
-          {
-            "text": "The tasks that publish to the repository are selected by their name's `ToRehearsalRepository` ending; `RehearsalWiringTest`'s four tests fix the cleanup ahead of every such task in both child projects and of none that publishes to Maven Central, and, on a single-project root that applies the convention as this build's root does, the repository at its own `build/rehearsal-repo` and its publish-to-rehearsal task after the cleanup.",
-            "state": "amended"
-          },
-          {
-            "text": "`publishAllPublicationsToRehearsalRepository` has no Maven Central task in its dry run and wrote exactly `GeneralTools`, `GeneralTools-jvm`, `GeneralTools-js` and `GeneralTools-wasm-js`, each with its POM, module file, main artifact, sources and javadoc jars, each POM and module file identical to the generated one.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`SharedRehearsalCleanupTest` (four tests) and `RehearsalWiringTest` (three) test the shared cleanup task, the rehearsal directory and the publishing convention's rehearsal wiring in the integration set, on a root and two child projects built by `ProjectBuilder`: no task runs, nothing is published and no keyring is read.",
-            "why": "Quality Review 1 found no test reaching the shared cleanup task's reuse branch, which keeps the rehearsal to one cleanup task when several modules publish into it.",
-            "when": "Resolution",
-            "link": "plan.md#the-builds-own-tests-step-3"
-          },
-          {
-            "what": "`SharedRehearsalCleanupTest` gains a fifth test and `RehearsalWiringTest` a fourth, for a root project that publishes: the root asks for the cleanup first and a child's call returns the same task, and the convention applied to a single-project root writes to its own `build/rehearsal-repo`, its publish-to-rehearsal task depending on the cleanup.",
-            "why": "Quality Review 2 found the rehearsal tests reaching child projects only, while this build applies the publishing convention to its root project, where the root project is the project itself.",
-            "when": "Correction",
-            "link": "final-implementation.md#the-rehearsal-tests-on-a-root-project-that-publishes"
-          }
-        ]
       }
     },
     {
@@ -3575,6 +3588,46 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../research/build-logic-and-version-catalog.md#66-proving-each-step-unchanged-decision-6"
         }
       ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Step 1's proof found the eight generated POM and module files of the four publications byte-identical to the baseline's, and with them the jar and klib digests the module files record.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Step 2's proof found the eight files byte-identical to the before-state taken with Dokka applied and the jars still empty, while the four javadoc jars went from empty to Dokka's 185 pages: the only published files that changed.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Each comparison was built on both sides in the one checkout.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The resolved graph was unchanged by step 1 and by step 2's switch, step 2 adding only Dokka's 12 configurations against step 1, and `checkKotlinAbi` passed after each step with `api/` and `kotlin-js-store/` unchanged.",
+            "state": "as-planned"
+          },
+          {
+            "text": "No TestKit harness was added: `build-logic`'s six test classes run on Gradle's project model (`ProjectBuilder`), on MockK mocks and on the compiled test classes, with no build run, and step 3's proof ran each test set's task and counted it, broke each tested helper and saw its tests fail, read the tasks `check` runs for each selection, stored and reused the configuration cache, and ran the build with its 406 JVM, 354 JS and 354 Wasm tests and `build-logic`'s 26; after Quality Review 2's fixes `build-logic`'s 29 tests and the full build passed.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The proof gains a third part, step 3's, for the build's own tests: each set's task run and counted, a break in the catalog helper, the shared cleanup and the rehearsal wiring each seen to fail its tests, the tasks `check` runs for each selection, the configuration cache, and the build. The publication comparison stays the proof of the published shape.",
+            "why": "Quality Review 1 found the catalog helper's miss branches and the shared cleanup task's reuse branch untested and `build-logic`'s tests bound to one test set; the revised plan's third step adds their tests, on Gradle's project model rather than a TestKit harness, and the proof that they run by set and fail when the code breaks.",
+            "when": "Resolution",
+            "link": "plan.md#step-3-the-builds-own-tests"
+          },
+          {
+            "what": "The test plan names `./gradlew :build-logic:test` as the change's pre-commit check, records the configuration cache stored and reused on the cleanup and Dokka tasks (check K2), and lists the maintainer's test-set selection among the proofs made by hand (checks B3, I3 and J3).",
+            "why": "Quality Review 2 found the test plan silent on all three.",
+            "when": "Correction",
+            "link": "plan.md#what-cannot-be-automated"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3654,46 +3707,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md The proof",
         "link": "plan.md#the-proof"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Step 1's proof found the eight generated POM and module files of the four publications byte-identical to the baseline's, and with them the jar and klib digests the module files record.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Step 2's proof found the eight files byte-identical to the before-state taken with Dokka applied and the jars still empty, while the four javadoc jars went from empty to Dokka's 185 pages: the only published files that changed.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Each comparison was built on both sides in the one checkout.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The resolved graph was unchanged by step 1 and by step 2's switch, step 2 adding only Dokka's 12 configurations against step 1, and `checkKotlinAbi` passed after each step with `api/` and `kotlin-js-store/` unchanged.",
-            "state": "as-planned"
-          },
-          {
-            "text": "No TestKit harness was added: `build-logic`'s six test classes run on Gradle's project model (`ProjectBuilder`), on MockK mocks and on the compiled test classes, with no build run, and step 3's proof ran each test set's task and counted it, broke each tested helper and saw its tests fail, read the tasks `check` runs for each selection, stored and reused the configuration cache, and ran the build with its 406 JVM, 354 JS and 354 Wasm tests and `build-logic`'s 26; after Quality Review 2's fixes `build-logic`'s 29 tests and the full build passed.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The proof gains a third part, step 3's, for the build's own tests: each set's task run and counted, a break in the catalog helper, the shared cleanup and the rehearsal wiring each seen to fail its tests, the tasks `check` runs for each selection, the configuration cache, and the build. The publication comparison stays the proof of the published shape.",
-            "why": "Quality Review 1 found the catalog helper's miss branches and the shared cleanup task's reuse branch untested and `build-logic`'s tests bound to one test set; the revised plan's third step adds their tests, on Gradle's project model rather than a TestKit harness, and the proof that they run by set and fail when the code breaks.",
-            "when": "Resolution",
-            "link": "plan.md#step-3-the-builds-own-tests"
-          },
-          {
-            "what": "The test plan names `./gradlew :build-logic:test` as the change's pre-commit check, records the configuration cache stored and reused on the cleanup and Dokka tasks (check K2), and lists the maintainer's test-set selection among the proofs made by hand (checks B3, I3 and J3).",
-            "why": "Quality Review 2 found the test plan silent on all three.",
-            "when": "Correction",
-            "link": "plan.md#what-cannot-be-automated"
-          }
-        ]
       }
     },
     {
@@ -3722,6 +3735,40 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#81-this-repository"
         }
       ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "Build & test describes the three conventions in the included `build-logic` build and what each holds.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It lists `./gradlew :build-logic:test`, the build's own tests of every level, among its commands, as part of `check`, and says that `./gradlew :build-logic:<level>Test` runs one level's and that `check` and `build` run those of the levels `-PtestLevel` names, or all of them when it is unset.",
+            "state": "amended"
+          },
+          {
+            "text": "It names `dokkaGeneratePublicationHtml`, which writes the API reference to `build/dokka/html`, and `publishAllPublicationsToRehearsalRepository`, which writes the signed set to `build/rehearsal-repo` and uploads nothing.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Releasing step 1 sets the version in `gradle.properties`.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The rest of the Releasing section is unchanged, left to #31.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "Build & test says how `-PtestLevel` reaches `build-logic`'s tests: `./gradlew :build-logic:<level>Test` runs one level's, and `check` and `build` run those of the levels it names, or all when it is unset, in place of the parser tests running unless the selection left out the deterministic set.",
+            "why": "The binding of `build-logic`'s tests to the selected sets changed in the Resolution.",
+            "when": "Resolution",
+            "link": "plan.md#readme-step-3"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3805,40 +3852,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Documentation impact",
         "link": "plan.md#documentation-impact"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "Build & test describes the three conventions in the included `build-logic` build and what each holds.",
-            "state": "as-planned"
-          },
-          {
-            "text": "It lists `./gradlew :build-logic:test`, the build's own tests of every level, among its commands, as part of `check`, and says that `./gradlew :build-logic:<level>Test` runs one level's and that `check` and `build` run those of the levels `-PtestLevel` names, or all of them when it is unset.",
-            "state": "amended"
-          },
-          {
-            "text": "It names `dokkaGeneratePublicationHtml`, which writes the API reference to `build/dokka/html`, and `publishAllPublicationsToRehearsalRepository`, which writes the signed set to `build/rehearsal-repo` and uploads nothing.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Releasing step 1 sets the version in `gradle.properties`.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The rest of the Releasing section is unchanged, left to #31.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "Build & test says how `-PtestLevel` reaches `build-logic`'s tests: `./gradlew :build-logic:<level>Test` runs one level's, and `check` and `build` run those of the levels it names, or all when it is unset, in place of the parser tests running unless the selection left out the deterministic set.",
-            "why": "The binding of `build-logic`'s tests to the selected sets changed in the Resolution.",
-            "when": "Resolution",
-            "link": "plan.md#readme-step-3"
-          }
-        ]
       }
     },
     {
@@ -3866,6 +3879,28 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#112-remaining-units-and-landing-order"
         }
       ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "A `Changed` entry under `[Unreleased]` records the move into convention plugins, with the group and the version in `gradle.properties`, and says that `-PtestLevel` selects among `build-logic`'s own tests by level as it does among the library's.",
+            "state": "amended"
+          },
+          {
+            "text": "An `Added` section above `Changed` records the API reference in the javadoc jars and the rehearsal task.",
+            "state": "as-planned"
+          }
+        ],
+        "changes": [
+          {
+            "what": "Step 1's `Changed` entry is brought up to date: `-PtestLevel` selects among `build-logic`'s tests by level, as it does among the library's, which it selects as before.",
+            "why": "The three steps land as one change, and the binding changed in the Resolution.",
+            "when": "Resolution",
+            "link": "plan.md#changelog"
+          }
+        ]
+      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3919,28 +3954,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md CHANGELOG",
         "link": "plan.md#changelog"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "A `Changed` entry under `[Unreleased]` records the move into convention plugins, with the group and the version in `gradle.properties`, and says that `-PtestLevel` selects among `build-logic`'s own tests by level as it does among the library's.",
-            "state": "amended"
-          },
-          {
-            "text": "An `Added` section above `Changed` records the API reference in the javadoc jars and the rehearsal task.",
-            "state": "as-planned"
-          }
-        ],
-        "changes": [
-          {
-            "what": "Step 1's `Changed` entry is brought up to date: `-PtestLevel` selects among `build-logic`'s tests by level, as it does among the library's, which it selects as before.",
-            "why": "The three steps land as one change, and the binding changed in the Resolution.",
-            "when": "Resolution",
-            "link": "plan.md#changelog"
-          }
-        ]
       }
     },
     {
@@ -3969,6 +3982,16 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#112-remaining-units-and-landing-order"
         }
       ],
+      "asBuilt": {
+        "state": "as-planned",
+        "changes": [],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "No JVM-library convention and no root aggregator were written: `build-logic` holds the three conventions alone, and the root project is the one library module, applying `generaltools.kotlin-multiplatform-library`, with no Dokka aggregate of its own; all three stay with the module split, #21."
+          }
+        ]
+      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -3991,16 +4014,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Non-goals, Interfaces with sibling units",
         "link": "plan.md#interfaces-with-sibling-units"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "No JVM-library convention and no root aggregator were written: `build-logic` holds the three conventions alone, and the root project is the one library module, applying `generaltools.kotlin-multiplatform-library`, with no Dokka aggregate of its own; all three stay with the module split, #21."
-          }
-        ]
       }
     },
     {
@@ -4037,6 +4050,27 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "../architecture.md#10-alternatives-considered"
         }
       ],
+      "asBuilt": {
+        "state": "as-planned",
+        "changes": [],
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "CI is unchanged: `.github/workflows/Build.yml` runs `./gradlew build` with no Dokka task, and no site, Pages workflow or branding was added; they stay with #19, after 3.0.0."
+          },
+          {
+            "state": "as-planned",
+            "text": "The unit ran Dokka under `failOnWarning` itself, at step 2 and again after its last build commit, with no warning, and its signed rehearsal built the four javadoc jars.",
+            "ref": "final-implementation.md#3-measurements",
+            "excerpt": {
+              "ref": "final-implementation.md#3-measurements",
+              "heading": "3. Measurements",
+              "paragraph": "Each reading was taken in the main checkout on Windows 11, with Gradle 9.0.0 launched on JDK 23.0.2 and the 17 toolchain compiling and running the library's JVM tests, in the order of the proof: the checks of each step on that step's tree, and the readings listed under *After `3eb549b`* on the trees that followed it, two of them on the tree as it stands, with the comment and KDoc text of section 2. The comparisons' outputs were kept in a directory outside the repository.",
+              "hash": "e46b332426d8"
+            }
+          }
+        ]
+      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -4069,27 +4103,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "plan.md Non-goals, Risks",
         "link": "plan.md#non-goals"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "changes": [],
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "CI is unchanged: `.github/workflows/Build.yml` runs `./gradlew build` with no Dokka task, and no site, Pages workflow or branding was added; they stay with #19, after 3.0.0."
-          },
-          {
-            "state": "as-planned",
-            "text": "The unit ran Dokka under `failOnWarning` itself, at step 2 and again after its last build commit, with no warning, and its signed rehearsal built the four javadoc jars.",
-            "ref": "final-implementation.md#3-measurements",
-            "excerpt": {
-              "ref": "final-implementation.md#3-measurements",
-              "heading": "3. Measurements",
-              "paragraph": "Each reading was taken in the main checkout on Windows 11, with Gradle 9.0.0 launched on JDK 23.0.2 and the 17 toolchain compiling and running the library's JVM tests, in the order of the proof: the checks of each step on that step's tree, and the readings listed under *After `3eb549b`* on the trees that followed it, two of them on the tree as it stands, with the comment and KDoc text of section 2. The comparisons' outputs were kept in a directory outside the repository.",
-              "hash": "e46b332426d8"
-            }
-          }
-        ]
       }
     }
   ],

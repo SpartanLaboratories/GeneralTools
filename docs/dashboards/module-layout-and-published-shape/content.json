@@ -521,28 +521,27 @@
           },
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["one dependency", "line"]},
-            "TOOL": {"c": 1, "r": 0, "k": "d", "t": ["Gradle or", "Maven?"]},
-            "VAR": {"c": 2, "r": 0, "k": "d", "t": ["a variant for", "the platform?"]},
-            "FAIL": {"c": 2, "r": 1, "k": "t", "lvl": "FAILS", "t": ["resolution fails", "in the build"]},
-            "WHICH": {"c": 3, "r": 0, "k": "d", "t": ["which", "component?"]},
-            "POM": {"c": 2, "r": 3, "k": "d", "t": ["whose POM", "is read?"]},
-            "CORE": {"c": 4, "r": 0, "k": "t", "lvl": "GETS", "t": ["the core for", "that platform"]},
-            "DESK": {"c": 4, "r": 1, "k": "t", "lvl": "GETS", "t": ["the desktop jar", "and the core's"]},
+            "TOOL": {"c": 0, "r": 1, "k": "d", "t": ["Gradle or", "Maven?"]},
+            "VAR": {"c": 2, "r": 1, "k": "d", "t": ["a variant for", "the platform?"]},
+            "FAIL": {"c": 4, "r": 1, "k": "t", "lvl": "FAILS", "t": ["resolution fails", "in the build"]},
+            "WHICH": {"c": 2, "r": 3, "k": "d", "t": ["which", "component?"]},
             "ALL": {"c": 4, "r": 2, "k": "t", "lvl": "GETS", "t": ["both JVM jars,", "the whole library"]},
-            "NONE": {"c": 3, "r": 4, "k": "t", "lvl": "NONE", "t": ["no class of", "the library"]}
+            "DESK": {"c": 4, "r": 3, "k": "t", "lvl": "GETS", "t": ["the desktop jar", "and the core's"]},
+            "READ": {"c": 2, "r": 5, "k": "d", "t": ["which file", "is read?"]},
+            "CORE": {"c": 4, "r": 4, "k": "t", "lvl": "GETS", "t": ["the core for", "that platform"]},
+            "NONE": {"c": 4, "r": 5, "k": "t", "lvl": "NONE", "t": ["no class of", "the library"]}
           },
           "edges": [
             ["IN", "TOOL"],
             ["TOOL", "VAR", "Gradle"],
-            ["TOOL", "POM", "Maven"],
+            ["TOOL", "WHICH", "Maven"],
             ["VAR", "FAIL", "no"],
             ["VAR", "WHICH", "yes"],
-            ["WHICH", "CORE", "core"],
-            ["WHICH", "DESK", "desktop"],
             ["WHICH", "ALL", "umbrella"],
-            ["POM", "DESK", "desktop"],
-            ["POM", "ALL", "umbrella"],
-            ["POM", "NONE", "core"]
+            ["WHICH", "DESK", "desktop"],
+            ["WHICH", "READ", "core"],
+            ["READ", "CORE", "module file"],
+            ["READ", "NONE", "POM"]
           ],
           "paths": [
             {
@@ -555,7 +554,7 @@
             {
               "id": "jvm-core",
               "when": {"build": "jvm", "line": "core"},
-              "path": ["IN", "TOOL", "VAR", "WHICH", "CORE"],
+              "path": ["IN", "TOOL", "VAR", "WHICH", "READ", "CORE"],
               "outcome": "The module file sends a JVM build to GeneralTools-core-jvm: colors, geometry and helpers, without AWT or commons-io. It needs Java 17.",
               "irrelevant": []
             },
@@ -569,7 +568,7 @@
             {
               "id": "web-core",
               "when": {"build": "web", "line": "core"},
-              "path": ["IN", "TOOL", "VAR", "WHICH", "CORE"],
+              "path": ["IN", "TOOL", "VAR", "WHICH", "READ", "CORE"],
               "outcome": "The module file sends the build to GeneralTools-core-js or GeneralTools-core-wasm-js: the common code. It needs Kotlin 2.4.",
               "irrelevant": []
             },
@@ -583,21 +582,21 @@
             {
               "id": "maven-umbrella",
               "when": {"build": "maven", "line": "umbrella"},
-              "path": ["IN", "TOOL", "POM", "ALL"],
+              "path": ["IN", "TOOL", "WHICH", "ALL"],
               "outcome": "The umbrella's POM names the core and the desktop module, and the desktop module's POM names GeneralTools-core-jvm: both jars arrive.",
               "irrelevant": []
             },
             {
               "id": "maven-desktop",
               "when": {"build": "maven", "line": "desktop"},
-              "path": ["IN", "TOOL", "POM", "DESK"],
+              "path": ["IN", "TOOL", "WHICH", "DESK"],
               "outcome": "Its POM names GeneralTools-core-jvm, so the core's classes come with it.",
               "irrelevant": []
             },
             {
               "id": "maven-core",
               "when": {"build": "maven", "line": "core"},
-              "path": ["IN", "TOOL", "POM", "NONE"],
+              "path": ["IN", "TOOL", "WHICH", "READ", "NONE"],
               "outcome": "The root component's POM names kotlin-stdlib alone, and its jar holds no class. A Maven build that wants the core alone declares GeneralTools-core-jvm.",
               "irrelevant": []
             }
@@ -614,10 +613,10 @@
       "sequence": {
         "kicker": "A 2.X ARTIFACT BESIDE A NEW ONE",
         "lifelines": [
-          {"id": "build", "n": "the consumer's build", "side": "consumer"},
+          {"id": "build", "n": "consumer's build", "side": "consumer"},
           {"id": "gradle", "n": "its Gradle", "side": "consumer"},
           {"id": "coremod", "n": "GeneralTools-core", "side": "server"},
-          {"id": "desk", "n": "GeneralTools-desktop", "side": "client"},
+          {"id": "desk", "n": "the desktop module", "side": "client"},
           {"id": "umb", "n": "GeneralTools", "side": "wire"},
           {"id": "old", "n": "GeneralTools 2.2.0", "side": "external"}
         ],
@@ -626,7 +625,7 @@
             "id": "asks",
             "from": "build",
             "to": "gradle",
-            "label": "GeneralTools-core:3.0.0, and a library on 2.2.0",
+            "label": "asks for 3.0.0 and 2.2.0",
             "n": "The build declares the new core; a library it also uses still depends on GeneralTools:2.2.0, whose one jar holds the same classes."
           },
           {
@@ -640,7 +639,7 @@
             "id": "constrains",
             "from": "coremod",
             "to": "gradle",
-            "label": "constrains GeneralTools to 3.0.0",
+            "label": "requires GeneralTools 3.0.0",
             "ret": true,
             "n": "A constraint adds no dependency by itself. It applies because GeneralTools is in the graph already, through the other library."
           },
@@ -648,7 +647,7 @@
             "id": "picks",
             "from": "gradle",
             "to": "gradle",
-            "label": "2.2.0 or 3.0.0: the higher",
+            "label": "the higher: 3.0.0",
             "self": true,
             "n": "The constraint requires 3.0.0 and is not strict, so Gradle's usual rule takes the higher version."
           },

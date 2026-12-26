@@ -1,6 +1,6 @@
 // color — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/color/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools feat/issue-7-kotlin-multiplatform a500e44 (2026-11-22), version 3.0.0, unreleased. Code is authoritative on any conflict.
+// As-is at GeneralTools feat/issue-21-module-split 1a04a3f (2026-12-26), version 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop helpers on the JVM." {
 
     !identifiers hierarchical
@@ -8,7 +8,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
     model {
         consumer = person "Consumer" "A Kotlin project on the JVM, JS or Wasm/JS that builds, transforms and encodes colours."
 
-        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built and published as one artifact." {
+        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers in a core and a desktop module, published together with an umbrella over both." {
             colorValue = container "Color" "The validated RGBA value type Color, every channel in 0..255, with its transforms, its luminance, the clamping factory Color.of and its codecs." "Kotlin Multiplatform · common code · 3.0.0" {
 
                 // ---- public surface ----
@@ -22,9 +22,9 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
                 // ---- internals ----
                 invariant  = component "Channel invariant" "init { require(channel in 0..255) } for red, green, blue, alpha in that order; the message names the first channel out of range and its value." "init block" "Internal"
             }
-            testSuite   = container "Test suite" "The tests by named test set, in commonTest and jvmTest." "Kotlin Multiplatform · tests"
+            testSuite   = container "Test suite" "The tests by named test set: the core's commonTest and jvmTest, the desktop module's test." "Kotlin Multiplatform · Kotlin/JVM · tests"
             gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library." "Gradle 9.0.0 · Kotlin 2.4.21" {
-                moduleLayout = component "Module layout and published shape" "GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella." "planned" "Internal,Planned"
+                moduleLayout = component "Module layout and published shape" "GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella, six components published together." "Gradle modules · Kotlin DSL" "Internal"
             }
         }
 
@@ -47,8 +47,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         // Tests
         generaltools.testSuite -> generaltools.colorValue "ColorTest, ColorHexEncodingTest, ColorTransformRangeTest"
 
-        // Planned
-        generaltools.gradleBuild.moduleLayout -> generaltools.colorValue "Would place Color.kt in GeneralTools-core"
+        generaltools.gradleBuild.moduleLayout -> generaltools.colorValue "Places Color.kt in GeneralTools-core"
     }
 
     views {
@@ -62,7 +61,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.colorValue "Components" "Color as built at a500e44." {
+        component generaltools.colorValue "Components" "Color as built at 1a04a3f." {
             include *
             autoLayout tb
         }

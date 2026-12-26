@@ -546,6 +546,30 @@ Claims about this repository, checked against the code directly for these three 
 - The published 2.2.0 artifacts are class-file major 67, and their Gradle module file declares
   `org.gradle.jvm.version` 23.
 
+**Did not hold in the build.** The modules of the split
+([#21](https://github.com/SpartanLaboratories/GeneralTools/issues/21)) contradict two statements of the
+answers to questions 11 and 12. The design and the plan provide for both, so neither caused a
+deviation.
+
+- **The umbrella's platform attribute.** The summary says of the umbrella's plugin that "the published
+  files are the same either way"
+  ([Build structure](#build-structure-convention-plugins-and-the-version-catalog), "Disagreement"), and
+  [`published-shape-after-the-split.md`](published-shape-after-the-split.md) section 6.2 that the
+  umbrella's variants carry `org.jetbrains.kotlin.platform.type=jvm`. The Kotlin/JVM plugin sets that
+  attribute, and `java-library` does not. Without it, a `js` build that declares `GeneralTools` is
+  refused only at `GeneralTools-desktop` behind it. The umbrella's script therefore sets the attribute,
+  and such a build is refused at `GeneralTools` itself
+  ([the umbrella](../21-module-split/plan.md#the-umbrella)).
+- **Duplicates in the folded sources jar.** The summary has a count guard the jar "against entries
+  silently dropped as duplicates"
+  ([Published shape](#published-shape-after-the-split)). Gradle drops none by itself: a task that would
+  write two files to one path fails, unless it sets a strategy for duplicates, and the umbrella's sets
+  none. What the count finds is a source file that the jar does not take in at all.
+
+The split also closes three of the gaps that section 8 of
+[`published-shape-after-the-split.md`](published-shape-after-the-split.md) lists, G2, G3 and G5, each as
+it was expected ([Acceptance](../21-module-split/final-implementation.md#4-acceptance), A18, A19 and A21).
+
 ---
 
 ## Summary

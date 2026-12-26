@@ -1,6 +1,6 @@
 // box-model — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/box-model/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f (2026-12-04), box model 3.0.0 (unreleased; Maven Central latest 2.2.0). Code is authoritative on any conflict.
+// As-is at GeneralTools feat/issue-21-module-split 1a04a3f (2026-12-26), box model 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS." {
 
     !identifiers hierarchical
@@ -8,7 +8,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
     model {
         consumer = person "Library consumer" "Kotlin code on the JVM, JS or Wasm/JS that builds axis-aligned boxes, tests points against them, hands them out and implements its own."
 
-        generaltools = softwareSystem "GeneralTools" "One Kotlin Multiplatform library module, published as GeneralTools with its jvm, js and wasm-js artifacts." {
+        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers in a core and a desktop module, published together with an umbrella over both." {
             boxModel = container "Box model" "One shape contract for axis-aligned rectangles, AxisAlignedBox with its primitive accessors and operator contains, in three storage forms, the mutable Rectangle, the ImmutableRectangle copy and CenteredBox, and the conversions between them." "Kotlin common code · 3.0.0" {
 
                 // ---- public surface ----
@@ -57,7 +57,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.boxModel "Components" "The box model as built at fix/issue-26-depend-on-kotlin-logging-8-0-7 91d893f." {
+        component generaltools.boxModel "Components" "The box model as built at feat/issue-21-module-split 1a04a3f." {
             include *
             autoLayout tb
         }

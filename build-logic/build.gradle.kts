@@ -4,7 +4,7 @@ import org.gradle.api.provider.Provider
 import org.gradle.plugin.use.PluginDependency
 //endregion
 
-// The build's shared configuration: the three generaltools.* convention plugins and their helpers in
+// The build's shared configuration: the generaltools.* convention plugins and their helpers in
 // com.spartanlabs.generaltools.build. The root settings.gradle.kts includes this build under pluginManagement, so it is
 // built before the main build's scripts compile. The main build's `check` runs its tests by test set.
 
@@ -12,17 +12,22 @@ plugins {
     `kotlin-dsl`
 }
 
-/** The marker artifact of a catalog plugin alias: the dependency that puts the plugin on the conventions' classpath. */
+/**
+ * The marker artifact of a catalog plugin alias: the dependency that puts the plugin on the conventions' classpath.
+ *
+ * @return the marker's coordinates, as `group:name:version`.
+ */
 fun Provider<PluginDependency>.marker(): Provider<String> =
     map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version.requiredVersion}" }
 
 dependencies {
     // The plugins the conventions apply, at the version the catalog holds.
+    implementation(libs.plugins.kotlin.jvm.marker())
     implementation(libs.plugins.kotlin.multiplatform.marker())
     implementation(libs.plugins.vanniktech.maven.publish.marker())
     implementation(libs.plugins.dokka.marker())
 
-    // The tests of the build's own logic: JUnit 5, aligned by its BOM, and MockK for the mocks of the component tests.
+    // The tests of the build's own logic: JUnit 5, aligned by its BOM, and MockK for their mocks.
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.mockk)

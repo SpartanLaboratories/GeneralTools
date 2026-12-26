@@ -1,6 +1,6 @@
 // desktop-edge — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/desktop-edge/. The board's C4 tab is rendered from this file.
-// As-is at GeneralTools fix/issue-20-kotlin-logging-jvm-sources 212a5a5 (2026-12-04), version 3.0.0, unreleased. Code is authoritative on any conflict.
+// As-is at GeneralTools feat/issue-21-module-split 1a04a3f (2026-12-26), version 3.0.0, unreleased. Code is authoritative on any conflict.
 workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Color, 2D geometry and small utilities in common code for the JVM, JS and Wasm/JS, with file, URL and desktop helpers on the JVM." {
 
     !identifiers hierarchical
@@ -12,8 +12,8 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         files    = softwareSystem "File system" "Where images are written and files copied." "External"
         commonsIo = softwareSystem "commons-io" "org.apache.directory.studio:org.apache.commons.io 2.4: FileUtils.copyFile; an implementation dependency." "External"
 
-        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers, built and published as one artifact." {
-            desktopEdge = container "Desktop edge" "Drives a desktop from the JVM: screenshots of the screen, an area or a browser page, opening a page in the browser, and cropping and saving images." "Kotlin/JVM · jvmMain · 3.0.0" {
+        generaltools = softwareSystem "GeneralTools" "A Kotlin Multiplatform library of generic helpers in a core and a desktop module, published together with an umbrella over both." {
+            desktopEdge = container "Desktop edge" "Drives a desktop from the JVM: screenshots of the screen, an area or a browser page, opening a page in the browser, and cropping and saving images." "Kotlin/JVM · GeneralTools-desktop · 3.0.0" {
 
                 // ---- public surface ----
                 capture   = component "Screen capture" "screenshotFull and screenshotArea(x, y, width, height): a new java.awt.Robot per call, createScreenCapture." "top-level functions" "Public"
@@ -26,9 +26,9 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
                 log       = component "UserActions logger" "private val log = KotlinLogging.logger(com.spartanlabs.generaltools.UserActions): DEBUG, INFO and TRACE at ten sites, each call in the lazy form." "private val" "Internal"
             }
             failureSeam = container "Failure and logging seam" "One logging API for every file and one way to report an expected failure." "Kotlin Multiplatform · common code · internal"
-            testSuite   = container "Test suite" "The tests by named test set, in commonTest and jvmTest." "Kotlin Multiplatform · tests"
+            testSuite   = container "Test suite" "The tests by named test set: the core's commonTest and jvmTest, the desktop module's test." "Kotlin Multiplatform · Kotlin/JVM · tests"
             gradleBuild = container "Gradle build" "Builds, tests, checks and publishes the library." "Gradle 9.0.0 · Kotlin 2.4.21" {
-                moduleLayout = component "Module layout and published shape" "GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella." "planned" "Internal,Planned"
+                moduleLayout = component "Module layout and published shape" "GeneralTools-core, GeneralTools-desktop and the source-less GeneralTools umbrella, six components published together." "Gradle modules · Kotlin DSL" "Internal"
             }
         }
 
@@ -56,8 +56,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
         // Tests
         generaltools.testSuite -> generaltools.desktopEdge "UserActionsTest, its screenshots needing a display; UserActionsLoggingTest pins the log lines"
 
-        // Planned
-        generaltools.gradleBuild.moduleLayout -> generaltools.desktopEdge "Would place UserActions.kt in GeneralTools-desktop"
+        generaltools.gradleBuild.moduleLayout -> generaltools.desktopEdge "Places UserActions.kt in GeneralTools-desktop"
     }
 
     views {
@@ -71,7 +70,7 @@ workspace "GeneralTools" "A Kotlin Multiplatform library of generic helpers: Col
             autoLayout lr
         }
 
-        component generaltools.desktopEdge "Components" "The desktop edge as built at 212a5a5." {
+        component generaltools.desktopEdge "Components" "The desktop edge as built at 1a04a3f." {
             include *
             autoLayout tb
         }

@@ -72,16 +72,6 @@ public final class com/spartanlabs/generaltools/MiscKt {
 public abstract interface annotation class com/spartanlabs/generaltools/SupportedExtension : java/lang/annotation/Annotation {
 }
 
-public final class com/spartanlabs/generaltools/UserActionsKt {
-	public static final fun cropImage (Ljava/awt/image/BufferedImage;IIII)Ljava/awt/image/BufferedImage;
-	public static final fun openInBrowser (Ljava/lang/String;)V
-	public static final fun saveTo (Ljava/io/File;Ljava/lang/String;)V
-	public static final fun screenshotArea (IIII)Ljava/awt/image/BufferedImage;
-	public static final fun screenshotBrowser (Ljava/lang/String;)Ljava/awt/image/BufferedImage;
-	public static final fun screenshotFull ()Ljava/awt/image/BufferedImage;
-	public static final fun to (Ljava/awt/image/BufferedImage;Ljava/lang/String;)Ljava/io/File;
-}
-
 public abstract interface class com/spartanlabs/geometry/AxisAlignedBox {
 	public fun contains (Lcom/spartanlabs/geometry/Point;)Z
 	public abstract fun getCenter ()Lcom/spartanlabs/geometry/Point;

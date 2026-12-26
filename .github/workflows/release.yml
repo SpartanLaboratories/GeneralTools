@@ -21,6 +21,8 @@ on:
     paths:
       - .github/workflows/release.yml
       - build.gradle.kts
+      - GeneralTools*/build.gradle.kts
+      - gradle.properties
 
 permissions:
   contents: read
@@ -40,5 +42,6 @@ jobs:
     with:
       commit: ${{ inputs.commit || github.sha }}
       coordinates: ${{ inputs.coordinates || '' }}
+      modules: ":GeneralTools-core :GeneralTools-desktop :GeneralTools"
       java-version: "17"
       releases: ${{ inputs.releases || '' }}

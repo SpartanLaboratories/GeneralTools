@@ -30,8 +30,8 @@ import org.junit.jupiter.api.io.TempDir
 /**
  * Integration-set coverage of the publishing convention's rehearsal repository, with the convention applied by its id
  * to two child projects of a [ProjectBuilder] root, each with one Maven publication: the repository is the root
- * project's rehearsal directory, and the shared cleanup runs ahead of every task that publishes to it and of no task
- * that publishes to Maven Central.
+ * project's rehearsal directory, and every task that publishes to it depends on the shared cleanup, while no task that
+ * publishes to Maven Central does so itself.
  */
 class RehearsalWiringTest {
     @TempDir
@@ -44,8 +44,8 @@ class RehearsalWiringTest {
     @BeforeEach
     fun buildProjects() {
         root = ProjectBuilder.builder().withProjectDir(directory).withName("root").build()
-        core = publishedChild("core")
-        desktop = publishedChild("desktop")
+        core = publishedChild("GeneralTools-core")
+        desktop = publishedChild("GeneralTools-desktop")
     }
 
     private fun publishedChild(name: String): Project =
@@ -90,14 +90,14 @@ class RehearsalWiringTest {
     }
 
     @Test
-    fun `a task that publishes to Maven Central does not run the cleanup`() {
+    fun `a task that publishes to Maven Central does not itself depend on the cleanup`() {
         assertFalse(cleanup() in core.dependenciesOf("publishProbePublicationToMavenCentralRepository"))
     }
 
     @Test
     fun `a root project that applies the convention itself publishes to its own rehearsal directory, after the cleanup`() {
         val single = published(
-            ProjectBuilder.builder().withProjectDir(File(directory, "single")).withName("single").build(),
+            ProjectBuilder.builder().withProjectDir(File(directory, "single")).withName("GeneralTools").build(),
         )
         val expected = File(single.layout.buildDirectory.get().asFile, GeneralToolsBuild.REHEARSAL_DIRECTORY)
         val singleCleanup = single.tasks.getByName(GeneralToolsBuild.REHEARSAL_CLEANUP_TASK)

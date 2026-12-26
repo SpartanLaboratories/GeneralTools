@@ -1,5 +1,9 @@
 package com.spartanlabs.generaltools.build
 
+//region 2. Intended Function
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+//endregion
+
 //region 3. Utility / Catch-all
 // 3.3 Third party
 import org.gradle.api.GradleException
@@ -56,6 +60,16 @@ internal val Project.catalog: Catalog
         val catalogs = extensions.getByType(VersionCatalogsExtension::class.java)
         return Catalog(catalogs.find(CATALOG_NAME).orElseThrow { noCatalog() })
     }
+
+/**
+ * The language and API version every module compiles with: the `major.minor` of the catalog version `kotlin-floor`, whose
+ * whole value is the `kotlin-stdlib` the modules require.
+ *
+ * @throws GradleException when the catalog has no version `kotlin-floor`.
+ * @throws IllegalArgumentException when the applied Kotlin Gradle plugin knows no such language version.
+ */
+internal val Catalog.languageFloor: KotlinVersion
+    get() = KotlinVersion.fromVersion(version("kotlin-floor").substringBeforeLast('.'))
 
 private fun noCatalog(): GradleException =
     GradleException("The build has no version catalog `$CATALOG_NAME`; the conventions read $CATALOG_FILE through it.")

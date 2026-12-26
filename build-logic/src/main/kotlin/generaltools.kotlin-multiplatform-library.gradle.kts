@@ -2,6 +2,7 @@
 // 1.1 Spartan Laboratories
 import com.spartanlabs.generaltools.build.GeneralToolsBuild
 import com.spartanlabs.generaltools.build.catalog
+import com.spartanlabs.generaltools.build.languageFloor
 //endregion
 
 //region 2. Intended Function
@@ -10,7 +11,6 @@ import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 //endregion
 
@@ -33,7 +33,7 @@ plugins {
 
 //region Compatibility floors
 // One catalog version, kotlin-floor, is both the language/API pin (its major.minor) and common code's kotlin-stdlib requirement.
-val languageFloor = KotlinVersion.fromVersion(project.catalog.version("kotlin-floor").substringBeforeLast('.'))
+val languageFloor = project.catalog.languageFloor
 val jvmFloor = GeneralToolsBuild.JAVA_FLOOR
 //endregion
 
@@ -59,12 +59,21 @@ kotlin {
         // fails at resolution rather than with UnsupportedClassVersionError.
         attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, jvmFloor) }
     }
-    js { nodejs() }
+    // A web target names its output after the artifact. The plugin's default would put the root project's name before it.
+    js {
+        outputModuleName.set(project.name)
+        nodejs()
+    }
+    // The Kotlin plugin still marks its Wasm targets experimental, hence the opt-in.
     @OptIn(ExperimentalWasmDsl::class)
-    wasmJs { nodejs() }
+    wasmJs {
+        outputModuleName.set(project.name)
+        nodejs()
+    }
     //endregion
 
     //region API proof
+    // The Kotlin plugin's own check of the public API. It is experimental in this version, hence the opt-in.
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
     //endregion

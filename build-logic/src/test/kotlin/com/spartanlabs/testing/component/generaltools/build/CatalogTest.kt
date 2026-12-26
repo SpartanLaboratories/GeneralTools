@@ -4,6 +4,11 @@ package com.spartanlabs.testing.component.generaltools.build
 // 1.1 Spartan Laboratories
 import com.spartanlabs.generaltools.build.Catalog
 import com.spartanlabs.generaltools.build.catalog
+import com.spartanlabs.generaltools.build.languageFloor
+//endregion
+
+//region 2. Intended Function
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 //endregion
 
 //region 3. Utility / Catch-all
@@ -30,8 +35,9 @@ import org.junit.jupiter.api.assertThrows
 //endregion
 
 /**
- * Component-set coverage of [Catalog] and [catalog], with Gradle's catalog types mocked: a lookup that hits returns the
- * catalog's own entry, and one that misses fails with the text that names what is missing and the catalog file.
+ * Component-set coverage of [Catalog], [catalog] and [languageFloor], with Gradle's catalog types mocked: a lookup that
+ * hits returns the catalog's own entry, one that misses fails with the text that names what is missing and the catalog
+ * file, and the language floor follows the pinned Kotlin floor.
  */
 class CatalogTest {
     private val kotlinFloor = mockk<VersionConstraint> { every { requiredVersion } returns "2.2.0" }
@@ -55,6 +61,21 @@ class CatalogTest {
             "The version catalog `libs` has no version `nope`; add it to gradle/libs.versions.toml.",
             failure.message,
         )
+    }
+
+    @Test
+    fun `the language floor is the major and minor version of kotlin-floor`() {
+        val libs = mockk<VersionCatalog> { every { findVersion("kotlin-floor") } returns Optional.of(kotlinFloor) }
+
+        assertEquals(KotlinVersion.KOTLIN_2_2, Catalog(libs).languageFloor)
+    }
+
+    @Test
+    fun `a kotlin-floor of a version that the Kotlin plugin does not know fails`() {
+        val unknown = mockk<VersionConstraint> { every { requiredVersion } returns "9.9.0" }
+        val libs = mockk<VersionCatalog> { every { findVersion("kotlin-floor") } returns Optional.of(unknown) }
+
+        assertThrows<IllegalArgumentException> { Catalog(libs).languageFloor }
     }
 
     @Test

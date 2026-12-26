@@ -1,0 +1,125 @@
+# What the modules publish together, one fact a line. `./gradlew verifyComponentSet` publishes them to the rehearsal
+# repository and fails unless it holds exactly these lines. <version> stands for the version of the build, and every
+# file is signed. A line changes here only with a change to what consumers get.
+
+GeneralTools: file -javadoc.jar
+GeneralTools: file -sources.jar
+GeneralTools: file .jar
+GeneralTools: file .module
+GeneralTools: file .pom
+GeneralTools: jar without a class
+GeneralTools: javadoc jar documents GeneralTools-core
+GeneralTools: javadoc jar documents GeneralTools-desktop
+GeneralTools: pom depends on io.github.spartanlaboratories:GeneralTools-core:<version>, compile
+GeneralTools: pom depends on io.github.spartanlaboratories:GeneralTools-desktop:<version>, compile
+GeneralTools: variant java-api jvm depends on io.github.spartanlaboratories:GeneralTools-core:<version>
+GeneralTools: variant java-api jvm depends on io.github.spartanlaboratories:GeneralTools-desktop:<version>
+GeneralTools: variant java-api jvm for Java 17
+GeneralTools: variant java-runtime jvm depends on io.github.spartanlaboratories:GeneralTools-core:<version>
+GeneralTools: variant java-runtime jvm depends on io.github.spartanlaboratories:GeneralTools-desktop:<version>
+GeneralTools: variant java-runtime jvm for Java 17
+
+GeneralTools-core: file -javadoc.jar
+GeneralTools-core: file -kotlin-tooling-metadata.json
+GeneralTools-core: file -sources.jar
+GeneralTools-core: file .jar
+GeneralTools-core: file .module
+GeneralTools-core: file .pom
+GeneralTools-core: jar without a class
+GeneralTools-core: javadoc jar documents -general-tools-core
+GeneralTools-core: pom depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0, runtime
+GeneralTools-core: variant java-api jvm for Java 17
+GeneralTools-core: variant java-api jvm is in io.github.spartanlaboratories:GeneralTools-core-jvm:<version>
+GeneralTools-core: variant java-runtime jvm for Java 17
+GeneralTools-core: variant java-runtime jvm is in io.github.spartanlaboratories:GeneralTools-core-jvm:<version>
+GeneralTools-core: variant kotlin-api js
+GeneralTools-core: variant kotlin-api js is in io.github.spartanlaboratories:GeneralTools-core-js:<version>
+GeneralTools-core: variant kotlin-api wasm
+GeneralTools-core: variant kotlin-api wasm is in io.github.spartanlaboratories:GeneralTools-core-wasm-js:<version>
+GeneralTools-core: variant kotlin-metadata common
+GeneralTools-core: variant kotlin-metadata common depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-core: variant kotlin-runtime js
+GeneralTools-core: variant kotlin-runtime js is in io.github.spartanlaboratories:GeneralTools-core-js:<version>
+GeneralTools-core: variant kotlin-runtime wasm
+GeneralTools-core: variant kotlin-runtime wasm is in io.github.spartanlaboratories:GeneralTools-core-wasm-js:<version>
+
+GeneralTools-core-js: file -javadoc.jar
+GeneralTools-core-js: file -sources.jar
+GeneralTools-core-js: file .klib
+GeneralTools-core-js: file .module
+GeneralTools-core-js: file .pom
+GeneralTools-core-js: javadoc jar documents -general-tools-core
+GeneralTools-core-js: pom depends on io.github.oshai:kotlin-logging-js:8.0.7, runtime
+GeneralTools-core-js: pom depends on org.jetbrains.kotlin:kotlin-dom-api-compat:2.4.21, compile
+GeneralTools-core-js: pom depends on org.jetbrains.kotlin:kotlin-stdlib-js:2.4.21, compile
+GeneralTools-core-js: variant kotlin-api js
+GeneralTools-core-js: variant kotlin-api js depends on org.jetbrains.kotlin:kotlin-dom-api-compat:2.4.21
+GeneralTools-core-js: variant kotlin-api js depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-core-js: variant kotlin-api js depends on org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+GeneralTools-core-js: variant kotlin-runtime js
+GeneralTools-core-js: variant kotlin-runtime js depends on io.github.oshai:kotlin-logging:8.0.7
+GeneralTools-core-js: variant kotlin-runtime js depends on org.jetbrains.kotlin:kotlin-dom-api-compat:2.4.21
+GeneralTools-core-js: variant kotlin-runtime js depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-core-js: variant kotlin-runtime js depends on org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+
+GeneralTools-core-jvm: file -javadoc.jar
+GeneralTools-core-jvm: file -sources.jar
+GeneralTools-core-jvm: file .jar
+GeneralTools-core-jvm: file .module
+GeneralTools-core-jvm: file .pom
+GeneralTools-core-jvm: jar with Automatic-Module-Name com.spartanlabs.generaltools.core
+GeneralTools-core-jvm: jar with classes
+GeneralTools-core-jvm: javadoc jar documents -general-tools-core
+GeneralTools-core-jvm: pom depends on io.github.oshai:kotlin-logging-jvm:8.0.7, runtime
+GeneralTools-core-jvm: pom depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0, compile
+GeneralTools-core-jvm: pom depends on org.slf4j:slf4j-api:2.0.16, compile
+GeneralTools-core-jvm: pom manages io.github.spartanlaboratories:GeneralTools:<version>
+GeneralTools-core-jvm: variant java-api jvm constrains io.github.spartanlaboratories:GeneralTools:<version>
+GeneralTools-core-jvm: variant java-api jvm depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-core-jvm: variant java-api jvm depends on org.slf4j:slf4j-api:2.0.16
+GeneralTools-core-jvm: variant java-api jvm for Java 17
+GeneralTools-core-jvm: variant java-runtime jvm constrains io.github.spartanlaboratories:GeneralTools:<version>
+GeneralTools-core-jvm: variant java-runtime jvm depends on io.github.oshai:kotlin-logging:8.0.7
+GeneralTools-core-jvm: variant java-runtime jvm depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-core-jvm: variant java-runtime jvm depends on org.slf4j:slf4j-api:2.0.16
+GeneralTools-core-jvm: variant java-runtime jvm for Java 17
+
+GeneralTools-core-wasm-js: file -javadoc.jar
+GeneralTools-core-wasm-js: file -sources.jar
+GeneralTools-core-wasm-js: file .klib
+GeneralTools-core-wasm-js: file .module
+GeneralTools-core-wasm-js: file .pom
+GeneralTools-core-wasm-js: javadoc jar documents -general-tools-core
+GeneralTools-core-wasm-js: pom depends on io.github.oshai:kotlin-logging-wasm-js:8.0.7, runtime
+GeneralTools-core-wasm-js: pom depends on org.jetbrains.kotlin:kotlin-stdlib-wasm-js:2.4.21, compile
+GeneralTools-core-wasm-js: variant kotlin-api wasm
+GeneralTools-core-wasm-js: variant kotlin-api wasm depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-core-wasm-js: variant kotlin-api wasm depends on org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+GeneralTools-core-wasm-js: variant kotlin-runtime wasm
+GeneralTools-core-wasm-js: variant kotlin-runtime wasm depends on io.github.oshai:kotlin-logging:8.0.7
+GeneralTools-core-wasm-js: variant kotlin-runtime wasm depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-core-wasm-js: variant kotlin-runtime wasm depends on org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+
+GeneralTools-desktop: file -javadoc.jar
+GeneralTools-desktop: file -sources.jar
+GeneralTools-desktop: file .jar
+GeneralTools-desktop: file .module
+GeneralTools-desktop: file .pom
+GeneralTools-desktop: jar with Automatic-Module-Name com.spartanlabs.generaltools.desktop
+GeneralTools-desktop: jar with classes
+GeneralTools-desktop: javadoc jar documents -general-tools-desktop
+GeneralTools-desktop: pom depends on io.github.oshai:kotlin-logging-jvm:8.0.7, runtime
+GeneralTools-desktop: pom depends on io.github.spartanlaboratories:GeneralTools-core-jvm:<version>, compile
+GeneralTools-desktop: pom depends on org.apache.directory.studio:org.apache.commons.io:2.4, runtime
+GeneralTools-desktop: pom depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0, compile
+GeneralTools-desktop: pom manages io.github.spartanlaboratories:GeneralTools:<version>
+GeneralTools-desktop: variant java-api jvm constrains io.github.spartanlaboratories:GeneralTools:<version>
+GeneralTools-desktop: variant java-api jvm depends on io.github.spartanlaboratories:GeneralTools-core:<version>
+GeneralTools-desktop: variant java-api jvm depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-desktop: variant java-api jvm for Java 17
+GeneralTools-desktop: variant java-runtime jvm constrains io.github.spartanlaboratories:GeneralTools:<version>
+GeneralTools-desktop: variant java-runtime jvm depends on io.github.oshai:kotlin-logging:8.0.7
+GeneralTools-desktop: variant java-runtime jvm depends on io.github.spartanlaboratories:GeneralTools-core:<version>
+GeneralTools-desktop: variant java-runtime jvm depends on org.apache.directory.studio:org.apache.commons.io:2.4
+GeneralTools-desktop: variant java-runtime jvm depends on org.jetbrains.kotlin:kotlin-stdlib:2.2.0
+GeneralTools-desktop: variant java-runtime jvm for Java 17

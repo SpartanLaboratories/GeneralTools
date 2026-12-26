@@ -3,6 +3,7 @@
 import com.spartanlabs.generaltools.build.GeneralToolsBuild
 import com.spartanlabs.generaltools.build.rehearsalDirectory
 import com.spartanlabs.generaltools.build.sharedRehearsalCleanup
+import com.spartanlabs.generaltools.build.uploadWithReleaseSet
 //endregion
 
 //region 3. Utility / Catch-all
@@ -10,9 +11,10 @@ import com.spartanlabs.generaltools.build.sharedRehearsalCleanup
 import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
 //endregion
 
-// The publishing convention: the publishing plugin, signing, the POM metadata every published component shares, Dokka and
-// the rehearsal repository. It is platform-neutral: it applies no Kotlin or Java plugin, and each library convention
-// states its own platform and javadoc jar with configure(...), because that call needs the platform's plugin applied first.
+// The publishing convention: the publishing plugin, signing, the POM metadata every published component shares, the upload
+// together with the rest of the release set, Dokka and the rehearsal repository. It is platform-neutral: it applies no
+// Kotlin or Java plugin, and each library convention states its own platform and javadoc jar with configure(...), because
+// that call needs the platform's plugin applied first.
 
 plugins {
     id("org.jetbrains.dokka")
@@ -59,6 +61,9 @@ mavenPublishing {
         }
     }
 }
+
+// The modules are released together: an upload asked of this one holds the others too.
+uploadWithReleaseSet()
 
 //region Rehearsal repository
 // A file repository under the root project's build directory: a rehearsal publishes the signed set to it, in Maven

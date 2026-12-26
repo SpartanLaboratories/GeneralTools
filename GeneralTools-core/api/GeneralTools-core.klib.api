@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <io.github.spartanlaboratories:GeneralTools>
+// Library unique name: <io.github.spartanlaboratories:GeneralTools-core>
 open annotation class com.spartanlabs.generaltools/ExperimentalForInheritanceGeneralToolsApi : kotlin/Annotation { // com.spartanlabs.generaltools/ExperimentalForInheritanceGeneralToolsApi|null[0]
     constructor <init>() // com.spartanlabs.generaltools/ExperimentalForInheritanceGeneralToolsApi.<init>|<init>(){}[0]
 }

@@ -1,31 +1,43 @@
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.generaltools.build.GeneralToolsBuild
+import com.spartanlabs.generaltools.build.requireReferenceOf
+//endregion
+
+//region 2. Intended Function
+import org.jetbrains.dokka.gradle.tasks.DokkaGeneratePublicationTask
+//endregion
+
+// The aggregator of the build: it publishes nothing. It holds what the modules have in common only as a set, their one
+// API reference and their release together.
+
 plugins {
-    id("generaltools.kotlin-multiplatform-library")
+    id("generaltools.release-set")
+    // Not applied here: Dokka finds a module's Kotlin sources only with the Kotlin plugins on this script's classpath.
+    alias(libs.plugins.kotlin.multiplatform) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.dokka)
 }
 
-kotlin {
-    //region Dependencies by source set
-    sourceSets {
-        val commonMain by getting {
-            // Runtime-only on the JVM variant; kotlin-logging's jvm artifact does not bring slf4j - jvmMain's api(libs.slf4j.api) supplies it.
-            dependencies { implementation(libs.kotlin.logging) }   // internal use only, never api
-        }
-        val jvmMain by getting {
-            dependencies {
-                // The library only needs the slf4j API - consumers choose their own logging backend.
-                api(libs.slf4j.api)
-                implementation(libs.commons.io)   // Files Utility
-            }
-        }
-    }
-    //endregion
+repositories {
+    mavenCentral()   // Dokka's own artifacts
 }
 
-mavenPublishing {
-    // The artifactId must equal rootProject.name (settings.gradle.kts): vanniktech rewrites the target artifact ids from it.
-    coordinates(project.group.toString(), "GeneralTools", project.version.toString())
+//region API reference of every module
+dependencies {
+    dokka(project(":GeneralTools-core"))
+    dokka(project(":GeneralTools-desktop"))
+}
 
-    pom {
-        name.set("General Tools")
-        description.set("A set of generic functions.")
+dokka {
+    moduleName.set("GeneralTools")
+    dokkaPublications.configureEach {
+        failOnWarning.set(true)
     }
 }
+
+tasks.named<DokkaGeneratePublicationTask>(GeneralToolsBuild.DOKKA_PUBLICATION_TASK) {
+    val reference = outputDirectory
+    doLast { requireReferenceOf(reference.get().asFile, listOf("GeneralTools-core", "GeneralTools-desktop")) }
+}
+//endregion

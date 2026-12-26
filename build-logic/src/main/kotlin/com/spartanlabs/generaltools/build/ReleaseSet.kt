@@ -14,8 +14,7 @@ private val uploadTasks = listOf("publishToMavenCentral", "publishAndReleaseToMa
 
 /**
  * Makes each task that uploads this module stage the other modules of [GeneralToolsBuild.RELEASE_SET] too, which
- * registers them for the same upload. It depends on their staging tasks and never on their upload tasks: those depend
- * on this module's staging task in turn, so no task waits on itself.
+ * registers them for the same upload. No task of the upload waits on itself.
  *
  * This module is registered, and so staged, only once the root project's [GeneralToolsBuild.COMPONENT_SET_TASK] has
  * found that the modules publish what their listing states.
@@ -28,6 +27,7 @@ internal fun Project.uploadWithReleaseSet() {
     if (name !in releaseSet) {
         throw GradleException("$path publishes and is not in the release set $releaseSet; add it to GeneralToolsBuild.")
     }
+    // The staging tasks and never the upload tasks: those depend on this module's staging task in turn.
     val others = releaseSet.filterNot { it == name }.map { ":$it:$STAGING_TASK" }
     uploadTasks.forEach { task -> tasks.named(task) { dependsOn(others) } }
     tasks.named(REGISTRATION_TASK) { dependsOn(":${GeneralToolsBuild.COMPONENT_SET_TASK}") }

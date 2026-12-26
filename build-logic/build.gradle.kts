@@ -12,7 +12,11 @@ plugins {
     `kotlin-dsl`
 }
 
-/** The marker artifact of a catalog plugin alias: the dependency that puts the plugin on the conventions' classpath. */
+/**
+ * The marker artifact of a catalog plugin alias: the dependency that puts the plugin on the conventions' classpath.
+ *
+ * @return the marker's coordinates, as `group:name:version`.
+ */
 fun Provider<PluginDependency>.marker(): Provider<String> =
     map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version.requiredVersion}" }
 

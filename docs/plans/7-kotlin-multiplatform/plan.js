@@ -3025,10 +3025,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "board": "21-module-split/dashboard.html",
         "folder": "21-module-split/",
         "live": {
-          "step": "branch",
-          "since": "2026-12-26T01:21:57Z",
-          "updated": "2026-12-26T01:21:57Z",
-          "detail": "The plan is accepted: the library becomes a core module, a desktop module and an umbrella that are uploaded together, and no question is left open.",
+          "step": "document",
+          "since": "2026-12-26T04:32:43Z",
+          "updated": "2026-12-26T05:54:25Z",
+          "detail": "Document: 5 of 7 stages done; State boards current.",
           "steps": [
             "sizing",
             "interview",
@@ -3045,13 +3045,383 @@ window.dashboardLive&&window.dashboardLive("plan",
           ],
           "waitingOn": null,
           "resume": null,
-          "qa": [],
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-26",
+              "at": "2026-12-26T01:43:41Z",
+              "findings": {
+                "documentation": 0,
+                "test": 7,
+                "code": 2
+              },
+              "severity": {
+                "minor": 1,
+                "other": 8
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-26",
+              "at": "2026-12-26T02:55:19Z",
+              "findings": {
+                "documentation": 0,
+                "test": 3,
+                "code": 1
+              },
+              "severity": {
+                "minor": 0,
+                "other": 4
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-26",
+              "at": "2026-12-26T03:59:07Z",
+              "findings": {
+                "documentation": 0,
+                "test": 5,
+                "code": 1
+              },
+              "severity": {
+                "minor": 5,
+                "other": 1
+              },
+              "route": "on-the-spot"
+            }
+          ],
           "qaMax": 3,
-          "status": "planned",
-          "branch": null,
+          "status": "building",
+          "branch": "feat/issue-21-module-split",
           "event": {
-            "name": "plan-accepted",
-            "at": "2026-12-26T01:21:57Z"
+            "name": "document",
+            "at": "2026-12-26T05:54:25Z",
+            "note": "5 of 7 stages done"
+          },
+          "asked": [
+            {
+              "step": "remediation",
+              "text": "The third and last review found no defect in the code and lists six small points, none of which blocks. How should the work go on?",
+              "options": [
+                "Fix all six, run the tests and checks again, and go on without a fourth review",
+                "Fix all six, then run a fourth review",
+                "Change nothing now and list the six as follow-ups"
+              ],
+              "answer": null,
+              "asked": "2026-12-26T03:59:36Z",
+              "answered": "2026-12-26T04:18:27Z"
+            }
+          ],
+          "plan": {
+            "state": "re-pass",
+            "from": "qa",
+            "pass": 2,
+            "since": "2026-12-26T02:55:19Z"
+          },
+          "stages": [
+            {
+              "id": "before-state",
+              "name": "The state before the split",
+              "state": "done",
+              "rows": [],
+              "brief": "What the one module builds, tests and publishes is kept outside the repository, to compare the three modules with",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "build",
+                  "name": "Build, test and publish to the rehearsal repository",
+                  "state": "done",
+                  "finished": "2026-12-26T01:25:50Z"
+                },
+                {
+                  "id": "keep",
+                  "name": "Keep the published files, the test results and the dumps",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:01Z"
+                }
+              ],
+              "started": "2026-12-26T01:22:56Z",
+              "finished": "2026-12-26T01:26:01Z",
+              "report": "The single module is built, tested and published at its state before the split: 406 tests on the JVM and 354 on each of JS and Wasm/JS pass, and its four published components, its test results and its two API dumps are kept outside the repository to compare the three modules with.",
+              "result": "passed"
+            },
+            {
+              "id": "moves",
+              "name": "The file moves",
+              "state": "done",
+              "rows": [],
+              "brief": "Every file that only moves stands in its module's folder with its content unchanged",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "desktop",
+                  "name": "Move the user actions and their two tests",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:01Z"
+                },
+                {
+                  "id": "core",
+                  "name": "Move everything else, the dumps and the build script",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:01Z"
+                },
+                {
+                  "id": "renames",
+                  "name": "Read that all of them are pure renames",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:01Z"
+                }
+              ],
+              "started": "2026-12-26T01:26:01Z",
+              "finished": "2026-12-26T01:26:01Z",
+              "report": "The user actions and their two tests stand in the desktop module, and everything else, with the two API dumps and the build script, in the core. All 75 moves are pure renames: no file changed its content."
+            },
+            {
+              "id": "build-logic",
+              "name": "The build's conventions",
+              "state": "done",
+              "rows": [],
+              "brief": "The build can make a plain Kotlin/JVM library, and uploads its modules only together, once what they publish matches a written list",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "catalog",
+                  "name": "Add the Kotlin/JVM plugin to the catalog",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:19Z"
+                },
+                {
+                  "id": "helpers",
+                  "name": "Add the release set, the jar checks and the component listing's reader",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:19Z"
+                },
+                {
+                  "id": "conventions",
+                  "name": "Add two conventions and extend two",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:19Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Test the helpers and the wiring",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:19Z"
+                },
+                {
+                  "id": "own-tests",
+                  "name": "Run the build's own tests",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:48Z"
+                }
+              ],
+              "ref": "plan.md#build-logic",
+              "started": "2026-12-26T01:26:01Z",
+              "finished": "2026-12-26T01:26:48Z",
+              "report": "The build can make a plain Kotlin/JVM library, stages every module with an upload of any one, refuses an upload of a part, and compares what the modules publish with a written list. The build's own 52 tests in 11 classes pass."
+            },
+            {
+              "id": "modules",
+              "name": "The three modules",
+              "state": "done",
+              "rows": [],
+              "brief": "The core, the desktop module and the umbrella build, each with its own dependencies, jars and API dump",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "settings",
+                  "name": "Name the root project and include the modules",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:49Z"
+                },
+                {
+                  "id": "core",
+                  "name": "Give the core its own coordinates and constraint",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:49Z"
+                },
+                {
+                  "id": "desktop",
+                  "name": "Add the desktop module and its test support",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:49Z"
+                },
+                {
+                  "id": "dumps",
+                  "name": "Divide the API dump between the two modules",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:49Z"
+                },
+                {
+                  "id": "umbrella",
+                  "name": "Add the umbrella and its folded jars",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:49Z"
+                },
+                {
+                  "id": "root",
+                  "name": "Make the root script the aggregator",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:49Z"
+                },
+                {
+                  "id": "listing",
+                  "name": "List what the modules publish",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:49Z"
+                },
+                {
+                  "id": "attributes",
+                  "name": "Keep the dumps' line endings",
+                  "state": "done",
+                  "finished": "2026-12-26T01:26:50Z"
+                }
+              ],
+              "started": "2026-12-26T01:26:48Z",
+              "finished": "2026-12-26T01:27:00Z",
+              "report": "The core, the desktop module and the umbrella have their build scripts, coordinates and constraints, the API dump is divided between the two modules, the root is the aggregator, and the listing states what the modules publish. The full build that follows is what shows they build."
+            },
+            {
+              "id": "proof",
+              "name": "The proof",
+              "state": "done",
+              "rows": [],
+              "brief": "The same classes, tests and declarations as before, in six components that are published and uploaded together",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "full-build",
+                  "name": "Build, test and publish all three modules",
+                  "state": "done",
+                  "finished": "2026-12-26T01:28:09Z"
+                },
+                {
+                  "id": "api-dumps",
+                  "name": "Compare the API dumps",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:01Z"
+                },
+                {
+                  "id": "publications",
+                  "name": "Compare the published metadata",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:01Z"
+                },
+                {
+                  "id": "jars",
+                  "name": "Compare the classes and sources",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:01Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "Compare the tests that ran",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:01Z"
+                },
+                {
+                  "id": "uploads",
+                  "name": "Read what an upload would hold",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:01Z"
+                },
+                {
+                  "id": "levels",
+                  "name": "Select two test sets on the desktop module and count the tests that run",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:01Z"
+                },
+                {
+                  "id": "resolve",
+                  "name": "Read what a consumer gets",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:01Z"
+                },
+                {
+                  "id": "probes",
+                  "name": "Break three wirings and one declaration and read the failures",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:02Z"
+                },
+                {
+                  "id": "change-set",
+                  "name": "Read the change set",
+                  "state": "done",
+                  "finished": "2026-12-26T01:30:02Z"
+                }
+              ],
+              "started": "2026-12-26T01:27:00Z",
+              "finished": "2026-12-26T01:30:22Z",
+              "report": "The full build passes for all three modules and all nine checks saw exactly what the plan expects. The declarations, the classes and the library tests are those of before: 391 tests on the JVM of the core and 15 in the desktop module, 354 on each of JS and Wasm/JS, and the 52 of the build itself. The six published components match their written list, an upload asked of any one module holds all three, and nothing was uploaded. There is no deviation from the plan.",
+              "result": "passed"
+            }
+          ],
+          "remediation": {
+            "pass": 3,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 3's findings",
+                "state": "done",
+                "finished": "2026-12-26T04:32:43Z",
+                "report": "The six points are fixed: three tests of the helpers cover one more case each, and the documents state three known gaps as they are. All 1183 tests ran again and pass, and all nine checks of the proof saw what the plan expects."
+              }
+            ]
+          },
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-26T04:32:43Z",
+                "finished": "2026-12-26T04:47:40Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-26T04:47:40Z",
+                "finished": "2026-12-26T05:10:34Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-26T05:10:34Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-26T05:10:34Z",
+                "finished": "2026-12-26T05:44:53Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-26T05:44:53Z",
+                "finished": "2026-12-26T05:54:25Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "current",
+                "started": "2026-12-26T05:54:25Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "todo"
+              }
+            ]
           },
           "history": {
             "sizing": [
@@ -3117,6 +3487,568 @@ window.dashboardLive&&window.dashboardLive("plan",
                   ]
                 }
               }
+            ],
+            "branch": [
+              {
+                "since": "2026-12-26T01:21:57Z",
+                "ended": "2026-12-26T01:22:56Z",
+                "endedBy": "branch-cut",
+                "to": "implementation",
+                "event": {
+                  "name": "plan-accepted",
+                  "at": "2026-12-26T01:21:57Z"
+                },
+                "detail": "The plan is accepted: the library becomes a core module, a desktop module and an umbrella that are uploaded together, and no question is left open.",
+                "branch": "feat/issue-21-module-split"
+              }
+            ],
+            "implementation": [
+              {
+                "since": "2026-12-26T01:22:56Z",
+                "ended": "2026-12-26T01:32:03Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-26T01:30:22Z",
+                  "note": "proof reported done; Quality Review next"
+                },
+                "detail": "The full build passes for all three modules and all nine checks saw exactly what the plan expects. The declarations, the classes and the library tests are those of before: 391 tests on the JVM of the core and 15 in the desktop module, 354 on each of JS and Wasm/JS, and the 52 of the build itself. The six published components match their written list, an upload asked of any one module holds all three, and nothing was uploaded. There is no deviation from the plan.",
+                "stages": [
+                  {
+                    "id": "before-state",
+                    "name": "The state before the split",
+                    "state": "done",
+                    "rows": [],
+                    "brief": "What the one module builds, tests and publishes is kept outside the repository, to compare the three modules with",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "build",
+                        "name": "Build, test and publish to the rehearsal repository",
+                        "state": "done",
+                        "finished": "2026-12-26T01:25:50Z"
+                      },
+                      {
+                        "id": "keep",
+                        "name": "Keep the published files, the test results and the dumps",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:01Z"
+                      }
+                    ],
+                    "started": "2026-12-26T01:22:56Z",
+                    "finished": "2026-12-26T01:26:01Z",
+                    "report": "The single module is built, tested and published at its state before the split: 406 tests on the JVM and 354 on each of JS and Wasm/JS pass, and its four published components, its test results and its two API dumps are kept outside the repository to compare the three modules with.",
+                    "result": "passed"
+                  },
+                  {
+                    "id": "moves",
+                    "name": "The file moves",
+                    "state": "done",
+                    "rows": [],
+                    "brief": "Every file that only moves stands in its module's folder with its content unchanged",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "desktop",
+                        "name": "Move the user actions and their two tests",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:01Z"
+                      },
+                      {
+                        "id": "core",
+                        "name": "Move everything else, the dumps and the build script",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:01Z"
+                      },
+                      {
+                        "id": "renames",
+                        "name": "Read that all of them are pure renames",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:01Z"
+                      }
+                    ],
+                    "started": "2026-12-26T01:26:01Z",
+                    "finished": "2026-12-26T01:26:01Z",
+                    "report": "The user actions and their two tests stand in the desktop module, and everything else, with the two API dumps and the build script, in the core. All 75 moves are pure renames: no file changed its content."
+                  },
+                  {
+                    "id": "build-logic",
+                    "name": "The build's conventions",
+                    "state": "done",
+                    "rows": [],
+                    "brief": "The build can make a plain Kotlin/JVM library, uploads its modules only together, and compares what they publish with a written list",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "catalog",
+                        "name": "Add the Kotlin/JVM plugin to the catalog",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:19Z"
+                      },
+                      {
+                        "id": "helpers",
+                        "name": "Add the release set, the jar checks and the component listing's reader",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:19Z"
+                      },
+                      {
+                        "id": "conventions",
+                        "name": "Add two conventions and extend two",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:19Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Test the helpers and the wiring",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:19Z"
+                      },
+                      {
+                        "id": "own-tests",
+                        "name": "Run the build's own tests",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:48Z"
+                      }
+                    ],
+                    "ref": "plan.md#build-logic",
+                    "started": "2026-12-26T01:26:01Z",
+                    "finished": "2026-12-26T01:26:48Z",
+                    "report": "The build can make a plain Kotlin/JVM library, stages every module with an upload of any one, refuses an upload of a part, and compares what the modules publish with a written list. The build's own 52 tests in 11 classes pass."
+                  },
+                  {
+                    "id": "modules",
+                    "name": "The three modules",
+                    "state": "done",
+                    "rows": [],
+                    "brief": "The core, the desktop module and the umbrella build, each with its own dependencies, jars and API dump",
+                    "kind": "work",
+                    "steps": [
+                      {
+                        "id": "settings",
+                        "name": "Name the root project and include the modules",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:49Z"
+                      },
+                      {
+                        "id": "core",
+                        "name": "Give the core its own coordinates and constraint",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:49Z"
+                      },
+                      {
+                        "id": "desktop",
+                        "name": "Add the desktop module and its test support",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:49Z"
+                      },
+                      {
+                        "id": "dumps",
+                        "name": "Divide the API dump between the two modules",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:49Z"
+                      },
+                      {
+                        "id": "umbrella",
+                        "name": "Add the umbrella and its folded jars",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:49Z"
+                      },
+                      {
+                        "id": "root",
+                        "name": "Make the root script the aggregator",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:49Z"
+                      },
+                      {
+                        "id": "listing",
+                        "name": "List what the modules publish",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:49Z"
+                      },
+                      {
+                        "id": "attributes",
+                        "name": "Keep the dumps' line endings",
+                        "state": "done",
+                        "finished": "2026-12-26T01:26:50Z"
+                      }
+                    ],
+                    "started": "2026-12-26T01:26:48Z",
+                    "finished": "2026-12-26T01:27:00Z",
+                    "report": "The core, the desktop module and the umbrella have their build scripts, coordinates and constraints, the API dump is divided between the two modules, the root is the aggregator, and the listing states what the modules publish. The full build that follows is what shows they build."
+                  },
+                  {
+                    "id": "proof",
+                    "name": "The proof",
+                    "state": "done",
+                    "rows": [],
+                    "brief": "The same classes, tests and declarations as before, in six components that are published and uploaded together",
+                    "kind": "check",
+                    "steps": [
+                      {
+                        "id": "full-build",
+                        "name": "Build, test and publish all three modules",
+                        "state": "done",
+                        "finished": "2026-12-26T01:28:09Z"
+                      },
+                      {
+                        "id": "api-dumps",
+                        "name": "Compare the API dumps",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:01Z"
+                      },
+                      {
+                        "id": "publications",
+                        "name": "Compare the published metadata",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:01Z"
+                      },
+                      {
+                        "id": "jars",
+                        "name": "Compare the classes and sources",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:01Z"
+                      },
+                      {
+                        "id": "tests",
+                        "name": "Compare the tests that ran",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:01Z"
+                      },
+                      {
+                        "id": "uploads",
+                        "name": "Read what an upload would hold",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:01Z"
+                      },
+                      {
+                        "id": "levels",
+                        "name": "Select a test set the desktop module has no test for",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:01Z"
+                      },
+                      {
+                        "id": "resolve",
+                        "name": "Read what a consumer gets",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:01Z"
+                      },
+                      {
+                        "id": "probes",
+                        "name": "Break three wirings and read the failures",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:02Z"
+                      },
+                      {
+                        "id": "change-set",
+                        "name": "Read the change set",
+                        "state": "done",
+                        "finished": "2026-12-26T01:30:02Z"
+                      }
+                    ],
+                    "started": "2026-12-26T01:27:00Z",
+                    "finished": "2026-12-26T01:30:22Z",
+                    "report": "The full build passes for all three modules and all nine checks saw exactly what the plan expects. The declarations, the classes and the library tests are those of before: 391 tests on the JVM of the core and 15 in the desktop module, 354 on each of JS and Wasm/JS, and the 52 of the build itself. The six published components match their written list, an upload asked of any one module holds all three, and nothing was uploaded. There is no deviation from the plan.",
+                    "result": "passed"
+                  }
+                ]
+              }
+            ],
+            "qa": [
+              {
+                "since": "2026-12-26T01:32:03Z",
+                "ended": "2026-12-26T01:43:41Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-26T01:32:03Z",
+                  "note": "Quality Review 1: running"
+                },
+                "detail": "Quality Review 1 running.",
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T01:43:41Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 7,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 8
+                    },
+                    "route": "re-plan-then-remediation"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-26T02:33:46Z",
+                "ended": "2026-12-26T02:55:19Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-26T02:33:46Z",
+                  "note": "Quality Review 2: running"
+                },
+                "detail": "Quality Review 2 running.",
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T02:55:19Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 3,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 4
+                    },
+                    "route": "re-plan-then-remediation"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-26T03:31:00Z",
+                "ended": "2026-12-26T03:59:07Z",
+                "endedBy": "qa-pass",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-26T03:31:00Z",
+                  "note": "Quality Review 3: running"
+                },
+                "detail": "Quality Review 3 running.",
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T03:59:07Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 5,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "remediation": [
+              {
+                "since": "2026-12-26T01:43:41Z",
+                "ended": "2026-12-26T02:33:46Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-26T02:33:46Z",
+                  "note": "2 of 3 stages done; the next current"
+                },
+                "detail": "The fixes are built as the amended plan states them, with no deviation. The full build passes, with 61 tests of the build itself and the same library tests as before, and all nine checks of the proof saw what the plan expects: an upload compares first, and one that leaves a task out is refused.",
+                "remediation": {
+                  "pass": 1,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "id": "re-pass",
+                      "name": "Plan re-pass for Quality Review 1's findings",
+                      "state": "done",
+                      "finished": "2026-12-26T02:27:45Z",
+                      "report": "The plan is amended: an upload compares the publications with the written list first and is refused when any task is excluded, a line that stands twice in the list fails, and tests or the proof now hold the wiring that nothing held."
+                    },
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 1's findings",
+                      "state": "done",
+                      "started": "2026-12-26T02:27:45Z",
+                      "finished": "2026-12-26T02:33:46Z",
+                      "report": "The fixes are built as the amended plan states them, with no deviation. The full build passes, with 61 tests of the build itself and the same library tests as before, and all nine checks of the proof saw what the plan expects: an upload compares first, and one that leaves a task out is refused."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 2",
+                      "state": "current",
+                      "started": "2026-12-26T02:33:46Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 1,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T01:43:41Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 7,
+                      "code": 2
+                    },
+                    "severity": {
+                      "minor": 1,
+                      "other": 8
+                    },
+                    "route": "re-plan-then-remediation"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-26T02:55:19Z",
+                "ended": "2026-12-26T03:31:00Z",
+                "endedBy": "qa-pass",
+                "to": "qa",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-26T03:31:00Z",
+                  "note": "2 of 3 stages done; the next current"
+                },
+                "detail": "The fixes are built as the amended plan states them, with no deviation. The full build passes, with 68 tests of the build itself and the same library tests as before, and all nine checks of the proof saw what the plan expects.",
+                "remediation": {
+                  "pass": 2,
+                  "route": "re-plan-then-remediation",
+                  "steps": [
+                    {
+                      "id": "re-pass",
+                      "name": "Plan re-pass for Quality Review 2's findings",
+                      "state": "done",
+                      "finished": "2026-12-26T03:26:05Z",
+                      "report": "The plan is amended: an upload that skips the rebuilding of the other modules is refused too, and tests now hold the upload guard at the task graph and what both library conventions set."
+                    },
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 2's findings",
+                      "state": "done",
+                      "started": "2026-12-26T03:26:05Z",
+                      "finished": "2026-12-26T03:31:00Z",
+                      "report": "The fixes are built as the amended plan states them, with no deviation. The full build passes, with 68 tests of the build itself and the same library tests as before, and all nine checks of the proof saw what the plan expects."
+                    },
+                    {
+                      "id": "review",
+                      "name": "Quality Review 3",
+                      "state": "current",
+                      "started": "2026-12-26T03:31:00Z"
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 2,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T02:55:19Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 3,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 0,
+                      "other": 4
+                    },
+                    "route": "re-plan-then-remediation"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-26T03:59:07Z",
+                "ended": "2026-12-26T03:59:36Z",
+                "endedBy": "halted",
+                "to": "remediation",
+                "event": {
+                  "name": "qa-pass",
+                  "at": "2026-12-26T03:59:07Z",
+                  "note": "Quality Review 3: changes-requested"
+                },
+                "detail": "No test fails and no defect is found in the code. Six small points are left, none of which blocks: three edges in the tests of the helpers, two wordings of the known gaps, and the stated reason why CI does not compare what is published.",
+                "remediation": {
+                  "pass": 3
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T03:59:07Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 5,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 1
+                    }
+                  }
+                ],
+                "held": true,
+                "asked": [
+                  {
+                    "text": "The third and last review found no defect in the code and lists six small points, none of which blocks. How should the work go on?",
+                    "options": [
+                      "Fix all six, run the tests and checks again, and go on without a fourth review",
+                      "Fix all six, then run a fourth review",
+                      "Change nothing now and list the six as follow-ups"
+                    ],
+                    "answer": null,
+                    "asked": "2026-12-26T03:59:36Z",
+                    "answered": "2026-12-26T04:18:27Z"
+                  }
+                ]
+              },
+              {
+                "since": "2026-12-26T04:18:27Z",
+                "ended": "2026-12-26T04:32:43Z",
+                "endedBy": "document",
+                "to": "document",
+                "event": {
+                  "name": "implementation-stage",
+                  "at": "2026-12-26T04:32:43Z",
+                  "note": "1 of 1 stage done"
+                },
+                "detail": "The six points are fixed: three tests of the helpers cover one more case each, and the documents state three known gaps as they are. All 1183 tests ran again and pass, and all nine checks of the proof saw what the plan expects.",
+                "remediation": {
+                  "pass": 3,
+                  "route": "on-the-spot",
+                  "steps": [
+                    {
+                      "id": "fixes",
+                      "name": "Fixes for Quality Review 3's findings",
+                      "state": "done",
+                      "finished": "2026-12-26T04:32:43Z",
+                      "report": "The six points are fixed: three tests of the helpers cover one more case each, and the documents state three known gaps as they are. All 1183 tests ran again and pass, and all nine checks of the proof saw what the plan expects."
+                    }
+                  ]
+                },
+                "qa": [
+                  {
+                    "pass": 3,
+                    "verdict": "changes-requested",
+                    "date": "2026-12-26",
+                    "at": "2026-12-26T03:59:07Z",
+                    "findings": {
+                      "documentation": 0,
+                      "test": 5,
+                      "code": 1
+                    },
+                    "severity": {
+                      "minor": 5,
+                      "other": 1
+                    },
+                    "route": "on-the-spot"
+                  }
+                ]
+              }
             ]
           },
           "recon": {
@@ -3146,6 +4078,1927 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           }
         },
+        "tests": {
+          "updated": "2026-12-26T04:32:43Z",
+          "added": [
+            {
+              "class": "DocumentedFoldersTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/DocumentedFoldersTest.kt",
+              "tests": 3,
+              "stage": "build-logic",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              },
+              "rows": [
+                "folded-jars",
+                "component-listing"
+              ]
+            },
+            {
+              "class": "ArchivesTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/ArchivesTest.kt",
+              "tests": 5,
+              "stage": "build-logic",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              },
+              "rows": [
+                "folded-jars"
+              ]
+            },
+            {
+              "class": "ComponentSetTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/ComponentSetTest.kt",
+              "tests": 13,
+              "stage": "build-logic",
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              },
+              "rows": [
+                "component-listing"
+              ]
+            },
+            {
+              "class": "ReleaseSetWiringTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/ReleaseSetWiringTest.kt",
+              "tests": 8,
+              "stage": "build-logic",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              },
+              "rows": [
+                "release-set",
+                "component-listing"
+              ]
+            },
+            {
+              "class": "RequireWholeUploadTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/RequireWholeUploadTest.kt",
+              "tests": 6,
+              "rows": [
+                "release-set"
+              ],
+              "stage": "Quality Review 1 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "LibraryConventionsTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/LibraryConventionsTest.kt",
+              "tests": 3,
+              "rows": [
+                "jvm-library-convention",
+                "build-logic-tests"
+              ],
+              "stage": "Quality Review 2 fixes",
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            }
+          ],
+          "amended": [
+            {
+              "class": "CatalogTest",
+              "module": "build-logic",
+              "testSet": "component",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/generaltools/build/CatalogTest.kt",
+              "tests": 8,
+              "stage": "build-logic",
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              },
+              "rows": [
+                "jvm-library-convention"
+              ]
+            },
+            {
+              "class": "RehearsalWiringTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/RehearsalWiringTest.kt",
+              "tests": 4,
+              "stage": "build-logic",
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              },
+              "rows": [
+                "build-logic-tests"
+              ]
+            }
+          ],
+          "relevant": [
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.AsUrlTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.ColorTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 76,
+              "result": {
+                "state": "passed",
+                "passed": 76,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.FailureTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.LoggerTimeTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.MiscTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.arithmetic.DimensionsArithmeticTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.arithmetic.PointArithmeticTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 17,
+              "result": {
+                "state": "passed",
+                "passed": 17,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxAccessorContractTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxContainsTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxFailureMessagesTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxIntersectionAgreementTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxPrimitiveReadsTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.CenteredBoxTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.CompoundAssignmentWithoutArithmeticImportTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.ImmutableRectangleTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointUnaryMinusTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointVectorOpsTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RayBoxIntersectionTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RayTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RectangleTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentBoxIntersectionTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentSegmentIntersectionTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDestructuringTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDivAssignTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDivideByTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesEqualityTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesHashCodeTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesSubclassTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.CapitalizeEveryWordLocaleTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.ColorHexEncodingTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "deterministic",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.ColorTransformRangeTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.geometry.BoxAccessorTableTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.geometry.ComponentEqualityTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.e2e.geometry.BoxHandOutTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "e2e",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.e2e.geometry.TwoDoublesConsumerJourneyTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "e2e",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.AsUrlLoggingTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "integration",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.EvaluateListLoggingTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "integration",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.ReadLoggingTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "integration",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.ReadTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.geometry.arithmetic.ArithmeticDivisionLoggingTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "integration",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.geometry.FailureSitesLoggingTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "integration",
+              "tests": 13,
+              "result": {
+                "state": "passed",
+                "passed": 13,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.geometry.TwoDoublesDivisionLoggingTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "integration",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.nonfunctional.geometry.TwoDoublesEqualsAllocationTest",
+              "module": "GeneralTools-core (JVM)",
+              "testSet": "nonfunctional",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.ColorTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 76,
+              "result": {
+                "state": "passed",
+                "passed": 76,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.FailureTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.MiscTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.arithmetic.DimensionsArithmeticTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.arithmetic.PointArithmeticTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 17,
+              "result": {
+                "state": "passed",
+                "passed": 17,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxAccessorContractTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxContainsTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxFailureMessagesTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxIntersectionAgreementTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxPrimitiveReadsTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.CenteredBoxTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.CompoundAssignmentWithoutArithmeticImportTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.ImmutableRectangleTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointUnaryMinusTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointVectorOpsTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RayBoxIntersectionTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RayTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RectangleTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentBoxIntersectionTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentSegmentIntersectionTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDestructuringTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDivAssignTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDivideByTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesEqualityTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesHashCodeTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesSubclassTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.ColorHexEncodingTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "deterministic",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.ColorTransformRangeTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.geometry.BoxAccessorTableTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.geometry.ComponentEqualityTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.e2e.geometry.BoxHandOutTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "e2e",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.e2e.geometry.TwoDoublesConsumerJourneyTest",
+              "module": "GeneralTools-core (JS)",
+              "testSet": "e2e",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.ColorTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 76,
+              "result": {
+                "state": "passed",
+                "passed": 76,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.FailureTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.generaltools.MiscTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.arithmetic.DimensionsArithmeticTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 16,
+              "result": {
+                "state": "passed",
+                "passed": 16,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.arithmetic.PointArithmeticTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 17,
+              "result": {
+                "state": "passed",
+                "passed": 17,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxAccessorContractTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxContainsTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.AxisAlignedBoxTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxFailureMessagesTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxIntersectionAgreementTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.BoxPrimitiveReadsTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.CenteredBoxTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.CompoundAssignmentWithoutArithmeticImportTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.ImmutableRectangleTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 18,
+              "result": {
+                "state": "passed",
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointUnaryMinusTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.PointVectorOpsTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RayBoxIntersectionTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RayTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.RectangleTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 12,
+              "result": {
+                "state": "passed",
+                "passed": 12,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentBoxIntersectionTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 9,
+              "result": {
+                "state": "passed",
+                "passed": 9,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentSegmentIntersectionTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.SegmentTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDestructuringTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDivAssignTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesDivideByTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 11,
+              "result": {
+                "state": "passed",
+                "passed": 11,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesEqualityTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 15,
+              "result": {
+                "state": "passed",
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesHashCodeTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 6,
+              "result": {
+                "state": "passed",
+                "passed": 6,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesSubclassTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 8,
+              "result": {
+                "state": "passed",
+                "passed": 8,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.component.geometry.TwoDoublesTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "component",
+              "tests": 7,
+              "result": {
+                "state": "passed",
+                "passed": 7,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.ColorHexEncodingTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "deterministic",
+              "tests": 2,
+              "result": {
+                "state": "passed",
+                "passed": 2,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.ColorTransformRangeTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "deterministic",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.geometry.BoxAccessorTableTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.geometry.ComponentEqualityTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "deterministic",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.e2e.geometry.BoxHandOutTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "e2e",
+              "tests": 4,
+              "result": {
+                "state": "passed",
+                "passed": 4,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.e2e.geometry.TwoDoublesConsumerJourneyTest",
+              "module": "GeneralTools-core (Wasm/JS)",
+              "testSet": "e2e",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.UserActionsLoggingTest",
+              "module": "GeneralTools-desktop",
+              "testSet": "integration",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.UserActionsTest",
+              "module": "GeneralTools-desktop",
+              "testSet": "integration",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.build.BuildLogicTestTasksTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "tests": 3,
+              "result": {
+                "state": "passed",
+                "passed": 3,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.deterministic.generaltools.build.ParseTestLevelsTest",
+              "module": "build-logic",
+              "testSet": "deterministic",
+              "tests": 10,
+              "result": {
+                "state": "passed",
+                "passed": 10,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.build.SharedRehearsalCleanupTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "tests": 5,
+              "result": {
+                "state": "passed",
+                "passed": 5,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            },
+            {
+              "class": "com.spartanlabs.testing.integration.generaltools.build.TestSetPackagesTest",
+              "module": "build-logic",
+              "testSet": "integration",
+              "tests": 1,
+              "result": {
+                "state": "passed",
+                "passed": 1,
+                "failed": 0,
+                "skipped": 0,
+                "pass": 3,
+                "at": "2026-12-26T03:59:07Z"
+              }
+            }
+          ],
+          "rowNames": {
+            "jvm-library-convention": "The Kotlin/JVM convention and the shared language floor",
+            "release-set": "One upload of the whole set",
+            "component-listing": "The component listing and `verifyComponentSet`",
+            "folded-jars": "The aggregate API reference and the umbrella's jars",
+            "build-logic-tests": "Tests of the helpers and the wiring"
+          }
+        },
         "run": {
           "visits": [
             {
@@ -3156,15 +6009,130 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-25T23:14:38Z",
               "to": "2026-12-26T01:21:57Z",
               "ms": 7639000
+            },
+            {
+              "step": "branch",
+              "label": "Branch",
+              "family": "build",
+              "shade": 0,
+              "from": "2026-12-26T01:21:57Z",
+              "to": "2026-12-26T01:22:56Z",
+              "ms": 59000
+            },
+            {
+              "step": "implementation",
+              "label": "Implementation",
+              "family": "build",
+              "shade": 100,
+              "from": "2026-12-26T01:22:56Z",
+              "to": "2026-12-26T01:32:03Z",
+              "ms": 547000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 1",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-26T01:32:03Z",
+              "to": "2026-12-26T01:43:41Z",
+              "ms": 698000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-26T01:43:41Z",
+              "to": "2026-12-26T02:33:46Z",
+              "ms": 3005000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 2",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-26T02:33:46Z",
+              "to": "2026-12-26T02:55:19Z",
+              "ms": 1293000
+            },
+            {
+              "step": "remediation",
+              "label": "Resolution of Quality Review 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-26T02:55:19Z",
+              "to": "2026-12-26T03:31:00Z",
+              "ms": 2141000
+            },
+            {
+              "step": "qa",
+              "label": "Quality Review 3",
+              "family": "checking",
+              "shade": 0,
+              "from": "2026-12-26T03:31:00Z",
+              "to": "2026-12-26T03:59:07Z",
+              "ms": 1687000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3 · visit 1",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-26T03:59:07Z",
+              "to": "2026-12-26T03:59:36Z",
+              "ms": 29000
+            },
+            {
+              "step": "remediation",
+              "label": "Correction of Quality Review 3 · visit 2",
+              "family": "checking",
+              "shade": 100,
+              "from": "2026-12-26T04:18:27Z",
+              "to": "2026-12-26T04:32:43Z",
+              "ms": 856000
             }
           ],
-          "activeMs": 7639000,
+          "activeMs": 17954000,
           "untimed": 2,
           "rows": 13,
           "asBuilt": {
             "pending": 13
           },
-          "qa": [],
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "at": "2026-12-26T01:43:41Z",
+              "findings": {
+                "documentation": 0,
+                "test": 7,
+                "code": 2
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "at": "2026-12-26T02:55:19Z",
+              "findings": {
+                "documentation": 0,
+                "test": 3,
+                "code": 1
+              },
+              "route": "re-plan-then-remediation"
+            },
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "at": "2026-12-26T03:59:07Z",
+              "findings": {
+                "documentation": 0,
+                "test": 5,
+                "code": 1
+              },
+              "route": "on-the-spot"
+            }
+          ],
           "sized": "2026-12-25T23:14:38Z",
           "merged": null
         }

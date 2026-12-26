@@ -79,6 +79,7 @@ class ReleaseSetWiringTest {
     private fun wholeUpload(): Set<Task> =
         stagingTasks() + modules.map { it.tasks.getByName("prepareMavenCentralPublishing") }
 
+    //region The upload's wiring
     @Test
     fun `an upload asked of any module stages every module and waits on no other upload`() {
         modules.forEach { module ->
@@ -96,6 +97,7 @@ class ReleaseSetWiringTest {
         val stranger = child("stranger")
 
         val failure = assertThrows<Exception> { stranger.pluginManager.apply("generaltools.published-library") }
+        // Gradle wraps the convention's exception in its own.
         assertTrue(
             generateSequence<Throwable>(failure) { it.cause }.any { ":stranger publishes" in it.message.orEmpty() },
             failure.stackTraceToString(),
@@ -115,7 +117,9 @@ class ReleaseSetWiringTest {
             assertEquals(setOf(root.tasks.getByName("verifyComponentSet")), registration, "of ${module.name}")
         }
     }
+    //endregion
 
+    //region The component-set task
     @Test
     fun `the component-set task publishes every module to the rehearsal repository first`() {
         val rehearsal = modules.map { it.tasks.getByName("publishAllPublicationsToRehearsalRepository") }.toSet()
@@ -133,6 +137,7 @@ class ReleaseSetWiringTest {
         listing.writeText("tool: file .jar")
 
         val task = root.tasks.getByName("verifyComponentSet")
+        // A ProjectBuilder project runs no build, so the test runs the task's actions itself.
         val failure = assertThrows<GradleException> { task.actions.forEach { it.execute(task) } }
         assertEquals(
             """
@@ -143,7 +148,9 @@ class ReleaseSetWiringTest {
             failure.message,
         )
     }
+    //endregion
 
+    //region Refused uploads
     @Test
     fun `an upload of one module stops before its first task`() {
         val umbrella = modules.last()
@@ -165,4 +172,5 @@ class ReleaseSetWiringTest {
 
         assertTrue("without rebuilding" in refusal(wholeUpload()))
     }
+    //endregion
 }

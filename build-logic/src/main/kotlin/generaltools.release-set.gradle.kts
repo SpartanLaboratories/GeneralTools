@@ -11,7 +11,8 @@ import com.spartanlabs.generaltools.build.requireWholeUpload
 
 //region Whole uploads only
 // Runs when the tasks of an invocation are known and before the first of them: one that uploads a part of the set, such
-// as one module's staging task called by its own name, stops here.
+// as one module's staging task called by its own name, stops here. A reused configuration cache entry skips this: its tasks
+// passed when it was stored, and Gradle then ignores --no-rebuild.
 gradle.taskGraph.whenReady {
     requireWholeUpload(
         scheduled = allTasks.map { it.path },

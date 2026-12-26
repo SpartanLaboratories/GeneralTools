@@ -1,3 +1,7 @@
+// The core: colors, geometry and general helpers, as common code for the JVM, JS and Wasm/JS, with a few functions for
+// the JVM alone. A web build, common code and a JVM program without desktop functions declare it; the desktop module
+// and the umbrella bring it in their API.
+
 plugins {
     id("generaltools.kotlin-multiplatform-library")
 }

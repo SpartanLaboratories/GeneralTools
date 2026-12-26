@@ -64,6 +64,7 @@ kotlin {
         outputModuleName.set(project.name)
         nodejs()
     }
+    // The Kotlin plugin still marks its Wasm targets experimental, hence the opt-in.
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         outputModuleName.set(project.name)
@@ -72,6 +73,7 @@ kotlin {
     //endregion
 
     //region API proof
+    // The Kotlin plugin's own check of the public API. It is experimental in this version, hence the opt-in.
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
     //endregion

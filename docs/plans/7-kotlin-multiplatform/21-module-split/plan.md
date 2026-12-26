@@ -16,7 +16,7 @@
   it lands into by its own pull request (not `master`).
 - **What this plans:** the one module becomes three, `GeneralTools-core`, `GeneralTools-desktop` and the umbrella
   `GeneralTools`, with the build conventions they need, one upload for all of them, a written list of what they publish
-  that a task compares with the publications, and the proof that the library is the same as before.
+  that every upload is compared with first, and the proof that the library is the same as before.
 - **Status:** planning only.
 - **Version:** none moves. The branch carries the unreleased `3.0.0`, and the CHANGELOG entries go in the section of the
   branch's unreleased work.
@@ -66,7 +66,10 @@
 | Fact | Source |
 |---|---|
 | The publishing plugin derives the artifact id of a Kotlin target from the project's name: in the target's default id, `<project>-jvm`, it puts the module's artifact id in the place of that name. So each module's artifact id equals its project name. | vanniktech maven-publish 0.37.0, sources; [`published-shape-after-the-split.md`](../research/published-shape-after-the-split.md) |
-| In every module the publishing plugin registers `prepareMavenCentralPublishing` (which adds the module to one shared build service), one `publish<Publication>PublicationToMavenCentralRepository` for each publication, `publishAllPublicationsToMavenCentralRepository`, `publishToMavenCentral` and `publishAndReleaseToMavenCentral`. At the end of a successful build the service uploads every module that registered, as one deployment. | the same sources |
+| In every module the publishing plugin registers `prepareMavenCentralPublishing` (which adds the module to one shared build service), one `publish<Publication>PublicationToMavenCentralRepository` for each publication, `publishAllPublicationsToMavenCentralRepository`, `publishToMavenCentral` and `publishAndReleaseToMavenCentral`. Every task that stages a publication depends on its module's registration. At the end of the build the service uploads what was staged of every module that registered, as one deployment, and uploads nothing when a task has failed. | the same sources |
+| Two options of Gradle take tasks out of an invocation and run what depends on them. `--exclude-task` takes out the task it names: an upload without one publication's staging task, or without a module's registration, lacks that publication or that module. `--no-rebuild` takes out what one project needs built of another: the umbrella's sources and javadoc jars can be folded from what an earlier build left of the two modules. No task fails with either. No other option takes tasks out of an invocation that goes on: `--dry-run` runs none, so nothing is uploaded, and with `--continue` nothing is uploaded once a task has failed. | Gradle 9.0.0, the sources of its options and dry runs; the publishing plugin's sources |
+| A project that `ProjectBuilder` makes for a test has no version catalog, includes no other build and is handed no task graph. A test can put all three in place, so it can apply every convention and see `whenReady` run: the catalog as the extension `versionCatalogs`, and the other two through types that are internal to Gradle, such as `GradleInternal` and `TaskExecutionGraphInternal`. | Gradle 9.0.0, its sources |
+| Gradle fails an archive task that would write two files to one path, unless the task sets a strategy for duplicates. | Gradle 9.0.0 |
 | Dokka finds a module's Kotlin sources in the root's aggregate only when the Kotlin Gradle plugins are on the root script's plugin classpath. Without them it renders its chrome pages only, with a configuration-time warning that `failOnWarning` does not see. Hence the two Kotlin plugins with `apply false` at the root. | [`build-logic-and-version-catalog.md`](../research/build-logic-and-version-catalog.md); Dokka 2.3.0 |
 | Gradle's `java-library` plugin gives the umbrella's variants no Kotlin platform attribute. Without it, a Kotlin/JS consumer of `GeneralTools` is refused at the core and desktop modules behind it, with an error that names neither the umbrella nor the way out. | Gradle 9.0.0; design [section 7.1](../architecture.md#71-published-artifacts-and-what-a-consumer-resolves) |
 | The Kotlin/JVM plugin adds the compiler's own `kotlin-stdlib` (2.4.21) in API scope unless the module declares one; a Kotlin 2.2.0 consumer cannot read 2.4.21. | Kotlin Gradle plugin 2.4.21; design section 3.4 |
@@ -93,8 +96,8 @@
   where they are.
 - `-android` and `-web` modules: no code exists for them.
 - A test that keeps slf4j's `LoggerFactory` out of the main classes: `built-units-review`.
-- The README's Releasing section beyond what this change makes untrue: `release`. The API reference in CI and the
-  project site: #19.
+- The README's Releasing section, beyond what the organization's workflows are given and the steps from a computer:
+  `release`. The API reference in CI and the project site: #19.
 - A TestKit harness that builds sample projects with the conventions: the published listing and the comparison with the
   single module are the proof of the published shape.
 
@@ -142,10 +145,11 @@ build-logic/src/main/kotlin/
 build-logic/src/test/kotlin/com/spartanlabs/testing/
   deterministic/generaltools/build/
     DocumentedFoldersTest.kt               new
-    ModulesMissingFromUploadTest.kt        new
+    RequireWholeUploadTest.kt              new
   integration/generaltools/build/
     ArchivesTest.kt                        new
     ComponentSetTest.kt                    new
+    LibraryConventionsTest.kt              new
     ReleaseSetWiringTest.kt                new
 ```
 
@@ -206,10 +210,10 @@ flowchart LR
 
 | Convention or script | Applies | Is for | Reads |
 |---|---|---|---|
-| `generaltools.published-library` | Dokka, the publishing plugin | every published module: signing, the POM, `failOnWarning`, the rehearsal repository and, new, the upload with the rest of the release set | `uploadWithReleaseSet`, `GeneralToolsBuild` |
+| `generaltools.published-library` | Dokka, the publishing plugin | every published module: signing, the POM, `failOnWarning`, the rehearsal repository and, new, the upload with the rest of the release set, after the comparison with the listing | `uploadWithReleaseSet`, `GeneralToolsBuild` |
 | `generaltools.kotlin-multiplatform-library` | Kotlin Multiplatform, `published-library`, `test-sets` | the core; new: the web output names | `Catalog.languageFloor`, `kotlin-stdlib-floor`, `logback-classic`, `JAVA_FLOOR`, `DOKKA_PUBLICATION_TASK` |
 | `generaltools.kotlin-jvm-library` (new) | Kotlin/JVM, `published-library`, `test-sets` | the desktop module, in the least form it needs: toolchain 17, strict explicit API, the language and API floor, the ABI dump, kotlin-stdlib at the floor in API scope, kotlin-test and logback for the tests, JUnit 5, the platform's publication | the same |
-| `generaltools.release-set` (new) | nothing | the root only: the upload guard and `verifyComponentSet` | `RELEASE_SET`, `modulesMissingFromUpload`, `requireComponentSet`, the rehearsal directory |
+| `generaltools.release-set` (new) | nothing | the root only: the upload guard and `verifyComponentSet` | `RELEASE_SET`, `COMPONENT_SET_TASK`, `requireWholeUpload`, `requireComponentSet`, the rehearsal directory |
 | root `build.gradle.kts` | `release-set`, Dokka; the two Kotlin plugins with `apply false` | the aggregator | `requireReferenceOf`, `DOKKA_PUBLICATION_TASK` |
 | `GeneralTools/build.gradle.kts` | `java-library`, `published-library` | the umbrella | `JAVA_FLOOR`, `DOKKA_PUBLICATION_TASK`, `requireFoldedSources`, `requireReferenceOf` |
 
@@ -245,17 +249,25 @@ other modules' `publishAllPublicationsToMavenCentralRepository`. Each staging ta
 `prepareMavenCentralPublishing`, so every module is registered and the build's end uploads all of them. The dependency
 is on the other modules' staging tasks and never on their upload tasks, so no task waits for itself.
 
+It also makes each module's `prepareMavenCentralPublishing` depend on the root's `verifyComponentSet`. So an upload
+rehearses all three modules and compares them with [the listing](#the-component-listing) before it stages anything, and
+when the two differ the build fails and nothing is uploaded.
+
 ```mermaid
 flowchart LR
   ASK["publishToMavenCentral<br/>of any one module"]
   OWN["its own staging task"]
   OTHER["the staging task<br/>of each other module"]
   REG["each module's<br/>prepareMavenCentralPublishing"]
+  SET["the root's<br/>verifyComponentSet"]
+  REH["each module's publication<br/>to the rehearsal repository"]
 
   ASK --> OWN
   ASK --> OTHER
   OWN --> REG
   OTHER --> REG
+  REG --> SET
+  SET --> REH
 ```
 
 An arrow reads "depends on".
@@ -266,10 +278,17 @@ An arrow reads "depends on".
   invocation that would upload a part of the set: a module's staging task called alone, or the lifecycle task `publish`,
   which would stage everything to every repository. Refusing `publish` is wanted; the rehearsal and
   `publishToMavenLocal` do not pass through it. The failure names the missing modules.
+- **An upload that leaves tasks out.** The same guard refuses an upload with `--exclude-task`, whatever the task, and
+  names it, and an upload with `--no-rebuild`. Gradle would run the rest of either without a failure. The first could
+  lack a publication, a module or the comparison; the second could fold the umbrella's jars from what an earlier build
+  left of the two modules. No other option takes a task out of an upload that then goes through
+  ([Facts the design rests on](#facts-the-design-rests-on)). When Gradle reuses a configuration cache entry that the same
+  command stored without `--no-rebuild`, the guard does not run, and need not: the entry holds the tasks of the full
+  build, and the option changes nothing.
 - **Everything else.** An invocation that registers no module for Maven Central is not affected. The organization's
   publish workflow makes such a one: it uploads the files that `publishToMavenLocal` made of the modules it was given. On
-  that route the set is whole when the workflow is given all three
-  ([Interfaces with sibling units](#interfaces-with-sibling-units), `release`).
+  that route the set is whole when the workflow is given all three, and compared with the listing when
+  `verifyComponentSet` is run before it ([Interfaces with sibling units](#interfaces-with-sibling-units), `release`).
 
 ### The umbrella
 
@@ -278,11 +297,13 @@ An arrow reads "depends on".
 - **Attributes.** The toolchain's release gives its two variants `org.gradle.jvm.version` 17, and its script gives them
   the Kotlin platform attribute `jvm`.
 - **Sources jar.** Folded from the archives the two modules publish (the core's JVM and common sources, the desktop's),
-  without their `META-INF`. A duplicate name is an error, because the modules share packages. The jar's action then
-  compares its number of Kotlin files with the number in the modules' source folders, 19.
+  without their `META-INF`. Gradle fails the task by default when two files would have one path in the jar, so the script
+  sets no strategy for duplicates. The jar's action then compares its number of Kotlin files with the number in the
+  modules' source folders, 19.
 - **Javadoc jar.** Dokka's aggregate of both modules; it must hold a page of each.
-- **When the checks run.** `check` builds the sources jar, so a dropped file fails CI. The javadoc jar is built by a
-  rehearsal or an upload.
+- **When the checks run.** `assemble` builds the sources jar, as Gradle wires it, so CI's `./gradlew build` counts its
+  files. The script makes `check` build it too, so that `check` on its own counts them as well. The javadoc jar is built
+  by a rehearsal or an upload.
 
 ### The aggregator
 
@@ -292,8 +313,8 @@ holds pages of both, and it applies the release-set convention.
 ### The component listing
 
 `gradle/component-set.txt` states what is published, one fact a line, each opening with the component's name.
-`verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction; the
-order of the lines is free.
+`verifyComponentSet` publishes every module to the rehearsal repository and compares the two, in either direction. The
+order of the lines is free, and each stands once: a repeated line fails too.
 
 | Line, after `<component>: ` | States |
 |---|---|
@@ -307,31 +328,33 @@ order of the lines is free.
 | `pom depends on <coordinate>, <scope>`, `pom manages <coordinate>` | the POM's dependencies and `dependencyManagement` |
 | `also at version <version>` | a second version of the component in the repository |
 
-The task stands outside `check`, because publishing signs, which needs the maintainer's key. The listing is written by
-hand from the design's [section 11.3](../architecture.md#113-break-ledger-and-proof) and reviewed line by line; it is
-never generated from the output it checks. It names no line that only `build-framework` brings. It names Kotlin 2.4.21
-for the web artifacts' stdlib, so a compiler bump edits it.
+The task stands outside `check`, because publishing signs and CI has no signing key
+([What cannot be automated](#what-cannot-be-automated)); an upload runs it by itself
+([One upload of the whole set](#one-upload-of-the-whole-set)). The listing is written by hand from the design's
+[section 11.3](../architecture.md#113-break-ledger-and-proof) and reviewed line by line; it is never generated from the
+output it checks. It names no line that only `build-framework` brings. It names Kotlin 2.4.21 for the web artifacts'
+stdlib, so a compiler bump edits it.
 
 ### Failure paths, mutability and visibility
 
-Each failure here is a fault of the build's configuration or of what it built, and the caller is Gradle, so each throws
-and none returns a `Result` (R-29).
+Each failure here is a fault of the build's configuration, of its invocation or of what it built, and the caller is
+Gradle, so each throws and none returns a `Result` (R-29).
 
 | Signature | Failure | Where it lands |
 |---|---|---|
 | `requireReferenceOf(reference: File, modules: List<String>)` (public) | `GradleException`: `The API reference <reference> holds no page of [<modules>].` | not caught: the root's Dokka task or the umbrella's javadoc jar fails |
 | `requireFoldedSources(sourcesJar: File, sources: Int)` (public) | `GradleException`: `<jar> holds <n> Kotlin files; the modules it is folded from have <m>.` | not caught: the umbrella's `sourcesJar` fails |
-| `requireComponentSet(repository: File, listing: File, group: String, version: String)` (`internal`) | `GradleException`: `<repository> does not hold the components of <listing>:`, then one line each, `  missing: <line>` or `  not in the listing: <line>`. A listing that cannot be read throws the reader's own exception. | not caught: `verifyComponentSet` fails |
+| `requireComponentSet(repository: File, listing: File, group: String, version: String)` (`internal`) | `GradleException`: `<repository> does not hold the components of <listing>:`, then one line each, `  missing: <line>`, `  not in the listing: <line>` or `  more than once in the listing: <line>`. A listing that cannot be read throws the reader's own exception. | not caught: `verifyComponentSet` fails, and an upload with it |
 | `componentSet(repository: File, group: String, version: String): List<String>` (`internal`) | none of its own: the list is empty when the repository holds nothing of the group. A POM or module file that does not parse throws the parser's exception. | as above |
 | `filesIn(container: File): List<String>` (`internal`) | none of its own: a path that is neither a folder nor a zip archive throws from `ZipFile` | the task that called it fails |
 | `documentedFolders(files: Collection<String>): List<String>` (`internal`, pure) | none | n/a |
 | `Project.uploadWithReleaseSet()` (`internal`) | a project outside the set: `GradleException`: `<path> publishes and is not in the release set [...]; add it to GeneralToolsBuild.` | not caught: the project's configuration fails |
-| `modulesMissingFromUpload(scheduled: Collection<String>): List<String>` (`internal`, pure) | none: the release-set convention throws `This invocation uploads to Maven Central without the task that stages every publication of [...]. The modules are released together: run publishToMavenCentral on any one of them.` | not caught: the build stops before its first task |
+| `requireWholeUpload(scheduled: Collection<String>, excluded: Collection<String>, rebuildsDependencies: Boolean)` (`internal`, pure) | `GradleException`: `This invocation uploads to Maven Central and leaves out [...]. A release holds all that its modules publish: run it without --exclude-task.`, `This invocation uploads to Maven Central without rebuilding what its modules take from one another. A release is built from its sources: run it without --no-rebuild.`, or `This invocation uploads to Maven Central without the task that stages every publication of [...]. The modules are released together: run publishToMavenCentral on any one of them.` | not caught: the build stops before its first task |
 | `Catalog.languageFloor: KotlinVersion` (`internal`) | `GradleException` where the catalog has no `kotlin-floor`; `IllegalArgumentException` where the Kotlin plugin knows no such version | not caught: configuration fails |
-| `GeneralToolsBuild.RELEASE_SET: List<String>` (public) | none | n/a |
+| `GeneralToolsBuild.RELEASE_SET: List<String>`, `GeneralToolsBuild.COMPONENT_SET_TASK: String` (public) | none | n/a |
 
 `requireReferenceOf` and `requireFoldedSources` are public because a script outside `build-logic`, compiled as another
-Kotlin module, calls them. `GeneralToolsBuild` is public for the same reason, and `RELEASE_SET` is a member of it. The
+Kotlin module, calls them. `GeneralToolsBuild` is public for the same reason, and the two values are members of it. The
 rest is `internal`. All state is configuration-time and immutable (`val`, read-only `List`); a task action holds values
 and never the script, so the configuration cache can store it; there is no concurrency beyond Gradle's own.
 
@@ -357,9 +380,9 @@ set.
 |---|---|---|---|---|
 | `before-state` | The state before the split | What the one module builds, tests and publishes is kept outside the repository, to compare the three modules with | check | build: Build, test and publish to the rehearsal repository; keep: Keep the published files, the test results and the dumps |
 | `moves` | The file moves | Every file that only moves stands in its module's folder with its content unchanged | work | desktop: Move the user actions and their two tests; core: Move everything else, the dumps and the build script; renames: Read that all of them are pure renames |
-| `build-logic` | The build's conventions | The build can make a plain Kotlin/JVM library, uploads its modules only together, and compares what they publish with a written list | work | catalog: Add the Kotlin/JVM plugin to the catalog; helpers: Add the release set, the jar checks and the component listing's reader; conventions: Add two conventions and extend two; tests: Test the helpers and the wiring; own-tests: Run the build's own tests |
+| `build-logic` | The build's conventions | The build can make a plain Kotlin/JVM library, and uploads its modules only together, once what they publish matches a written list | work | catalog: Add the Kotlin/JVM plugin to the catalog; helpers: Add the release set, the jar checks and the component listing's reader; conventions: Add two conventions and extend two; tests: Test the helpers and the wiring; own-tests: Run the build's own tests |
 | `modules` | The three modules | The core, the desktop module and the umbrella build, each with its own dependencies, jars and API dump | work | settings: Name the root project and include the modules; core: Give the core its own coordinates and constraint; desktop: Add the desktop module and its test support; dumps: Divide the API dump between the two modules; umbrella: Add the umbrella and its folded jars; root: Make the root script the aggregator; listing: List what the modules publish; attributes: Keep the dumps' line endings |
-| `proof` | The proof | The same classes, tests and declarations as before, in six components that are published and uploaded together | check | full-build: Build, test and publish all three modules; api-dumps: Compare the API dumps; publications: Compare the published metadata; jars: Compare the classes and sources; tests: Compare the tests that ran; uploads: Read what an upload would hold; levels: Select a test set the desktop module has no test for; resolve: Read what a consumer gets; probes: Break three wirings and read the failures; change-set: Read the change set |
+| `proof` | The proof | The same classes, tests and declarations as before, in six components that are published and uploaded together | check | full-build: Build, test and publish all three modules; api-dumps: Compare the API dumps; publications: Compare the published metadata; jars: Compare the classes and sources; tests: Compare the tests that ran; uploads: Read what an upload would hold; levels: Select two test sets on the desktop module and count the tests that run; resolve: Read what a consumer gets; probes: Break three wirings and one declaration and read the failures; change-set: Read the change set |
 
 From the end of `moves` to the end of `modules` the main build is incomplete and builds nothing of the library;
 `build-logic` is checked on its own in between, with `./gradlew :build-logic:test`. `README.md` and `CHANGELOG.md` are
@@ -443,7 +466,8 @@ The alias shares the `kotlin` version with the multiplatform plugin.
 
 ##### `build-logic/build.gradle.kts`
 
-The plugin's marker joins the conventions' classpath.
+The plugin's marker joins the conventions' classpath. MockK serves tests of the integration set as well as of the
+component set, so its comment names neither.
 
 ```diff
 @@ -5,5 +5,5 @@
@@ -453,12 +477,18 @@ The plugin's marker joins the conventions' classpath.
 +// The build's shared configuration: the generaltools.* convention plugins and their helpers in
  // com.spartanlabs.generaltools.build. The root settings.gradle.kts includes this build under pluginManagement, so it is
  // built before the main build's scripts compile. The main build's `check` runs its tests by test set.
-@@ -19,4 +19,5 @@
+@@ -19,9 +19,10 @@
  dependencies {
      // The plugins the conventions apply, at the version the catalog holds.
 +    implementation(libs.plugins.kotlin.jvm.marker())
      implementation(libs.plugins.kotlin.multiplatform.marker())
      implementation(libs.plugins.vanniktech.maven.publish.marker())
+     implementation(libs.plugins.dokka.marker())
+ 
+-    // The tests of the build's own logic: JUnit 5, aligned by its BOM, and MockK for the mocks of the component tests.
++    // The tests of the build's own logic: JUnit 5, aligned by its BOM, and MockK for their mocks.
+     testImplementation(platform(libs.junit.bom))
+     testImplementation(libs.junit.jupiter)
 ```
 
 #### `helpers`: the release set, the jar checks and the listing's reader
@@ -467,7 +497,7 @@ All in `build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/`.
 
 ##### `GeneralToolsBuild.kt`
 
-`RELEASE_SET` joins the shared values. It is a `val`, since a list cannot be a `const`.
+`RELEASE_SET` and `COMPONENT_SET_TASK` join the shared values. The set is a `val`, since a list cannot be a `const`.
 
 ```diff
 @@ -2,8 +2,14 @@
@@ -487,6 +517,13 @@ All in `build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/`.
 +
      /**
       * The oldest Java release every JVM artifact runs on: the class-file target of the `jvm` target and its published
+@@ -23,3 +29,6 @@
+     /** The one task of a build that empties the rehearsal repository. */
+     const val REHEARSAL_CLEANUP_TASK: String = "deleteRehearsalRepository"
++
++    /** The root project's task that compares what the modules publish with their listing. Every upload waits for it. */
++    const val COMPONENT_SET_TASK: String = "verifyComponentSet"
+ }
 ```
 
 ##### `Catalog.kt`
@@ -522,7 +559,8 @@ All in `build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/`.
 
 ##### `ReleaseSet.kt` (new)
 
-The wiring of one upload and the pure question the guard asks.
+The wiring of one upload behind the comparison with the listing, and the guard, which reads nothing but the tasks' paths
+and the two options that take tasks out.
 
 ```kotlin
 package com.spartanlabs.generaltools.build
@@ -544,6 +582,9 @@ private val uploadTasks = listOf("publishToMavenCentral", "publishAndReleaseToMa
  * registers them for the same upload. It depends on their staging tasks and never on their upload tasks: those depend
  * on this module's staging task in turn, so no task waits on itself.
  *
+ * This module is registered, and so staged, only once the root project's [GeneralToolsBuild.COMPONENT_SET_TASK] has
+ * found that the modules publish what their listing states.
+ *
  * @throws GradleException when this module is not in the release set: it would be left out of every upload that is asked
  * of another module.
  */
@@ -554,21 +595,52 @@ internal fun Project.uploadWithReleaseSet() {
     }
     val others = releaseSet.filterNot { it == name }.map { ":$it:$STAGING_TASK" }
     uploadTasks.forEach { task -> tasks.named(task) { dependsOn(others) } }
+    tasks.named(REGISTRATION_TASK) { dependsOn(":${GeneralToolsBuild.COMPONENT_SET_TASK}") }
 }
 
 /**
- * The modules of [GeneralToolsBuild.RELEASE_SET] that an upload would lack.
+ * Checks that an invocation uploads all of [GeneralToolsBuild.RELEASE_SET], built from its sources, or nothing.
  *
- * Pure: the same tasks always give the same modules.
+ * The upload holds what was staged of each module that was registered. So an invocation that registers a module has to
+ * run the task that stages every publication of each module, and to leave no task out. Gradle runs what depends on a
+ * missing task without it, and nothing fails: with `--exclude-task` one publication's staging, a module's registration
+ * or the comparison with the listing would be missing, and with `--no-rebuild` the umbrella's jars would be made of
+ * what an earlier build left of the other modules.
  *
- * @param scheduled the paths of the tasks an invocation runs.
- * @return the names of the modules whose staging task is not among them, in the set's order; empty when the invocation
- * registers no module for an upload.
+ * Pure: the same arguments always pass, or fail with the same text.
+ *
+ * @param scheduled the paths of the tasks the invocation runs.
+ * @param excluded the tasks it leaves out with `--exclude-task`, as it names them.
+ * @param rebuildsDependencies whether it builds what its projects take from one another; `--no-rebuild` turns that off.
+ * @throws GradleException when an invocation that registers a module leaves a task out, rebuilds no dependencies, or
+ * lacks a module's staging task; the message names those tasks, the option, or those modules in the set's order.
  */
-internal fun modulesMissingFromUpload(scheduled: Collection<String>): List<String> {
+internal fun requireWholeUpload(
+    scheduled: Collection<String>,
+    excluded: Collection<String>,
+    rebuildsDependencies: Boolean,
+) {
     val paths = scheduled.toSet()
-    if (paths.none { it.endsWith(":$REGISTRATION_TASK") }) return emptyList()
-    return GeneralToolsBuild.RELEASE_SET.filterNot { ":$it:$STAGING_TASK" in paths }
+    if (paths.none { it.endsWith(":$REGISTRATION_TASK") }) return
+    if (excluded.isNotEmpty()) {
+        throw GradleException(
+            "This invocation uploads to Maven Central and leaves out $excluded. A release holds all that its modules " +
+                "publish: run it without --exclude-task.",
+        )
+    }
+    if (!rebuildsDependencies) {
+        throw GradleException(
+            "This invocation uploads to Maven Central without rebuilding what its modules take from one another. A " +
+                "release is built from its sources: run it without --no-rebuild.",
+        )
+    }
+    val missing = GeneralToolsBuild.RELEASE_SET.filterNot { ":$it:$STAGING_TASK" in paths }
+    if (missing.isNotEmpty()) {
+        throw GradleException(
+            "This invocation uploads to Maven Central without the task that stages every publication of $missing. The " +
+                "modules are released together: run publishToMavenCentral on any one of them.",
+        )
+    }
 }
 ```
 
@@ -653,7 +725,7 @@ fun requireFoldedSources(sourcesJar: File, sources: Int) {
 
 Reads a repository in Maven layout into the lines of the listing, and compares. The module files are read with Groovy's
 `JsonSlurper` and the POMs with the JDK's XML parser, so `build-logic` gains no dependency. A version equal to the
-build's is written `<version>`.
+build's is written `<version>`, and a POM dependency without a scope has Maven's default, `compile`.
 
 ```kotlin
 package com.spartanlabs.generaltools.build
@@ -681,13 +753,15 @@ private val besideAFile = Regex(""".+\.(md5|sha1|sha256|sha512|asc)""")
  * part of them.
  * @param group the group id of the components.
  * @param version their version.
- * @throws GradleException with every line that is missing and every line the listing does not hold.
+ * @throws GradleException with every line that is missing, every line the listing does not hold, and every line it holds
+ * more than once.
  */
 internal fun requireComponentSet(repository: File, listing: File, group: String, version: String) {
     val expected = listing.readLines().filterNot { it.isBlank() || it.startsWith('#') }
     val actual = componentSet(repository, group, version)
     val differences = (expected - actual.toSet()).map { "  missing: $it" } +
-        (actual - expected.toSet()).map { "  not in the listing: $it" }
+        (actual - expected.toSet()).map { "  not in the listing: $it" } +
+        expected.groupBy { it }.filterValues { it.size > 1 }.keys.map { "  more than once in the listing: $it" }
     if (differences.isNotEmpty()) {
         throw GradleException(
             "$repository does not hold the components of $listing:\n" + differences.joinToString("\n"),
@@ -776,7 +850,8 @@ private class PublishedComponent(private val artifactFolder: File, private val v
     private fun pom(): List<String> {
         val pom = file(".pom") ?: return emptyList()
         val project = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(pom).documentElement
-        return project.children("dependencies", "dependency").map { "pom depends on ${gav(it)}, ${it.text("scope")}" } +
+        return project.children("dependencies", "dependency")
+            .map { "pom depends on ${gav(it)}, ${it.text("scope") ?: "compile"}" } +   // Maven's own default
             project.children("dependencyManagement", "dependencies", "dependency").map { "pom manages ${gav(it)}" }
     }
 
@@ -885,6 +960,9 @@ It reads the shared language floor, and names each web target's output after the
 The declared `kotlin-stdlib` is what keeps the compiler's own out of the published dependencies. `jvmToolchain` sets the
 class-file target and the published `org.gradle.jvm.version` of a Kotlin/JVM module, so nothing more states the floor.
 
+`LibraryConventionsTest` holds what the `kotlin` block sets and that `check` runs the build's own tests, for this
+convention and for the same settings of the multiplatform one. The listing holds the standard library and the jars.
+
 ```kotlin
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
@@ -948,37 +1026,37 @@ mavenPublishing {
 
 ##### `generaltools.release-set.gradle.kts` (new)
 
-`whenReady` runs once the invocation's tasks are known and before the first of them. `verifyComponentSet` depends on
-each module's publication to the rehearsal repository by path, and its action holds only values.
+`whenReady` runs once the invocation's tasks are known and before the first of them, and hands the guard their paths, the
+names that `--exclude-task` gives, and whether dependencies are rebuilt. From the configuration cache Gradle reuses only
+the tasks of an invocation that the guard let pass. `verifyComponentSet` depends on each module's publication to the
+rehearsal repository by path, and its action holds only values.
 
 ```kotlin
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.generaltools.build.GeneralToolsBuild
-import com.spartanlabs.generaltools.build.modulesMissingFromUpload
 import com.spartanlabs.generaltools.build.rehearsalDirectory
 import com.spartanlabs.generaltools.build.requireComponentSet
+import com.spartanlabs.generaltools.build.requireWholeUpload
 //endregion
 
-// The release-set convention, for the root project: the modules reach Maven Central together or not at all, and a
-// rehearsal of their publication can be checked against the listing of what they publish.
+// The release-set convention, for the root project: the modules reach Maven Central together or not at all, and only once
+// a rehearsal of their publication matches the listing of what they publish.
 
 //region Whole uploads only
-// Runs when the tasks of an invocation are known and before the first of them: a task that uploads a part of the set,
-// such as one module's staging task called by its own name, stops here.
+// Runs when the tasks of an invocation are known and before the first of them: one that uploads a part of the set, such
+// as one module's staging task called by its own name, stops here.
 gradle.taskGraph.whenReady {
-    val missing = modulesMissingFromUpload(allTasks.map { it.path })
-    if (missing.isNotEmpty()) {
-        throw GradleException(
-            "This invocation uploads to Maven Central without the task that stages every publication of $missing. The " +
-                "modules are released together: run publishToMavenCentral on any one of them.",
-        )
-    }
+    requireWholeUpload(
+        scheduled = allTasks.map { it.path },
+        excluded = gradle.startParameter.excludedTaskNames,
+        rebuildsDependencies = gradle.startParameter.isBuildProjectDependencies,
+    )
 }
 //endregion
 
 //region Component set
-tasks.register("verifyComponentSet") {
+tasks.register(GeneralToolsBuild.COMPONENT_SET_TASK) {
     group = "verification"
     description = "Publishes every module to the rehearsal repository and compares it with gradle/component-set.txt."
     dependsOn(GeneralToolsBuild.RELEASE_SET.map { ":$it:publishAllPublicationsToRehearsalRepository" })
@@ -998,7 +1076,7 @@ All below `build-logic/src/test/kotlin/com/spartanlabs/testing/`.
 
 ##### `component/generaltools/build/CatalogTest.kt`
 
-One test more, for the language floor.
+Two tests more, for the language floor and for one that the Kotlin plugin does not know.
 
 ```diff
 @@ -5,4 +5,9 @@
@@ -1021,7 +1099,7 @@ One test more, for the language floor.
 + * file, and the language floor follows the pinned Kotlin floor.
   */
  class CatalogTest {
-@@ -58,4 +64,11 @@
+@@ -58,4 +64,19 @@
      }
  
 +    @Test
@@ -1029,6 +1107,14 @@ One test more, for the language floor.
 +        val libs = mockk<VersionCatalog> { every { findVersion("kotlin-floor") } returns Optional.of(kotlinFloor) }
 +
 +        assertEquals(KotlinVersion.KOTLIN_2_2, Catalog(libs).languageFloor)
++    }
++
++    @Test
++    fun `a kotlin-floor of a version that the Kotlin plugin does not know fails`() {
++        val unknown = mockk<VersionConstraint> { every { requiredVersion } returns "9.9.0" }
++        val libs = mockk<VersionCatalog> { every { findVersion("kotlin-floor") } returns Optional.of(unknown) }
++
++        assertThrows<IllegalArgumentException> { Catalog(libs).languageFloor }
 +    }
 +
      @Test
@@ -1054,17 +1140,17 @@ import org.junit.jupiter.api.Test
 /** Deterministic-set coverage of [documentedFolders]: the same file paths always give the same folders. */
 class DocumentedFoldersTest {
     @Test
-    fun `the pages Dokka writes for a module without declarations document nothing`() {
-        val files = listOf("index.html", "navigation.html", "core/index.html", "core/navigation.html")
+    fun `the pages at the top and those of a module without declarations document nothing`() {
+        val files = listOf("index.html", "navigation.html", "search.html", "core/index.html", "core/navigation.html")
 
         assertEquals(emptyList<String>(), documentedFolders(files))
     }
 
     @Test
-    fun `a folder with a page of a declaration is documented, once however many it has`() {
+    fun `the folders with a page of a declaration are documented, each once and in alphabetical order`() {
         val files = listOf(
-            "index.html", "core/index.html", "core/geometry/index.html", "core/geometry/-point/index.html",
-            "desktop/index.html", "desktop/generaltools/screenshot.html",
+            "index.html", "desktop/index.html", "desktop/generaltools/screenshot.html",
+            "core/index.html", "core/geometry/index.html", "core/geometry/-point/index.html",
         )
 
         assertEquals(listOf("core", "desktop"), documentedFolders(files))
@@ -1079,7 +1165,7 @@ class DocumentedFoldersTest {
 }
 ```
 
-##### `deterministic/generaltools/build/ModulesMissingFromUploadTest.kt` (new)
+##### `deterministic/generaltools/build/RequireWholeUploadTest.kt` (new)
 
 ```kotlin
 package com.spartanlabs.testing.deterministic.generaltools.build
@@ -1087,52 +1173,95 @@ package com.spartanlabs.testing.deterministic.generaltools.build
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
 import com.spartanlabs.generaltools.build.GeneralToolsBuild
-import com.spartanlabs.generaltools.build.modulesMissingFromUpload
+import com.spartanlabs.generaltools.build.requireWholeUpload
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.3 Third party
+import org.gradle.api.GradleException
 //endregion
 
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
+import org.junit.jupiter.api.Assertions.assertDoesNotThrow
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 //endregion
 
 /**
- * Deterministic-set coverage of [modulesMissingFromUpload]: the same task paths always name the same modules of the
- * release set, in the set's order.
+ * Deterministic-set coverage of [requireWholeUpload]: the same arguments always pass, or always fail with the same
+ * text, which names what the upload would lack.
  */
-class ModulesMissingFromUploadTest {
+class RequireWholeUploadTest {
     private fun registration(module: String) = ":$module:prepareMavenCentralPublishing"
     private fun staging(module: String) = ":$module:publishAllPublicationsToMavenCentralRepository"
 
+    private val wholeUpload = GeneralToolsBuild.RELEASE_SET.flatMap { listOf(registration(it), staging(it)) }
+
+    private fun refusal(
+        scheduled: List<String>,
+        excluded: List<String> = emptyList(),
+        rebuildsDependencies: Boolean = true,
+    ): String? =
+        assertThrows<GradleException> { requireWholeUpload(scheduled, excluded, rebuildsDependencies) }.message
+
+    private fun lacking(vararg modules: String): String =
+        "This invocation uploads to Maven Central without the task that stages every publication of " +
+            "${modules.toList()}. The modules are released together: run publishToMavenCentral on any one of them."
+
     @Test
-    fun `an invocation that registers no module lacks none`() {
+    fun `an invocation that registers no module passes, whatever it leaves out`() {
         listOf(
             emptyList(),
             listOf(":GeneralTools-core:check", ":verifyComponentSet"),
             listOf(":GeneralTools-core:publishAllPublicationsToRehearsalRepository"),
-        ).forEach { scheduled -> assertEquals(emptyList<String>(), modulesMissingFromUpload(scheduled), "for $scheduled") }
+        ).forEach { scheduled ->
+            assertDoesNotThrow(
+                { requireWholeUpload(scheduled, listOf("jvmTest"), rebuildsDependencies = false) },
+                "for $scheduled",
+            )
+        }
     }
 
     @Test
-    fun `an upload that stages every module lacks none`() {
-        val scheduled = GeneralToolsBuild.RELEASE_SET.flatMap { listOf(registration(it), staging(it)) }
-
-        assertEquals(emptyList<String>(), modulesMissingFromUpload(scheduled))
+    fun `an upload that stages every module and leaves nothing out passes`() {
+        assertDoesNotThrow { requireWholeUpload(wholeUpload, emptyList(), rebuildsDependencies = true) }
     }
 
     @Test
-    fun `an upload of one module lacks the others, in the set's order`() {
+    fun `an upload of one module is refused with the names of the others, in the set's order`() {
         val scheduled = listOf(registration("GeneralTools"), staging("GeneralTools"))
 
-        assertEquals(listOf("GeneralTools-core", "GeneralTools-desktop"), modulesMissingFromUpload(scheduled))
+        assertEquals(lacking("GeneralTools-core", "GeneralTools-desktop"), refusal(scheduled))
     }
 
     @Test
-    fun `a module registered by a single publication counts as missing`() {
-        val scheduled = GeneralToolsBuild.RELEASE_SET.flatMap { listOf(registration(it), staging(it)) } -
-            staging("GeneralTools-core") + ":GeneralTools-core:publishJvmPublicationToMavenCentralRepository"
+    fun `a module registered by a single publication is refused as missing`() {
+        val scheduled = wholeUpload - staging("GeneralTools-core") +
+            ":GeneralTools-core:publishJvmPublicationToMavenCentralRepository"
 
-        assertEquals(listOf("GeneralTools-core"), modulesMissingFromUpload(scheduled))
+        assertEquals(lacking("GeneralTools-core"), refusal(scheduled))
+    }
+
+    @Test
+    fun `an upload that leaves a task out is refused with the name of the task`() {
+        val publication = ":GeneralTools-core:publishJvmPublicationToMavenCentralRepository"
+
+        assertEquals(
+            "This invocation uploads to Maven Central and leaves out [$publication]. A release holds all that its " +
+                "modules publish: run it without --exclude-task.",
+            refusal(wholeUpload, excluded = listOf(publication)),
+        )
+    }
+
+    @Test
+    fun `an upload that does not rebuild what the modules take from one another is refused`() {
+        assertEquals(
+            "This invocation uploads to Maven Central without rebuilding what its modules take from one another. A " +
+                "release is built from its sources: run it without --no-rebuild.",
+            refusal(wholeUpload, rebuildsDependencies = false),
+        )
     }
 }
 ```
@@ -1153,6 +1282,7 @@ import com.spartanlabs.generaltools.build.requireReferenceOf
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.io.File
+import java.io.IOException
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 // 3.3 Third party
@@ -1170,7 +1300,8 @@ import org.junit.jupiter.api.io.TempDir
 
 /**
  * Integration-set coverage of [requireReferenceOf] and [requireFoldedSources] on folders and jars written to a temporary
- * directory: complete content passes, and content that lacks a module's part fails naming what is wrong.
+ * directory: complete content passes, content that lacks a module's part fails naming what is wrong, and a path that is
+ * neither a folder nor an archive fails as it is read.
  */
 class ArchivesTest {
     @TempDir
@@ -1210,11 +1341,22 @@ class ArchivesTest {
     }
 
     @Test
-    fun `a sources jar that lacks a file fails with both numbers`() {
+    fun `a sources jar with a file too few or too many fails with both numbers`() {
         val sources = jar("commonMain/A.kt", "generaltools/C.kt")
 
-        val failure = assertThrows<GradleException> { requireFoldedSources(sources, 3) }
-        assertEquals("$sources holds 2 Kotlin files; the modules it is folded from have 3.", failure.message)
+        listOf(3, 1).forEach { expected ->
+            val failure = assertThrows<GradleException> { requireFoldedSources(sources, expected) }
+            assertEquals("$sources holds 2 Kotlin files; the modules it is folded from have $expected.", failure.message)
+        }
+    }
+
+    @Test
+    fun `a path that is neither a folder nor an archive fails with the reader's own exception`() {
+        val text = File(directory, "notes.txt").apply { writeText("text") }
+
+        listOf(text, File(directory, "absent.jar")).forEach { path ->
+            assertThrows<IOException>("for $path") { requireFoldedSources(path, 0) }
+        }
     }
 }
 ```
@@ -1235,11 +1377,14 @@ import com.spartanlabs.generaltools.build.requireComponentSet
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.io.File
+import java.io.IOException
 import java.util.jar.Attributes
 import java.util.jar.JarEntry
 import java.util.jar.JarOutputStream
 import java.util.jar.Manifest
+import org.xml.sax.SAXException
 // 3.3 Third party
+import groovy.json.JsonException
 import org.gradle.api.GradleException
 //endregion
 
@@ -1273,6 +1418,7 @@ class ComponentSetTest {
         "tool: jar with classes",
         "tool: javadoc jar documents tool",
         "tool: pom depends on probe:base:<version>, compile",
+        "tool: pom depends on probe:log:<version>, runtime",
         "tool: pom manages probe:all:<version>",
         "tool: variant java-api jvm constrains probe:all:<version>",
         "tool: variant java-api jvm depends on probe:base:<version>",
@@ -1310,6 +1456,9 @@ class ComponentSetTest {
         File(directory, "listing.txt").apply { writeText(lines.joinToString("\n")) }
 
     private fun lines(): List<String> = componentSet(repository, "org.probe", "1.0")
+
+    private fun refusal(listing: File): String? =
+        assertThrows<GradleException> { requireComponentSet(repository, listing, "org.probe", "1.0") }.message
 
     @Test
     fun `a complete component is one line per fact`() {
@@ -1359,6 +1508,33 @@ class ComponentSetTest {
     }
 
     @Test
+    fun `a POM dependency without a scope is a compile one`() {
+        write("tool-1.0.pom", POM.replace("<scope>compile</scope>", ""))
+
+        assertEquals(complete, lines())
+    }
+
+    @Test
+    fun `a POM or a module file that does not parse fails with the parser's own exception`() {
+        write("tool-1.0.pom", "<project>")
+        assertThrows<SAXException> { lines() }
+
+        write("tool-1.0.pom", POM)
+        write("tool-1.0.module", "{")
+        assertThrows<JsonException> { lines() }
+    }
+
+    @Test
+    fun `components follow one another by name`() {
+        listOf("bag", "Zip").forEach { name ->   // a capital sorts first here and last in what Windows lists
+            File(repository, "org/probe/$name/1.0").mkdirs()
+            File(repository, "org/probe/$name/1.0/$name-1.0.pom").writeText("<project/>")
+        }
+
+        assertEquals(listOf("Zip: file .pom, not signed", "bag: file .pom, not signed") + complete, lines())
+    }
+
+    @Test
     fun `another version of a component is a line of its own`() {
         File(repository, "org/probe/tool/0.9").mkdirs()
 
@@ -1378,15 +1554,34 @@ class ComponentSetTest {
         File(repository, "org/probe/extra/1.0/extra-1.0.pom").writeText("<project/>")
         val listing = listing(*complete.toTypedArray(), "tool: file -sources.jar")
 
-        val failure = assertThrows<GradleException> { requireComponentSet(repository, listing, "org.probe", "1.0") }
         assertEquals(
             """
             $repository does not hold the components of $listing:
               missing: tool: file -sources.jar
               not in the listing: extra: file .pom, not signed
             """.trimIndent(),
-            failure.message,
+            refusal(listing),
         )
+    }
+
+    @Test
+    fun `a listing that holds a line twice fails with that line`() {
+        val listing = listing(*complete.toTypedArray(), "tool: file .jar")
+
+        assertEquals(
+            """
+            $repository does not hold the components of $listing:
+              more than once in the listing: tool: file .jar
+            """.trimIndent(),
+            refusal(listing),
+        )
+    }
+
+    @Test
+    fun `a listing that cannot be read fails with the reader's own exception`() {
+        val absent = File(directory, "absent.txt")
+
+        assertThrows<IOException> { requireComponentSet(repository, absent, "org.probe", "1.0") }
     }
 
     private companion object {
@@ -1411,6 +1606,8 @@ class ComponentSetTest {
               <dependencies>
                 <dependency><groupId>probe</groupId><artifactId>base</artifactId><version>1.0</version>
                   <scope>compile</scope></dependency>
+                <dependency><groupId>probe</groupId><artifactId>log</artifactId><version>1.0</version>
+                  <scope>runtime</scope></dependency>
               </dependencies>
             </project>
         """.trimIndent()
@@ -1418,9 +1615,145 @@ class ComponentSetTest {
 }
 ```
 
+##### `integration/generaltools/build/LibraryConventionsTest.kt` (new)
+
+The two library conventions applied by their ids to `ProjectBuilder` projects, with a mocked version catalog and a mocked
+`build-logic` in the build around them. The catalog's language floor is one that neither this build nor its compiler has,
+so a module shows it only when the convention reads it.
+
+```kotlin
+package com.spartanlabs.testing.integration.generaltools.build
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlabs.generaltools.build.GeneralToolsBuild
+//endregion
+
+//region 2. Intended Function
+import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
+import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+import java.util.Optional
+// 3.3 Third party
+import org.gradle.api.Project
+import org.gradle.api.artifacts.MinimalExternalModuleDependency
+import org.gradle.api.artifacts.VersionCatalog
+import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.gradle.api.artifacts.VersionConstraint
+import org.gradle.api.internal.GradleInternal
+import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.tasks.TaskReference
+import org.gradle.internal.composite.IncludedBuildInternal
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import io.mockk.every
+import io.mockk.mockk
+import org.gradle.testfixtures.ProjectBuilder
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+//endregion
+
+/**
+ * Integration-set coverage of what the two library conventions set for the modules that apply them: the language floor
+ * and the Java floor, the strict explicit API and the check of the API dump, the build's own tests as a part of
+ * `check`, and the name of a web target's output.
+ *
+ * Each convention is applied by its id to a [ProjectBuilder] project named after its module. Mocks stand in for what it
+ * takes from the build around it: the version catalog and the included `build-logic`. The second goes in through
+ * [GradleInternal] and [IncludedBuildInternal], which are not Gradle's API: a new version of it can change them.
+ */
+class LibraryConventionsTest {
+    @TempDir
+    lateinit var directory: File
+
+    private val ownTests = mockk<TaskReference>()
+    private lateinit var core: Project
+    private lateinit var desktop: Project
+
+    @BeforeEach
+    fun applyConventions() {
+        val root = ProjectBuilder.builder().withProjectDir(directory).withName("root").build()
+        val buildLogic = mockk<IncludedBuildInternal> {
+            every { name } returns "build-logic"
+            every { task(":test") } returns ownTests
+        }
+        (root.gradle as GradleInternal).setIncludedBuilds(listOf(buildLogic))
+
+        core = root.module("GeneralTools-core", "generaltools.kotlin-multiplatform-library")
+        desktop = root.module("GeneralTools-desktop", "generaltools.kotlin-jvm-library")
+    }
+
+    private fun Project.module(name: String, convention: String): Project {
+        val module =
+            ProjectBuilder.builder().withParent(this).withName(name).withProjectDir(File(directory, name)).build()
+        module.extensions.add(VersionCatalogsExtension::class.java, "versionCatalogs", module.catalogs())
+        module.pluginManager.apply(convention)
+        return module
+    }
+
+    // The language floor is neither this build's nor its compiler's version, so a module that has it took it from here.
+    private fun Project.catalogs(): VersionCatalogsExtension {
+        val floor = mockk<VersionConstraint> { every { requiredVersion } returns "2.3.0" }
+        val library = provider { mockk<MinimalExternalModuleDependency>() }
+        val libs = mockk<VersionCatalog> {
+            every { findVersion("kotlin-floor") } returns Optional.of(floor)
+            every { findLibrary(any()) } returns Optional.of(library)
+        }
+        return mockk { every { find("libs") } returns Optional.of(libs) }
+    }
+
+    @Test
+    fun `a library is built at both floors, with a strict explicit API and a checked API dump`() {
+        listOf(core, desktop).forEach { module ->
+            val kotlin = module.extensions.getByType(KotlinProjectExtension::class.java)
+            val options = (kotlin as HasConfigurableKotlinCompilerOptions<*>).compilerOptions
+            val java = module.extensions.getByType(JavaPluginExtension::class.java).toolchain.languageVersion
+
+            assertEquals(KotlinVersion.KOTLIN_2_3, options.languageVersion.orNull, "language of ${module.name}")
+            assertEquals(KotlinVersion.KOTLIN_2_3, options.apiVersion.orNull, "API of ${module.name}")
+            assertEquals(GeneralToolsBuild.JAVA_FLOOR, java.orNull?.asInt(), "Java of ${module.name}")
+            assertEquals(ExplicitApiMode.Strict, kotlin.explicitApi, "explicit API of ${module.name}")
+            assertTrue("checkKotlinAbi" in module.tasks.names, "API dump of ${module.name}")
+        }
+    }
+
+    @Test
+    fun `the check of a library runs the build's own tests`() {
+        listOf(core, desktop).forEach { module ->
+            assertTrue(ownTests in module.tasks.getByName("check").dependsOn, "of ${module.name}")
+        }
+    }
+
+    @Test
+    fun `a web target names its output after the module`() {
+        val targets = core.extensions.getByType(KotlinMultiplatformExtension::class.java).targets
+
+        assertEquals(
+            mapOf("js" to "GeneralTools-core", "wasmJs" to "GeneralTools-core"),
+            targets.withType(KotlinJsTargetDsl::class.java).associate { it.name to it.outputModuleName.get() },
+        )
+    }
+}
+```
+
 ##### `integration/generaltools/build/ReleaseSetWiringTest.kt` (new)
 
-The conventions applied by their ids to `ProjectBuilder` projects named after the three modules.
+The conventions applied by their ids to `ProjectBuilder` projects named after the three modules. The comparison is run as
+the task's own action, on a repository and a listing below the root's folder. The guard's hook runs when the test hands
+the root's task graph a plan that holds the modules' own tasks.
 
 ```kotlin
 package com.spartanlabs.testing.integration.generaltools.build
@@ -1434,12 +1767,20 @@ import com.spartanlabs.generaltools.build.GeneralToolsBuild
 // 3.1 Java Standard library
 import java.io.File
 // 3.3 Third party
+import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.Task
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.execution.plan.FinalizedExecutionPlan
+import org.gradle.execution.plan.QueryableExecutionPlan
+import org.gradle.execution.taskgraph.TaskExecutionGraphInternal
 //endregion
 
 //region 4. Programming Infrastructure and Support
 // 4.3 Testing
+import io.mockk.every
+import io.mockk.mockk
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -1452,7 +1793,9 @@ import org.junit.jupiter.api.io.TempDir
 /**
  * Integration-set coverage of the release set's wiring, with the conventions applied by their ids to a
  * [ProjectBuilder] root and to one child project per module of the set: an upload asked of any module stages every
- * module, and the root's component-set task publishes every module to the rehearsal repository first.
+ * module, and stages none before the root's component-set task has passed; that task publishes every module to the
+ * rehearsal repository and compares what it then holds with the listing; and an upload of less than the whole set, or
+ * one without a rebuild, stops before its first task.
  */
 class ReleaseSetWiringTest {
     @TempDir
@@ -1464,6 +1807,7 @@ class ReleaseSetWiringTest {
     @BeforeEach
     fun buildProjects() {
         root = ProjectBuilder.builder().withProjectDir(directory).withName("root").build()
+        root.pluginManager.apply("generaltools.release-set")
         modules = GeneralToolsBuild.RELEASE_SET.map(::child)
         modules.forEach { it.pluginManager.apply("generaltools.published-library") }
     }
@@ -1478,6 +1822,20 @@ class ReleaseSetWiringTest {
 
     private fun stagingTasks(): Set<Task> =
         modules.map { it.tasks.getByName("publishAllPublicationsToMavenCentralRepository") }.toSet()
+
+    /**
+     * The message that stops an invocation of [scheduled]. Gradle hands an invocation's tasks over in types of its own,
+     * [TaskExecutionGraphInternal] and the plans it takes, which are not its API: a new version of it can change them.
+     */
+    private fun refusal(scheduled: Set<Task>): String {
+        val contents = mockk<QueryableExecutionPlan> { every { tasks } returns scheduled }
+        val plan = mockk<FinalizedExecutionPlan> { every { getContents() } returns contents }
+        val graph = root.gradle.taskGraph as TaskExecutionGraphInternal
+        return assertThrows<GradleException> { graph.populate(plan) }.message.orEmpty()
+    }
+
+    private fun wholeUpload(): Set<Task> =
+        stagingTasks() + modules.map { it.tasks.getByName("prepareMavenCentralPublishing") }
 
     @Test
     fun `an upload asked of any module stages every module and waits on no other upload`() {
@@ -1503,20 +1861,87 @@ class ReleaseSetWiringTest {
     }
 
     @Test
-    fun `the component-set task publishes every module to the rehearsal repository first`() {
-        root.pluginManager.apply("generaltools.release-set")
+    fun `no publication is staged and no module registered before the component-set task has passed`() {
+        modules.forEach { module ->
+            module.extensions.configure(PublishingExtension::class.java) {
+                publications.create("probe", MavenPublication::class.java)
+            }
+            val staging = module.dependenciesOf("publishProbePublicationToMavenCentralRepository")
+            assertTrue(module.tasks.getByName("prepareMavenCentralPublishing") in staging, "of ${module.name}")
 
+            val registration = module.dependenciesOf("prepareMavenCentralPublishing")
+            assertEquals(setOf(root.tasks.getByName("verifyComponentSet")), registration, "of ${module.name}")
+        }
+    }
+
+    @Test
+    fun `the component-set task publishes every module to the rehearsal repository first`() {
         val rehearsal = modules.map { it.tasks.getByName("publishAllPublicationsToRehearsalRepository") }.toSet()
         assertEquals(rehearsal, root.dependenciesOf("verifyComponentSet"))
+    }
+
+    @Test
+    fun `the component-set task compares the rehearsal repository with the listing`() {
+        root.group = "org.probe"
+        root.version = "1.0"
+        val repository = File(root.layout.buildDirectory.get().asFile, GeneralToolsBuild.REHEARSAL_DIRECTORY)
+        val component = File(repository, "org/probe/tool/1.0").apply { mkdirs() }
+        File(component, "tool-1.0.pom").writeText("<project/>")
+        val listing = File(directory, "gradle/component-set.txt").apply { parentFile.mkdirs() }
+        listing.writeText("tool: file .jar")
+
+        val task = root.tasks.getByName("verifyComponentSet")
+        val failure = assertThrows<GradleException> { task.actions.forEach { it.execute(task) } }
+        assertEquals(
+            """
+            $repository does not hold the components of $listing:
+              missing: tool: file .jar
+              not in the listing: tool: file .pom, not signed
+            """.trimIndent(),
+            failure.message,
+        )
+    }
+
+    @Test
+    fun `an upload of one module stops before its first task`() {
+        val umbrella = modules.last()
+        val scheduled = wholeUpload().filter { it.project == umbrella }.toSet()
+
+        assertTrue("[GeneralTools-core, GeneralTools-desktop]" in refusal(scheduled))
+    }
+
+    @Test
+    fun `an upload with --exclude-task stops before its first task`() {
+        root.gradle.startParameter.setExcludedTaskNames(listOf("jvmTest"))
+
+        assertTrue("leaves out [jvmTest]" in refusal(wholeUpload()))
+    }
+
+    @Test
+    fun `an upload with --no-rebuild stops before its first task`() {
+        root.gradle.startParameter.setBuildProjectDependencies(false)
+
+        assertTrue("without rebuilding" in refusal(wholeUpload()))
     }
 }
 ```
 
 ##### `integration/generaltools/build/RehearsalWiringTest.kt`
 
-The publishing convention refuses a project outside the release set, so the test's projects take the modules' names.
+The publishing convention refuses a project outside the release set, so the test's projects take the modules' names. An
+upload now empties the rehearsal repository too, on its way through the comparison, so the class's KDoc and one test's
+name say what a staging task itself depends on.
 
 ```diff
+@@ -31,6 +31,6 @@
+  * Integration-set coverage of the publishing convention's rehearsal repository, with the convention applied by its id
+  * to two child projects of a [ProjectBuilder] root, each with one Maven publication: the repository is the root
+- * project's rehearsal directory, and the shared cleanup runs ahead of every task that publishes to it and of no task
+- * that publishes to Maven Central.
++ * project's rehearsal directory, and every task that publishes to it depends on the shared cleanup, while no task that
++ * publishes to Maven Central does so itself.
+  */
+ class RehearsalWiringTest {
 @@ -45,6 +45,6 @@
      fun buildProjects() {
          root = ProjectBuilder.builder().withProjectDir(directory).withName("root").build()
@@ -1526,6 +1951,13 @@ The publishing convention refuses a project outside the release set, so the test
 +        desktop = publishedChild("GeneralTools-desktop")
      }
  
+@@ -91,5 +91,5 @@
+ 
+     @Test
+-    fun `a task that publishes to Maven Central does not run the cleanup`() {
++    fun `a task that publishes to Maven Central does not itself depend on the cleanup`() {
+         assertFalse(cleanup() in core.dependenciesOf("publishProbePublicationToMavenCentralRepository"))
+     }
 @@ -98,5 +98,5 @@
      fun `a root project that applies the convention itself publishes to its own rehearsal directory, after the cleanup`() {
          val single = published(
@@ -1541,7 +1973,7 @@ The publishing convention refuses a project outside the release set, so the test
 ./gradlew :build-logic:test
 ```
 
-52 tests in 11 classes pass. No project of the main build has a build script at this point, and the task needs none.
+69 tests in 12 classes pass. No project of the main build has a build script at this point, and the task needs none.
 
 ### The modules
 
@@ -1812,7 +2244,6 @@ dokka {
 tasks.named<Jar>("sourcesJar") {
     dependsOn(moduleSources)   // the closure below resolves the jars and does not carry the tasks that build them
     from({ moduleSources.map { zipTree(it) } }) { exclude("META-INF/**") }
-    duplicatesStrategy = DuplicatesStrategy.FAIL   // the modules share packages, so a file name could occur twice
 
     val sources = files(
         fileTree(rootDir.resolve("GeneralTools-core/src")) { include("commonMain/kotlin/**/*.kt", "jvmMain/kotlin/**/*.kt") },
@@ -2038,10 +2469,11 @@ The pattern follows the dumps into the modules' folders, and the comment states 
 Four levels, by [R-11](https://github.com/SpartanLaboratories/.github/blob/main/policy/documentation/README.md):
 
 - **Level 1, inline documentation.**
-  - *API contracts:* every new declaration of `build-logic` (`RELEASE_SET`, `uploadWithReleaseSet`,
-    `modulesMissingFromUpload`, `filesIn`, `documentedFolders`, `requireReferenceOf`, `requireFoldedSources`,
-    `requireComponentSet`, `componentSet`, `Catalog.languageFloor`) carries KDoc, as the files above show, and so does
-    the umbrella's `moduleSources`. Each new test class carries KDoc that names its set and what it covers.
+  - *API contracts:* every new declaration of `build-logic` (`RELEASE_SET`, `COMPONENT_SET_TASK`,
+    `uploadWithReleaseSet`, `requireWholeUpload`, `filesIn`, `documentedFolders`, `requireReferenceOf`,
+    `requireFoldedSources`, `requireComponentSet`, `componentSet`, `Catalog.languageFloor`) carries KDoc, as the
+    files above show, and so does the umbrella's `moduleSources`. Each new test class carries KDoc that names its set and
+    what it covers.
   - *In-editor navigation:* the import grouping and `//region` markers of the new files and scripts, and the
     `//language=` hints on the regular expressions and on the test's JSON and XML.
   - *Comments that explain a non-obvious line:* the constraint, the declared stdlib, the root's `apply false` plugins,
@@ -2063,9 +2495,17 @@ The README changes with this work (R-135), since the artifacts, the modules and 
   program that wants the core alone `GeneralTools-core`, or `GeneralTools-core-jvm` with Maven;
 - the compilers 3.0.0 asks of a consumer, Kotlin 2.2 on the JVM and 2.5 for the web: the release's floors, which the web
   klibs meet once `build-framework` has moved the compiler;
-- which module holds what, how to build and test three modules, the listing task, that an upload names any one module
-  and holds all three, that dropping a deployment names one module (`:GeneralTools:dropMavenCentralDeployment`), and the
-  changed and new migration rows.
+- which module holds what, how to build and test three modules, and the listing task;
+- what a release through the organization's workflows needs: the coordinates of all six artifacts for both of them, the
+  modules and the Java version of `release.yml` for the publish, and a run of the listing task before the publish, since
+  neither workflow makes that comparison;
+- for a publish from a computer, that the listing task runs before the upload and the upload runs it again, that an
+  upload names any one module, holds all three and is refused with `--exclude-task`, that `--no-rebuild` never puts in what an earlier build left, and that dropping
+  a deployment names one module (`:GeneralTools:dropMavenCentralDeployment`);
+- the changed and new migration rows.
+
+The change is shown against the README that the branch holds since it took `master` in. Its Releasing section already
+describes the organization's workflows, for one module.
 
 ````diff
 @@ -5,9 +5,9 @@
@@ -2187,7 +2627,7 @@ The README changes with this work (R-135), since the artifacts, the modules and 
 +./gradlew jvmTest :GeneralTools-desktop:test -PtestLevel=integration
  ```
  
-@@ -104,23 +121,31 @@
+@@ -104,23 +121,34 @@
  commit `kotlin-js-store/`.
  
 -The configuration that a module shares lives in convention plugins in the included `build-logic` build:
@@ -2202,9 +2642,11 @@ The README changes with this work (R-135), since the artifacts, the modules and 
 +strict explicit API, the API dump check, test dependencies), `generaltools.kotlin-jvm-library` (the same for a module
 +that is only for the JVM), `generaltools.published-library` (signing, the POM metadata, the upload together with the
 +other modules, Dokka and the rehearsal repository), `generaltools.test-sets` (`-PtestLevel`) and, for the root project,
-+`generaltools.release-set` (no upload of a part of the library, and the check of what is published).
-+A module's `build.gradle.kts` holds only what is its own: its dependencies, its coordinates, its Java module name, and
-+its POM name and description. The group and the version are in `gradle.properties`, and the modules that are released
++`generaltools.release-set` (no upload of a part of the library, and the check of what is published that an upload runs
++first).
++The `build.gradle.kts` of the core and of the desktop module holds only what is its own: its dependencies, its
++coordinates, its Java module name, and its POM name and description. The umbrella's also makes the sources and javadoc
++jars that cover both modules. The group and the version are in `gradle.properties`, and the modules that are released
 +together are listed in `GeneralToolsBuild.kt` in `build-logic`. `build-logic` has tests of its own, under the same
  `com.spartanlabs.testing.<level>` packages: `./gradlew :build-logic:test` runs them all,
  `./gradlew :build-logic:<level>Test` runs one level's, and `check` and `build` run those of the levels that
@@ -2222,7 +2664,8 @@ The README changes with this work (R-135), since the artifacts, the modules and 
 +upload; it needs the signing properties named under Releasing. Name it in full: `publish` would also upload to Maven
 +Central, and the build refuses it. `verifyComponentSet` runs the rehearsal and compares what it wrote with
 +`gradle/component-set.txt`, which lists the files, jars, variants and dependencies that the modules publish. A change to
-+what a consumer gets is a change to that list.
++what a consumer gets is a change to that list. `publishToMavenCentral` runs it first, and uploads nothing when the two
++differ. The organization's workflows do not run it, so it is run by hand before a release ([Releasing](#releasing)).
  
  ```sh
  ./gradlew dokkaGeneratePublicationHtml                  # the API reference, in build/dokka/html
@@ -2230,20 +2673,50 @@ The README changes with this work (R-135), since the artifacts, the modules and 
 +./gradlew verifyComponentSet                            # the same, and then compare it with gradle/component-set.txt
  ```
  
-@@ -128,5 +153,5 @@
+@@ -128,17 +156,24 @@
  states `public`, and every public function or property whose type would be inferred states its type. Test source
  sets are not subject to it. A missing modifier or type fails `compileKotlinJvm` (and the web compilations once they
 -hold code).
 +hold code) in the core, and `compileKotlin` in the desktop module.
  
  ## Releasing
-@@ -140,10 +165,11 @@
  
- 1. Set `version` in `gradle.properties`, merge to `master`, and run `./gradlew check` (every level, every target).
+ Set `version` in `gradle.properties` and merge it. Started on `master` with the merge commit and the coordinates, the
+-`Release` workflow rehearses the release: it builds and tests that commit and checks the files that would go to Maven
+-Central.
++`Release` workflow rehearses the release: it builds and tests the three modules at that commit and checks the files that
++would go to Maven Central. Give it the coordinates of all six artifacts under [Maven coordinates](#maven-coordinates),
++each as `io.github.spartanlaboratories:<artifact>:X.Y.Z`, with a space between them: a missing artifact is reported only
++when it is named.
++
++Neither this workflow nor the publish compares the files with `gradle/component-set.txt`: both build without a signing
++key, and the list asks for signatures. So run `./gradlew verifyComponentSet` on the same commit before the publish, on a
++computer that has the signing properties below.
+ 
+ The publish is the workflow
+ [Publish a library](https://github.com/SpartanLaboratories/.github/actions/workflows/library-publish.yml) of the
+-organization's `.github` repository, which holds the secrets. A maintainer starts it, and it cannot be undone. After it,
+-the `Release` workflow, started again with `releases`, makes the tag `X.Y.Z` and its GitHub release, whose notes are the
+-migration notes below.
++organization's `.github` repository, which holds the secrets. It is given the same commit and coordinates, and the
++`modules` and `java-version` that `.github/workflows/release.yml` states. A maintainer starts it, and it cannot be
++undone. After it, the `Release` workflow, started again with `releases`, makes the tag `X.Y.Z` and its GitHub release,
++whose notes are the migration notes below.
+ 
+ To publish from a computer instead, follow the steps below, in which the upload and the release are separate. Put the
+@@ -147,11 +182,16 @@
+ A key in memory does as well, as `signingInMemoryKey` and `signingInMemoryKeyPassword` in place of the last three.
+ 
+-1. Set `version` in `gradle.properties`, merge to `master`, and run `./gradlew check` (every level, every target).
 -2. `./gradlew publishToMavenCentral` uploads one bundle to the Central Portal and stops; it logs the deployment id.
 -   Do not use `publishAndReleaseToMavenCentral`: it publishes as soon as validation passes.
-+2. `./gradlew publishToMavenCentral` uploads one bundle, which holds every module, to the Central Portal and stops; it
-+   logs the deployment id. Do not use `publishAndReleaseToMavenCentral`: it publishes as soon as validation passes.
++1. Set `version` in `gradle.properties`, merge to `master`, and run `./gradlew check verifyComponentSet` (every level,
++   every target, and what the modules publish against `gradle/component-set.txt`).
++2. `./gradlew publishToMavenCentral` runs `verifyComponentSet` once more, then uploads one bundle, which holds every
++   module, to the Central Portal and stops; it logs the deployment id. The build refuses it with `--exclude-task`, which
++   could leave a part of the release out. With `--no-rebuild` it never uploads what an earlier build left: it is refused,
++   or, when Gradle reuses its configuration cache, builds everything all the same. Do not use
++   `publishAndReleaseToMavenCentral`: it publishes as soon as validation passes.
  3. In the Portal, wait for the deployment to be `VALIDATED`, then build a throwaway consumer against the staged
     bundle through the Portal's download endpoint (Sonatype, "Manually Testing a Deployment Bundle").
 -4. Press Publish in the Portal (or drop a bad bundle: `./gradlew dropMavenCentralDeployment --deployment-id=<id>`).
@@ -2253,7 +2726,7 @@ The README changes with this work (R-135), since the artifacts, the modules and 
 +   to 30 minutes later; resolve them once from plain `mavenCentral()`.
  5. Tag the merge commit on `master` `X.Y.Z` and create a matching GitHub release; its notes are the migration notes below.
  
-@@ -317,12 +343,14 @@
+@@ -325,12 +365,14 @@
  ## 3.0.0 migration notes
  
 -3.0.0 is a major release. The library is now Kotlin Multiplatform, and the breaking changes listed here are clean
@@ -2292,8 +2765,8 @@ tracking issue's branch, so the heading changes and this change's entries join t
    generating it fails on a KDoc warning. `publishAllPublicationsToRehearsalRepository` writes the signed set to
    `build/rehearsal-repo` for a rehearsal that uploads nothing (Issue #25).
 +- `verifyComponentSet` publishes the modules to the rehearsal repository and compares them with
-+  `gradle/component-set.txt`, the list of what they publish. An upload to Maven Central holds every module, or the build
-+  refuses it (Issue #21).
++  `gradle/component-set.txt`, the list of what they publish. `publishToMavenCentral` runs it first, and uploads every
++  module or is refused (Issue #21).
  
  ### Changed
  
@@ -2315,36 +2788,45 @@ a row gives the whole path.
 
 | Set | Package | Path | Behaviours |
 |---|---|---|---|
-| component | `component.generaltools.build` | `component/generaltools/build/CatalogTest.kt` (changed) | adds: the language floor is the major and minor version of `kotlin-floor` |
-| deterministic | `deterministic.generaltools.build` | `deterministic/generaltools/build/DocumentedFoldersTest.kt` (new) | the pages Dokka writes for a module without declarations document nothing; a folder with a page of a declaration is listed once; scripts, styles and images are no pages |
-| deterministic | `deterministic.generaltools.build` | `deterministic/generaltools/build/ModulesMissingFromUploadTest.kt` (new) | an invocation that registers no module lacks none; an upload that stages every module lacks none; an upload of one module lacks the others, in the set's order; a module registered by a single publication counts as missing |
-| integration | `integration.generaltools.build` | `integration/generaltools/build/ArchivesTest.kt` (new) | a reference with pages of every module passes, as a folder and as a jar; one without a module's page fails naming it; a sources jar with as many Kotlin files as its modules passes; one that lacks a file fails with both numbers |
-| integration | `integration.generaltools.build` | `integration/generaltools/build/ComponentSetTest.kt` (new) | a complete component is one line per fact; a repository without the group holds nothing; a missing signature, a jar without a class or module name, a javadoc jar without pages, a constraint that is no plain requirement and a second version each change the lines; a matching listing passes, comments and blank lines aside; a differing one fails with each line missing or too many |
-| integration | `integration.generaltools.build` | `integration/generaltools/build/ReleaseSetWiringTest.kt` (new) | an upload asked of any module stages every module and waits on no other upload; a publishing module outside the set is rejected; `verifyComponentSet` publishes every module to the rehearsal repository first |
+| component | `component.generaltools.build` | `component/generaltools/build/CatalogTest.kt` (changed) | adds: the language floor is the major and minor version of `kotlin-floor`; a version that the Kotlin plugin does not know fails |
+| deterministic | `deterministic.generaltools.build` | `deterministic/generaltools/build/DocumentedFoldersTest.kt` (new) | the pages at the top and those of a module without declarations document nothing; the folders with a page of a declaration are listed, each once and in alphabetical order; scripts, styles and images are no pages |
+| deterministic | `deterministic.generaltools.build` | `deterministic/generaltools/build/RequireWholeUploadTest.kt` (new) | an invocation that registers no module passes, whatever it leaves out; an upload that stages every module and leaves nothing out passes; an upload of one module is refused with the names of the others, in the set's order; a module registered by a single publication is refused as missing; an upload that leaves a task out is refused with the name of the task, and one that does not rebuild what the modules take from one another with the option |
+| integration | `integration.generaltools.build` | `integration/generaltools/build/ArchivesTest.kt` (new) | a reference with pages of every module passes, as a folder and as a jar; one without a module's page fails naming it; a sources jar with as many Kotlin files as its modules passes; one with a file too few or too many fails with both numbers; a path that is neither a folder nor an archive fails with the reader's exception |
+| integration | `integration.generaltools.build` | `integration/generaltools/build/ComponentSetTest.kt` (new) | a complete component is one line per fact, and components follow one another by name; a repository without the group holds nothing; a missing signature, a jar without a class or module name, a javadoc jar without pages, a constraint that is no plain requirement and a second version each change the lines; a POM dependency is listed with the scope its POM gives it, and as a compile one without; a POM or module file that does not parse fails with the parser's exception; a matching listing passes, comments and blank lines aside; a differing one fails with each line missing or too many, and one that holds a line twice with that line; a listing that cannot be read fails with the reader's exception |
+| integration | `integration.generaltools.build` | `integration/generaltools/build/LibraryConventionsTest.kt` (new) | a library is built at the language floor of the catalog and at the Java floor, with a strict explicit API and a checked API dump; its `check` runs the build's own tests; a web target names its output after the module |
+| integration | `integration.generaltools.build` | `integration/generaltools/build/ReleaseSetWiringTest.kt` (new) | an upload asked of any module stages every module and waits on no other upload; a publishing module outside the set is rejected; no publication is staged and no module registered before `verifyComponentSet` has passed; `verifyComponentSet` publishes every module to the rehearsal repository first, and compares the repository with the listing; an upload of one module, one with `--exclude-task` and one with `--no-rebuild` stop before their first task |
 | integration | `integration.generaltools.build` | `integration/generaltools/build/RehearsalWiringTest.kt` (changed) | its four behaviours as before, on projects named after the modules |
 | integration | `integration.generaltools` | `GeneralTools-desktop/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/UserActionsTest.kt` (moved) | cropping returns the requested size; an image saves as a PNG; a file saves to a `.png` copy; the two screen captures have the requested size |
 | integration | `integration.generaltools` | `GeneralTools-desktop/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/UserActionsLoggingTest.kt` (moved) | each public function logs its line on the `UserActions` logger, ahead of the failure where the input is bad, with a display or without one |
 
-`build-logic` has 52 tests in 11 classes afterwards.
+`build-logic` has 69 tests in 12 classes afterwards.
 
 **Red before green.** The new tests name declarations and a convention that do not exist at the baseline, so they cannot
-compile or apply there. Each check on the jars and on the listing has a test that sees it fail, and
-`probes` breaks the three wirings of the jar checks on purpose and reads their failures.
+compile or apply there. Each check on the jars, on the listing and on an upload has a test that sees it fail. A test
+fails when the guard loses its hook or one of the three values the hook hands it, and when a convention loses a setting
+that `LibraryConventionsTest` reads. `probes` breaks the three wirings of the jar and page checks and one declaration's
+visibility on purpose, and reads the failures.
 
 ### Which suites run, and why
 
 - Every module's sources, test wiring or classpath moves, so every suite is exercised by the change. The full build runs
   each once, and `before-state` runs each once at the baseline, to give `tests` what it compares with.
 - `own-tests` runs `build-logic`'s tests while the main build is incomplete; the full build finds them up to date.
-- Nothing else runs a test, except `levels`, which runs the desktop module's test task with a selection that holds none
-  of its tests.
+- Nothing else runs a test, except `levels`, which runs the desktop module's test task twice: with a set that holds none
+  of its tests, and with the one that holds all 15.
 - **The check before landing** is `./gradlew build`, with the proof's script after the full build: the build runs every
   suite, and the script reads what no suite can.
 
 ### What cannot be automated
 
-- Signing needs the maintainer's key, so the rehearsal, and with it `verifyComponentSet`, runs on the maintainer's
-  machine and not in CI.
+- The signed rehearsal, and with it `verifyComponentSet`, in CI. Publishing signs, and CI has no signing key, so both run
+  on the maintainer's machine. The `Release` workflow's rehearsal signs nothing and compares nothing with the listing.
+  The task only looks for a signature beside each file, and the publishing plugin, vanniktech 0.37.0, takes a key in
+  memory (`signingInMemoryKey`), so a throwaway key made for the run may do. Nobody has tried it, and it is left to
+  `release` ([Sequencing & follow-ups](#sequencing--follow-ups)).
+- The wiring of the three jar and page checks. It stands in the scripts of the root and the umbrella, which run only in a
+  build of the repository: the tests of `build-logic` apply conventions, and a harness that runs builds is no part of
+  this change ([Non-goals](#non-goals)). The proof breaks each wiring once (`probes`).
 - The upload itself: nothing short of a release shows the Portal take the deployment.
 - The published shape against the single module is a procedure, [the proof](#the-proof), since it needs the state before
   the change.
@@ -2352,7 +2834,8 @@ compile or apply there. Each check on the jars and on the listing has a test tha
 
 ### The proof
 
-- Run every command from the repository root, in one checkout on one machine, in Git Bash.
+- Run every command from the repository root, in one checkout on one machine, in Git Bash, with the JDK's `javap` on the
+  path.
 - `S` is an empty directory outside the repository, set once and used by every script.
 - The publications are signed, so the signing properties have to be in `~/.gradle/gradle.properties`. Never print that
   file or any credential file.
@@ -2383,7 +2866,7 @@ After the last edit of `modules`. About a minute from clean.
 RUN="build dokkaGeneratePublicationHtml verifyComponentSet --configuration-cache --console=plain"
 ./gradlew $RUN --dry-run > "$S/graph.log" 2>&1; echo "exit $?, $(grep -c MavenCentral "$S/graph.log") upload tasks"
 ./gradlew $RUN --parallel > "$S/after.log" 2>&1; echo "exit $?, $(grep -F 'Configuration cache entry' "$S/after.log")"
-mkdir -p "$S/after" && cp -r build/rehearsal-repo "$S/after/"
+rm -rf "${S:?}/after" && mkdir "$S/after" && cp -r build/rehearsal-repo "$S/after/"
 for m in GeneralTools-core GeneralTools-desktop build-logic; do mkdir -p "$S/after/$m" && cp -r "$m/build/test-results" "$S/after/$m/"; done
 ```
 
@@ -2391,7 +2874,7 @@ The dry run comes first, because it shows that the real build holds no upload: i
 any other number, stop there. The real build prints `exit 0, Configuration cache entry reused.`, since the dry run has
 stored the entry. It builds and tests every module, compares the dumps with the code, folds and counts the umbrella's
 sources, makes the API reference, and publishes to the rehearsal repository and compares it with the listing. The last
-two lines keep the published files and the test results.
+two lines keep the published files and the test results, in place of those of an earlier run.
 
 #### The checks
 
@@ -2404,10 +2887,10 @@ S=$S bash "$S/proof.sh"
 ```
 
 It takes about a minute, fetches from Maven Central, and prints nine lines, each `ok`. The script has three lanes side
-by side: the readings of files without Gradle; the Gradle builds in the checkout, one after the other; and the Gradle
-build in a copy of the tree. So at most two Gradle builds run at once, never two in one build directory, and the script
-waits for processes and never for a time. The expected texts are part of the script: a check passes only when it saw
-exactly that.
+by side: the readings of files without Gradle; the Gradle builds in the checkout, one after the other; and the two
+Gradle builds in a copy of the tree, one after the other. So at most two Gradle builds run at once, never two in one
+build directory, and the script waits for processes and never for a time. The expected texts are part of the script: a
+check passes only when it saw exactly that.
 
 ```sh
 #!/usr/bin/env bash
@@ -2424,6 +2907,7 @@ BASELINE=56d93e9
 api_dumps() {
   diff <(sort "$S/before/api/GeneralTools.api") <(sort GeneralTools-core/api/GeneralTools-core.api GeneralTools-desktop/api/GeneralTools-desktop.api)
   diff "$S/before/api/GeneralTools.klib.api" GeneralTools-core/api/GeneralTools-core.klib.api
+  grep -oE ':[A-Za-z-]+:checkKotlinAbi' "$S/after.log" | sort
 }
 published() { tr -d '\r' < "$1" | sed -E 's/GeneralTools-core/GeneralTools/g; /"(size|sha512|sha256|sha1|md5)": /d'; }
 publications() {
@@ -2434,11 +2918,14 @@ publications() {
   done; done
 }
 entries() { local end=$1; shift; for jar in "$@"; do unzip -Z1 "$jar" | grep "$end\$"; done | sort; }
+# The Kotlin version each class of a jar states, with the number of classes that state it.
+metadata() { javap -v -cp "$1" $(unzip -Z1 "$1" | sed -n 's/\.class$//p') | grep -o 'mv=\[[0-9,]*\]' | sort | uniq -c | sed 's/^ *//'; }
 jars() {
   local old=$B/GeneralTools-jvm/$V/GeneralTools-jvm-$V core=$A/GeneralTools-core-jvm/$V/GeneralTools-core-jvm-$V
   local desktop=$A/GeneralTools-desktop/$V/GeneralTools-desktop-$V
   echo classes; diff <(entries '\.class' "$old.jar") <(entries '\.class' "$core.jar" "$desktop.jar")
   echo sources; diff <(entries '\.kt' "$old-sources.jar") <(entries '\.kt' "$core-sources.jar" "$desktop-sources.jar") | grep '^[<>]'
+  echo metadata; metadata "$core.jar"; metadata "$desktop.jar"
 }
 suites() { cat "$@" | grep -o '<testsuite [^>]*' | sed -E 's/ (timestamp|hostname|time)="[^"]*"//g' | sort; }
 tests() {
@@ -2467,33 +2954,44 @@ change_set() {
 }
 #endregion
 
-#region Gradle in the checkout, one run after the other, about thirty seconds
+#region Gradle in the checkout, one run after the other, about fifty seconds
 # Every one of these is a dry run, and the credentials it is given are not real ones.
-dry() { ./gradlew "$1" --dry-run --no-configuration-cache --console=plain -PmavenCentralUsername=none -PmavenCentralPassword=none 2>&1; }
+dry() { ./gradlew "$@" --dry-run --no-configuration-cache --console=plain -PmavenCentralUsername=none -PmavenCentralPassword=none 2>&1; }
 uploads() {
   local m t
   for m in GeneralTools-core GeneralTools-desktop GeneralTools; do
     dry ":$m:publishToMavenCentral" > "$S/uploads-$m.log"
-    echo "$m: $(grep -c ':prepareMavenCentralPublishing ' "$S/uploads-$m.log") modules registered," \
+    echo "$m: $(grep -m1 -oE ':(verifyComponentSet|[A-Za-z-]+:prepareMavenCentralPublishing) ' "$S/uploads-$m.log" | tr -d ' ') first," \
+      "$(grep -c ':prepareMavenCentralPublishing ' "$S/uploads-$m.log") modules registered," \
       "$(grep -cE ':publish[A-Za-z]+PublicationToMavenCentralRepository ' "$S/uploads-$m.log") publications staged," \
       "uploaded by $(grep -oE ':[A-Za-z-]+:publish(AndRelease)?ToMavenCentral ' "$S/uploads-$m.log" | tr -d ' ')"
   done
-  for t in publish :GeneralTools-core:publishAllPublicationsToMavenCentralRepository; do
-    echo "$t: $(dry "$t" | grep -oE 'without the task that stages every publication of \[[^]]*\]')"
+  for t in publish :GeneralTools-core:publishAllPublicationsToMavenCentralRepository \
+    ':GeneralTools:publishToMavenCentral -x :GeneralTools-core:publishJvmPublicationToMavenCentralRepository' \
+    ':GeneralTools:publishToMavenCentral --no-rebuild'; do
+    echo "$t: $(dry $t | grep -oE '(without the task that stages every publication of|leaves out) \[[^]]*\]|without rebuilding')"
   done
 }
-levels() { ./gradlew :GeneralTools-desktop:test -PtestLevel=component --console=plain > "$S/levels.log" 2>&1; echo "exit $?"; }
+levels() {
+  local level
+  for level in component integration; do
+    ./gradlew :GeneralTools-desktop:test -PtestLevel=$level --console=plain > "$S/levels-$level.log" 2>&1
+    echo "$level: exit $?, $(cat GeneralTools-desktop/build/test-results/test/*.xml 2> /dev/null | grep -c '<testcase ') tests"
+  done
+}
 resolve() { ./gradlew -p "$S/resolve" show --quiet --no-configuration-cache --console=plain 2>&1; }
 #endregion
 
-#region Gradle in a copy of the tree with three wirings broken, about forty seconds
+#region Gradle in a copy of the tree with three wirings and one declaration broken, about forty seconds
 probes() {
   rm -rf "$S/probe" && mkdir "$S/probe"
   git ls-files -z --cached --others --exclude-standard -- . ':!docs' | tar --null -T - -cf - | tar -C "$S/probe" -xf -
   sed -i '/^    dokka(project(":GeneralTools-desktop"))/d' "$S/probe/build.gradle.kts"
   sed -i '/^    dokka(project(":GeneralTools-core"))/d; /^    moduleSources(.*GeneralTools-desktop/d' "$S/probe/GeneralTools/build.gradle.kts"
   (cd "$S/probe" && ./gradlew dokkaGeneratePublicationHtml :GeneralTools:sourcesJar :GeneralTools:dokkaJavadocJar \
-    --continue --parallel --console=plain) 2>&1 | grep -oE '[^\\/]+ holds .*' | sort -u
+    :GeneralTools-core:compileKotlinJvm --continue --parallel --console=plain) 2>&1 | grep -oE '[^\\/]+ holds .*' | sort -u
+  sed -i 's/^public fun cropImage/fun cropImage/' "$S/probe/GeneralTools-desktop/src/main/kotlin/generaltools/UserActions.kt"
+  (cd "$S/probe" && ./gradlew :GeneralTools-desktop:compileKotlin --console=plain) 2>&1 | grep -o 'Visibility must be specified.*'
 }
 #endregion
 
@@ -2505,12 +3003,14 @@ wait
 
 #region What each check must have seen
 expect() { if diff - "$S/$1.txt" > "$S/$1.diff"; then echo "ok      $1"; else echo "FAILED  $1, see $S/$1.diff"; fi; }
-# The one line that differs is the library's unique name.
+# The one line that differs is the library's unique name. The build compared each module's dump with its code.
 expect api-dumps <<'END'
 8c8
 < // Library unique name: <io.github.spartanlaboratories:GeneralTools>
 ---
 > // Library unique name: <io.github.spartanlaboratories:GeneralTools-core>
+:GeneralTools-core:checkKotlinAbi
+:GeneralTools-desktop:checkKotlinAbi
 END
 # Core against the single module, its artifact name aside: text, the constraint added, commons-io gone from the JVM.
 expect publications <<'END'
@@ -2579,24 +3079,28 @@ GeneralTools-core-wasm-js.pom
 >   <description>The multiplatform core of General Tools: colors, geometry and general helpers.</description>
 GeneralTools-core-wasm-js.module
 END
-# The same classes; one source file under its new folder.
+# The same classes; one source file under its new folder; every class at the language floor.
 expect jars <<'END'
 classes
 sources
 > generaltools/UserActions.kt
 < jvmMain/generaltools/UserActions.kt
+metadata
+31 mv=[2,2,0]
+1 mv=[2,2,0]
 END
 # The library's test classes and counts are those of before, so only build-logic's are listed.
 expect tests <<'END'
-CatalogTest 7
+CatalogTest 8
 BuildLogicTestTasksTest 3
 DocumentedFoldersTest 3
-ModulesMissingFromUploadTest 4
 ParseTestLevelsTest 10
-ArchivesTest 4
-ComponentSetTest 8
+RequireWholeUploadTest 6
+ArchivesTest 5
+ComponentSetTest 13
+LibraryConventionsTest 3
 RehearsalWiringTest 4
-ReleaseSetWiringTest 3
+ReleaseSetWiringTest 8
 SharedRehearsalCleanupTest 5
 TestSetPackagesTest 1
 END
@@ -2616,9 +3120,10 @@ A build-logic/src/main/kotlin/com/spartanlabs/generaltools/build/ReleaseSet.kt
 A build-logic/src/main/kotlin/generaltools.kotlin-jvm-library.gradle.kts
 A build-logic/src/main/kotlin/generaltools.release-set.gradle.kts
 A build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/DocumentedFoldersTest.kt
-A build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/ModulesMissingFromUploadTest.kt
+A build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/generaltools/build/RequireWholeUploadTest.kt
 A build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/ArchivesTest.kt
 A build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/ComponentSetTest.kt
+A build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/LibraryConventionsTest.kt
 A build-logic/src/test/kotlin/com/spartanlabs/testing/integration/generaltools/build/ReleaseSetWiringTest.kt
 A gradle/component-set.txt
 D api/GeneralTools.api
@@ -2636,15 +3141,18 @@ M gradle/libs.versions.toml
 M settings.gradle.kts
 END
 expect uploads <<'END'
-GeneralTools-core: 3 modules registered, 6 publications staged, uploaded by :GeneralTools-core:publishToMavenCentral
-GeneralTools-desktop: 3 modules registered, 6 publications staged, uploaded by :GeneralTools-desktop:publishToMavenCentral
-GeneralTools: 3 modules registered, 6 publications staged, uploaded by :GeneralTools:publishToMavenCentral
+GeneralTools-core: :verifyComponentSet first, 3 modules registered, 6 publications staged, uploaded by :GeneralTools-core:publishToMavenCentral
+GeneralTools-desktop: :verifyComponentSet first, 3 modules registered, 6 publications staged, uploaded by :GeneralTools-desktop:publishToMavenCentral
+GeneralTools: :verifyComponentSet first, 3 modules registered, 6 publications staged, uploaded by :GeneralTools:publishToMavenCentral
 publish: without the task that stages every publication of [GeneralTools-core, GeneralTools-desktop, GeneralTools]
 :GeneralTools-core:publishAllPublicationsToMavenCentralRepository: without the task that stages every publication of [GeneralTools-desktop, GeneralTools]
+:GeneralTools:publishToMavenCentral -x :GeneralTools-core:publishJvmPublicationToMavenCentralRepository: leaves out [:GeneralTools-core:publishJvmPublicationToMavenCentralRepository]
+:GeneralTools:publishToMavenCentral --no-rebuild: without rebuilding
 END
-# No desktop test is a component test, and none is needed.
+# No desktop test is a component test, and none is needed; all 15 are integration tests.
 expect levels <<'END'
-exit 0
+component: exit 0, 0 tests
+integration: exit 0, 15 tests
 END
 expect resolve <<'END'
 module-files, compile GeneralTools:3.0.0: GeneralTools-3.0.0.jar GeneralTools-core-jvm-3.0.0.jar GeneralTools-desktop-3.0.0.jar annotations-13.0.jar kotlin-stdlib-2.2.0.jar slf4j-api-2.0.16.jar
@@ -2667,6 +3175,7 @@ expect probes <<'END'
 GeneralTools-3.0.0-javadoc.jar holds no page of [GeneralTools-core].
 GeneralTools-3.0.0-sources.jar holds 18 Kotlin files; the modules it is folded from have 19.
 html holds no page of [GeneralTools-desktop].
+Visibility must be specified in explicit API mode.
 END
 #endregion
 ```
@@ -2732,14 +3241,14 @@ subprojects {
 | Check | What it shows | Settles |
 |---|---|---|
 | `full-build` | the three modules build and test, the dumps match the code, both page checks and the source count pass, and the publications match the listing | requirements 1, 5 and 6; design assumptions A8, A17, A18, A19, A21 |
-| `api-dumps` | the two JVM dumps together are the old dump, line for line when sorted; the klib dump differs in the unique name alone | requirement 3 |
+| `api-dumps` | the two JVM dumps together are the old dump, line for line when sorted; the klib dump differs in the unique name alone; the full build compared both modules' dumps with their code | requirement 3 |
 | `publications` | what the core's metadata changes against the single module's | requirements 3 and 4; A8, A19 |
-| `jars` | the classes of the two JVM jars are the old jar's, and the sources are the same files | requirement 3 |
-| `tests` | the same library tests, class by class, with none skipped or failed (391 on the core's JVM and 15 on the desktop module, 354 on each web target), and the build's own 52 | requirement 3 |
-| `uploads` | an upload asked of any module registers three, stages six publications and uploads once; `publish` and a lone staging task are refused | requirement 5; A28 |
-| `levels` | selecting a test set that the desktop module has no test for passes | the test-set selection on the new module |
+| `jars` | the classes of the two JVM jars are the old jar's, and the sources are the same files; the Kotlin metadata of every class is of version 2.2.0, the language floor | requirement 3; the language pin of both library conventions |
+| `tests` | the same library tests, class by class, with none skipped or failed (391 on the core's JVM and 15 on the desktop module, 354 on each web target), and the build's own 69 | requirement 3 |
+| `uploads` | an upload asked of any module runs the comparison first, then registers three modules, stages six publications and uploads once; `publish`, a lone staging task, an upload that leaves a publication out and one with `--no-rebuild` are refused | requirement 5; A28 |
+| `levels` | on the desktop module a selected test set runs its tests and no other: none for `component`, which passes, and all 15 for `integration` | the test-set selection on the new module |
 | `resolve` | what Gradle and a POM-only reader get for each coordinate, alone and beside 2.2.0, and on `js` | requirements 2 and 4; A17, A18, A19 |
-| `probes` | each of the three checks on the jars and pages fails when its wiring is broken | requirement 6 |
+| `probes` | each of the three checks on the jars and pages fails when its wiring is broken, and a declaration of the desktop module that lacks its visibility does not compile | requirement 6; the strict explicit API of the JVM-library convention |
 | `change-set` | the files changed, added and removed, and no other | requirement 3 |
 
 The `publications` check prints diff lines, which read as follows. Against the single module, with the artifact's name
@@ -2754,16 +3263,20 @@ A failing check is reported with its diff, which is in `$S/<check>.diff`; no exp
 
 | Risk | What guards it |
 |---|---|
-| The two modules share packages, so one file name could occur in both and one source would be lost in the folded jar. | A duplicate entry fails the jar, and the jar's Kotlin files are counted against the source folders. |
+| The two modules share packages, so one file name could occur in both and one source would be lost in the folded jar. | Gradle fails a jar that would hold two files at one path, and the jar's Kotlin files are counted against the source folders. |
 | A module added later is left out of the release. | A publishing project outside `RELEASE_SET` fails its configuration, and the listing has to name what it publishes. |
-| An upload holds a part of the set, such as an umbrella without the modules it depends on, for good. | The upload tasks stage every module, and the guard refuses any other way in before the first task. The organization's publish workflow, which uploads files and runs no upload task, is given the three modules and the six coordinates, and fails when it did not make one of them. |
+| An upload holds a part of the set, such as an umbrella without the modules it depends on, for good. | The upload tasks stage every module. Before the first task the guard refuses an upload that lacks the task which stages all of a module's publications (`publish`, or a staging task called alone), and an upload with `--exclude-task`. The organization's publish workflow, which uploads files and runs no upload task, is given the three modules and the six coordinates, and fails when it did not make one of them. |
+| An upload holds what an earlier build left of a module, such as old sources in the umbrella's jar, for good. | The guard refuses an upload with `--no-rebuild`, the one option that takes what a module needs of another as it stands. With a reused configuration cache entry the option has no effect, and everything is built. |
+| An upload holds something that the listing does not state, such as a wrong dependency, for good. | Every upload runs `verifyComponentSet` before it stages anything. The organization's workflow does not, so the release runs the task before it. |
+| The publishing plugin renames a task that the release set names, and the guard no longer sees an upload. | `uploadWithReleaseSet` asks for the plugin's tasks by name: without the registration or an upload task every module fails its configuration, and without the staging task an upload stops before its first task. `ReleaseSetWiringTest` reads the order of the plugin's own tasks. |
 | The constraint and the umbrella's own project: a project dependency from the core back to the umbrella would be a cycle. | The constraint is a string coordinate with the one project version; the listing names it. |
 | A consumer on the Java module path cannot resolve the core and desktop jars together, since they share a package. | Nothing in the build. The class path or one of the two modules; the README's migration notes say so. |
 | A Maven build that mixes `GeneralTools:2.2.0` with a new artifact can hold two copies of the classes. | The README's migration notes: declare `GeneralTools:3.0.0`, or exclude `GeneralTools` from the library that brings 2.2.0. |
 | The root's aggregate renders empty, without a failure, if a Kotlin plugin leaves the root's `plugins` block. | The page check of the root's Dokka task. |
-| The klib's unique name and the web output name follow the artifact, `GeneralTools-core`, so the JS file name a bundler sees changes. | Intended; no web artifact is released yet. The klib dump holds the unique name. |
+| The klib's unique name and the web output name follow the artifact, `GeneralTools-core`, so the JS file name a bundler sees changes. | Intended; no web artifact is released yet. The klib dump holds the unique name, and `LibraryConventionsTest` the output name. |
 | `core.autocrlf` rewrites a dump in its new folder. | The `.gitattributes` pattern `**/api/*.api`. |
 | A compiler bump changes the web artifacts' stdlib. | `verifyComponentSet` fails until the listing names the new version. |
+| A new version of Gradle changes a type that is internal to it and that `ReleaseSetWiringTest` or `LibraryConventionsTest` uses. | The tests then fail in the change that updates the wrapper, which adapts them. No convention and no helper uses such a type. |
 | Gradle's configuration cache cannot store a task action that holds the script. | The listing's task action holds values, and the full build's entry is stored and reused without a problem. |
 | An empty `api/` folder stays at the root after the moves. | The last commands of `moves` remove it. |
 | Every module has `dropMavenCentralDeployment`, so the unqualified name runs it three times over one deployment. | Name one module, `:GeneralTools:dropMavenCentralDeployment`. |
@@ -2807,16 +3320,17 @@ Cross-repository impact: none now, since nothing is released. A 2.x consumer's o
   - the module and project names;
   - `RELEASE_SET`, `uploadWithReleaseSet` and the root's release-set convention. They know the publishing plugin's tasks
     by name (`prepareMavenCentralPublishing`, `publishAllPublicationsToMavenCentralRepository` and the two upload tasks),
-    and the names stand in `ReleaseSet.kt` alone;
+    and the names stand in `ReleaseSet.kt` alone. Every upload waits for `verifyComponentSet` through the first of them;
   - the listing, which it edits for its compiler's stdlib, the root POM and `markers-core`;
   - the umbrella's own `configure(JavaLibrary(...))`, since the framework's publishing plugin takes only modules with a
     Kotlin plugin;
   - the framework's umbrella checks read `src/main/kotlin` alone, while the core's sources stand in `src/commonMain` and
     `src/jvmMain`;
   - of `build-logic`'s test classes, those of a convention or helper it replaces go with it, and the others stay.
-- **To `built-units-review` (#30).** `build-logic`'s 52 tests are in its audit, and so are the two copies of
+- **To `built-units-review` (#30).** `build-logic`'s 69 tests are in its audit, and so are the two copies of
   `LogCapture`. No test keeps slf4j's `LoggerFactory` out of the main classes.
-- **To `release` (#31).** `verifyComponentSet`; one upload from any module;
+- **To `release` (#31).** `verifyComponentSet`, which every upload task of this build runs first and the organization's
+  workflows do not, so the release runs it before them; one upload from any module;
   `./gradlew :GeneralTools:dropMavenCentralDeployment --deployment-id=<id>`, naming one module, since every module has
   that task; and a Maven smoke project on `GeneralTools-core` alone. The organization's workflows, which rehearse and
   publish a release, are given the three modules, `:GeneralTools-core :GeneralTools-desktop :GeneralTools`, and the six
@@ -2833,7 +3347,11 @@ record. `before-state` cannot be taken later: it needs the baseline's build.
   `built-units-review`.
 - `master`'s release workflow, `.github/workflows/release.yml`, names no module, so after this change it fails on the root
   project. On a pull request it starts only for the root `build.gradle.kts` and for itself. It has to name the three
-  modules, and to start for what they publish: when the branch takes `master` in, or at `release`.
+  modules, and to start for what they publish. This is done, since the branch has taken `master` in:
+  [as built](final-implementation.md#21-the-release-workflow-names-the-three-modules). What a release has to give the
+  workflows stays with `release` ([Sibling units](consequences.md#sibling-units)).
+- `verifyComponentSet` in CI, with a throwaway signing key made for the run: `release`, which comes after
+  `build-framework` has settled how the build signs.
 - The Java floor's setting and guard, the root POM for plain Maven and `markers-core`'s annotation: `build-framework`.
 
 ## Considerations

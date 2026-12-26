@@ -171,6 +171,10 @@ the build framework, which changes every artifact, names each difference beforeh
     CHANGELOG's 3.0.0 section. Everything that can fail runs before that landing, against a
     file-repository publication of the exact tree that lands. There is no CI publish and no
     pre-release version.
+
+    > **2026-12-25:** the organization now publishes through a workflow; see the note in
+    > [section 11.4](#114-release-in-detail).
+
 18. **Change record.** `CHANGELOG.md`, in the Keep a Changelog layout, lists every change of 3.0.0
     and links the README's migration notes. The README's migration notes are the one home of each
     break's symptom, cause and fix.
@@ -405,6 +409,11 @@ Dokka 2.3.0, vanniktech 0.37.0; nothing published, signed or uploaded):
 Each is relied on. The unit that confirms it is named (section 11.2), and where a landed unit has
 confirmed it, the last column says so. The assumptions the built units confirmed are facts in
 section 3.1, and their numbers (A2, A4 to A7, A10, A12) are not reused.
+
+> **2026-12-25:** `module-split` confirms A8 for `GeneralTools-core-jvm`, A17, A18, A19 and A21 in what
+> its modules publish, and A28 on the task graph of a dry run; see
+> [its acceptance](21-module-split/final-implementation.md#4-acceptance). A15 describes one way to release
+> where there are two now; see the note in [section 11.4](#114-release-in-detail).
 
 **Landing and release.** These four depend on how the repository's version control and its
 standing release treat this issue's units.
@@ -1372,6 +1381,13 @@ classDiagram
   CI runs no Dokka task before `build-framework`, whose `check` generates the API reference; until
   then each unit runs the root Dokka task among its own checks, and the rehearsal builds every
   javadoc jar.
+
+  > **2026-12-25:** the repository has a second workflow, `.github/workflows/release.yml`. It rehearses
+  > the release of the three modules without signatures. It is started by hand, or by a pull request
+  > that changes the root's or a module's build script, `gradle.properties` or the workflow itself. It
+  > makes every javadoc jar, so Dokka runs in it. See
+  > [the unit's as-built record](21-module-split/final-implementation.md#21-the-release-workflow-names-the-three-modules).
+
 - **`.gitattributes`.** The dump rule matches `api/*.api`, which no longer matches once the dumps
   sit in module folders. `module-split` rewrites the rule to match them there and corrects its
   comment: the rule keeps the dumps at LF so that `git diff` stays clean after `updateKotlinAbi`,
@@ -1882,6 +1898,14 @@ assertion on the rehearsal repository (S16), and by the smoke matrix (section 11
 The unit has no feature code. It proves the tree that will land, finishes the documents that
 describe it, and then lands it. The smoke project and the MyGameTools clone live outside the
 repository and are discarded afterwards.
+
+> **2026-12-25:** the organization now publishes its libraries through a workflow of its `.github`
+> repository, which signs and uploads the files that `publishToMavenLocal` makes of the modules it is
+> given. This repository's `Release` workflow rehearses before it, and makes the tag and the GitHub
+> release after it. Requirement 17, step 8 and A15 have one `publishAndReleaseToMavenCentral` run
+> instead. An upload by the build itself is now only the way to publish from a computer, and the release
+> set (S16) acts in such an upload alone. `release` settles the step anew; see
+> [what `module-split` leaves to it](21-module-split/consequences.md#sibling-units).
 
 **Gate, before anything else.** Units 1 to 7 have landed in the integration branch, and the branch
 holds everything `master` has. `./gradlew build` is green. The union of the JVM dumps is reconciled

@@ -4,16 +4,24 @@ All notable changes to this project are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [Unmerged: #7]
 
 ### Added
 
 - Each component's javadoc jar holds the API reference that Dokka generates from the KDoc, in place of an empty jar, and
   generating it fails on a KDoc warning. `publishAllPublicationsToRehearsalRepository` writes the signed set to
   `build/rehearsal-repo` for a rehearsal that uploads nothing (Issue #25).
+- `verifyComponentSet` publishes the modules to the rehearsal repository and compares them with
+  `gradle/component-set.txt`, the list of what they publish. `publishToMavenCentral` runs it first, and uploads every
+  module or is refused (Issue #21).
 
 ### Changed
 
+- The library is published as a core and a desktop module in place of one artifact. `GeneralTools-core` holds the common
+  code, for the JVM, JS and Wasm/JS, and the JVM helpers `read`, `asURL` and `Logger.time`; `GeneralTools-desktop`
+  holds `UserActions`, for the JVM. `GeneralTools` stays the one dependency of a JVM build: it holds no classes and
+  brings both. Common code and web builds depend on `GeneralTools-core`. No package, class or function changes; the
+  [migration notes](README.md#300-migration-notes) cover Maven and the Java module path (Issue #21).
 - kotlin-logging is 8.0.7, the organization's one kotlin-logging version, in place of 8.0.4. It stays an internal
   dependency that consumers get at run time only, and no public API changes (Issue #26).
 - `read`, `asURL` and `UserActions` log through kotlin-logging, as the rest of the library does, in place of slf4j

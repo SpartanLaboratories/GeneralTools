@@ -34,6 +34,7 @@ dokka {
 }
 
 mavenPublishing {
+    // The upload's credentials and the signing key are Gradle properties of whoever publishes; none is in the repository.
     publishToMavenCentral()                     // upload only; releasing is the maintainer's explicit step
     signAllPublications()
 

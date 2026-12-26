@@ -34,6 +34,7 @@ kotlin {
         apiVersion.set(languageFloor)
     }
 
+    // The Kotlin plugin's own check of the public API. It is experimental in this version, hence the opt-in.
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
 }

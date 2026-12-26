@@ -46,6 +46,8 @@ dependencies {
     api(project(":GeneralTools-core"))
     api(project(":GeneralTools-desktop"))
 
+    // The variants that publish the sources jars. A multiplatform module has one for each target, named after it: here
+    // the JVM's, which holds the common sources too. A Kotlin/JVM module has a single one.
     moduleSources(project(path = ":GeneralTools-core", configuration = "jvmSourcesElements"))
     moduleSources(project(path = ":GeneralTools-desktop", configuration = "sourcesElements"))
 
@@ -76,8 +78,13 @@ dokka {
 // Below mavenPublishing, whose configure(...) registers both tasks.
 tasks.named<Jar>("sourcesJar") {
     dependsOn(moduleSources)   // the closure below resolves the jars and does not carry the tasks that build them
+    // Without META-INF: each module's describes that module's jar alone, and this jar writes a manifest of its own. Any
+    // other file that two modules hold at one path would fail this task.
     from({ moduleSources.map { zipTree(it) } }) { exclude("META-INF/**") }
 
+    // The Kotlin files of the modules, taken from their source folders and not from their jars, so that a file missing
+    // from one of those jars is noticed too. No web source set is named: the umbrella is for the JVM, and the core's
+    // JVM sources jar holds the common and the JVM sources alone.
     val sources = files(
         fileTree(rootDir.resolve("GeneralTools-core/src")) { include("commonMain/kotlin/**/*.kt", "jvmMain/kotlin/**/*.kt") },
         fileTree(rootDir.resolve("GeneralTools-desktop/src")) { include("main/kotlin/**/*.kt") },
@@ -87,6 +94,7 @@ tasks.named<Jar>("sourcesJar") {
     doLast { requireFoldedSources(jar.get().asFile, sources.files.size) }
 }
 
+// The count of the sources is a check. `assemble` builds the jar and so runs it; `check` by itself would not.
 tasks.check { dependsOn("sourcesJar") }
 
 tasks.named<Jar>("dokkaJavadocJar") {

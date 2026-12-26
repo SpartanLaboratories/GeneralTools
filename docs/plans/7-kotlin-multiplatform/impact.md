@@ -472,3 +472,7 @@ section 4.1, each item naming the unit.
 ### 5.4 Unit 4, `convention-plugins` (#25)
 
 What the unit changes for the units after it: [Sibling units](25-convention-plugins/consequences.md#sibling-units).
+
+### 5.5 Unit 5, `module-split` (#21)
+
+What the unit changes for the units after it: [Sibling units](21-module-split/consequences.md#sibling-units).

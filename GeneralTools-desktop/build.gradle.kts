@@ -1,3 +1,6 @@
+// The desktop module: screenshots, the browser and image files, on AWT and so for the JVM alone. A desktop program
+// declares it and gets the core with it; the umbrella brings both.
+
 plugins {
     id("generaltools.kotlin-jvm-library")
 }

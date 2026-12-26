@@ -14,10 +14,11 @@ import org.gradle.api.GradleException
 private val framePage = Regex("""([^/]+/)?(index|navigation)\.html""")
 
 /**
- * The files of a folder or an archive.
+ * The files of a folder or an archive, read in the calling thread.
  *
  * @param container the folder, or the jar.
  * @return the files' paths relative to it, separated by `/`, in no particular order; folders are not among them.
+ * @throws java.io.IOException when [container] is neither a folder nor an archive that can be read.
  */
 internal fun filesIn(container: File): List<String> =
     if (container.isDirectory) {
@@ -43,11 +44,12 @@ internal fun documentedFolders(files: Collection<String>): List<String> =
         .sorted()
 
 /**
- * Checks that an API reference of several modules documents each of them.
+ * Checks that an API reference of several modules documents each of them. Reads it in the calling thread.
  *
  * @param reference the folder or the jar that holds the reference.
  * @param modules the modules' names, which are the names of their folders in it.
  * @throws GradleException naming the modules it holds no page of.
+ * @throws java.io.IOException when [reference] is neither a folder nor an archive that can be read.
  */
 fun requireReferenceOf(reference: File, modules: List<String>) {
     val missing = modules - documentedFolders(filesIn(reference)).toSet()
@@ -55,11 +57,13 @@ fun requireReferenceOf(reference: File, modules: List<String>) {
 }
 
 /**
- * Checks that a folded sources jar holds as many Kotlin files as the modules it is folded from.
+ * Checks that a folded sources jar holds as many Kotlin files as the modules it is folded from. Reads it in the calling
+ * thread.
  *
- * @param sourcesJar the jar.
+ * @param sourcesJar the jar, or a folder with its files.
  * @param sources the number of Kotlin source files those modules have.
  * @throws GradleException stating both numbers when they differ.
+ * @throws java.io.IOException when [sourcesJar] is neither a folder nor an archive that can be read.
  */
 fun requireFoldedSources(sourcesJar: File, sources: Int) {
     val folded = filesIn(sourcesJar).count { it.endsWith(".kt") }

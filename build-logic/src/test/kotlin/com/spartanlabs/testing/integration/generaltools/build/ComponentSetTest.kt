@@ -35,6 +35,7 @@ import org.junit.jupiter.api.io.TempDir
  * temporary directory: each published fact is a line, and each defect is a line that is missing or a line too many.
  */
 class ComponentSetTest {
+    //region The probe repository
     @TempDir
     lateinit var directory: File
 
@@ -91,7 +92,9 @@ class ComponentSetTest {
 
     private fun refusal(listing: File): String? =
         assertThrows<GradleException> { requireComponentSet(repository, listing, "org.probe", "1.0") }.message
+    //endregion
 
+    //region The lines of a component
     @Test
     fun `a complete component is one line per fact`() {
         assertEquals(complete, lines())
@@ -172,7 +175,9 @@ class ComponentSetTest {
 
         assertEquals(listOf("tool: also at version 0.9"), lines() - complete.toSet())
     }
+    //endregion
 
+    //region Comparison with the listing
     @Test
     fun `a repository that matches the listing passes, comments and blank lines aside`() {
         val listing = listing("# The probe's component.", "", *complete.toTypedArray())
@@ -215,8 +220,11 @@ class ComponentSetTest {
 
         assertThrows<IOException> { requireComponentSet(repository, absent, "org.probe", "1.0") }
     }
+    //endregion
 
+    //region The probe's module file and POM
     private companion object {
+        // @formatter:off
         //language=JSON
         val MODULE = """
             {"variants":[
@@ -243,5 +251,7 @@ class ComponentSetTest {
               </dependencies>
             </project>
         """.trimIndent()
+        // @formatter:on
     }
+    //endregion
 }

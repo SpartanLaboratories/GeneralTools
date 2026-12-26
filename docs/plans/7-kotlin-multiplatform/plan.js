@@ -82,8 +82,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-04T04:14:15Z",
-    "updated": "2026-12-05T14:41:31Z",
-    "detail": "3 of 8 units landed; #25 in progress; #23 up next.",
+    "updated": "2026-12-25T23:14:38Z",
+    "detail": "4 of 8 units landed; #21 in progress; #23 up next.",
     "steps": [
       "sizing",
       "interview",
@@ -97,7 +97,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "convention-plugins.built"
+      "module-split.built"
     ],
     "questions": [],
     "research": null,
@@ -1021,6 +1021,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-05",
       "column": "built",
       "label": "#25 started"
+    },
+    {
+      "date": "2026-12-06",
+      "column": "built",
+      "label": "#25 landed"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "#21 started"
     }
   ],
   "rows": [
@@ -2368,10 +2378,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         "board": "24-version-catalog/dashboard.html",
         "folder": "24-version-catalog/",
-        "landing": {
-          "pr": 38,
-          "merge": "1f95fd8d72ad155a486f9f5b1ceaf541c913674f"
-        },
         "dump": {
           "merge": "1f95fd8",
           "dumps": 1,
@@ -2493,6 +2499,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           ],
           "sized": "2026-12-05T12:20:40Z",
           "merged": "2026-12-05T13:46:02Z"
+        },
+        "landing": {
+          "pr": 38,
+          "merge": "1f95fd8d72ad155a486f9f5b1ceaf541c913674f"
         }
       },
       "gap": {
@@ -2568,1339 +2578,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         },
         "board": "25-convention-plugins/dashboard.html",
         "folder": "25-convention-plugins/",
-        "live": {
-          "step": "document",
-          "since": "2026-12-06T19:04:26Z",
-          "updated": "2026-12-06T20:17:01Z",
-          "detail": "Document: 7 of 7 tasks done; every task done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "note": "5 findings (1 minor, 4 other; 5 test), none in the code. The code is correct against the plan; the tests leave gaps: no test reaches the catalog helper's miss branches or the shared cleanup task's reuse branch, the build-logic tests are bound to one test set, no test fixes that set names are case-sensitive, and the configuration cache was not exercised on the API-reference and rehearsal tasks.",
-              "pass": 1,
-              "verdict": "changes-requested",
-              "date": "2026-12-06",
-              "at": "2026-12-06T17:26:17Z",
-              "findings": {
-                "test": 5,
-                "code": 0
-              },
-              "severity": {
-                "minor": 1,
-                "other": 4
-              },
-              "route": "re-plan-then-remediation",
-              "report": "build/reports/tests/index.html",
-              "reportCopy": "7-kotlin-multiplatform/25-convention-plugins/ca070e8d/tests/index.html"
-            },
-            {
-              "pass": 2,
-              "verdict": "changes-requested",
-              "date": "2026-12-06",
-              "at": "2026-12-06T18:52:17Z",
-              "findings": {
-                "test": 6,
-                "code": 0
-              },
-              "severity": {
-                "minor": 6,
-                "other": 0
-              },
-              "route": "on-the-spot",
-              "note": "6 findings (6 minor; 6 test), none in the code. The code matches the revised plan, and the first review's gaps are closed; six small gaps are left. The rehearsal tests reach child projects only, not the root project the build applies the convention to; no test pins the test classes to their sets' packages; the seven set names are kept in more than one list; and the plan's test plan does not name the pre-commit check, does not record the configuration cache on the API-reference tasks, and does not list the test-set selection among its manual proofs. They are fixed on the spot, with no further review."
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-25-convention-plugins",
-          "event": {
-            "name": "document",
-            "at": "2026-12-06T20:17:01Z",
-            "note": "7 of 7 tasks done"
-          },
-          "asked": [
-            {
-              "step": "plan",
-              "text": "Once the -PtestLevel parser is a plain function in build-logic, does it get tests of its own, and does ./gradlew build run them?",
-              "options": [
-                "No tests: the parser is proven only by one-off -PtestLevel runs.",
-                "A test class in the deterministic set, run by hand with ./gradlew :build-logic:test; ./gradlew build and CI stay as they are.",
-                "The same test class, and the module's check depends on build-logic's test, so ./gradlew build and CI run it."
-              ],
-              "answer": null,
-              "asked": "2026-12-05T14:59:44Z",
-              "answered": "2026-12-05T16:51:36Z"
-            },
-            {
-              "step": "plan",
-              "text": "What does the rehearsal file repository hold between runs?",
-              "options": [
-                "It accumulates, reset only by ./gradlew clean, so the documented rehearsal command starts with clean.",
-                "The build empties it at the start of every invocation that publishes to it.",
-                "It keeps each version side by side."
-              ],
-              "answer": null,
-              "asked": "2026-12-05T14:59:44Z",
-              "answered": "2026-12-05T16:51:36Z"
-            }
-          ],
-          "plan": {
-            "state": "re-pass",
-            "from": "qa",
-            "pass": 1,
-            "since": "2026-12-06T17:26:17Z"
-          },
-          "stages": [
-            {
-              "id": "conventions",
-              "name": "The conventions",
-              "state": "done",
-              "rows": [
-                "build-logic-build",
-                "publishing-convention",
-                "multiplatform-library-convention",
-                "test-set-convention",
-                "catalog-in-conventions",
-                "group-and-version",
-                "readme-build-test",
-                "changelog"
-              ],
-              "brief": "The shared build configuration lives in convention plugins in an included build, and the library applies them",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "before-state",
-                  "name": "Take the before-state",
-                  "state": "done",
-                  "finished": "2026-12-06T16:56:19Z"
-                },
-                {
-                  "id": "catalog",
-                  "name": "Add the JUnit entries and the catalog's header",
-                  "state": "done",
-                  "finished": "2026-12-06T16:56:37Z"
-                },
-                {
-                  "id": "build-logic",
-                  "name": "Add the included build, its constants, helper, parser and tests",
-                  "state": "done",
-                  "finished": "2026-12-06T16:57:10Z"
-                },
-                {
-                  "id": "plugins",
-                  "name": "Write the three conventions",
-                  "state": "done",
-                  "finished": "2026-12-06T16:57:40Z"
-                },
-                {
-                  "id": "module",
-                  "name": "Move the module onto them",
-                  "state": "done",
-                  "finished": "2026-12-06T16:58:19Z"
-                },
-                {
-                  "id": "documents",
-                  "name": "Update the README and the CHANGELOG",
-                  "state": "done",
-                  "finished": "2026-12-06T16:58:47Z"
-                }
-              ],
-              "started": "2026-12-06T16:54:57Z",
-              "finished": "2026-12-06T16:58:52Z",
-              "report": "The before-state is taken (the literal scan shows the project version and the toolchain resolver's; build-logic does not exist yet; the failure text, the resolved graph and the eight publication files are saved). The catalog gains the JUnit entries and its header names its three readers. The included build build-logic holds GeneralToolsBuild (the Java floor), the catalog helper, parseTestLevels and its deterministic-set test class, and the three conventions generaltools.published-library, generaltools.kotlin-multiplatform-library and generaltools.test-sets. The module script applies the multiplatform convention and keeps only its own dependencies, coordinates and POM name and description; the group and the version are in gradle.properties; settings.gradle.kts includes build-logic. The README and the CHANGELOG are updated. The build configures. No deviation from the plan."
-            },
-            {
-              "id": "conventions-check",
-              "name": "Conventions proof",
-              "state": "done",
-              "rows": [
-                "publication-comparison"
-              ],
-              "brief": "The published files, the resolved dependencies and the API dumps are unchanged, and the tests and the test-set selection behave as before",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "literals",
-                  "name": "Scan for version literals",
-                  "state": "done",
-                  "finished": "2026-12-06T16:59:04Z"
-                },
-                {
-                  "id": "parser-tests",
-                  "name": "Run the parser tests and probe them",
-                  "state": "done",
-                  "finished": "2026-12-06T16:59:28Z"
-                },
-                {
-                  "id": "dependency-graph",
-                  "name": "Compare the resolved graph",
-                  "state": "done",
-                  "finished": "2026-12-06T16:59:38Z"
-                },
-                {
-                  "id": "published-files",
-                  "name": "Compare the generated publication files",
-                  "state": "done",
-                  "finished": "2026-12-06T16:59:56Z"
-                },
-                {
-                  "id": "api-dumps",
-                  "name": "Check the API dumps",
-                  "state": "done",
-                  "finished": "2026-12-06T17:00:07Z"
-                },
-                {
-                  "id": "full-build",
-                  "name": "Run the build and count the tests",
-                  "state": "done",
-                  "finished": "2026-12-06T17:00:26Z"
-                },
-                {
-                  "id": "selection",
-                  "name": "Select test sets",
-                  "state": "done",
-                  "finished": "2026-12-06T17:00:39Z"
-                },
-                {
-                  "id": "unknown-set",
-                  "name": "Check the failure text",
-                  "state": "done",
-                  "finished": "2026-12-06T17:00:49Z"
-                },
-                {
-                  "id": "task-graph",
-                  "name": "Read the task graph",
-                  "state": "done",
-                  "finished": "2026-12-06T17:01:02Z"
-                },
-                {
-                  "id": "wiring-probe",
-                  "name": "Probe the check wiring",
-                  "state": "done",
-                  "finished": "2026-12-06T17:01:15Z"
-                },
-                {
-                  "id": "configuration-cache",
-                  "name": "Store and reuse the cache",
-                  "state": "done",
-                  "finished": "2026-12-06T17:01:28Z"
-                },
-                {
-                  "id": "change-set",
-                  "name": "Read the change set",
-                  "state": "done",
-                  "finished": "2026-12-06T17:01:42Z"
-                }
-              ],
-              "started": "2026-12-06T16:58:52Z",
-              "finished": "2026-12-06T17:01:48Z",
-              "report": "Passed. The literal scan prints one line, the toolchain resolver's version in settings.gradle.kts. The deterministic-set parser tests run 8 with 0 failures; with .distinct() removed, the three tests that depend on it fail, and the restored parser passes 8 of 8 again. The resolved dependency graph (986 lines) and the eight generated POM and module files of the four publications are byte-identical to the baseline's. checkKotlinAbi passes and api/ and kotlin-js-store/ are unchanged. build succeeds, runs build-logic's tests, and runs 406 JVM, 354 JS and 354 Wasm tests; -PtestLevel=deterministic,e2e prints its selection line once and runs 19, 18 and 18. An unknown set fails with the same text as before. The dry run reaches build-logic's tests with no -PtestLevel and with deterministic, and not with component; a failing parser test fails check. The configuration cache is stored and then reused with no problem reported. The change set is the six edited build and document files and the nine new build-logic files, beside the planning and generated board files; build.gradle.kts is 31 lines.",
-              "result": "passed"
-            },
-            {
-              "id": "api-reference",
-              "name": "The API reference",
-              "state": "done",
-              "rows": [
-                "build-logic-build",
-                "catalog-in-conventions",
-                "javadoc-jars",
-                "rehearsal-repository",
-                "readme-build-test",
-                "changelog"
-              ],
-              "brief": "Each component's javadoc jar holds Dokka's output and a rehearsal repository can hold the signed set",
-              "kind": "work",
-              "steps": [
-                {
-                  "id": "dokka-wiring",
-                  "name": "Add Dokka and its mode",
-                  "state": "done",
-                  "finished": "2026-12-06T17:05:25Z"
-                },
-                {
-                  "id": "dokka-run",
-                  "name": "Run Dokka under failOnWarning",
-                  "state": "done",
-                  "finished": "2026-12-06T17:06:22Z"
-                },
-                {
-                  "id": "kdoc-corrections",
-                  "name": "Correct the KDoc Dokka reports, if any",
-                  "state": "done",
-                  "finished": "2026-12-06T17:06:27Z"
-                },
-                {
-                  "id": "before-state",
-                  "name": "Take the before-state",
-                  "state": "done",
-                  "finished": "2026-12-06T17:06:52Z"
-                },
-                {
-                  "id": "javadoc-jars",
-                  "name": "Switch the javadoc jars to Dokka",
-                  "state": "done",
-                  "finished": "2026-12-06T17:06:59Z"
-                },
-                {
-                  "id": "rehearsal",
-                  "name": "Define the rehearsal repository",
-                  "state": "done",
-                  "finished": "2026-12-06T17:07:34Z"
-                },
-                {
-                  "id": "documents",
-                  "name": "Update the README and the CHANGELOG",
-                  "state": "done",
-                  "finished": "2026-12-06T17:07:46Z"
-                }
-              ],
-              "started": "2026-12-06T17:01:48Z",
-              "finished": "2026-12-06T17:07:50Z",
-              "report": "The catalog gains the dokka version and plugin alias, gradle.properties sets Dokka's V2 mode, build-logic puts the Dokka plugin on the conventions' classpath, and the publishing convention applies Dokka with failOnWarning on every Dokka publication. Dokka's first run passed with no warning and wrote build/dokka/html (185 pages), so no KDoc needed correcting. The before-state, taken with Dokka applied and the javadoc jars still empty, shows the eight publication files unchanged from step 1. The multiplatform convention then names Dokka's publication task as the javadoc jar, the publishing convention defines the signed rehearsal repository under build/rehearsal-repo with one shared cleanup task ahead of every publish to it, and the README and the CHANGELOG are updated. No deviation from the plan."
-            },
-            {
-              "id": "api-reference-check",
-              "name": "API reference proof",
-              "state": "done",
-              "rows": [
-                "publication-comparison",
-                "javadoc-jars",
-                "rehearsal-repository"
-              ],
-              "brief": "Only the javadoc jars change, they hold Dokka's pages, and the rehearsal repository holds the signed components",
-              "kind": "check",
-              "steps": [
-                {
-                  "id": "warning-probe",
-                  "name": "Probe failOnWarning",
-                  "state": "done",
-                  "finished": "2026-12-06T17:08:32Z"
-                },
-                {
-                  "id": "published-files",
-                  "name": "Compare the generated publication files",
-                  "state": "done",
-                  "finished": "2026-12-06T17:08:44Z"
-                },
-                {
-                  "id": "dependency-graph",
-                  "name": "Compare the resolved graph",
-                  "state": "done",
-                  "finished": "2026-12-06T17:08:55Z"
-                },
-                {
-                  "id": "api-dumps",
-                  "name": "Check the API dumps",
-                  "state": "done",
-                  "finished": "2026-12-06T17:09:02Z"
-                },
-                {
-                  "id": "rehearsal-dry-run",
-                  "name": "Read the rehearsal task graph",
-                  "state": "done",
-                  "finished": "2026-12-06T17:09:24Z"
-                },
-                {
-                  "id": "rehearsal",
-                  "name": "Publish to the rehearsal repository and read it",
-                  "state": "done",
-                  "finished": "2026-12-06T17:09:58Z"
-                },
-                {
-                  "id": "javadoc-jars",
-                  "name": "Read the javadoc jars",
-                  "state": "done",
-                  "finished": "2026-12-06T17:10:18Z"
-                },
-                {
-                  "id": "cleanup",
-                  "name": "Check that the repository is emptied",
-                  "state": "done",
-                  "finished": "2026-12-06T17:10:26Z"
-                },
-                {
-                  "id": "full-build",
-                  "name": "Run the build",
-                  "state": "done",
-                  "finished": "2026-12-06T17:10:49Z"
-                },
-                {
-                  "id": "change-set",
-                  "name": "Read the change set",
-                  "state": "done",
-                  "finished": "2026-12-06T17:11:01Z"
-                }
-              ],
-              "started": "2026-12-06T17:07:50Z",
-              "finished": "2026-12-06T17:11:05Z",
-              "report": "Passed. A throwaway KDoc link to a missing type fails dokkaGeneratePublicationHtml (warningCount=2, both naming the link), and it passes again once the file is removed. The eight generated POM and module files are byte-identical to the before-state taken with Dokka applied and the jars still empty. The resolved graph is unchanged by the switch, and against step 1 it only adds Dokka's 12 configurations. checkKotlinAbi passes and api/ and kotlin-js-store/ are unchanged. The rehearsal's dry run has no MavenCentral task, four publish-to-rehearsal tasks and the cleanup ahead of them all. The signed rehearsal writes exactly GeneralTools, GeneralTools-jvm, GeneralTools-js and GeneralTools-wasm-js, each with its POM, module file, main artifact, sources and javadoc jars, every file signed, and each POM and module file identical to the generated one. The four javadoc jars hold one identical listing of 185 pages, with the index, the three package pages and the pages of Color, Point, Rectangle, TwoDoubles and AxisAlignedBox; the empty jars held none. A second rehearsal empties the repository (a planted file is gone) and writes the four components again. build succeeds with 406 JVM, 354 JS and 354 Wasm tests, runs build-logic's tests, and runs no Dokka task. The change set is the eight edited files and the new Rehearsal.kt beside the planning and generated board files.",
-              "result": "passed"
-            },
-            {
-              "id": "build-tests",
-              "name": "The build's own tests",
-              "state": "done",
-              "rows": [
-                "test-set-convention",
-                "catalog-in-conventions",
-                "rehearsal-repository",
-                "build-logic-build",
-                "readme-build-test",
-                "changelog"
-              ],
-              "brief": "Each test set of the build's own tests has a task of its own that check runs when the set is selected, and the catalog helper, the rehearsal helpers and the rehearsal wiring have tests",
-              "steps": [
-                {
-                  "id": "before-state",
-                  "name": "Read the tasks check runs today",
-                  "state": "done",
-                  "finished": "2026-12-06T18:28:08Z"
-                },
-                {
-                  "id": "mockk",
-                  "name": "Add MockK to the catalog and the tests",
-                  "state": "done",
-                  "finished": "2026-12-06T18:28:27Z"
-                },
-                {
-                  "id": "set-tasks",
-                  "name": "Register a test task for each set",
-                  "state": "done",
-                  "finished": "2026-12-06T18:28:39Z"
-                },
-                {
-                  "id": "binding",
-                  "name": "Make check run the selected sets' tasks",
-                  "state": "done",
-                  "finished": "2026-12-06T18:29:08Z"
-                },
-                {
-                  "id": "catalog-tests",
-                  "name": "Test the catalog helper",
-                  "state": "done",
-                  "finished": "2026-12-06T18:29:29Z"
-                },
-                {
-                  "id": "rehearsal-tests",
-                  "name": "Test the rehearsal helpers and wiring",
-                  "state": "done",
-                  "finished": "2026-12-06T18:30:02Z"
-                },
-                {
-                  "id": "documents",
-                  "name": "Update the README and the CHANGELOG",
-                  "state": "done",
-                  "finished": "2026-12-06T18:30:12Z"
-                }
-              ],
-              "finished": "2026-12-06T18:30:23Z",
-              "report": "Before the change, check ran build-logic's test task with no -PtestLevel and with deterministic, and none of build-logic's tests with component. The catalog gains MockK, a test dependency of build-logic alone. build-logic's build script registers a test task for each of the seven sets, componentTest to uatTest, each filtered to its own package and passing when the set is empty. buildLogicTestTasks maps a selection to those tasks (test when none is selected), and the test-set convention makes check depend on each in place of the one dependency on test. New tests: CatalogTest (component set, 6, on MockK mocks), SharedRehearsalCleanupTest (integration set, 4) and RehearsalWiringTest (integration set, 3, both on ProjectBuilder projects), and BuildLogicTestTasksTest (deterministic set, 3); ParseTestLevelsTest keeps its 10. Each set's tests pass by their own task. The README and the CHANGELOG are updated. The as-built record notes one deviation from the plan, the parser test class's ten tests in place of eight."
-            },
-            {
-              "id": "build-tests-check",
-              "name": "Build tests proof",
-              "state": "done",
-              "rows": [
-                "publication-comparison",
-                "test-set-convention"
-              ],
-              "brief": "Each set's task runs its own tests, each new test fails when the code it covers breaks, check runs exactly the selected sets, and the build still passes",
-              "steps": [
-                {
-                  "id": "set-runs",
-                  "name": "Run each set's tests and count them",
-                  "state": "done",
-                  "finished": "2026-12-06T18:30:48Z"
-                },
-                {
-                  "id": "probes",
-                  "name": "Break each tested helper and read the failure",
-                  "state": "done",
-                  "finished": "2026-12-06T18:31:35Z"
-                },
-                {
-                  "id": "selection",
-                  "name": "Read the tasks check runs for each selection",
-                  "state": "done",
-                  "finished": "2026-12-06T18:31:58Z"
-                },
-                {
-                  "id": "binding-probe",
-                  "name": "Fail one set's test under two selections",
-                  "state": "done",
-                  "finished": "2026-12-06T18:32:17Z"
-                },
-                {
-                  "id": "configuration-cache",
-                  "name": "Store and reuse the cache",
-                  "state": "done",
-                  "finished": "2026-12-06T18:32:46Z"
-                },
-                {
-                  "id": "full-build",
-                  "name": "Run the build and count the tests",
-                  "state": "done",
-                  "finished": "2026-12-06T18:33:18Z"
-                },
-                {
-                  "id": "change-set",
-                  "name": "Read the change set",
-                  "state": "done",
-                  "finished": "2026-12-06T18:33:30Z"
-                }
-              ],
-              "started": "2026-12-06T18:30:23Z",
-              "finished": "2026-12-06T18:33:35Z",
-              "report": "Passed. Each set's task runs its own tests: test 26, componentTest 6 (CatalogTest), integrationTest 7 (RehearsalWiringTest, SharedRehearsalCleanupTest), deterministicTest 13 (BuildLogicTestTasksTest, ParseTestLevelsTest), and gatingTest passes with none. Breaking the catalog's miss message fails the 2 missing-entry tests of 6; removing the cleanup's reuse branch fails 4 of 7 integration tests; changing the suffix the wiring picks tasks by fails 1 of 7; each break was reverted and the 26 tests pass again. check runs build-logic's test with no -PtestLevel, and exactly componentTest, integrationTest, deterministicTest, componentTest then integrationTest, or gatingTest for those selections. With a component test broken, check fails on componentTest under the component selection and succeeds under the deterministic one. The configuration cache stores and then reuses the component selection's check with no problem reported. build succeeds with 406 JVM, 354 JS and 354 Wasm tests and build-logic's 26, through its test task alone. The change set is the plan's list."
-            }
-          ],
-          "remediation": {
-            "pass": 2,
-            "route": "on-the-spot",
-            "steps": [
-              {
-                "name": "Test the rehearsal helpers on the root project, pin every test class to its set's package, and keep the set names in one list",
-                "state": "done",
-                "started": "2026-12-06T18:52:17Z",
-                "finished": "2026-12-06T19:02:33Z",
-                "report": "The rehearsal tests now cover the root project, as the build applies the convention there. A new test checks that every test class of the build's own tests sits in one test set's package, and it fails when a class is placed under a wrongly cased set. The seven set names are kept in one list that the convention and the tests read. The plan now names the pre-commit check, records the configuration cache on the cleanup and Dokka tasks, and lists the test-set selection among its manual proofs. 29 tests pass (6 component, 10 integration, 13 deterministic), and the full build passes."
-              },
-              {
-                "name": "Name the pre-commit check in the test plan, record the configuration cache on the API-reference tasks, and list the test-set selection among the manual proofs",
-                "state": "done",
-                "started": "2026-12-06T18:52:17Z",
-                "finished": "2026-12-06T19:02:33Z",
-                "report": "The rehearsal tests now cover the root project, as the build applies the convention there. A new test checks that every test class of the build's own tests sits in one test set's package, and it fails when a class is placed under a wrongly cased set. The seven set names are kept in one list that the convention and the tests read. The plan now names the pre-commit check, records the configuration cache on the cleanup and Dokka tasks, and lists the test-set selection among its manual proofs. 29 tests pass (6 component, 10 integration, 13 deterministic), and the full build passes."
-              }
-            ]
-          },
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-06T19:04:26Z",
-                "finished": "2026-12-06T19:12:38Z",
-                "report": "The documentation check found eleven points in the build's comments and KDoc to correct, and one, the theme of the API reference, that is left to the issue on Dokka in CI and the site."
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-06T19:12:38Z",
-                "finished": "2026-12-06T19:24:58Z",
-                "report": "The build's KDoc now states each contract without the reasoning behind it, and its comments say what holds. A second review left three wordings, which were corrected. dokkaGeneratePublicationHtml runs with failOnWarning and reports no warnings."
-              },
-              {
-                "id": "dokka-check",
-                "name": "Dokka check",
-                "state": "done",
-                "finished": "2026-12-06T19:24:58Z",
-                "report": "The build's KDoc now states each contract without the reasoning behind it, and its comments say what holds. A second review left three wordings, which were corrected. dokkaGeneratePublicationHtml runs with failOnWarning and reports no warnings."
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-06T19:24:58Z",
-                "finished": "2026-12-06T19:55:45Z",
-                "report": "The as-built record lists four departures from the plan: the rehearsal tests on a root project, the test of each test class's set package, one list of the set names, and the build's reworded comments. The consequences record the open follow-ups and four known gaps, and no assumption of the plan failed."
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "started": "2026-12-06T19:55:45Z",
-                "finished": "2026-12-06T19:57:16Z",
-                "report": "The README and the CHANGELOG already describe the build as it stands: each step wrote its text as the plan words it, under Unreleased."
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-06T19:58:04Z",
-                "finished": "2026-12-06T20:13:33Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-06T20:13:33Z",
-                "finished": "2026-12-06T20:17:01Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-05T14:41:31Z",
-                "endedBy": "sized",
-                "to": "plan"
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-05T14:41:31Z",
-                "ended": "2026-12-05T14:59:44Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-05T14:41:31Z"
-                },
-                "detail": "Move the build configuration the modules will share into convention plugins in an included build-logic build, with the group and version in gradle.properties, then ship Dokka pages as the javadoc jars and define a file repository for rehearsing the release.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-05T14:41:31Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-05T14:41:31Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "held": true,
-                "asked": [
-                  {
-                    "text": "Once the -PtestLevel parser is a plain function in build-logic, does it get tests of its own, and does ./gradlew build run them?",
-                    "options": [
-                      "No tests: the parser is proven only by one-off -PtestLevel runs.",
-                      "A test class in the deterministic set, run by hand with ./gradlew :build-logic:test; ./gradlew build and CI stay as they are.",
-                      "The same test class, and the module's check depends on build-logic's test, so ./gradlew build and CI run it."
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-05T14:59:44Z",
-                    "answered": "2026-12-05T16:51:36Z"
-                  },
-                  {
-                    "text": "What does the rehearsal file repository hold between runs?",
-                    "options": [
-                      "It accumulates, reset only by ./gradlew clean, so the documented rehearsal command starts with clean.",
-                      "The build empties it at the start of every invocation that publishes to it.",
-                      "It keeps each version side by side."
-                    ],
-                    "answer": null,
-                    "asked": "2026-12-05T14:59:44Z",
-                    "answered": "2026-12-05T16:51:36Z"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-05T16:51:36Z",
-                "ended": "2026-12-05T16:54:02Z",
-                "endedBy": "research-planning",
-                "to": "research",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-05T16:51:36Z"
-                },
-                "detail": "The maintainer answered: the test-set parser gets a deterministic test in build-logic that the module's check runs, so ./gradlew build and CI run it; and the build empties the rehearsal repository at the start of every invocation that publishes to it.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-05T14:41:31Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "current",
-                      "started": "2026-12-05T14:41:31Z"
-                    },
-                    {
-                      "id": "write",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                }
-              },
-              {
-                "since": "2026-12-05T17:09:18Z",
-                "ended": "2026-12-05T17:18:11Z",
-                "endedBy": "halted",
-                "to": "plan",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-05T17:11:22Z"
-                },
-                "detail": "The unit's slice holds against the build as the version catalog left it: the cited blocks of build.gradle.kts moved by a line at most, the catalog names its plugin aliases kotlin-multiplatform and vanniktech-maven-publish, the release-set members wait for the module split, and the README's release step that sets the version in build.gradle.kts becomes this unit's to correct.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-05T14:41:31Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-05T14:41:31Z",
-                      "finished": "2026-12-05T17:11:22Z",
-                      "report": "The unit's slice holds against the build as the version catalog left it: the cited blocks of build.gradle.kts moved by a line at most, the catalog names its plugin aliases kotlin-multiplatform and vanniktech-maven-publish, the release-set members wait for the module split, and the README's release step that sets the version in build.gradle.kts becomes this unit's to correct."
-                    },
-                    {
-                      "id": "write",
-                      "state": "current",
-                      "started": "2026-12-05T17:11:22Z"
-                    },
-                    {
-                      "id": "check",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "todo"
-                    },
-                    {
-                      "id": "report",
-                      "state": "todo"
-                    }
-                  ]
-                },
-                "held": true
-              },
-              {
-                "since": "2026-12-06T15:47:51Z",
-                "ended": "2026-12-06T16:53:49Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-06T16:51:21Z"
-                },
-                "detail": "The consequences record lists the four javadoc jars as the only published files that change, what the maintainer now runs to build, test and rehearse a release, the adoption verdicts carried out, and the one shared rehearsal cleanup task that the module split keeps for all three modules.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-05T14:41:31Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-05T14:41:31Z",
-                      "finished": "2026-12-05T17:11:22Z",
-                      "report": "The unit's slice holds against the build as the version catalog left it: the cited blocks of build.gradle.kts moved by a line at most, the catalog names its plugin aliases kotlin-multiplatform and vanniktech-maven-publish, the release-set members wait for the module split, and the README's release step that sets the version in build.gradle.kts becomes this unit's to correct."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-05T17:11:22Z",
-                      "finished": "2026-12-06T16:25:11Z",
-                      "report": "The draft moves the shared build configuration into three conventions in an included build, with the test-level parser's deterministic tests wired into check, then makes each javadoc jar its Dokka output and adds a signed rehearsal repository, each step proved by an unchanged publication comparison."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-06T16:25:11Z",
-                      "finished": "2026-12-06T16:43:49Z",
-                      "report": "The check found the rehearsal wiring reading each publish task's repository before the publishing plugin sets it, so the plan now selects those tasks by name, and it also corrected the Dokka probe's source path, the order of both proof stages, when each step is committed and the interfaces with the module split, after which the plan was accepted.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-06T16:43:49Z",
-                      "finished": "2026-12-06T16:51:21Z",
-                      "report": "The consequences record lists the four javadoc jars as the only published files that change, what the maintainer now runs to build, test and rehearse a release, the adoption verdicts carried out, and the one shared rehearsal cleanup task that the module split keeps for all three modules."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-06T16:51:21Z",
-                      "finished": "2026-12-06T16:53:49Z",
-                      "report": "The plan moves the shared build configuration into three convention plugins in an included build-logic build, with the test-set parser's tests run by check, then fills the javadoc jars with Dokka's pages and defines a signed rehearsal repository that the build empties first, proving each step by comparing the published files with the step before."
-                    }
-                  ]
-                }
-              }
-            ],
-            "research": [
-              {
-                "since": "2026-12-05T16:54:02Z",
-                "ended": "2026-12-05T17:09:18Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "verification-started",
-                  "at": "2026-12-05T17:06:37Z"
-                },
-                "detail": "Research: verifying 1 finding.",
-                "research": {
-                  "phase": "complete",
-                  "drafted": 0,
-                  "since": {
-                    "planning": "2026-12-05T16:54:02Z",
-                    "research": "2026-12-05T16:55:38Z",
-                    "verification": "2026-12-05T17:06:37Z",
-                    "complete": "2026-12-05T17:09:18Z"
-                  }
-                },
-                "questions": [
-                  {
-                    "question": "build-logic-tests",
-                    "rows": [
-                      "test-set-convention",
-                      "build-logic-build"
-                    ],
-                    "findings": "research/build-logic-tests.md",
-                    "state": "complete",
-                    "started": "2026-12-05T16:55:38Z",
-                    "returned": "2026-12-05T17:05:46Z"
-                  }
-                ]
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-06T16:53:49Z",
-                "ended": "2026-12-06T16:54:57Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-06T16:53:49Z"
-                },
-                "detail": "The plan moves the shared build configuration into three convention plugins in an included build-logic build, with the test-set parser's tests run by check, then fills the javadoc jars with Dokka's pages and defines a signed rehearsal repository that the build empties first, proving each step by comparing the published files with the step before.",
-                "branch": "feat/issue-25-convention-plugins"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-06T16:54:57Z",
-                "ended": "2026-12-06T17:11:55Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-06T17:11:05Z",
-                  "note": "api-reference-check reported done; Quality Review next"
-                },
-                "detail": "Passed. A throwaway KDoc link to a missing type fails dokkaGeneratePublicationHtml (warningCount=2, both naming the link), and it passes again once the file is removed. The eight generated POM and module files are byte-identical to the before-state taken with Dokka applied and the jars still empty. The resolved graph is unchanged by the switch, and against step 1 it only adds Dokka's 12 configurations. checkKotlinAbi passes and api/ and kotlin-js-store/ are unchanged. The rehearsal's dry run has no MavenCentral task, four publish-to-rehearsal tasks and the cleanup ahead of them all. The signed rehearsal writes exactly GeneralTools, GeneralTools-jvm, GeneralTools-js and GeneralTools-wasm-js, each with its POM, module file, main artifact, sources and javadoc jars, every file signed, and each POM and module file identical to the generated one. The four javadoc jars hold one identical listing of 185 pages, with the index, the three package pages and the pages of Color, Point, Rectangle, TwoDoubles and AxisAlignedBox; the empty jars held none. A second rehearsal empties the repository (a planted file is gone) and writes the four components again. build succeeds with 406 JVM, 354 JS and 354 Wasm tests, runs build-logic's tests, and runs no Dokka task. The change set is the eight edited files and the new Rehearsal.kt beside the planning and generated board files.",
-                "stages": [
-                  {
-                    "id": "conventions",
-                    "name": "The conventions",
-                    "state": "done",
-                    "rows": [
-                      "build-logic-build",
-                      "publishing-convention",
-                      "multiplatform-library-convention",
-                      "test-set-convention",
-                      "catalog-in-conventions",
-                      "group-and-version",
-                      "readme-build-test",
-                      "changelog"
-                    ],
-                    "brief": "The shared build configuration lives in convention plugins in an included build, and the library applies them",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "before-state",
-                        "name": "Take the before-state",
-                        "state": "done",
-                        "finished": "2026-12-06T16:56:19Z"
-                      },
-                      {
-                        "id": "catalog",
-                        "name": "Add the JUnit entries and the catalog's header",
-                        "state": "done",
-                        "finished": "2026-12-06T16:56:37Z"
-                      },
-                      {
-                        "id": "build-logic",
-                        "name": "Add the included build, its constants, helper, parser and tests",
-                        "state": "done",
-                        "finished": "2026-12-06T16:57:10Z"
-                      },
-                      {
-                        "id": "plugins",
-                        "name": "Write the three conventions",
-                        "state": "done",
-                        "finished": "2026-12-06T16:57:40Z"
-                      },
-                      {
-                        "id": "module",
-                        "name": "Move the module onto them",
-                        "state": "done",
-                        "finished": "2026-12-06T16:58:19Z"
-                      },
-                      {
-                        "id": "documents",
-                        "name": "Update the README and the CHANGELOG",
-                        "state": "done",
-                        "finished": "2026-12-06T16:58:47Z"
-                      }
-                    ],
-                    "started": "2026-12-06T16:54:57Z",
-                    "finished": "2026-12-06T16:58:52Z",
-                    "report": "The before-state is taken (the literal scan shows the project version and the toolchain resolver's; build-logic does not exist yet; the failure text, the resolved graph and the eight publication files are saved). The catalog gains the JUnit entries and its header names its three readers. The included build build-logic holds GeneralToolsBuild (the Java floor), the catalog helper, parseTestLevels and its deterministic-set test class, and the three conventions generaltools.published-library, generaltools.kotlin-multiplatform-library and generaltools.test-sets. The module script applies the multiplatform convention and keeps only its own dependencies, coordinates and POM name and description; the group and the version are in gradle.properties; settings.gradle.kts includes build-logic. The README and the CHANGELOG are updated. The build configures. No deviation from the plan."
-                  },
-                  {
-                    "id": "conventions-check",
-                    "name": "Conventions proof",
-                    "state": "done",
-                    "rows": [
-                      "publication-comparison"
-                    ],
-                    "brief": "The published files, the resolved dependencies and the API dumps are unchanged, and the tests and the test-set selection behave as before",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "literals",
-                        "name": "Scan for version literals",
-                        "state": "done",
-                        "finished": "2026-12-06T16:59:04Z"
-                      },
-                      {
-                        "id": "parser-tests",
-                        "name": "Run the parser tests and probe them",
-                        "state": "done",
-                        "finished": "2026-12-06T16:59:28Z"
-                      },
-                      {
-                        "id": "dependency-graph",
-                        "name": "Compare the resolved graph",
-                        "state": "done",
-                        "finished": "2026-12-06T16:59:38Z"
-                      },
-                      {
-                        "id": "published-files",
-                        "name": "Compare the generated publication files",
-                        "state": "done",
-                        "finished": "2026-12-06T16:59:56Z"
-                      },
-                      {
-                        "id": "api-dumps",
-                        "name": "Check the API dumps",
-                        "state": "done",
-                        "finished": "2026-12-06T17:00:07Z"
-                      },
-                      {
-                        "id": "full-build",
-                        "name": "Run the build and count the tests",
-                        "state": "done",
-                        "finished": "2026-12-06T17:00:26Z"
-                      },
-                      {
-                        "id": "selection",
-                        "name": "Select test sets",
-                        "state": "done",
-                        "finished": "2026-12-06T17:00:39Z"
-                      },
-                      {
-                        "id": "unknown-set",
-                        "name": "Check the failure text",
-                        "state": "done",
-                        "finished": "2026-12-06T17:00:49Z"
-                      },
-                      {
-                        "id": "task-graph",
-                        "name": "Read the task graph",
-                        "state": "done",
-                        "finished": "2026-12-06T17:01:02Z"
-                      },
-                      {
-                        "id": "wiring-probe",
-                        "name": "Probe the check wiring",
-                        "state": "done",
-                        "finished": "2026-12-06T17:01:15Z"
-                      },
-                      {
-                        "id": "configuration-cache",
-                        "name": "Store and reuse the cache",
-                        "state": "done",
-                        "finished": "2026-12-06T17:01:28Z"
-                      },
-                      {
-                        "id": "change-set",
-                        "name": "Read the change set",
-                        "state": "done",
-                        "finished": "2026-12-06T17:01:42Z"
-                      }
-                    ],
-                    "started": "2026-12-06T16:58:52Z",
-                    "finished": "2026-12-06T17:01:48Z",
-                    "report": "Passed. The literal scan prints one line, the toolchain resolver's version in settings.gradle.kts. The deterministic-set parser tests run 8 with 0 failures; with .distinct() removed, the three tests that depend on it fail, and the restored parser passes 8 of 8 again. The resolved dependency graph (986 lines) and the eight generated POM and module files of the four publications are byte-identical to the baseline's. checkKotlinAbi passes and api/ and kotlin-js-store/ are unchanged. build succeeds, runs build-logic's tests, and runs 406 JVM, 354 JS and 354 Wasm tests; -PtestLevel=deterministic,e2e prints its selection line once and runs 19, 18 and 18. An unknown set fails with the same text as before. The dry run reaches build-logic's tests with no -PtestLevel and with deterministic, and not with component; a failing parser test fails check. The configuration cache is stored and then reused with no problem reported. The change set is the six edited build and document files and the nine new build-logic files, beside the planning and generated board files; build.gradle.kts is 31 lines.",
-                    "result": "passed"
-                  },
-                  {
-                    "id": "api-reference",
-                    "name": "The API reference",
-                    "state": "done",
-                    "rows": [
-                      "build-logic-build",
-                      "catalog-in-conventions",
-                      "javadoc-jars",
-                      "rehearsal-repository",
-                      "readme-build-test",
-                      "changelog"
-                    ],
-                    "brief": "Each component's javadoc jar holds Dokka's output and a rehearsal repository can hold the signed set",
-                    "kind": "work",
-                    "steps": [
-                      {
-                        "id": "dokka-wiring",
-                        "name": "Add Dokka and its mode",
-                        "state": "done",
-                        "finished": "2026-12-06T17:05:25Z"
-                      },
-                      {
-                        "id": "dokka-run",
-                        "name": "Run Dokka under failOnWarning",
-                        "state": "done",
-                        "finished": "2026-12-06T17:06:22Z"
-                      },
-                      {
-                        "id": "kdoc-corrections",
-                        "name": "Correct the KDoc Dokka reports, if any",
-                        "state": "done",
-                        "finished": "2026-12-06T17:06:27Z"
-                      },
-                      {
-                        "id": "before-state",
-                        "name": "Take the before-state",
-                        "state": "done",
-                        "finished": "2026-12-06T17:06:52Z"
-                      },
-                      {
-                        "id": "javadoc-jars",
-                        "name": "Switch the javadoc jars to Dokka",
-                        "state": "done",
-                        "finished": "2026-12-06T17:06:59Z"
-                      },
-                      {
-                        "id": "rehearsal",
-                        "name": "Define the rehearsal repository",
-                        "state": "done",
-                        "finished": "2026-12-06T17:07:34Z"
-                      },
-                      {
-                        "id": "documents",
-                        "name": "Update the README and the CHANGELOG",
-                        "state": "done",
-                        "finished": "2026-12-06T17:07:46Z"
-                      }
-                    ],
-                    "started": "2026-12-06T17:01:48Z",
-                    "finished": "2026-12-06T17:07:50Z",
-                    "report": "The catalog gains the dokka version and plugin alias, gradle.properties sets Dokka's V2 mode, build-logic puts the Dokka plugin on the conventions' classpath, and the publishing convention applies Dokka with failOnWarning on every Dokka publication. Dokka's first run passed with no warning and wrote build/dokka/html (185 pages), so no KDoc needed correcting. The before-state, taken with Dokka applied and the javadoc jars still empty, shows the eight publication files unchanged from step 1. The multiplatform convention then names Dokka's publication task as the javadoc jar, the publishing convention defines the signed rehearsal repository under build/rehearsal-repo with one shared cleanup task ahead of every publish to it, and the README and the CHANGELOG are updated. No deviation from the plan."
-                  },
-                  {
-                    "id": "api-reference-check",
-                    "name": "API reference proof",
-                    "state": "done",
-                    "rows": [
-                      "publication-comparison",
-                      "javadoc-jars",
-                      "rehearsal-repository"
-                    ],
-                    "brief": "Only the javadoc jars change, they hold Dokka's pages, and the rehearsal repository holds the signed components",
-                    "kind": "check",
-                    "steps": [
-                      {
-                        "id": "warning-probe",
-                        "name": "Probe failOnWarning",
-                        "state": "done",
-                        "finished": "2026-12-06T17:08:32Z"
-                      },
-                      {
-                        "id": "published-files",
-                        "name": "Compare the generated publication files",
-                        "state": "done",
-                        "finished": "2026-12-06T17:08:44Z"
-                      },
-                      {
-                        "id": "dependency-graph",
-                        "name": "Compare the resolved graph",
-                        "state": "done",
-                        "finished": "2026-12-06T17:08:55Z"
-                      },
-                      {
-                        "id": "api-dumps",
-                        "name": "Check the API dumps",
-                        "state": "done",
-                        "finished": "2026-12-06T17:09:02Z"
-                      },
-                      {
-                        "id": "rehearsal-dry-run",
-                        "name": "Read the rehearsal task graph",
-                        "state": "done",
-                        "finished": "2026-12-06T17:09:24Z"
-                      },
-                      {
-                        "id": "rehearsal",
-                        "name": "Publish to the rehearsal repository and read it",
-                        "state": "done",
-                        "finished": "2026-12-06T17:09:58Z"
-                      },
-                      {
-                        "id": "javadoc-jars",
-                        "name": "Read the javadoc jars",
-                        "state": "done",
-                        "finished": "2026-12-06T17:10:18Z"
-                      },
-                      {
-                        "id": "cleanup",
-                        "name": "Check that the repository is emptied",
-                        "state": "done",
-                        "finished": "2026-12-06T17:10:26Z"
-                      },
-                      {
-                        "id": "full-build",
-                        "name": "Run the build",
-                        "state": "done",
-                        "finished": "2026-12-06T17:10:49Z"
-                      },
-                      {
-                        "id": "change-set",
-                        "name": "Read the change set",
-                        "state": "done",
-                        "finished": "2026-12-06T17:11:01Z"
-                      }
-                    ],
-                    "started": "2026-12-06T17:07:50Z",
-                    "finished": "2026-12-06T17:11:05Z",
-                    "report": "Passed. A throwaway KDoc link to a missing type fails dokkaGeneratePublicationHtml (warningCount=2, both naming the link), and it passes again once the file is removed. The eight generated POM and module files are byte-identical to the before-state taken with Dokka applied and the jars still empty. The resolved graph is unchanged by the switch, and against step 1 it only adds Dokka's 12 configurations. checkKotlinAbi passes and api/ and kotlin-js-store/ are unchanged. The rehearsal's dry run has no MavenCentral task, four publish-to-rehearsal tasks and the cleanup ahead of them all. The signed rehearsal writes exactly GeneralTools, GeneralTools-jvm, GeneralTools-js and GeneralTools-wasm-js, each with its POM, module file, main artifact, sources and javadoc jars, every file signed, and each POM and module file identical to the generated one. The four javadoc jars hold one identical listing of 185 pages, with the index, the three package pages and the pages of Color, Point, Rectangle, TwoDoubles and AxisAlignedBox; the empty jars held none. A second rehearsal empties the repository (a planted file is gone) and writes the four components again. build succeeds with 406 JVM, 354 JS and 354 Wasm tests, runs build-logic's tests, and runs no Dokka task. The change set is the eight edited files and the new Rehearsal.kt beside the planning and generated board files.",
-                    "result": "passed"
-                  }
-                ]
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-06T17:11:55Z",
-                "ended": "2026-12-06T17:26:17Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-06T17:11:55Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-06",
-                    "at": "2026-12-06T17:26:17Z",
-                    "findings": {},
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "7-kotlin-multiplatform/25-convention-plugins/ca070e8d/tests/index.html",
-                    "note": "5 findings (1 minor, 4 other; 5 test), none in the code. The code is correct against the plan; the tests leave gaps: no test reaches the catalog helper's miss branches or the shared cleanup task's reuse branch, the build-logic tests are bound to one test set, no test fixes that set names are case-sensitive, and the configuration cache was not exercised on the API-reference and rehearsal tasks."
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-06T18:34:29Z",
-                "ended": "2026-12-06T18:52:17Z",
-                "endedBy": "qa-pass",
-                "to": "remediation",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-06T18:34:29Z",
-                  "note": "Quality Review 2: running"
-                },
-                "detail": "Quality Review 2 running.",
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-06",
-                    "at": "2026-12-06T18:52:17Z",
-                    "findings": {
-                      "test": 6,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 6,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "6 findings (6 minor; 6 test), none in the code. The code matches the revised plan, and the first review's gaps are closed; six small gaps are left. The rehearsal tests reach child projects only, not the root project the build applies the convention to; no test pins the test classes to their sets' packages; the seven set names are kept in more than one list; and the plan's test plan does not name the pre-commit check, does not record the configuration cache on the API-reference tasks, and does not list the test-set selection among its manual proofs. They are fixed on the spot, with no further review."
-                  }
-                ]
-              }
-            ],
-            "remediation": [
-              {
-                "since": "2026-12-06T17:26:17Z",
-                "ended": "2026-12-06T18:34:29Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-06T18:33:35Z",
-                  "note": "build-tests-check"
-                },
-                "detail": "Passed. Each set's task runs its own tests: test 26, componentTest 6 (CatalogTest), integrationTest 7 (RehearsalWiringTest, SharedRehearsalCleanupTest), deterministicTest 13 (BuildLogicTestTasksTest, ParseTestLevelsTest), and gatingTest passes with none. Breaking the catalog's miss message fails the 2 missing-entry tests of 6; removing the cleanup's reuse branch fails 4 of 7 integration tests; changing the suffix the wiring picks tasks by fails 1 of 7; each break was reverted and the 26 tests pass again. check runs build-logic's test with no -PtestLevel, and exactly componentTest, integrationTest, deterministicTest, componentTest then integrationTest, or gatingTest for those selections. With a component test broken, check fails on componentTest under the component selection and succeeds under the deterministic one. The configuration cache stores and then reuses the component selection's check with no problem reported. build succeeds with 406 JVM, 354 JS and 354 Wasm tests and build-logic's 26, through its test task alone. The change set is the plan's list.",
-                "remediation": {
-                  "pass": 1,
-                  "route": "re-plan-then-remediation",
-                  "steps": [
-                    {
-                      "name": "Revise the plan for tests of the catalog helper and the shared cleanup task, and for a per-set binding of the build-logic tests",
-                      "state": "done",
-                      "started": "2026-12-06T17:27:17Z",
-                      "finished": "2026-12-06T18:25:38Z",
-                      "report": "The plan gains a third step, the build's own tests. Each test set of build-logic gets a task of its own, which check runs when -PtestLevel selects it. The catalog helper gets component tests against mocks. The shared cleanup task and the rehearsal wiring get integration tests on Gradle's project model, with no keyring. The plan as it stood before is kept under superseded/."
-                    },
-                    {
-                      "name": "Add the case-sensitivity test and store and reuse the configuration cache on the API-reference and cleanup tasks",
-                      "state": "done",
-                      "started": "2026-12-06T17:27:17Z",
-                      "finished": "2026-12-06T17:28:58Z",
-                      "report": "The parser's tests now fix that set names are case-sensitive and that a padded unknown name is reported trimmed (10 tests pass). The configuration cache stored, then reused, an entry for the cleanup and API-reference tasks, with no problem reported."
-                    },
-                    {
-                      "name": "Build the tests and the binding the revised plan settles",
-                      "state": "done",
-                      "started": "2026-12-06T18:25:38Z",
-                      "finished": "2026-12-06T18:33:35Z",
-                      "report": "Passed. Each set's task runs its own tests: test 26, componentTest 6 (CatalogTest), integrationTest 7 (RehearsalWiringTest, SharedRehearsalCleanupTest), deterministicTest 13 (BuildLogicTestTasksTest, ParseTestLevelsTest), and gatingTest passes with none. Breaking the catalog's miss message fails the 2 missing-entry tests of 6; removing the cleanup's reuse branch fails 4 of 7 integration tests; changing the suffix the wiring picks tasks by fails 1 of 7; each break was reverted and the 26 tests pass again. check runs build-logic's test with no -PtestLevel, and exactly componentTest, integrationTest, deterministicTest, componentTest then integrationTest, or gatingTest for those selections. With a component test broken, check fails on componentTest under the component selection and succeeds under the deterministic one. The configuration cache stores and then reuses the component selection's check with no problem reported. build succeeds with 406 JVM, 354 JS and 354 Wasm tests and build-logic's 26, through its test task alone. The change set is the plan's list."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "note": "5 findings (1 minor, 4 other; 5 test), none in the code. The code is correct against the plan; the tests leave gaps: no test reaches the catalog helper's miss branches or the shared cleanup task's reuse branch, the build-logic tests are bound to one test set, no test fixes that set names are case-sensitive, and the configuration cache was not exercised on the API-reference and rehearsal tasks.",
-                    "pass": 1,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-06",
-                    "at": "2026-12-06T17:26:17Z",
-                    "findings": {
-                      "test": 5,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 1,
-                      "other": 4
-                    },
-                    "route": "re-plan-then-remediation",
-                    "report": "build/reports/tests/index.html",
-                    "reportCopy": "7-kotlin-multiplatform/25-convention-plugins/ca070e8d/tests/index.html"
-                  }
-                ]
-              },
-              {
-                "since": "2026-12-06T18:52:17Z",
-                "ended": "2026-12-06T19:04:26Z",
-                "endedBy": "document",
-                "to": "document",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-06T19:02:33Z",
-                  "note": "2 of 2 sub-steps done"
-                },
-                "detail": "The rehearsal tests now cover the root project, as the build applies the convention there. A new test checks that every test class of the build's own tests sits in one test set's package, and it fails when a class is placed under a wrongly cased set. The seven set names are kept in one list that the convention and the tests read. The plan now names the pre-commit check, records the configuration cache on the cleanup and Dokka tasks, and lists the test-set selection among its manual proofs. 29 tests pass (6 component, 10 integration, 13 deterministic), and the full build passes.",
-                "remediation": {
-                  "pass": 2,
-                  "route": "on-the-spot",
-                  "steps": [
-                    {
-                      "name": "Test the rehearsal helpers on the root project, pin every test class to its set's package, and keep the set names in one list",
-                      "state": "done",
-                      "started": "2026-12-06T18:52:17Z",
-                      "finished": "2026-12-06T19:02:33Z",
-                      "report": "The rehearsal tests now cover the root project, as the build applies the convention there. A new test checks that every test class of the build's own tests sits in one test set's package, and it fails when a class is placed under a wrongly cased set. The seven set names are kept in one list that the convention and the tests read. The plan now names the pre-commit check, records the configuration cache on the cleanup and Dokka tasks, and lists the test-set selection among its manual proofs. 29 tests pass (6 component, 10 integration, 13 deterministic), and the full build passes."
-                    },
-                    {
-                      "name": "Name the pre-commit check in the test plan, record the configuration cache on the API-reference tasks, and list the test-set selection among the manual proofs",
-                      "state": "done",
-                      "started": "2026-12-06T18:52:17Z",
-                      "finished": "2026-12-06T19:02:33Z",
-                      "report": "The rehearsal tests now cover the root project, as the build applies the convention there. A new test checks that every test class of the build's own tests sits in one test set's package, and it fails when a class is placed under a wrongly cased set. The seven set names are kept in one list that the convention and the tests read. The plan now names the pre-commit check, records the configuration cache on the cleanup and Dokka tasks, and lists the test-set selection among its manual proofs. 29 tests pass (6 component, 10 integration, 13 deterministic), and the full build passes."
-                    }
-                  ]
-                },
-                "qa": [
-                  {
-                    "pass": 2,
-                    "verdict": "changes-requested",
-                    "date": "2026-12-06",
-                    "at": "2026-12-06T18:52:17Z",
-                    "findings": {
-                      "test": 6,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 6,
-                      "other": 0
-                    },
-                    "route": "on-the-spot",
-                    "note": "6 findings (6 minor; 6 test), none in the code. The code matches the revised plan, and the first review's gaps are closed; six small gaps are left. The rehearsal tests reach child projects only, not the root project the build applies the convention to; no test pins the test classes to their sets' packages; the seven set names are kept in more than one list; and the plan's test plan does not name the pre-commit check, does not record the configuration cache on the API-reference tasks, and does not list the test-set selection among its manual proofs. They are fixed on the spot, with no further review."
-                  }
-                ]
-              }
-            ]
-          },
-          "rowNames": {
-            "build-logic-build": "The included `build-logic` build",
-            "publishing-convention": "The publishing convention",
-            "multiplatform-library-convention": "The multiplatform-library convention",
-            "test-set-convention": "The `-PtestLevel` filter",
-            "catalog-in-conventions": "The catalog as the conventions read it",
-            "group-and-version": "The group and the project version",
-            "javadoc-jars": "The javadoc jars",
-            "rehearsal-repository": "The rehearsal repository",
-            "publication-comparison": "The proof of each step",
-            "readme-build-test": "The README's Build & test section",
-            "changelog": "The CHANGELOG entry"
-          },
-          "recon": {
-            "interview": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            }
-          }
-        },
         "tests": {
           "updated": "2026-12-06T19:02:33Z",
           "added": [
@@ -4121,16 +2798,33 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-06T18:52:17Z",
               "to": "2026-12-06T19:04:26Z",
               "ms": 729000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-06T19:04:26Z",
+              "to": "2026-12-06T20:19:12Z",
+              "ms": 4486000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-06T20:19:12Z",
+              "to": "2026-12-06T20:19:32Z",
+              "ms": 20000
             }
           ],
-          "activeMs": 14483000,
+          "activeMs": 18989000,
           "untimed": 1,
           "rows": 13,
           "asBuilt": {
             "amended": 6,
-            "as-planned": 4,
-            "deviated": 1,
-            "pending": 2
+            "as-planned": 6,
+            "deviated": 1
           },
           "qa": [
             {
@@ -4155,7 +2849,32 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-05T14:41:31Z",
-          "merged": null
+          "merged": "2026-12-06T20:19:45Z"
+        },
+        "dump": {
+          "merge": "56d93e9",
+          "dumps": 1,
+          "changed": false,
+          "lines": [
+            337,
+            337
+          ],
+          "classes": [
+            25,
+            25
+          ],
+          "members": [
+            262,
+            262
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
         }
       },
       "gap": {
@@ -4261,8 +2980,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#112-remaining-units-and-landing-order"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Not started; maps to the existing issue #25."
+        "state": "landed",
+        "summary": "#25 landed through PR #39 as 56d93e9, into the integration branch `feat/issue-7-kotlin-multiplatform`: the shared build configuration lives in three convention plugins of an included `build-logic` build, `generaltools.published-library`, `generaltools.kotlin-multiplatform-library` and `generaltools.test-sets`, and the group and the version in `gradle.properties`, with every POM and module file byte-identical and both API dumps unchanged. The four javadoc jars hold Dokka's pages under `failOnWarning`, a signed rehearsal repository uploads nothing, and `build-logic`'s twenty-nine tests run by test set under `-PtestLevel`; the README's Build & test section and Releasing step 1 and two `CHANGELOG.md` entries under `[Unreleased]` say so. Its own board holds the detail."
       }
     },
     {
@@ -4388,6 +3107,126 @@ window.dashboardLive&&window.dashboardLive("plan",
         "dates": {
           "created": "2026-11-11",
           "landed": null
+        },
+        "board": "21-module-split/dashboard.html",
+        "folder": "21-module-split/",
+        "live": {
+          "step": "plan",
+          "since": "2026-12-25T23:14:38Z",
+          "updated": "2026-12-26T01:18:51Z",
+          "detail": "What the change leaves behind is recorded: six published components in place of four, nothing new for a consumer before 3.0.0, the state boards of all nine systems to generate again, what the later units keep and edit, three follow-ups and six known gaps. One follow-up is the release's: the organization now publishes through a workflow of its own, which has to be given the three modules.",
+          "steps": [
+            "sizing",
+            "interview",
+            "research",
+            "plan",
+            "branch",
+            "implementation",
+            "qa",
+            "remediation",
+            "document",
+            "landing",
+            "merge",
+            "landed"
+          ],
+          "waitingOn": null,
+          "resume": null,
+          "qa": [],
+          "qaMax": 3,
+          "status": "planned",
+          "branch": null,
+          "event": {
+            "name": "plan-stage",
+            "at": "2026-12-26T01:18:51Z"
+          },
+          "research": {
+            "phase": "complete",
+            "drafted": 0,
+            "since": {
+              "complete": "2026-12-26T00:17:16Z"
+            },
+            "nothing": true
+          },
+          "plan": {
+            "state": "re-pass",
+            "from": "parent",
+            "since": "2026-12-25T23:14:38Z",
+            "stages": [
+              {
+                "id": "re-pass",
+                "state": "done",
+                "started": "2026-12-25T23:14:38Z",
+                "finished": "2026-12-26T00:49:32Z",
+                "report": "The unit's slice of the design holds against the code as built. A trial of the three-module layout builds, tests and publishes the six components as designed. The design now also states who sets the umbrella's platform attribute, what a plain Maven build resolves until the root POM is rewritten, and which changelog section collects the branch's entries."
+              },
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2026-12-26T00:49:32Z",
+                "finished": "2026-12-26T01:07:59Z",
+                "report": "The plan is written in full: the moves, the build's conventions, the three modules, the README and changelog texts, the tests, and a proof that keeps the state before the split and compares it with the state after it."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2026-12-26T01:07:59Z",
+                "finished": "2026-12-26T01:10:39Z",
+                "report": "The plan holds: its text alone, applied to the baseline, gives the tree that was built and tested, and its commands gave the results it states. The check made two things exact: a script divides the API dumps, because a dump's last empty line counts, and the texts on uploads and Maven say what the build does.",
+                "result": "accepted"
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2026-12-26T01:10:39Z",
+                "finished": "2026-12-26T01:18:51Z",
+                "report": "What the change leaves behind is recorded: six published components in place of four, nothing new for a consumer before 3.0.0, the state boards of all nine systems to generate again, what the later units keep and edit, three follow-ups and six known gaps. One follow-up is the release's: the organization now publishes through a workflow of its own, which has to be given the three modules."
+              },
+              {
+                "id": "report",
+                "state": "current",
+                "started": "2026-12-26T01:18:51Z"
+              }
+            ]
+          },
+          "history": {
+            "sizing": [
+              {
+                "since": null,
+                "ended": "2026-12-25T23:14:38Z",
+                "endedBy": "sized",
+                "to": "plan"
+              }
+            ]
+          },
+          "recon": {
+            "interview": {
+              "reconstructed": true,
+              "ended": null,
+              "trail": [],
+              "milestones": []
+            },
+            "research": {
+              "reconstructed": true,
+              "ended": "2026-12-26",
+              "trail": [
+                {
+                  "date": "2026-12-26",
+                  "label": "Nothing to research; the plan next"
+                }
+              ],
+              "milestones": []
+            }
+          }
+        },
+        "run": {
+          "visits": [],
+          "activeMs": null,
+          "untimed": 2,
+          "rows": 0,
+          "asBuilt": {},
+          "qa": [],
+          "sized": "2026-12-25T23:14:38Z",
+          "merged": null
         }
       },
       "gap": {
@@ -5174,7 +4013,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "release": {
           "bump": "none",
           "version": null,
-          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release."
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release.",
+          "rides": "3.0.0"
         },
         "source": "26-kotlin-logging-version/final-implementation.md",
         "link": "26-kotlin-logging-version/final-implementation.md#3-measurements",
@@ -5187,7 +4027,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "release": {
           "bump": "none",
           "version": null,
-          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release."
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release.",
+          "rides": "3.0.0"
         },
         "source": "20-jvm-logging/final-implementation.md",
         "link": "20-jvm-logging/final-implementation.md#3-measurements",
@@ -5207,7 +4048,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "release": {
           "bump": "none",
           "version": null,
-          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release."
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the CHANGELOG entry waits under `[Unreleased]` for the release.",
+          "rides": "3.0.0"
         },
         "source": "24-version-catalog/final-implementation.md",
         "link": "24-version-catalog/final-implementation.md#3-measurements",
@@ -5215,16 +4057,24 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "unit": "convention-plugins",
-        "basis": "plan",
-        "summary": "Step 1 moves the shared build configuration into three convention plugins in an included `build-logic` build, the group and the version into `gradle.properties`, with every POM and module file byte-identical and both API dumps unchanged. Step 2 fills the four javadoc jars with Dokka's pages under `failOnWarning`, the only published files that change, and adds a signed rehearsal repository that uploads nothing.",
+        "basis": "as-built",
+        "summary": "Step 1 moves the shared build configuration into three convention plugins in an included `build-logic` build, and the group and the version into `gradle.properties`, with every POM and module file byte-identical and both API dumps unchanged. Step 2 fills the four javadoc jars with Dokka's pages of the three public packages under `failOnWarning`, the only published files that change, and adds a signed rehearsal repository that uploads nothing. Step 3 runs `build-logic`'s own tests by test set and publishes nothing.",
         "release": {
           "bump": "none",
           "version": null,
-          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the two CHANGELOG entries wait under `[Unreleased]`."
+          "note": "No version moves: `3.0.0` stays unreleased on the integration branch, and the two CHANGELOG entries wait under `[Unreleased]` for the release.",
+          "rides": "3.0.0"
         },
-        "source": "25-convention-plugins/consequences.md",
-        "link": "25-convention-plugins/consequences.md#published-artifacts",
-        "changes": []
+        "source": "25-convention-plugins/final-implementation.md",
+        "link": "25-convention-plugins/final-implementation.md#3-measurements",
+        "changes": [
+          {
+            "what": "A third step runs `build-logic`'s own tests by test set, twenty-nine in the component, integration and deterministic sets, which `-PtestLevel` selects among as it does among the library's; it publishes nothing",
+            "why": "Quality Review 1 found `build-logic`'s tests bound to one test set, and the revised plan added the step; Quality Review 2's fixes brought the tests from twenty-six to twenty-nine",
+            "when": "#25 landing",
+            "ref": "25-convention-plugins/plan.md#the-builds-own-tests-step-3"
+          }
+        ]
       }
     ],
     "changes": [
@@ -5255,6 +4105,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "none": true,
         "why": "It moved the build's versions into a catalog as the adoption table planned it: no consumer's coordinate, published file, API surface, adaptation or conversion step changed, and no version moved.",
         "ref": "impact.md#53-unit-3-version-catalog-24"
+      },
+      {
+        "unit": "convention-plugins",
+        "when": "#25 landing",
+        "none": true,
+        "why": "It moved the build into convention plugins and filled the javadoc jars with Dokka's pages as the adoption table and the architecture planned them: no consumer's coordinate, dependency, API surface, adaptation or conversion step changed, and no version moved.",
+        "ref": "impact.md#54-unit-4-convention-plugins-25"
       }
     ]
   },

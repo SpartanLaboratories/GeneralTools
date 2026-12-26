@@ -19,7 +19,7 @@
    not started (dashed), in progress (a branch or an open pull request; solid, never glowing), merged · awaiting close, landed, and
    closed · not planned (closed on the tracker as not planned: solid, neutral, never landed) and closed · duplicate (closed as a
    duplicate of another issue: solid, neutral, never landed). The same words mark a roadmap item and a depends-on or blocks entry closed
-   as not planned (stateReason NOT_PLANNED) or as a duplicate (stateReason DUPLICATE). The columns (dashboards-skill/30): the
+   as not planned (stateReason NOT_PLANNED) or as a duplicate (stateReason DUPLICATE). The columns (plan/RULES.md §5, "Its columns"): the
    issue (its title the link to its board), its state (with its branch while it has one), now, its Quality Reviews (every pass recorded and the
    one running, each "Quality Review N"), what it depends on (each dependency with its build state, blocking, clear or pre-built, in the status
    colours, and its locality, this repository, this organization, the parent organization or external, on a neutral ramp from near to far)
@@ -42,7 +42,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);p
 @media (min-width:1500px){.page{max-width:min(2400px,100%)}}
 a{color:inherit}
 code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:var(--surface-2);border:1px solid var(--hair);padding:1px 4px;border-radius:3px}
-/* the code label (GUIDANCE.md §12, "Code"; dashboards-skill/42): every inline code drawn as a label of its own,
+/* the code label (GUIDANCE.md §12, "Code"): every inline code drawn as a label of its own,
    in both themes, at normal weight inside bold text; inside a chip, a pill, a tile, a badge or a tag (a label or a figure already: each
    class carries its type word, a tag's a whole part of the class, so .stage, .outage and .tags are not taken) it stays plain mono text */
 :is(b,strong,.name,.nm,dt,th) code{font-weight:400}
@@ -64,7 +64,7 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:v
 .livechip.off .ld{background:none;border:1.5px solid var(--muted)}
 .livechip.na .ld{background:var(--muted)}
 @keyframes livepulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.65)}}
-/* The header's switches (GUIDANCE.md §12, "Switch"): a track with a knob that slides to the side of the state shown, a real toggle
+/* The header's switches (R-10040 (Subtyped), "Switch"; R-1116 (2. Specific elements), "Switch"): a track with a knob that slides to the side of the state shown, a real toggle
    (role="switch", aria-checked) in the boards' neutrals, never the accent or a status colour. The theme switch's ends are ☀ light and
    ☾ night, its knob at the palette shown. The
    knob slides in a short transition, and jumps under reduced motion. */
@@ -74,6 +74,7 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:v
 .switch-knob{position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--ink-2);transition:transform .18s ease}
 .switch[aria-checked="true"] .switch-track{background:color-mix(in srgb,var(--ink-2) 35%,var(--surface))}
 .switch[aria-checked="true"] .switch-knob{transform:translateX(12px);background:var(--ink)}
+.switch.waiting .switch-knob{opacity:.4}
 .switch-end{font-size:12px;color:var(--muted)}
 .switch[aria-checked="false"] .switch-end.off,.switch[aria-checked="true"] .switch-end.on{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.switch-track,.switch-knob{transition:none}}
@@ -142,14 +143,14 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .verdict-pill{--sc:var(--muted);display:inline-flex;align-items:center;gap:5px;font:600 10.5px/1.2 var(--mono);padding:2px 6px;border-radius:3px;border:1px solid var(--line);border-left:3px solid var(--sc);background:color-mix(in srgb,var(--sc) 14%,var(--surface));color:var(--ink);white-space:nowrap}
 .verdict-pill i,.legend .verdict-pill i{font-style:normal;font-weight:700;display:inline;width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none}
 /* a tracking issue's chain (plan/RULES.md §3, "The chain's progress"): the summary in its state cell, and its units as a StepBar on a row
-   of its own under it, across the table (dashboards-skill/54; a board.json written before the bar's units: the bar from its unit rows) */
+   of its own under it, across the table (a board.json written before the bar's units: the bar from its unit rows) */
 .chainsum{font-size:12px;color:var(--ink-2);line-height:1.4;min-width:0;overflow-wrap:anywhere}
 .chainsum b{color:var(--ink)}
 .chainsum a{text-decoration:none;border-bottom:1px solid var(--line)}
 .cbar{display:block;height:4px;margin-top:5px;border-radius:2px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;max-width:180px}
 .cbar i{display:block;height:100%;background:var(--good)}
 .legend .cbar{display:inline-block;width:40px;margin:0}
-/* The StepBar (nomenclature/ui.md, StepBar; dashboards-skill/54): the steps of a sequence in order, each a chevron with its name inside,
+/* The StepBar (docs/nomenclature/ui.md in SpartanUI, StepBar): the steps of a sequence in order, each a chevron with its name inside,
    done, current or to come. An ordered list, the current step aria-current="step", each step's state said in words to a screen reader
    (.sb-st). It stands on a line of its own and wraps inside itself at phone width, never widening the board; a long name wraps inside its
    chevron. Done: solid, the strong neutral with a faint wash; current: solid, in ink and bold; to come: dashed and muted. Each chevron is
@@ -174,7 +175,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .tbl .stepbar>li{font-size:12px}
 .verdict-pill.good{--sc:var(--good)}.verdict-pill.warning{--sc:var(--warning)}.verdict-pill.serious{--sc:var(--serious)}.verdict-pill.critical{--sc:var(--critical)}
 .verdict-pill.neutral,.verdict-pill.hollow{background:var(--surface)}
-/* Depends on, and Blocks · enables (plan/RULES.md §5; dashboards-skill/30): each issue with a small pill of its state, glyph and word */
+/* Depends on, and Blocks · enables (plan/RULES.md §5; GUIDANCE.md §1, "Dependencies"): each issue with a small pill of its state, glyph and word */
 .deps{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 .dep-item{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 5px;min-width:0}
 .dep-item .verdict-pill{font-size:9.5px;padding:1px 5px}
@@ -206,7 +207,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .tbl td{overflow-wrap:anywhere}
 .tbl th{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:0}
 .tbl tr.run>:first-child{border-left:4px solid var(--c,var(--muted))}
-/* the columns' shares (dashboards-skill/30: no branch or board column; the issue's title is its board's link, the branch is in the state) */
+/* the columns' shares (plan/RULES.md §5, "Its columns": no branch or board column; the issue's title is its board's link, the branch is in the state) */
 .tbl thead th:nth-child(1){width:22%}.tbl thead th:nth-child(2){width:14%}.tbl thead th:nth-child(4){width:14%}.tbl thead th:nth-child(5){width:15%}.tbl thead th:nth-child(6){width:12%}
 .tbl tr.run.nob>:first-child{border-left-style:dashed}
 .tbl tr.grp th{padding-top:16px;font:700 11px var(--sans);color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
@@ -216,7 +217,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .tbl .sub{font-size:11.5px;color:var(--muted);margin-top:2px;font-family:var(--mono)}
 .tbl a{text-decoration:none;border-bottom:1px solid var(--line)}
 .tbl small{color:var(--ink-2)}
-/* The Runs tab's content, larger (dashboards-skill/31): every column but Now (the issue, the state with its branch, the qa
+/* The Runs tab's content, larger (plan/RULES.md §5, "Its columns"): every column but Now (the issue, the state with its branch, the qa
    passes, Depends on, Blocks · enables), with their pills, scaled up to read comfortably and fill the room; Now keeps its size.
    Under 880 px each run is a card of its cells, each labelled, so the board never scrolls sideways and nothing scrolls inside the table. */
 .tbl{font-size:14.5px;min-width:1000px}
@@ -258,7 +259,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
   .tbl tr.run{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .tbl tr.run>td:nth-child(1),.tbl tr.run>td:nth-child(3){grid-column:1/-1}
 }
-/* the decision not to run another qa pass (dashboards-skill/31): a small neutral mark beside the pass, its glyph and words */
+/* the decision not to run another qa pass (GUIDANCE.md §1, "The decision not to run another qa pass"): a small neutral mark beside the pass, its glyph and words */
 /* tree-css:begin. The issue tree (plan/RULES.md §5, §10): a repository's Rows nested by the real sub-issue chain, to any depth, indented by depth (at most four steps, so a long chain never squeezes
    the title away) with neutral guide lines, a Button on every Row that owns sub-issues. The system colour stays on the Row's edge; nothing here is a status. */
 .tbl tr[hidden]{display:none!important}
@@ -311,7 +312,7 @@ pre.src{margin:0;background:var(--surface-2);border:1px solid var(--line);border
 .docs a{text-decoration:none;border-bottom:1px solid var(--line);color:var(--ink)}
 footer{margin-top:28px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 footer code{color:var(--ink-2)}
-/* an archived system (registry status "archived", dashboards-skill/35): neutral through its slot 0, solid, faded, a neutral tag beside its name */
+/* an archived system (registry status "archived"; GUIDANCE.md §1, "Archived"): neutral through its slot 0, solid, faded, a neutral tag beside its name */
 .sysarch,.sbar.arch{opacity:.6;filter:saturate(.35)}
 .archtag{display:inline-block;font:700 10px/1.2 var(--mono);letter-spacing:.04em;color:var(--ink-2);padding:1px 5px;border:1px solid var(--muted);border-radius:3px;background:var(--surface-2);margin-left:4px}
 /* the displays' wiring (displays:begin in the script): a host stands empty until its display draws; a display that could not be drawn says so in one line */
@@ -630,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/GeneralTools",
-  "generated": "2026-12-06T20:13:45Z",
-  "asOf": "2026-12-06",
+  "generated": "2026-12-25T23:17:18Z",
+  "asOf": "2026-12-25",
   "tree": {
-    "ref": "feat/issue-25-convention-plugins",
-    "sha": "3eb549b"
+    "ref": "feat/issue-21-module-split",
+    "sha": "56d93e9"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -675,14 +676,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "slug": "java-floor",
       "name": "Java floor",
-      "slot": 1,
-      "top": "Gradle build",
-      "status": "planned",
-      "board": null
-    },
-    {
-      "slug": "module-layout-and-published-shape",
-      "name": "Module layout and published shape",
       "slot": 1,
       "top": "Gradle build",
       "status": "planned",
@@ -763,6 +756,18 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "waitsOn": [],
       "blocks": [
         {
+          "issue": 22,
+          "repo": "SpartanLaboratories/SpartanGraphics",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 165,
+          "repo": "SpartanLabsGaming/MyGameTools",
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
           "issue": 4,
           "repo": "SpartanLaboratories/SpartanGraphics",
           "state": "OPEN",
@@ -774,9 +779,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "3 of 8 units landed; #25 in progress; #23 up next.",
+      "detail": "4 of 8 units landed; #21 in progress; #23 up next.",
       "since": "2026-12-04T04:14:15Z",
-      "updated": "2026-12-05T14:41:31Z",
+      "updated": "2026-12-25T23:14:38Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
@@ -784,13 +789,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "landed": null,
       "reconciliation": {
         "state": "partial",
-        "landed": 3,
+        "landed": 4,
         "total": 8
       },
       "active": false,
       "chain": {
         "total": 8,
-        "landed": 3,
+        "landed": 4,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -798,19 +803,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [
           {
-            "issue": 25,
-            "slug": "convention-plugins",
-            "step": "document"
+            "issue": 21,
+            "slug": "module-split",
+            "step": "plan"
           }
         ],
         "next": {
           "issue": 23,
           "slug": "java-floor",
-          "blockedBy": [
-            {
-              "issue": 25
-            }
-          ]
+          "blockedBy": []
         },
         "units": [
           {
@@ -835,7 +836,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 4,
             "issue": 25,
             "name": "Convention plugins and Dokka javadoc jars",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 5,
@@ -847,7 +848,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "n": 6,
             "issue": 21,
             "name": "Module split: core, desktop and the umbrella",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 7,
@@ -1270,7 +1271,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         },
         {
           "issue": 25,
-          "state": "OPEN",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-06T20:19:57Z",
           "hold": "enables"
         }
       ],
@@ -1420,7 +1423,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 25,
       "title": "Keep the shared build configuration in convention plugins",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-21",
       "parent": 7,
       "waitsOn": [
@@ -1437,22 +1441,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 31,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 23,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
       "folder": "7-kotlin-multiplatform/25-convention-plugins/",
       "branch": "feat/issue-25-convention-plugins",
       "system": "build-logic",
-      "step": "document",
-      "detail": "Document: 6 of 7 tasks done; Document commit current.",
-      "since": "2026-12-06T19:04:26Z",
-      "updated": "2026-12-06T20:13:33Z",
+      "step": "merge",
+      "detail": "Landed in PR #39.",
+      "since": "2026-12-06T20:19:32Z",
+      "updated": "2026-12-06T20:20:28Z",
       "qa": [
         {
           "note": "5 findings (1 minor, 4 other; 5 test), none in the code. The code is correct against the plan; the tests leave gaps: no test reaches the catalog helper's miss branches or the shared cleanup task's reuse branch, the build-logic tests are bound to one test set, no test fixes that set names are case-sensitive, and the configuration cache was not exercised on the API-reference and rehearsal tasks.",
@@ -1491,11 +1495,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
@@ -1601,16 +1605,33 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-06T18:52:17Z",
             "to": "2026-12-06T19:04:26Z",
             "ms": 729000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-06T19:04:26Z",
+            "to": "2026-12-06T20:19:12Z",
+            "ms": 4486000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-06T20:19:12Z",
+            "to": "2026-12-06T20:19:32Z",
+            "ms": 20000
           }
         ],
-        "activeMs": 14483000,
+        "activeMs": 18989000,
         "untimed": 1,
         "rows": 13,
         "asBuilt": {
           "amended": 6,
-          "as-planned": 4,
-          "deviated": 1,
-          "pending": 2
+          "as-planned": 6,
+          "deviated": 1
         },
         "qa": [
           {
@@ -1635,7 +1656,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-05T14:41:31Z",
-        "merged": null
+        "merged": "2026-12-06T20:19:45Z"
       },
       "group": "7",
       "order": 4
@@ -1645,23 +1666,25 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "title": "Set the Java floor apart from the toolchain and guard it in check",
       "state": "OPEN",
       "created": "2026-11-21",
-      "parent": 7,
+      "parent": 41,
       "waitsOn": [
         {
           "issue": 25,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-06T20:19:57Z",
+          "build": "pre-built",
           "locality": "local-repository"
         }
       ],
       "blocks": [
         {
-          "issue": 31,
+          "issue": 21,
           "state": "OPEN",
           "hold": "blocks"
         },
         {
-          "issue": 21,
+          "issue": 31,
           "state": "OPEN",
           "hold": "blocks"
         }
@@ -1679,11 +1702,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "reconciliation": null,
       "active": false,
       "next": true,
-      "blockedBy": [
-        {
-          "issue": 25
-        }
-      ],
+      "blockedBy": [],
       "systemName": "Java floor",
       "run": null,
       "group": "7",
@@ -1697,21 +1716,26 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "parent": 7,
       "waitsOn": [
         {
-          "issue": 23,
-          "state": "OPEN",
-          "build": "blocking",
-          "locality": "local-repository"
-        },
-        {
           "issue": 20,
           "state": "CLOSED",
           "stateReason": "COMPLETED",
           "closedAt": "2026-12-05T12:11:31Z",
           "build": "clear",
           "locality": "local-repository"
+        },
+        {
+          "issue": 23,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
         }
       ],
       "blocks": [
+        {
+          "issue": 41,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
         {
           "issue": 31,
           "state": "OPEN",
@@ -1723,20 +1747,32 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
+      "board": "7-kotlin-multiplatform/21-module-split/dashboard.html",
+      "folder": "7-kotlin-multiplatform/21-module-split/",
       "branch": null,
-      "system": "module-layout-and-published-shape",
-      "step": null,
-      "detail": "Not started; maps to the existing issue #21, with #17 folded in.",
+      "system": "gradle-build",
+      "step": "plan",
+      "detail": "The design of 3.0.0 is first revised for the new order of its remaining work, then this unit's plan is cut from it.",
+      "since": "2026-12-25T23:14:38Z",
+      "updated": "2026-12-25T23:14:38Z",
       "qa": [],
-      "qaMax": null,
-      "status": "not-started",
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
       "landed": null,
       "reconciliation": null,
-      "active": false,
-      "systemName": "Module layout and published shape",
-      "run": null,
+      "active": true,
+      "systemName": "Gradle build",
+      "run": {
+        "visits": [],
+        "activeMs": null,
+        "untimed": 1,
+        "rows": 0,
+        "asBuilt": {},
+        "qa": [],
+        "sized": "2026-12-25T23:14:38Z",
+        "merged": null
+      },
       "group": "7",
       "order": 6
     },
@@ -1747,6 +1783,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "created": "2026-11-23",
       "parent": 7,
       "waitsOn": [
+        {
+          "issue": 41,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
         {
           "issue": 21,
           "state": "OPEN",
@@ -1786,6 +1828,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "parent": 7,
       "waitsOn": [
         {
+          "issue": 41,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
           "issue": 30,
           "state": "OPEN",
           "build": "blocking",
@@ -1798,15 +1846,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "locality": "local-repository"
         },
         {
-          "issue": 23,
-          "state": "OPEN",
-          "build": "blocking",
-          "locality": "local-repository"
-        },
-        {
           "issue": 25,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-06T20:19:57Z",
+          "build": "clear",
           "locality": "local-repository"
         },
         {
@@ -1831,6 +1875,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "stateReason": "COMPLETED",
           "closedAt": "2026-12-04T05:16:39Z",
           "build": "clear",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 23,
+          "state": "OPEN",
+          "build": "blocking",
           "locality": "local-repository"
         }
       ],
@@ -1881,12 +1931,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         {
           "issue": 25,
           "title": "Keep the shared build configuration in convention plugins",
-          "state": "OPEN"
-        },
-        {
-          "issue": 23,
-          "title": "Set the Java floor apart from the toolchain and guard it in check",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 21,
@@ -1902,15 +1948,25 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "issue": 31,
           "title": "Release GeneralTools 3.0.0",
           "state": "OPEN"
+        },
+        {
+          "issue": 41,
+          "title": "Move the build of 3.0.0 onto the build framework",
+          "state": "OPEN"
         }
       ]
     },
     {
-      "issue": 21,
-      "title": "Split the multiplatform build into a core module and a module per device family before 3.0.0 ships",
+      "issue": 41,
+      "title": "Move the build of 3.0.0 onto the build framework",
       "state": "OPEN",
       "board": null,
       "items": [
+        {
+          "issue": 23,
+          "title": "Set the Java floor apart from the toolchain and guard it in check",
+          "state": "OPEN"
+        },
         {
           "issue": 17,
           "title": "Make the root GeneralTools artifact usable from plain Maven",
@@ -1920,6 +1976,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 42,
+      "title": "The state board records the adoption state of the build",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
+    {
+      "issue": 40,
+      "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-23",
+      "system": null
+    },
     {
       "issue": 36,
       "title": "Declare the checked exceptions of the JVM helpers with @Throws",
@@ -2092,8 +2164,8 @@ const ilink=(n,repo)=>{ const b=boardOf(n,repo); return b?`<a href="${esc(b)}" t
 const codeOnly=s=>String(s==null?"":s).split("`").map((p,i)=>i%2?`<code>${esc(p)}</code>`:esc(p)).join("");
 /* a count and its noun, "1 unit", "2 units" */
 const plural=(n,one,many)=>`${n} ${Number(n)===1?one:(many||one+"s")}`;
-/* every title pair() shows is the issue's own, quoted verbatim and marked data-issue-title (GUIDANCE.md §5; dashboards-skill/28): a
-   sizing named in it is a defect in the issue, which the checks flag rather than fail the board */
+/* every title pair() shows is the issue's own, quoted verbatim and marked data-issue-title (GUIDANCE.md §4, "An issue's title is quoted
+   verbatim"): a sizing named in it is a defect in the issue, which the checks flag rather than fail the board */
 const pair=(n,title,repo)=>{ const b=boardOf(n,repo), t=codeOnly(title), m=` data-issue-title="${esc(n)}"`; return `${ext(ghUrl(n,repo),ilabel(n,repo))} ${b?`<a href="${esc(b)}" title="#${esc(n)}: its issue board"${m}>${t}</a>`:`<span${m}>${t}</span>`}`; };
 /* #n and owner/repo#n are linked in one pass; "PR #n" is a pull request, never an issue's board */
 const rich=s=>String(s==null?"":s).split("`").map((p,i)=>i%2?`<code>${esc(p)}</code>`:esc(p).replace(/(^|[\s(>;,])(?:PR #(\d+)|([\w.-]+\/[\w.-]+)#(\d+)|#(\d+))\b/g,(m,a,pr,r,rn,n)=>a+(pr?ext(`https://github.com/${B.repo}/pull/${pr}`,`PR #${esc(pr)}`):r?ilink(rn,r):ilink(n)))).join("");
@@ -2112,12 +2184,13 @@ const STATUS={
   "in-progress":{g:"▸",l:"in progress",c:"neutral",desc:"no board: a branch or an open pull request refers to it"}, merged:{g:"✓",l:"merged · awaiting close",c:"good",desc:"no board: its pull request merged, the issue still open"},
   "not-planned":{g:"⊖",l:"closed · not planned",c:"neutral",desc:"no board: closed on the tracker as not planned"},
   duplicate:{g:"⊜",l:"closed · duplicate",c:"neutral",desc:"no board: closed on the tracker as a duplicate of another issue"},
+  closed:{g:"✓",l:"closed",c:"good",desc:"a tracking issue closed with every sub-issue of it closed: no merge of its own"},
   "no-board":{g:"–",l:"no board",c:"neutral",d:1}};
 /* an issue's closed state in a list (a roadmap item, a waits-on or blocks entry): "closed · not planned" when the tracker closed it as
    not planned, "closed · duplicate" when it closed it as a duplicate, "closed" otherwise, nothing while it is open */
 const closedWord=x=>x&&x.state==="CLOSED"?(x.stateReason==="NOT_PLANNED"?"closed · not planned":x.stateReason==="DUPLICATE"?"closed · duplicate":"closed"):"";
-/* The blocked-by mark is a Pill (nomenclature/boards.md, Pill: the blocked Pill), as ui.md defines one: a state word with its glyph, in a
-   status colour, the waiting colour. The template draws it from the row's blockedBy alone, so no enrichment writes it. */
+/* The blocked-by mark is a Pill (policy/nomenclature/boards.md in .github, Pill: the blocked Pill), as docs/nomenclature/ui.md in
+   SpartanUI defines one: a state word with its glyph, in a status colour, the waiting colour. The template draws it from the row's blockedBy alone, so no enrichment writes it. */
 const BLOCKED={g:"⊘",l:"blocked",c:"warning"};
 const TAG_NEXT=`<span class="tag-next">UP NEXT</span>`;
 const QA={approved:{g:"✓",l:"approved",c:"good"},"changes-requested":{g:"✕",l:"changes requested",c:"critical"},running:{g:"…",l:"in progress",c:"neutral",d:1},none:{g:"–",l:"no verdict recorded",c:"neutral"}};
@@ -2129,7 +2202,7 @@ const qaKey=(r,p)=>QA[p.verdict]&&!(p.verdict==="running"&&["landed","abandoned"
 const PASS_NAME="Quality Review", REVIEW="review", passName=n=>`${PASS_NAME} ${n}`;
 const STEP_NAME={sizing:"Sizing",interview:"Interview",research:"Research",architecture:"Architecture","sub-issues":"Sub-issues",boards:"Boards",plan:"Plan",branch:"Branch",implementation:"Implementation",qa:PASS_NAME,remediation:"Correction",document:"Document",landing:"Landing","state-boards":"State boards",merge:"Merge",landed:"Landed",halted:"Waiting on you",escalated:"Escalated",cancelled:"Cancelled"};
 const ROUTE_NAME={"on-the-spot":"Correction",remediation:"Correction","re-plan-then-remediation":"Resolution"};
-/* the routes' older ids, read as the new ones (dashboards-skill/33): a board.json written before them; an older id ends in -dev, and one starting plan re-passes the plan first */
+/* the routes' older ids, read as the new ones (GUIDANCE.md §4, "No internal names"):a board.json written before them; an older id ends in -dev, and one starting plan re-passes the plan first */
 const routeKey=r=>typeof r==="string"&&/-dev$/.test(r)?(/^plan/.test(r)?"re-plan-then-remediation":"remediation"):r;
 const routeName=r=>ROUTE_NAME[routeKey(r)]||ROUTE_NAME.remediation;
 const stepLabel=(s,c)=>!s?"":s==="remediation"?routeName(c&&c.route):STEP_NAME[s]||String(s);
@@ -2156,7 +2229,7 @@ const rowCtx=r=>{ const cr=(Array.isArray(r&&r.qa)?r.qa:[]).filter(p=>p&&p.verdi
 function qaShown(r){ const qa=(Array.isArray(r.qa)?r.qa:[]).filter(p=>p&&typeof p==="object"); if(qa.some(p=>p.verdict==="running")) return qa; const last=qa[qa.length-1];
   if(last&&last.verdict==="approved") return qa; if(r.step==="qa"){ const n=last&&Number.isInteger(last.pass)?last.pass+1:1; if(!(r.qaMax&&n>r.qaMax)) return [...qa,{pass:n,verdict:"running"}]; }
   return last&&!last.inPlace&&last.verdict==="changes-requested"&&last.route==="on-the-spot"?[...qa.slice(0,-1),{...last,inPlace:r.step==="remediation"?"fixing":"fixed"}]:qa; }
-/* The decision not to run another qa pass (dashboards-skill/31; lib.js qaInPlace()): the last pass requested changes and its
+/* The decision not to run another qa pass (GUIDANCE.md §1, "The decision not to run another qa pass"; lib.js qaInPlace()): the last pass requested changes and its
    route was on-the-spot, its findings fixed in place with no further pass. A small neutral mark beside the pass, with its glyph and words:
    "✎ fixed in place · no additional review" ("fixing" while the run is at remediation). Read from the pass's recorded route, never from prose. */
 const INPLACE={g:"✎",desc:{fixed:"the findings were fixed on the spot, and no additional review ran",fixing:"the findings are being fixed on the spot; no additional review will run"}};
@@ -2168,7 +2241,7 @@ const inPlaceMark=p=>p&&p.inPlace?`<span class="qamark" title="${esc(INPLACE.des
    neutral ramp from near to far (this repository, this organization, the parent organization, external and its name). A dependency no
    rule fits has no build state (or no locality): none is drawn, and board.js reports it. And what this issue does to the issues it holds
    up (blocks[].hold, lib.js holdState(); before it, a closed or landed row enables, an open one blocks). */
-/* dashboards-skill/35: the code is what blocks, not the GitHub issue: blocking while its code is not merged, clear once it is (an issue
+/* the code is what blocks, not the GitHub issue (GUIDANCE.md §1, "Dependencies"): blocking while its code is not merged, clear once it is (an issue
    still open whose pull request merged reads clear), in a plan or not; pre-built outside the plan and merged before it started; dropped,
    closed as not planned; a duplicate takes the state of the issue it duplicates (via, on hover) */
 const DEP={blocking:{g:"⊘",l:"blocking",c:"warning",desc:"its code is not merged yet"},clear:{g:"✓",l:"clear",c:"good",desc:"its code is merged"},"pre-built":{g:"◼",l:"pre-built",c:"neutral",desc:"outside the plan, built before it started: the plan's outcome does not apply to it"},dropped:{g:"✕",l:"dropped",c:"critical",desc:"closed as not planned: its code will never arrive, and the plan needs another look"}};
@@ -2180,22 +2253,33 @@ const HOLD={blocks:{g:"⊘",l:"blocks",c:"warning",desc:"this issue is still ope
 const holdOf=(x,r)=>HOLD[x.hold]?x.hold:r.state==="CLOSED"||stOf(r)==="landed"?"enables":"blocks";
 const pill=(d,word,extra)=>`<span class="verdict-pill ${d.c}${d.d?" dashed":""}${d.h?" hollow":""}${extra||""}"><i aria-hidden="true">${d.g}</i>${esc(word||d.l)}</span>`;
 const stOf=r=>STATUS[r.status]?r.status:"no-board";
+/* the state a Row shows: "closed" for a tracking issue closed with no merge of its own (plan/RULES.md §4, the closed row; §5), whose status is landed
+   and whose Row carries closed; else its status. What only asks whether the work is done reads stOf(). */
+const stShown=r=>r&&r.closed===true&&stOf(r)==="landed"?"closed":stOf(r);
+/* [route-line] A unit landed into its tracking issue's branch, not the default branch (plan/RULES.md §5; §3, "The units' own runs"): the row's
+   landed.into while the tracking issue's own row is not landed (its board not built), "" otherwise; its State cell reads "landed into <name>",
+   and plain "landed" once the tracking issue has landed. LANDED_INTO_KEY() is its Legend entry, drawn only where a row reads so. */
+const landedInto=r=>{ const b=r&&stOf(r)==="landed"&&r.landed&&typeof r.landed.into==="string"?r.landed.into.trim():""; if(!b) return "";
+  const p=r.parent!=null?ROWS.find(x=>x&&x!==r&&x.issue===r.parent):null; return p&&stOf(p)==="landed"?"":b; };
+const LANDED_INTO_KEY=()=>ROWS.some(r=>landedInto(r))?`<span>${pill(STATUS.landed,"landed into <branch>")} a unit merged into its tracking issue's branch, which reaches the default branch in one merge at the end</span>`:"";
+/* [/route-line] */
 /* A tracking issue's state cell shows its chain's progress instead of a bare "building" (plan/RULES.md §3, "The chain's progress"):
    "1 of 11 landed · #47 in progress (Plan) · #62 up next", with a thin bar of units landed; "planned · 11 units" before any unit
    starts; "landed · 11 of 11" once all have landed. A unit whose run waits reads "waiting on you". A halted, escalated or cancelled
    tracking issue keeps its pill above the summary. A unit at its fix step is named by the route board.js records for it, "Correction"
-   or "Resolution" (dashboards-skill/51). */
+   or "Resolution" (GUIDANCE.md §4, "A qa pass is named "Quality Review N""). */
 const unitRunWord=u=>u.step==="halted"?"waiting on you":u.step==="escalated"?"escalated":u.step==="cancelled"?"run cancelled":`in progress${u.step?` (${esc(stepLabel(u.step,{route:u.route||null}))})`:""}`;
 function chainText(c){ const extra=[c.dropped?`${c.dropped} dropped`:"",c.deferred?`${c.deferred} deferred`:"",c.left?`${c.left} left for later`:""].filter(Boolean);
-  if(c.done) return [`<b>landed</b> · ${c.landed} of ${c.total}`,...extra].join(" · ");
+  if(c.done) return [`<b>${c.closed?"closed":"landed"}</b> · ${c.landed} of ${c.total}`,...extra].join(" · ");
   if(c.planned) return [`<b>planned</b> · ${c.total?`${c.total} unit${c.total===1?"":"s"}`:"no units yet"}`,...extra].join(" · ");
-  return [`<b>${c.landed} of ${c.total} landed</b>`,...(c.current||[]).map(u=>`${u.issue?ilink(u.issue):esc(u.slug)} ${unitRunWord(u)}`),
-    c.next?`${c.next.issue?ilink(c.next.issue):esc(c.next.slug)} up next${(c.next.blockedBy||[]).length?`, blocked by ${c.next.blockedBy.map(blockerRef).join(", ")}`:""}`:"",...extra].filter(Boolean).join(" · "); }
+  return [`<b>${c.landed} of ${c.total} landed</b>`,...(c.current||[]).map(u=>`${u.issue?ilink(u.issue,u.repo):esc(u.slug)} ${unitRunWord(u)}`),
+    c.next?`${c.next.issue?ilink(c.next.issue,c.next.repo):esc(c.next.slug)} up next${(c.next.blockedBy||[]).length?`, blocked by ${c.next.blockedBy.map(blockerRef).join(", ")}`:""}`:"",...extra].filter(Boolean).join(" · "); }
 /* a run that waits on you, halted or escalated, on a row with a run board (its own, or its tracking board's unit row): its mark
    stopped to the Ring alone, still (GUIDANCE.md §1), never pulsing and never only the yellow Pill */
 const heldRow=r=>["halted","escalated"].includes(stOf(r))&&!!(r.board||r.parent);
 const chainCell=(r,st)=>`${["halted","escalated","abandoned"].includes(st)?pill(STATUS[st],"",heldRow(r)?" held":""):""}<div class="chainsum">${chainText(r.chain)}</div>`;
-/* The chain's StepBar (dashboards-skill/54; nomenclature/ui.md, StepBar): one chevron per unit in landing order, the unit's name inside,
+/* The chain's StepBar (docs/nomenclature/ui.md in SpartanUI, StepBar; plan/RULES.md §5, "Every level that owns sub-issues shows its
+   chain's StepBar"): one chevron per unit in landing order, the unit's name inside,
    done (landed), current (in progress, or complete and not merged) or to come; units dropped, deferred or left for later are out of it, as
    they are out of the count. board.json's chain.units, written by board.js; a board.json written before it: the tracking issue's unit rows.
    No mark: the unit at work carries its FullPulse on its own row. An ordered list, the current units aria-current="step", each state said in
@@ -2228,7 +2312,7 @@ function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.c
 const relTo=(base,href)=>/^[a-z][a-z0-9+.-]*:/i.test(href)||href.startsWith("/")?href:base.replace(/[^/]*$/,"")+href;
 const relLink=b=>typeof b==="string"&&!!b.trim()&&!/^[a-z][a-z0-9+.-]*:/i.test(b)&&!/^[\\/]/.test(b);
 const hasLinks=()=>!!B.links&&typeof B.links==="object"&&!Array.isArray(B.links);
-/* the links' keys: repoBoard (dashboards-skill/33); a board written before reads repoPage alike */
+/* the links' keys: repoBoard (plan/RULES.md §5, "Its links"); a board written before reads repoPage alike */
 const linkOf=(L,k)=>L?(L[k]!==undefined?L[k]:L[{repoBoard:"repoPage"}[k]]):undefined;
 const sharedLink=k=>hasLinks()?(relLink(linkOf(B.links,k))?linkOf(B.links,k):null):({repoBoard:`${BASE}../dashboards/index.html`,readme:`${BASE}README.md`})[k]||null;
 const linkOr=(href,text)=>href?`<a href="${esc(href)}">${text}</a>`:text;
@@ -2247,11 +2331,13 @@ const treeSave=()=>{ try{ localStorage.setItem(TREE_KEY,JSON.stringify(Object.fr
 /* the issue a folder's chain names as the folder's parent: its next-to-last numbered segment */
 const treeFolderParent=f=>{ const m=String(f||"").replace(/\\/g,"/").split("/").filter(s=>/^\d+-/.test(s)); return m.length>1?Number(m[m.length-2].split("-")[0]):null; };
 function issueForest(rows,groups,road){
-  const N=new Map(), of=n=>{ let x=N.get(n); if(!x){ x={issue:n,row:null,title:null,parent:null,byFolder:false,state:null,stateReason:null,at:null,kids:[],up:null,head:null}; N.set(n,x); } return x; };
+  const N=new Map(), of=(n,repo)=>{ const k=repo?`${repo}#${n}`:n; let x=N.get(k); if(!x){ x={key:k,issue:n,repo:repo||null,row:null,title:null,parent:null,byFolder:false,state:null,stateReason:null,at:null,kids:[],up:null,head:null}; N.set(k,x); } return x; };
   rows.forEach(r=>{ const x=of(r.issue); x.row=r; x.title=r.title; if(r.parent) x.parent=r.parent; });
   groups.forEach(g=>{ if(g.issue==null) return; const x=of(g.issue); if(!x.title) x.title=g.title; });
   road.forEach(m=>{ const x=of(m.issue); if(!x.title) x.title=m.title; x.state=m.state||x.state; x.stateReason=m.stateReason||x.stateReason;
-    (m.items||[]).forEach((i,k)=>{ const c=of(i.issue); c.at=k+1; if(!c.title) c.title=i.title||null; if(!c.state){ c.state=i.state||null; c.stateReason=i.stateReason||null; } if(c.parent==null) c.parent=m.issue; }); });
+    /* a roadmap's units keep their own parents: it nests none of them; a sub-issue in another repository is a line of its own */
+    if(m.spans) return;
+    (m.items||[]).forEach((i,k)=>{ const c=of(i.issue,i.repo); c.at=k+1; if(!c.title) c.title=i.title||null; if(!c.state){ c.state=i.state||null; c.stateReason=i.stateReason||null; } if(c.parent==null) c.parent=m.issue; }); });
   rows.forEach(r=>{ const x=N.get(r.issue); if(x.parent==null&&!r.fixOf){ const p=treeFolderParent(r.folder); if(p!=null&&p!==x.issue&&N.has(p)){ x.parent=p; x.byFolder=true; } } });
   const nodes=[...N.values()];
   /* a link that would close a loop is not drawn */
@@ -2274,29 +2360,29 @@ const treeUnitState=x=>{ const s=x.row?stOf(x.row):null;
   if(TREE_AT_WORK.has(s)) return "cur";
   const below=treeChain(x); if(below.some(u=>u.st!=="todo")) return "cur";
   return x.row||x.state==="OPEN"||below.length?"todo":null; };
-const treeChain=x=>x.kids.filter(k=>!k.byFolder).map(k=>({name:k.title||`#${k.issue}`,st:treeUnitState(k)})).filter(u=>u.st);
+const treeChain=x=>x.kids.filter(k=>!k.byFolder).map(k=>({name:k.title||`${k.repo?k.repo.split("/").pop():""}#${k.issue}`,st:treeUnitState(k)})).filter(u=>u.st);
 const treeBusy=x=>!!((x.row&&(x.row.active||TREE_BUSY.has(stOf(x.row))))||x.kids.some(treeBusy));
 const treeOpen=(k,x)=>treePref.has(k)?treePref.get(k):treeBusy(x);
 /* the tree, depth first, as the table's flat Rows; a heading entry ({head}) where the rest begin */
 function treeFlat(f,scope){ const out=[]; let last=null;
-  const walk=(x,depth,rails,isLast,up,vis)=>{ const k=scope+x.issue, open=x.kids.length?treeOpen(k,x):false; out.push({x,k,depth,rails,last:isLast,up,open,hidden:!vis});
-    x.kids.forEach((c,i)=>walk(c,depth+1,depth?[...rails,!isLast]:[],i===x.kids.length-1,String(x.issue),vis&&open)); };
+  const walk=(x,depth,rails,isLast,up,vis)=>{ const k=scope+x.key, open=x.kids.length?treeOpen(k,x):false; out.push({x,k,depth,rails,last:isLast,up,open,hidden:!vis});
+    x.kids.forEach((c,i)=>walk(c,depth+1,depth?[...rails,!isLast]:[],i===x.kids.length-1,String(x.key),vis&&open)); };
   f.roots.forEach(x=>{ if(x.head&&x.head!==last){ out.push({head:x.head}); last=x.head; } walk(x,0,[],true,"",true); });
   return out; }
 /* a Row's tree attributes; its depth goes on the Row's style (--d) */
-const treeAttrs=e=>` data-node="${esc(e.x.issue)}" data-up="${esc(e.up)}"${e.x.kids.length?" data-kids":""}${e.hidden?" hidden":""}`;
+const treeAttrs=e=>` data-node="${esc(e.x.key)}" data-up="${esc(e.up)}"${e.x.kids.length?" data-kids":""}${e.hidden?" hidden":""}`;
 const treeWord=n=>plural(n,"sub-issue");
 const treeBtn=e=>{ const x=e.x, n=x.kids.length; return n?`<button type="button" class="tw" data-tw="${esc(e.k)}" data-of="#${esc(x.issue)}, ${esc(treeWord(n))}" aria-expanded="${e.open}" aria-label="${e.open?"Collapse":"Expand"} #${esc(x.issue)}, ${esc(treeWord(n))}" title="${e.open?"Collapse":"Expand"} #${esc(x.issue)}, ${esc(treeWord(n))}"></button>`:""; };
 /* the guide lines, drawn after the cell's content and placed by CSS: a rail for each open ancestor column, then this Row's own tee or elbow */
 const treeGuides=e=>e.depth?`${e.rails.map((c,i)=>c?`<span class="tg v" style="--i:${i}"></span>`:"").join("")}<span class="tg ${e.last?"l":"t"}" style="--i:${e.depth-1}"></span>`:"";
 /* what is under a level: its direct sub-issues, and what is at work, waiting, up next and landed below it; a tracking Row with children counts only through them */
 const treeCount=(x,p)=>x.kids.length?x.kids.reduce((s,c)=>s+treeCount(c,p),0)||(x.row&&p(x.row)?1:0):(x.row&&p(x.row)?1:0);
-const treeBelow=x=>{ let w=0; x.kids.forEach(c=>{ w+=treeCount(c,r=>!!r.active); }); const sum=p=>x.kids.reduce((s,c)=>s+treeCount(c,p),0), wait=sum(r=>["halted","escalated"].includes(stOf(r))), nx=sum(r=>stOf(r)==="next"), ld=sum(r=>stOf(r)==="landed");
+const treeBelow=x=>{ let w=0; x.kids.forEach(c=>{ w+=treeCount(c,r=>!!r.active); }); const sum=p=>x.kids.reduce((s,c)=>s+treeCount(c,p),0), wait=sum(r=>["halted","escalated"].includes(stOf(r))), nx=sum(r=>stOf(r)==="next"), ld=sum(r=>stShown(r)==="landed");
   return `<div class="sub">${[treeWord(x.kids.length),w?`${w} at work`:"",wait?`${wait} waiting on you`:"",nx?`${nx} up next`:"",ld?`${ld} landed`:""].filter(Boolean).join(" · ")}</div>`; };
 /* a line with no Row of its own: the tracker's state, and "not started" (dashed) for an open sub-issue with no run; a closing reason as the status Legend names it */
 const treeBareStatus=x=>x.state==="CLOSED"?(x.stateReason==="NOT_PLANNED"?"not-planned":x.stateReason==="DUPLICATE"?"duplicate":null):(!x.kids.length&&x.state==="OPEN"?"not-started":null);
 function treeBare(e){ const x=e.x, st=treeBareStatus(x), word=closedWord(x)||String(x.state||"").toLowerCase();
-  return `<tr class="run${st==="not-started"?" nob":""}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${x.title?pair(x.issue,x.title):ilink(x.issue)}</span>${x.kids.length?treeBelow(x):""}${treeGuides(e)}</td><td>${st?pill(STATUS[st]):word?`<small>${esc(word)}</small>`:""}</td><td></td><td></td><td></td><td></td></tr>${chainRow(x,e)}`; }
+  return `<tr class="run${st==="not-started"?" nob":""}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${x.title?pair(x.issue,x.title,x.repo||undefined):ilink(x.issue,x.repo||undefined)}</span>${x.kids.length?treeBelow(x):""}${treeGuides(e)}</td><td>${st?pill(STATUS[st]):word?`<small>${esc(word)}</small>`:""}</td><td></td><td></td><td></td><td></td></tr>${chainRow(x,e)}`; }
 const treeUsed=f=>f.nodes.filter(x=>!x.row).map(treeBareStatus).filter(Boolean);
 const treeLegend=f=>f.nodes.some(x=>x.kids.length)?`<span><span class="twk" aria-hidden="true">▾ ▸</span> an issue that owns sub-issues, indented under it: its Button hides or shows them, each kept in this browser</span>`:"";
 function treeSync(tbl){ const on=new Map(); tbl.querySelectorAll("tr.run[data-node]").forEach(tr=>{ const up=tr.dataset.up, show=!up||on.get(up)===true; tr.hidden=!show; const b=tr.querySelector(":scope>td>button.tw"); on.set(tr.dataset.node,show&&!!b&&b.getAttribute("aria-expanded")==="true"); const nx=tr.nextElementSibling; if(nx&&nx.classList.contains("chainrow")) nx.hidden=!show; }); }
@@ -2314,27 +2400,27 @@ function render(){
   /* the tags (GUIDANCE.md §6, "The header"): each its label (.ck) and its value; when and from which commit it was generated are one tag */
   const tag=(ck,v,cls)=>`<span class="chip${cls?" "+cls:""}"><span class="ck">${ck}</span> ${v}</span>`;
   $("#chips").innerHTML=[tag("generated",`<b>${when(B.generated||"")}</b>${t.sha?` · from <b>${esc(t.ref||"")} ${esc(t.sha)}</b>`:""}`),B.live?tag("live view",`from <b>${esc(B.live.worktrees)}</b> worktree${B.live.worktrees===1?"":"s"}, each issue's freshest board`):"",tag("tracker as of",`<b>${day(B.asOf||"")}</b>`)].filter(Boolean).join("");
-  const n=k=>ROWS.filter(r=>stOf(r)===k).length;
+  const n=k=>ROWS.filter(r=>stShown(r)===k).length;
   const nexts=ROWS.filter(r=>stOf(r)==="next");
   /* the Runs tile's bar: every run by its state; the Landed tile's: landed, complete, merged, and the closed ones not counted */
-  const RUNSEG=[["landed","good","landed"],["merged","good","merged · awaiting close"],["complete","hollow","complete · not merged"],["building","accent","building"],["planning","accent","planning"],["in-progress","accent","in progress, no board"],["halted","warning","waiting on you"],["escalated","serious","escalated"],["next","pln","next · not started"],["not-started","pln","not started"],["no-board","pln","no board"],["abandoned","critical","cancelled"],["not-planned","neutral","closed · not planned"],["duplicate","neutral","closed · duplicate"]];
+  const RUNSEG=[["landed","good","landed"],["merged","good","merged · awaiting close"],["complete","hollow","complete · not merged"],["building","accent","building"],["planning","accent","planning"],["in-progress","accent","in progress, no board"],["halted","warning","waiting on you"],["escalated","serious","escalated"],["next","pln","next · not started"],["not-started","pln","not started"],["no-board","pln","no board"],["abandoned","critical","cancelled"],["not-planned","neutral","closed · not planned"],["duplicate","neutral","closed · duplicate"],["closed","neutral","closed, no merge of its own"]];
   const segOf=keys=>{ const parts=RUNSEG.filter(([k])=>keys.includes(k)).map(([k,c,l])=>({n:n(k),c,l:`${STATUS[k].g} ${l}`})).filter(p=>p.n);
     return parts.length?`<div class="seg-bar" role="img" aria-label="${esc(parts.map(p=>`${p.n} ${p.l}`).join(", "))}">${parts.map(p=>`<i class="${p.c}" style="flex:${p.n}" title="${esc(`${p.n} ${p.l}`)}"></i>`).join("")}</div><div class="legend">${[...new Map(parts.map(p=>[p.c+p.l,p])).values()].map(p=>`<span><i class="segk ${p.c}"></i>${esc(p.l)}</span>`).join("")}</div>`:""; };
-  const bars={Runs:segOf(RUNSEG.map(x=>x[0])),Landed:segOf(["landed","complete","merged","not-planned","duplicate"])};
-  $("#kpis").innerHTML=[["Runs",ROWS.length,`${(B.roadmap||[]).length} tracking issue${(B.roadmap||[]).length===1?"":"s"}`],["Active now",ROWS.filter(r=>r.active).length,"in a FullPulse below"],["Waiting on you",n("halted"),"halted runs"],["Landed",n("landed"),[n("complete")?`${n("complete")} more complete, not merged`:"",n("merged")?`${n("merged")} merged, awaiting close`:"",n("not-planned")?`${n("not-planned")} closed as not planned, not counted`:"",n("duplicate")?`${n("duplicate")} closed as duplicates, not counted`:""].filter(Boolean).join(" · ")||"merged"],["Up next",nexts.length,{html:nexts.length?nexts.map(r=>ilink(r.issue)).join(", ")+" · not started":"no unit named next"}],["Not started",n("not-started")+n("no-board"),(()=>{ const ns=ROWS.filter(r=>["not-started","no-board"].includes(stOf(r))), o=ns.filter(r=>r.tracker||stOf(r)==="no-board").length, u=ns.length-o; return [u?`${u} unit${u===1?"":"s"} of a tracking issue`:"",o?`${o} other issue${o===1?"":"s"}, from the tracker`:""].filter(Boolean).join(" · ")||"none"; })()]].map(([l,v,s])=>`<div class="kpi-tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s&&s.html!=null?s.html:esc(s)}</div>${bars[l]||""}</div>`).join("");
+  const bars={Runs:segOf(RUNSEG.map(x=>x[0])),Landed:segOf(["landed","complete","merged","not-planned","duplicate","closed"])};
+  $("#kpis").innerHTML=[["Runs",ROWS.length,`${(B.roadmap||[]).length} tracking issue${(B.roadmap||[]).length===1?"":"s"}`],["Active now",ROWS.filter(r=>r.active).length,"in a FullPulse below"],["Waiting on you",n("halted"),"halted runs"],["Landed",n("landed"),[n("complete")?`${n("complete")} more complete, not merged`:"",n("merged")?`${n("merged")} merged, awaiting close`:"",n("not-planned")?`${n("not-planned")} closed as not planned, not counted`:"",n("duplicate")?`${n("duplicate")} closed as duplicates, not counted`:"",n("closed")?`${n("closed")} closed with no merge of ${n("closed")===1?"its":"their"} own, not counted`:""].filter(Boolean).join(" · ")||"merged"],["Up next",nexts.length,{html:nexts.length?nexts.map(r=>ilink(r.issue)).join(", ")+" · not started":"no unit named next"}],["Not started",n("not-started")+n("no-board"),(()=>{ const ns=ROWS.filter(r=>["not-started","no-board"].includes(stOf(r))), o=ns.filter(r=>r.tracker||stOf(r)==="no-board").length, u=ns.length-o; return [u?`${u} unit${u===1?"":"s"} of a tracking issue`:"",o?`${o} other issue${o===1?"":"s"}, from the tracker`:""].filter(Boolean).join(" · ")||"none"; })()]].map(([l,v,s])=>`<div class="kpi-tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s&&s.html!=null?s.html:esc(s)}</div>${bars[l]||""}</div>`).join("");
   let h=`<thead><tr><th>Issue</th><th>State</th><th>Now</th><th>${PASS_NAME}s</th><th>Depends on</th><th>Blocks · enables</th></tr></thead><tbody>`;
   const treeFocused=treeFocus(), forest=issueForest(ROWS,B.groups||[],B.roadmap||[]);
   treeFlat(forest,"").forEach(e=>{ if(e.head){ const g=e.head; h+=`<tr class="grp"><th colspan="6">${esc(g.title)}</th></tr>`; return; } if(!e.x.row){ h+=treeBare(e); return; } const r=e.x.row;
     const st=stOf(r), qa=qaShown(r);
       /* "closed" beside a clear dependency says nothing its pill does not: only a closing reason is kept there */
       const iss=(x,bub,dep)=>{ const cw=closedWord(x), say=cw&&!(dep&&x.build==="clear"&&cw==="closed"); return `<span class="dep-item">${ilink(x.issue,x.repo)} ${bub}${say?`<small>${esc(cw)}</small>`:""}</span>`; };
-      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" data-sys="${esc(r.system||"")}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}"><span class="sw" data-sys="${esc(r.system||"")}"></span>${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[st],"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(`https://github.com/${B.repo}/pull/${r.tracker.pr.number}`,`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?`PR #${esc(r.landed.pr)}`:"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
+      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" data-sys="${esc(r.system||"")}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}"><span class="sw" data-sys="${esc(r.system||"")}"></span>${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[stShown(r)],landedInto(r)?`landed into ${landedInto(r)}`:"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(`https://github.com/${B.repo}/pull/${r.tracker.pr.number}`,`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?`PR #${esc(r.landed.pr)}`:"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
   $("#runs").innerHTML=h+"</tbody>"; paint($("#runs")); treeRefocus(treeFocused);
   const tops=new Map(); ROWS.filter(r=>!r.systemArchived).forEach(r=>{ const s=sysOf(r.system), k=sysLit(s)?sysK(s):0; if(!tops.has(k)) tops.set(k,{c:sysColour(r.system),n:new Set()}); tops.get(k).n.add(k?(s.top||s.name):"no system colour"); });
-  const used=new Set([...ROWS.filter(r=>!r.chain||["halted","escalated","abandoned"].includes(stOf(r))).map(stOf),...treeUsed(forest)]), qv=new Set(ROWS.flatMap(r=>qaShown(r).map(p=>qaKey(r,p)))), dv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(x=>x.build).filter(k=>DEP[k]))), lv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(locOf).filter(Boolean).map(L=>L.k))), dn=ROWS.some(r=>(r.waitsOn||[]).some(x=>x.why)), hv=new Set(ROWS.flatMap(r=>(r.blocks||[]).map(x=>holdOf(x,r))));
-  $("#runs-key").innerHTML=treeLegend(forest)+[...tops.values()].map(v=>`<span><i class="sbar" style="--c:${v.c}"></i>${esc([...v.n].join(", "))}</span>`).join("")+(ROWS.some(r=>r.systemArchived)?`<span><i class="sbar arch" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span>its system is archived: no longer developed, no colour of its own</span>`:"")+(()=>{ const sts=new Set(forest.nodes.flatMap(x=>chainUnits(x.row||x,x).map(u=>u.st))); return (sts.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"")+(sts.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress, or complete and not merged</span>`:"")+(sts.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""); })()+Object.keys(STATUS).filter(k=>used.has(k)).map(k=>`<span>${pill(STATUS[k])}${STATUS[k].desc?` ${esc(STATUS[k].desc)}`:""}</span>`).join("")+[...qv].filter(v=>QA[v]).map(v=>`<span>${pill(QA[v])} ${v==="running"?`the ${REVIEW} running now`:v==="none"?`a ${REVIEW} recorded as running on a board that has landed or was cancelled: no verdict on record`:`a ${REVIEW} verdict`}, by its ${PASS_NAME} number</span>`).join("")+["fixed","fixing"].map(k=>ROWS.flatMap(r=>qaShown(r)).find(p=>p.inPlace===k)).filter(Boolean).map(p=>`<span>${inPlaceMark(p)} ${esc(INPLACE.desc[p.inPlace])}</span>`).join("")+Object.keys(DEP).filter(k=>dv.has(k)).map(k=>`<span>${pill(DEP[k])} a dependency's build state: ${esc(DEP[k].desc)}</span>`).join("")+Object.keys(LOC).filter(k=>lv.has(k)).map(k=>`<span>${locChip({k},k==="external"?"external · name":"")} a dependency's locality: ${esc(LOC[k].desc)}</span>`).join("")+(dn?`<span>a dependency with no build state or locality drawn: no rule fits (its reason on hover)</span>`:"")+Object.keys(HOLD).filter(k=>hv.has(k)).map(k=>`<span>${pill(HOLD[k])} ${esc(HOLD[k].desc)}</span>`).join("")+(ROWS.some(r=>r.active)?`<span><i class="gl"></i>FullPulse, breathing: being worked on now</span>`:"")+(ROWS.some(heldRow)?`<span><i class="hold"></i>Ring alone, still: being worked on, paused while the run waits on you</span>`:"")+(used.has("next")?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"")+(ROWS.some(r=>stOf(r)==="next"&&(r.blockedBy||[]).length)?`<span>${pill(BLOCKED,"blocked by #n")} a blocker of the next unit has not landed</span>`:"")+(used.has("no-board")||used.has("not-started")||used.has("next")?`<span><i class="pln"></i>dashed: not started</span>`:"")+Object.keys(RECON).filter(k=>ROWS.some(r=>(reconOf(r)||{}).state===k)).map(k=>`<span>${pill(RECON[k])} ${esc(RECON[k].desc)}</span>`).join("")+(ROWS.length?"":`<span><i class="pln"></i>no runs recorded yet</span>`)+(typeof hook==="function"?hook("runs-legend"):"");
+  const used=new Set([...ROWS.filter(r=>!r.chain||["halted","escalated","abandoned"].includes(stOf(r))).map(stShown),...treeUsed(forest)]), qv=new Set(ROWS.flatMap(r=>qaShown(r).map(p=>qaKey(r,p)))), dv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(x=>x.build).filter(k=>DEP[k]))), lv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(locOf).filter(Boolean).map(L=>L.k))), dn=ROWS.some(r=>(r.waitsOn||[]).some(x=>x.why)), hv=new Set(ROWS.flatMap(r=>(r.blocks||[]).map(x=>holdOf(x,r))));
+  $("#runs-key").innerHTML=treeLegend(forest)+[...tops.values()].map(v=>`<span><i class="sbar" style="--c:${v.c}"></i>${esc([...v.n].join(", "))}</span>`).join("")+(ROWS.some(r=>r.systemArchived)?`<span><i class="sbar arch" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span>its system is archived: no longer developed, no colour of its own</span>`:"")+(()=>{ const sts=new Set(forest.nodes.flatMap(x=>chainUnits(x.row||x,x).map(u=>u.st))); return (sts.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"")+(sts.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress, or complete and not merged</span>`:"")+(sts.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""); })()+Object.keys(STATUS).filter(k=>used.has(k)).map(k=>`<span>${pill(STATUS[k])}${STATUS[k].desc?` ${esc(STATUS[k].desc)}`:""}</span>`).join("")+LANDED_INTO_KEY()+[...qv].filter(v=>QA[v]).map(v=>`<span>${pill(QA[v])} ${v==="running"?`the ${REVIEW} running now`:v==="none"?`a ${REVIEW} recorded as running on a board that has landed or was cancelled: no verdict on record`:`a ${REVIEW} verdict`}, by its ${PASS_NAME} number</span>`).join("")+["fixed","fixing"].map(k=>ROWS.flatMap(r=>qaShown(r)).find(p=>p.inPlace===k)).filter(Boolean).map(p=>`<span>${inPlaceMark(p)} ${esc(INPLACE.desc[p.inPlace])}</span>`).join("")+Object.keys(DEP).filter(k=>dv.has(k)).map(k=>`<span>${pill(DEP[k])} a dependency's build state: ${esc(DEP[k].desc)}</span>`).join("")+Object.keys(LOC).filter(k=>lv.has(k)).map(k=>`<span>${locChip({k},k==="external"?"external · name":"")} a dependency's locality: ${esc(LOC[k].desc)}</span>`).join("")+(dn?`<span>a dependency with no build state or locality drawn: no rule fits (its reason on hover)</span>`:"")+Object.keys(HOLD).filter(k=>hv.has(k)).map(k=>`<span>${pill(HOLD[k])} ${esc(HOLD[k].desc)}</span>`).join("")+(ROWS.some(r=>r.active)?`<span><i class="gl"></i>FullPulse, breathing: being worked on now</span>`:"")+(ROWS.some(heldRow)?`<span><i class="hold"></i>Ring alone, still: being worked on, paused while the run waits on you</span>`:"")+(used.has("next")?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"")+(ROWS.some(r=>stOf(r)==="next"&&(r.blockedBy||[]).length)?`<span>${pill(BLOCKED,"blocked by #n")} a blocker of the next unit has not landed</span>`:"")+(used.has("no-board")||used.has("not-started")||used.has("next")?`<span><i class="pln"></i>dashed: not started</span>`:"")+Object.keys(RECON).filter(k=>ROWS.some(r=>(reconOf(r)||{}).state===k)).map(k=>`<span>${pill(RECON[k])} ${esc(RECON[k].desc)}</span>`).join("")+(ROWS.length?"":`<span><i class="pln"></i>no runs recorded yet</span>`)+(typeof hook==="function"?hook("runs-legend"):"");
   const cards=[];
-  cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title):ilink(i.issue)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
+  cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title,i.repo):ilink(i.issue,i.repo)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
   const un=B.unscheduled||[];
   cards.push(`<div class="card"><h3>Unscheduled issues <small>${un.length} open · ${day(B.asOf||"")}</small></h3>${un.length?`<ul class="issues">${un.map(i=>`<li><span class="nm"><span class="sw" data-sys="${esc(i.system||"")}"></span>${pair(i.issue,i.title)}${i.labels&&i.labels.length?` <small>${esc(i.labels.join(" · "))}</small>`:""}</span></li>`).join("")}</ul>`:`<p class="lede">Every open issue sits on a roadmap item.</p>`}</div>`);
   cards.push(`<div class="card"><h3>Plans and documents</h3><ul class="docs">${!B.live&&LIVE_WB?`<li><a href="${esc(LIVE_WB)}">The live repository work board</a> — every run as it is now, on this machine</li>`:""}<li>${linkOr(sharedLink("repoBoard"),"Repository state board")} — the repository as built</li><li>${linkOr(docHref(sharedLink("readme")),"docs/plans/README.md")} — how to read an issue board</li>${ROWS.filter(r=>r.board).map(r=>`<li>${pair(r.issue,r.title)} — issue board</li>`).join("")}</ul></div>`);
@@ -2350,7 +2436,7 @@ function render(){
   $("#source-key").innerHTML=`<span>this copy is replaced on every <code>board.js</code> run</span>`;
   try{ drawDisplays(true); reselect(); }catch(e){}
 }
-/* ---------- The theme switch (GUIDANCE.md §1, Themes; §12, "Switch") ----------
+/* ---------- The theme switch (GUIDANCE.md §1, Themes; R-10040 (Subtyped), "Switch") ----------
    A switch in the header: ☀ light at its left end, ☾ night at its right, the knob at the palette shown (aria-checked while night).
    Until it is clicked the board follows the system setting; a click picks the other palette and remembers it (localStorage
    "dashboards-theme", shared by every dashboard of the same origin) across boards and reloads. It only selects one of the two palettes
@@ -2369,6 +2455,105 @@ function render(){
   if(window.MutationObserver) new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   label(); })();
 
+/* ---------- Sound (GUIDANCE.md §6, "Sound"; plan/RULES.md §3, "Sound") ----------
+   This module has one source, the dashboards skill's templates/sounds/board-sound.js: plan/scripts/sounds.js --templates writes it into
+   the three work-board templates word for word, and verify/cases-sound.js fails a template whose copy differs from it.
+   A work board that follows a live run on this machine announces each step and each stage the run completes: a chime the board makes itself
+   (Web Audio, no sound file), then the spoken clips for it, read from docs/plans/.live/sounds/ of the checkout the board is opened from (copied
+   there by plan/scripts/sounds.js; git-ignored, never committed; with no clip there, the chime alone). A step completed speaks three clips
+   in turn: the repository's name clip (repo-<name>), "has completed <step>." (done-<step>) and "Now starting <step>." (next-<step>) for the
+   step the run moved to, this last left out as the run lands. A stage completed speaks its one clip. A clip that is missing or fails to
+   load is skipped and the next one plays. SOUND_SAY holds the words of each step and stage clip; a name clip's words are the repository's
+   name, so a repository's clip is added with no change to the boards. The sound switch in the topbar, shown only while the board follows a live run, is on until it is turned off; the choice is remembered
+   across boards and reloads (localStorage "dashboards-sound", shared by every dashboard of the same origin). A browser plays nothing before
+   the first click or key press on the page: until then the board stays silent, its switch's knob faded and its title saying so.
+   A completion is announced once across the boards open on this machine: the first board able to play it claims it (localStorage
+   "dashboards-sound-said", by repository, issue, and step or stage, for SOUND_ONCE_MS), and every other board leaves it. A run's step
+   completed outranks its stages completed in the same update, and one update speaks once per run. What a board reads in its first
+   SOUND_SETTLE_MS is the state it opened on, never announced, and a step left for a halt, an escalation or a cancellation completed nothing. */
+const SOUND_ONCE_MS=3*60000, SOUND_SETTLE_MS=12000;
+const SOUND_SAY={"done-sizing":"has completed Sizing.","done-interview":"has completed Interview.","done-research":"has completed Research.",
+  "done-architecture":"has completed Architecture.","done-sub-issues":"has completed Sub-issues.","done-boards":"has completed Boards.","done-plan":"has completed Plan.",
+  "done-branch":"has completed Branch.","done-implementation":"has completed Implementation.","done-qa":"has completed Quality Review.",
+  "done-remediation":"has completed Correction.","done-re-plan-then-remediation":"has completed Resolution.","done-document":"has completed Document.",
+  "done-landing":"has completed Landing.","done-state-boards":"has completed State boards.","done-merge":"has completed Merge.",
+  "next-interview":"Now starting Interview.","next-research":"Now starting Research.","next-architecture":"Now starting Architecture.",
+  "next-sub-issues":"Now starting Sub-issues.","next-boards":"Now starting Boards.","next-plan":"Now starting Plan.","next-branch":"Now starting Branch.",
+  "next-implementation":"Now starting Implementation.","next-qa":"Now starting Quality Review.","next-remediation":"Now starting Correction.",
+  "next-re-plan-then-remediation":"Now starting Resolution.","next-document":"Now starting Document.","next-landing":"Now starting Landing.",
+  "next-state-boards":"Now starting State boards.","next-merge":"Now starting Merge.",
+  "stage-re-pass":"Re-pass complete.","stage-write":"Write complete.","stage-check":"Check and accept complete.","stage-consequences":"Write consequences complete.",
+  "stage-report":"Report complete.","stage-generic":"Stage complete."};
+const SOUND=(()=>{ const KEY="dashboards-sound", SAID="dashboards-sound-said", T0=Date.now();
+  const STEPS=["sizing","interview","research","architecture","sub-issues","boards","plan","branch","implementation","qa","remediation","document","landing","state-boards","merge"];
+  const NOT_DONE=["halted","escalated","cancelled"];
+  let ctx=null, sw=null, last="", busy=false; const Q=[];
+  const on=()=>{ try{ return localStorage.getItem(KEY)!=="off"; }catch(e){ return true; } };
+  const allowed=()=>navigator.userActivation&&typeof navigator.userActivation.hasBeenActive==="boolean"?navigator.userActivation.hasBeenActive:!!(ctx&&ctx.state==="running");
+  /* the clips of the checkout this board is opened from: <root>/docs/plans/.live/sounds/ (a view copy under .live/view/ reads the same folder) */
+  const BASE=(()=>{ try{ const m=/^(.*?\/docs\/plans\/)/i.exec(String(location.href).split(/[?#]/)[0]); return m?m[1]+".live/sounds/":null; }catch(e){ return null; } })();
+  function audio(gesture){ if(!ctx&&(gesture||allowed())){ const A=window.AudioContext||window.webkitAudioContext; if(A) try{ ctx=new A(); }catch(e){ ctx=null; } }
+    if(ctx&&ctx.state==="suspended") ctx.resume().catch(()=>{}); return ctx; }
+  function tone(c,f,t,d,g){ const o=c.createOscillator(), v=c.createGain(); o.type="sine"; o.frequency.setValueAtTime(f,t);
+    v.gain.setValueAtTime(0.0001,t); v.gain.exponentialRampToValueAtTime(g,t+0.015); v.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(v); v.connect(c.destination); o.start(t); o.stop(t+d+0.05); }
+  /* a step: two rising notes, a fifth apart, with a faint octave above the second; a stage: one short soft note. Returns its length in ms. */
+  function chime(kind){ const c=audio(); if(!c) return 0; const t=c.currentTime+0.03;
+    try{ if(kind==="step"){ tone(c,587.33,t,0.45,0.14); tone(c,880,t+0.13,0.6,0.12); tone(c,1760,t+0.13,0.35,0.025); return 700; }
+      tone(c,1174.66,t,0.22,0.07); return 300; }catch(e){ return 0; } }
+  /* the completion claimed for this board, unless another board on this machine announced it within SOUND_ONCE_MS */
+  function claim(k){ try{ const now=Date.now(), m=JSON.parse(localStorage.getItem(SAID)||"{}")||{}, n={};
+      Object.keys(m).forEach(x=>{ if(now-Number(m[x])<SOUND_ONCE_MS) n[x]=m[x]; }); if(n[k]) return false;
+      n[k]=now; localStorage.setItem(SAID,JSON.stringify(n)); return true; }catch(e){ return true; } }
+  function label(){ if(!sw) return; const o=on(), ok=allowed(); sw.setAttribute("aria-checked",String(o)); sw.classList.toggle("waiting",o&&!ok);
+    sw.title=!o?"Sound off. Click to announce each step and stage the run completes."
+      :ok?`Sound on: each step and stage the run completes is announced${last?` (last: "${last}")`:""}. Click to turn it off.`
+      :"Sound on, silent until your first click or key press on this page, as the browser requires. Click here to turn it off."; }
+  function next(){ if(busy) return; const it=Q.shift(); if(!it) return;
+    if(!on()||!allowed()){ Q.length=0; label(); return; }
+    if(!claim(it.key)){ next(); return; }
+    const list=Array.isArray(it.clips)&&it.clips.length?it.clips:[it.clip];
+    busy=true; last=list.map(c=>/^repo-/.test(c)?it.name||"":SOUND_SAY[c]||"").filter(Boolean).join(" "); label();
+    let ended=false; const done=()=>{ if(ended) return; ended=true; busy=false; setTimeout(next,300); };
+    /* the clips one after the other: each that ends, fails to load or plays past six seconds gives way to the next */
+    const play=i=>{ if(i>=list.length||!BASE||!window.Audio){ done(); return; } let gone=false; const go=()=>{ if(gone) return; gone=true; play(i+1); };
+      try{ const a=new Audio(BASE+list[i]+".mp3"); a.onended=go; a.onerror=go; const p=a.play(); if(p&&p.catch) p.catch(go); }catch(e){ go(); return; }
+      setTimeout(go,6000); };
+    setTimeout(()=>play(0),chime(it.kind)); }
+  /* each completion of one update, [{key, kind, clip}], queued once its board has settled and while the sound is on */
+  function announce(list){ if(!Array.isArray(list)||!list.length||Date.now()-T0<SOUND_SETTLE_MS||!on()) return;
+    list.forEach(x=>{ if(x&&x.key&&SOUND_SAY[x.clip]&&!Q.some(y=>y.key===x.key)) Q.push(x); });
+    setTimeout(next,150+Math.floor(Math.random()*700)); }
+  const stepDone=(a,b)=>a&&b&&a!==b&&STEPS.includes(String(a))&&!NOT_DONE.includes(String(b))?String(a):null;
+  const rounds=x=>(x&&x.state==="done"?1:0)+(x&&Array.isArray(x.rounds)?x.rounds.length:0);
+  function stagesDone(A,B){ const was=new Map((Array.isArray(A)?A:[]).filter(x=>x&&x.id!=null).map(x=>[String(x.id),x]));
+    return (Array.isArray(B)?B:[]).filter(x=>x&&x.id!=null&&x.state==="done"&&!x.late&&rounds(x)>rounds(was.get(String(x.id)))); }
+  /* the remediation step on the route that re-plans first, which the board names Resolution; on any other route, Correction */
+  const resolution=w=>/^(re-)?plan/.test(String(((w.remediation&&typeof w.remediation==="object"?w.remediation:{}).route)||""));
+  /* a repository's name clip, repo-<its name in lower case>; its words are the name */
+  const nameOf=repo=>String(repo||"").split("/").pop().trim(), nameClip=repo=>{ const n=nameOf(repo).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); return n?"repo-"+n:null; };
+  /* what one run completed between two of its states (wip, or a tracking board's unit.live, or a work board's row): its step, else its last stage */
+  function said(repo,issue,a,b){ a=a&&typeof a==="object"?a:{}; b=b&&typeof b==="object"?b:{}; if(issue==null) return [];
+    const k=`${String(repo||"").toLowerCase()}#${issue}`, s=stepDone(a.step,b.step);
+    if(s){ const to=String(b.step), done=s==="remediation"&&resolution(a)?"done-re-plan-then-remediation":"done-"+s,
+        nx=to==="remediation"&&resolution(b)?"next-re-plan-then-remediation":"next-"+to, nm=nameClip(repo);
+      return [{key:`${k}|step|${s}`,kind:"step",clip:done,clips:[...(nm?[nm]:[]),done,...(SOUND_SAY[nx]?[nx]:[])],name:nameOf(repo)}]; }
+    const of=(w,f)=>w[f]&&typeof w[f]==="object"?w[f].stages:null;
+    const st=[...stagesDone(of(a,"plan"),of(b,"plan")).map(x=>["plan",x]),...stagesDone(of(a,"architecture"),of(b,"architecture")).map(x=>["arch",x]),...stagesDone(a.stages,b.stages).map(x=>["impl",x])];
+    if(!st.length) return [];
+    const [kd,x]=st[st.length-1], clip=kd!=="impl"&&SOUND_SAY["stage-"+x.id]?"stage-"+x.id:"stage-generic";
+    return [{key:`${k}|stage|${kd}:${x.id}:${rounds(x)}`,kind:"stage",clip}]; }
+  /* the switch, put in the topbar left of the inspector switch (or the theme switch) once the board follows a live run */
+  function mount(){ if(sw) return; const th=document.getElementById("inspector-switch")||document.getElementById("theme"), tools=th&&th.parentElement; if(!tools) return;
+    sw=document.getElementById("sound-switch"); if(!sw){ sw=document.createElement("button"); sw.id="sound-switch"; tools.insertBefore(sw,th); }
+    sw.className="switch"; sw.type="button"; sw.setAttribute("role","switch"); sw.setAttribute("aria-label","Sound: announce each step and stage the run completes");
+    if(!sw.querySelector(".switch-track")) sw.innerHTML='<span class="switch-word">sound</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>';
+    sw.addEventListener("click",()=>{ const o=!on(); try{ localStorage.setItem(KEY,o?"on":"off"); }catch(e){} if(o) chime("stage"); else Q.length=0; label(); });
+    label(); }
+  /* the page's first click or key press lets the browser play: the audio is opened inside that gesture */
+  if(document.addEventListener) ["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>{ if(on()) audio(true); setTimeout(label,0); },{capture:true,passive:true}));
+  if(window.addEventListener) window.addEventListener("storage",e=>{ if(e.key===KEY) label(); });
+  return {mount,announce,said,on}; })();
 /* ---------- Live updates (plan/RULES.md §1, "plan.js"; §5, the live view) ----------
    The live repository work board (board.js --live, docs/plans/.live/) is regenerated at every board event; embed.js writes board.js beside it,
    board.json as a script that hands the data to dashboardLive(). While the board is the live view and a local copy, it re-loads that
@@ -2392,8 +2577,12 @@ function dashboardRedraw(data){
   if(!data||typeof data!=="object") return false;
   const j=JSON.stringify(data); if(j===LIVE.json){ liveChip(); return false; }
   const keep={x:window.scrollX,y:window.scrollY,tab:(tabs.find(t=>t.getAttribute("aria-selected")==="true")||{}).id||"t-runs"};
+  const heard=soundSaid(B,data);
   LIVE.json=j; B=data; derive(); render(); show(keep.tab); window.scrollTo(keep.x,keep.y);
-  LIVE.last=Date.now(); liveChip(); return true; }
+  LIVE.last=Date.now(); liveChip(); SOUND.announce(heard); return true; }
+/* what the update completed (SOUND, above): each run's step, from its row (the stages are on the run's own board) */
+function soundSaid(A,B){ if(!A||!B) return []; const repo=B.repo||A.repo, was=new Map((A.rows||[]).filter(r=>r&&r.issue!=null).map(r=>[r.issue,r]));
+  return (B.rows||[]).flatMap(r=>r&&was.has(r.issue)?SOUND.said(repo,r.issue,{step:was.get(r.issue).step},{step:r.step}):[]); }
 window.dashboardRedraw=dashboardRedraw;
 window.dashboardLive=(id,data)=>{ if(id!=="board") return; LIVE.got=true; dashboardRedraw(data); };
 function poll(){ const sc=document.createElement("script"); LIVE.got=false;
@@ -2401,7 +2590,8 @@ function poll(){ const sc=document.createElement("script"); LIVE.got=false;
   document.head.appendChild(sc); }
 function startLive(){ const g=Date.parse(String(B.generated||"")); LIVE.last=isNaN(g)?Date.now():Math.min(Date.now(),g); liveChip();
   if(LIVE.tick==null) LIVE.tick=setInterval(liveChip,1000);
-  if(isLive()&&!LIVE.timer) LIVE.timer=setInterval(poll,LIVE_POLL_MS); }
+  if(isLive()&&!LIVE.timer) LIVE.timer=setInterval(poll,LIVE_POLL_MS);
+  if(isLive()) SOUND.mount(); }
 
 /* displays:begin. The displays the slots add (verify/slots.json; SKILL.md, "Files"). A slot's script registers its display with
    addDisplay({id, host, draw, has, inspect, idle}): host, the id of the element it draws into (its slot's host, "slot-<slot id>"); draw(el),
@@ -2576,9 +2766,12 @@ function displayTabWired(T,btn){}
    block is the same text in the issue board's, the repository work board's and the org work board's slot (verify/cases-prp-a3-findings.js).
    passFindingCounts(p): a pass's findings as recorded, "counted" (its total: the kinds' counts, else the severities'; its kinds in order, each
    zero left out; its severities in order, minor then other, each zero left out), "uncounted" (no count recorded) or "running" (no verdict yet). slotBarFindings(qa, slots, o): the row under a SlotBar of
-   `slots` slots drawn from the passes `qa` in the SlotBar's order: under each slot its count and its kinds ("test 2 · code 1"), "not used"
-   under an empty one, "in progress" under the pass running, "?" over "not recorded" under a pass that counts nothing, then "findings, pass by
-   pass: 3 → 5". A pass with no verdict on a closed board reads as its SlotBar reads it: o.none(p) true (the template's own reading:
+   `slots` slots drawn from the passes `qa` in the SlotBar's order: under each slot its count, then its severities ("minor 1 · other 2"),
+   then its kinds ("test 2 · code 1"), each zero left out, in the order of a Quality Review's findings line (GUIDANCE.md §4, "A qa pass is
+   named "Quality Review N""); a pass counted by kind only its count and its kinds, one counted by severity only its severities over "by
+   kind not recorded"; "not used" under an empty slot, "in progress" under the pass running, "?" over "not recorded" under a pass that
+   counts nothing, then "findings, pass by pass: 3 → 5", or under one pass counted what stands under each slot. A screen reader is given
+   each pass's findings line (findingsLineText()). A pass with no verdict on a closed board reads as its SlotBar reads it: o.none(p) true (the template's own reading:
    qaResult() on an issue board, qaKey() on a work board), else o.closed and the pass recorded running; it is drawn with the template's glyph
    for it alone, the words "no verdict recorded" left to the template, which says them once. o.running(p), where given, is the template's
    reading of a pass running; o.line false, no line. The Quality Reviews Tile calls it, and any other SlotBar of passes calls it the same way.
@@ -2593,12 +2786,13 @@ function passFindingCounts(p){ const none={state:"uncounted",total:null,kinds:[]
   const sum=a=>a.reduce((t,[,n])=>t+n,0), rank=(o,k)=>{ const i=o.indexOf(k); return i<0?o.length:i; }, inOrder=(a,o)=>a.filter(([,n])=>n>0).sort((x,y)=>rank(o,x[0])-rank(o,y[0])), kinds=inOrder(f,ORDER);
   return {state:"counted",total:sum(f)||sum(s),kinds,byKind:kinds.length>0,severities:inOrder(s,SEVERITY)}; }
 function findingKindsText(F){ return F.kinds.map(([k,n])=>`${k} ${n}`).join(" · "); }
+function findingSeveritiesText(F){ return F.severities.map(([k,n])=>`${k} ${n}`).join(" · "); }
 function findingsCount(n){ return `${n} finding${n===1?"":"s"}`; }
 /* the glyph the template draws for a pass with no verdict on a closed board (QA_RES.none on an issue board, QA.none on a work board) */
 function noVerdictGlyph(){ try{ if(typeof QA_RES!=="undefined"&&QA_RES&&QA_RES.none) return QA_RES.none.g; }catch(e){} try{ if(typeof QA!=="undefined"&&QA&&QA.none) return QA.none.g; }catch(e){} return "–"; }
 function slotBarFindings(qa,slots,o){ o=o||{}; const ps=Array.isArray(qa)?qa:[], n=Math.max(ps.length,Number.isInteger(slots)&&slots>0?slots:0); if(!n) return "";
   const ask=(f,p)=>{ try{ return typeof f==="function"&&!!f(p); }catch(e){ return false; } };
-  const cells=[], said=[], seq=[]; let counted=0;
+  const cells=[], said=[], seq=[]; let counted=0, bySeverity=false;
   for(let i=0;i<n;i++){ const p=ps[i];
     if(!p||typeof p!=="object"){ cells.push(`<span class="slotbar-finding unused"><small>not used</small></span>`); said.push(`a ${REVIEW} not used`); continue; }
     const F=passFindingCounts(p), name=passName(p.pass!=null?p.pass:i+1);
@@ -2606,9 +2800,9 @@ function slotBarFindings(qa,slots,o){ o=o||{}; const ps=Array.isArray(qa)?qa:[],
     if(noVerdict){ cells.push(`<span class="slotbar-finding none"><b>${dEsc(noVerdictGlyph())}</b></span>`); said.push(`${name}: no verdict recorded`); continue; }
     if(typeof o.running==="function"?ask(o.running,p):F.state==="running"){ cells.push(`<span class="slotbar-finding"><small>in progress</small></span>`); said.push(`${name}: in progress`); continue; }
     if(F.state!=="counted"){ seq.push("?"); cells.push(`<span class="slotbar-finding"><b>?</b><small>not recorded</small></span>`); said.push(`${name}: findings not recorded`); continue; }
-    counted++; seq.push(String(F.total)); const k=F.total===0?"no findings":F.byKind?findingKindsText(F):"by kind not recorded";
-    cells.push(`<span class="slotbar-finding"><b>${F.total}</b><small>${dEsc(k)}</small></span>`); said.push(`${name}: ${findingsCount(F.total)}${F.byKind?` (${F.kinds.map(([x,m])=>`${x} ${m}`).join(", ")})`:""}`); }
-  const line=o.line===false||!counted?"":counted>1?`findings, pass by pass: ${seq.join(" → ")}`:`under each slot: its ${REVIEW}'s findings, by kind`;
+    counted++; seq.push(String(F.total)); const v=F.total>0?findingSeveritiesText(F):"", k=F.total===0?"no findings":F.byKind?findingKindsText(F):"by kind not recorded"; if(v) bySeverity=true;
+    cells.push(`<span class="slotbar-finding"><b>${F.total}</b>${v?`<small>${dEsc(v)}</small>`:""}<small>${dEsc(k)}</small></span>`); said.push(`${name}: ${findingsLineText(F)}`); }
+  const line=o.line===false||!counted?"":counted>1?`findings, pass by pass: ${seq.join(" → ")}`:`under each slot: its ${REVIEW}'s findings, ${bySeverity?"by severity, then by kind":"by kind"}`;
   return `<div class="slotbar-findings" role="img" aria-label="${dEsc(`findings under each slot: ${said.join("; ")}`)}">${cells.join("")}</div>${line?`<div class="slotbar-findings-line">${dEsc(line)}</div>`:""}`; }
 function findingsLineText(F){ const parts=[F.severities,F.kinds].map(a=>a.map(([k,n])=>`${n} ${k}`).join(", ")).filter(Boolean); return findingsCount(F.total)+(parts.length?` (${parts.join("; ")})`:""); }
 function passFindingsLabel(p){ const F=passFindingCounts(p);
@@ -2710,9 +2904,9 @@ function flowWire(el,id){ if(!el||el.__flowWired) return; el.__flowWired=true;
 /* The repository work board's cumulative flow: on Runs, under its lede (its host, slot-s31), from board.json rows' created and landed.date; an
    issue closed without landing (cancelled, not planned or a duplicate) is counted, not drawn, so the band stays the work still open */
 const FLOW_ID="flow", FLOW_CLOSED=["abandoned","not-planned","duplicate"];
-const flowItems=()=>(ROWS||[]).filter(r=>r&&r.issue!=null).map(r=>{ const st=stOf(r); return {issue:r.issue,title:r.title,created:r.created,landed:r.landed&&r.landed.date,isLanded:st==="landed",closed:FLOW_CLOSED.includes(st)}; });
+const flowItems=()=>(ROWS||[]).filter(r=>r&&r.issue!=null).map(r=>{ const st=stOf(r); return {issue:r.issue,title:r.title,created:r.created,landed:r.landed&&r.landed.date,isLanded:st==="landed"&&!r.closed,closed:r.closed===true||FLOW_CLOSED.includes(st)}; });
 const flowDate=()=>B.generated||B.asOf||null;
-const FLOW_OPTS={what:"issue",closedWords:"closed without landing (cancelled, not planned or a duplicate)",lede:"The issues on this board, filed and landed, day by day: the band between the two lines is the work still open.",
+const FLOW_OPTS={what:"issue",closedWords:"closed without landing (cancelled, not planned, a duplicate, or a tracking issue closed with no merge of its own)",lede:"The issues on this board, filed and landed, day by day: the band between the two lines is the work still open.",
   none:"No issue on this board has a recorded filing date: there is nothing to draw yet.",kicker:"issues on this board · one day",key:d=>"flow:"+d,issueKey:r=>issueKey(B.repo,r.issue),link:r=>ilink(r.issue),pair:r=>pair(r.issue,r.title)};
 addDisplay({id:FLOW_ID,host:"slot-s31",
   has(){ return flowItems().some(x=>!x.closed&&!!flowDay(x.created)); },
@@ -2819,7 +3013,7 @@ const keyOf=(n,repo)=>issueKey(repo||own(),n);
 /* every issue the board names: its Rows, and every issue a Row waits on */
 function model(){ const N=new Map(), rows=Array.isArray(ROWS)?ROWS:[];
   rows.forEach(r=>{ if(!r||!Number.isInteger(r.issue)) return; const k=keyOf(r.issue); if(!N.has(k)) N.set(k,{key:k,issue:r.issue,repo:null,row:r,dep:null,order:r.issue,deps:[]}); });
-  rows.forEach(r=>{ const me=r&&N.get(keyOf(r.issue)); if(!me||me.row!==r) return; (Array.isArray(r.waitsOn)?r.waitsOn:[]).forEach(x=>{ if(!x||!Number.isInteger(x.issue)) return;
+  rows.forEach(r=>{ const me=r&&N.get(keyOf(r.issue)); if(!me||me.row!==r||r.spans) return; (Array.isArray(r.waitsOn)?r.waitsOn:[]).forEach(x=>{ if(!x||!Number.isInteger(x.issue)) return;
     const rp=x.repo&&x.repo!==own()?String(x.repo):null, k=keyOf(x.issue,rp); if(!N.has(k)) N.set(k,{key:k,issue:x.issue,repo:rp,row:null,dep:x,order:(rp?1e6:0)+x.issue,deps:[]}); if(!me.deps.includes(k)) me.deps.push(k); }); });
   return N; }
 /* open: its code not merged (a Row not landed, merged or closed; another issue still open and not clear) */
@@ -2827,10 +3021,12 @@ const isOpen=n=>n.row?n.row.state!=="CLOSED"&&!["landed","merged","abandoned","n
 const short=repo=>String(repo).split("/").pop().slice(0,2).toUpperCase();
 function kit(N){ const label=k=>{ const n=N.get(k); return !n?String(k):n.repo?`${short(n.repo)}#${n.issue}`:`#${n.issue}`; };
   const cls=k=>{ const n=N.get(k); return n&&n.row?ROW_CLS[stOf(n.row)]||"st-pending":"st-none"; };
-  const state=k=>{ const n=N.get(k); if(!n) return ""; if(n.row) return STATUS[stOf(n.row)].l; return `no board here · ${n.dep&&n.dep.state==="CLOSED"?closedWord(n.dep)||"closed":"open"}`; };
+  const state=k=>{ const n=N.get(k); if(!n) return ""; if(n.row) return STATUS[stShown(n.row)].l; return `no board here · ${n.dep&&n.dep.state==="CLOSED"?closedWord(n.dep)||"closed":"open"}`; };
   const name=k=>{ const n=N.get(k); if(!n) return esc(k); return n.row?pair(n.issue,n.row.title):ilink(n.issue,n.repo); };
   const word=k=>{ const n=N.get(k); return !n?String(k):n.repo?`${n.repo}#${n.issue}`:`#${n.issue}`; };
   return {label,cls,state,name,word}; }
+/* a roadmap waits on every one of its units, so it is no more an issue waiting: its own waits are left out of the ranking and the drawing */
+const roadmapSaid=()=>(Array.isArray(ROWS)?ROWS:[]).some(r=>r&&r.spans)?`<span>a roadmap waits on all its units, and is not counted as waiting on them</span>`:"";
 function ranked(N,G){ return [...N.values()].filter(isOpen).map(n=>({n,R:W.reach(G,n.key)})).filter(x=>x.R.n>0).sort((a,b)=>b.R.n-a.R.n||b.R.K-a.R.K||G.cmp(a.n.key,b.n.key)); }
 const sel=()=>typeof SELECTION!=="undefined"&&SELECTION?SELECTION:null;
 /* the element focused inside the Tab, found again after a redraw */
@@ -2847,7 +3043,7 @@ function draw(el){ const N=model(), G=W.graph([...N.values()]), rank=ranked(N,G)
   const o={label:T.label,cls:T.cls,state:T.state,name:T.name,centre:c,pick,sel:k=>k,title:`What waits on ${T.word(CENTRE)}, by its longest chain of waits`,aria:(x,k)=>`${T.word(x)}: ${T.state(x)}, ${plural(k,"wait")} from ${T.word(CENTRE)}`};
   const item=x=>{ const k=x.n.key, t=x.n.row?`<span data-issue-title="${esc(x.n.issue)}">${codeOnly(x.n.row.title)}</span>`:esc(T.word(k));
     return `<li><button type="button" class="wait-rank-button" data-centre="${esc(k)}" data-sel-key="${esc(k)}" aria-current="${k===CENTRE}"><span class="n">${esc(T.label(k))}</span><span class="t">${t} <small>${esc(T.state(k))}</small></span><span class="c">${x.R.n}</span><span class="s">${plural(x.R.n,"issue")} waiting · the longest chain ${plural(x.R.K,"wait")}</span></button></li>`; };
-  el.innerHTML=`<p class="lede">The open issues something waits on, ranked by how many wait on each, directly or through others.</p><div class="wait-reach"><ol class="wait-rank" aria-label="Open issues by how many wait on each">${rank.map(item).join("")}</ol><div class="wait-main"><h3>What waits on ${T.name(CENTRE)} <small>${plural(R.n,"issue")} · the longest chain ${plural(R.K,"wait")}</small></h3>${many}<div class="wait-orbits">${W.svg(G,R,L,o)}</div>${W.list(G,R,o)}<div class="legend">${W.legend(G,R,L,o,WSTATE)}</div></div></div>`;
+  el.innerHTML=`<p class="lede">The open issues something waits on, ranked by how many wait on each, directly or through others.</p><div class="wait-reach"><ol class="wait-rank" aria-label="Open issues by how many wait on each">${rank.map(item).join("")}</ol><div class="wait-main"><h3>What waits on ${T.name(CENTRE)} <small>${plural(R.n,"issue")} · the longest chain ${plural(R.K,"wait")}</small></h3>${many}<div class="wait-orbits">${W.svg(G,R,L,o)}</div>${W.list(G,R,o)}<div class="legend">${W.legend(G,R,L,o,WSTATE)}${roadmapSaid()}</div></div></div>`;
   bind(el); restore(el,F); }
 function redraw(){ const d=DISPLAYS.find(x=>x.id===ID); if(d){ d.stale=true; drawDisplays(); } }
 function choose(k){ const S=sel(); if(S&&!S.many&&S.key===k&&S.from===ID){ selectKey(null); inspectClear(); } else selectKey(k,ID); redraw(); }
@@ -2916,7 +3112,11 @@ function rrSlots(run,slots,o){ const ps=rrPasses(run); if(!ps.length) return `<s
     const d=o.result(p), nm=passName(p.pass!=null?p.pass:i+1); said.push(`${nm}: ${d.l}`); return `<i class="runrows-slot ${dEsc(d.c)}" title="${dEsc(`${nm}: ${d.l}`)}"><b aria-hidden="true">${dEsc(d.g)}</b></i>`; }).join("");
   let counts=""; try{ if(typeof slotBarFindings==="function") counts=slotBarFindings(ps,n,{none:p=>!!o.none(p),running:()=>false}); }catch(e){ counts=""; }
   return `<div class="runrows-slots"><div class="runrows-slotbar" role="img" aria-label="${dEsc(`${PASS_NAME}s: ${said.join("; ")}`)}">${cells}</div>${counts}</div>`; }
-function rrFindings(p){ const f=rrRun(p.findings)?Object.entries(p.findings).filter(([,n])=>rrInt(n)):[]; if(!f.length) return p.verdict==="running"?"":"findings not recorded";
+/* a pass's findings in the inspector: its findings line (GUIDANCE.md §4, "A qa pass is named "Quality Review N""), the count, then the
+   severities, then the kinds, in the words the findings' own slot gives (passFindingCounts(), findingsLineText()); in a tree without that
+   slot, the count and the kinds */
+function rrFindings(p){ if(typeof passFindingCounts==="function"&&typeof findingsLineText==="function"){ const F=passFindingCounts(p); return F.state==="running"?"":F.state==="uncounted"?"findings not recorded":findingsLineText(F); }
+  const f=rrRun(p.findings)?Object.entries(p.findings).filter(([,n])=>rrInt(n)):[]; if(!f.length) return p.verdict==="running"?"":"findings not recorded";
   const ORDER=["documentation","test","code"], r=k=>{ const i=ORDER.indexOf(k); return i<0?ORDER.length:i; }, t=f.reduce((s,[,n])=>s+n,0), kinds=f.filter(([,n])=>n>0).sort((a,b)=>r(a[0])-r(b[0]));
   return `${t} finding${t===1?"":"s"}${kinds.length?` (${kinds.map(([k,n])=>`${k} ${n}`).join(", ")})`:""}`; }
 /* the groups in the order of their first landing, each group's runs in the order they landed (a run with no landing time recorded after
@@ -2977,9 +3177,9 @@ function rrWire(el){ if(el.__rrWired) return; el.__rrWired=true;
    named under the Rows; a tracking issue's Row never (its units' runs are its record), nor an issue with no board (it has no run record) */
 function rrWorkEntries(){ const rows=Array.isArray(ROWS)?ROWS:[], road=Array.isArray(B.roadmap)?B.roadmap:[], grps=Array.isArray(B.groups)?B.groups:[], repo=B.repo||"";
   const byN=new Map(rows.map(r=>[r.issue,r]));
-  const roadParent=n=>{ const m=road.find(x=>(x.items||[]).some(i=>i&&i.issue===n)); return m?m.issue:null; };
+  const roadParent=n=>{ const m=road.find(x=>!x.spans&&(x.items||[]).some(i=>i&&i.issue===n&&!i.repo)); return m?m.issue:null; };
   const parentOf=n=>{ const r=byN.get(n); return r&&r.parent!=null?r.parent:roadParent(n); };
-  const issueTitle=n=>{ const r=byN.get(n); if(r&&r.title) return r.title; const m=road.find(x=>x.issue===n); if(m&&m.title) return m.title; for(const x of road){ const i=(x.items||[]).find(y=>y&&y.issue===n); if(i&&i.title) return i.title; } return null; };
+  const issueTitle=n=>{ const r=byN.get(n); if(r&&r.title) return r.title; const m=road.find(x=>x.issue===n); if(m&&m.title) return m.title; for(const x of road){ const i=(x.items||[]).find(y=>y&&y.issue===n&&!y.repo); if(i&&i.title) return i.title; } return null; };
   const head=n=>{ const t=issueTitle(n); if(t) return pair(n,t); const g=grps.find(x=>x.issue===n); return `${ilink(n)}${g&&g.title?` ${codeOnly(g.title)}`:""}`; };
   const groups=new Map(), groupOf=n=>{ const k=n==null?"none":String(n); if(!groups.has(k)){ const gp=n==null?null:parentOf(n); groups.set(k,n==null?{key:k,head:"Not part of a tracking issue",sub:""}:{key:k,head:head(n),sub:gp!=null&&gp!==n?`part of ${ilink(gp)}`:""}); } return groups.get(k); };
   const result=r=>p=>{ const k=qaKey(r,p), d=QA[k]||QA.none; return {c:d.c+(d.d?" dashed":""),g:d.g,l:d.l,desc:k==="none"?`a ${REVIEW} recorded as running on a landed run: no verdict on record`:k==="running"?`the ${REVIEW} running now`:`a ${REVIEW}'s verdict, by its ${PASS_NAME} number`}; };

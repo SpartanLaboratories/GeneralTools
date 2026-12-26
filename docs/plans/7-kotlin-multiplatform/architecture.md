@@ -6,30 +6,36 @@
   - [SpartanLaboratories/GeneralTools#8](https://github.com/SpartanLaboratories/GeneralTools/issues/8),
     *"Read-only views for Point and Square so libraries can expose geometry without copying"*,
     which the built box model resolves.
-  - The issues the remaining work resolves:
-    [#21](https://github.com/SpartanLaboratories/GeneralTools/issues/21) (the module split, with
-    [#17](https://github.com/SpartanLaboratories/GeneralTools/issues/17), the root artifact for plain
-    Maven, folded in),
+  - The issues its landed units resolve:
+    [#26](https://github.com/SpartanLaboratories/GeneralTools/issues/26) (kotlin-logging 8.0.7),
     [#20](https://github.com/SpartanLaboratories/GeneralTools/issues/20) (kotlin-logging in the JVM
-    sources),
+    sources), [#24](https://github.com/SpartanLaboratories/GeneralTools/issues/24) (the version
+    catalog) and [#25](https://github.com/SpartanLaboratories/GeneralTools/issues/25) (convention
+    plugins).
+  - The issues its remaining units resolve:
+    [#21](https://github.com/SpartanLaboratories/GeneralTools/issues/21) (the module split);
+    [#41](https://github.com/SpartanLaboratories/GeneralTools/issues/41) (the build's move onto the
+    organization's build framework), which also settles
     [#23](https://github.com/SpartanLaboratories/GeneralTools/issues/23) (the Java floor),
-    [#24](https://github.com/SpartanLaboratories/GeneralTools/issues/24) (the version catalog),
-    [#25](https://github.com/SpartanLaboratories/GeneralTools/issues/25) (convention plugins) and
-    [#26](https://github.com/SpartanLaboratories/GeneralTools/issues/26) (kotlin-logging 8.0.7).
+    [#17](https://github.com/SpartanLaboratories/GeneralTools/issues/17) (the root artifact for plain
+    Maven) and [#40](https://github.com/SpartanLaboratories/GeneralTools/issues/40) (the POM's
+    address); [#30](https://github.com/SpartanLaboratories/GeneralTools/issues/30) (the review of the
+    built units); and [#31](https://github.com/SpartanLaboratories/GeneralTools/issues/31) (the
+    release).
 - **Designs:** release `3.0.0` (a major version), published as one set of three modules:
   `GeneralTools-core` (Kotlin Multiplatform: `jvm`, `js`, `wasmJs`), `GeneralTools-desktop` (JVM) and
   a source-less `GeneralTools` umbrella over both. `Color`, the geometry package and the
   platform-neutral `Misc` helpers are common code; the listed set of API breaks; an immutable box
   copy and primitive box accessors for #8; import-gated arithmetic operators for `Point` and
   `Dimensions` as the first Supported Extension; a build whose versions live in a version catalog
-  and whose shared configuration lives in convention plugins; a Java floor of 17 guarded in `check`;
-  and the proof and release procedure that goes with them.
+  and whose shared configuration comes from the organization's build framework; a Java floor of 17
+  guarded in `check`; and the proof and release procedure that goes with them.
 - **Baseline:** branch `feat/issue-7-kotlin-multiplatform` at `29dd4ff`. The branch started from
   `master` @ `17d30bc`, whose `src/main` is byte-identical to tag `2.2.0`, and has `master` @
-  `c196d1a` merged in. Its head, `8a04f61`, adds research documents only. `master` stays at the
-  released `2.2.0` until the release landing.
-- **Status:** systems design - implementation plans to follow for the remaining units (section
-  11.2). Seven units of this design are built and are part of the baseline (section 11.1).
+  `c196d1a` merged in. Four units have landed on it since, and it stands at `56d93e9` (section 3.1).
+  `master` stays at the released `2.2.0` until the release landing.
+- **Status:** systems design. Seven of its units are built and are part of the baseline (section
+  11.1), four have landed since, and four remain, each planned in a folder of its own (section 11.2).
 - **Related:**
   - research: [`research/README.md`](research/README.md) and the findings files it links
     (cited below by file name);
@@ -40,7 +46,10 @@
     [`plan-generaltools-breaks.md`](plan-generaltools-breaks.md); what was built against them is in
     [`final-implementation.md`](final-implementation.md), and what the change does to its
     surroundings in [`impact.md`](impact.md);
-  - the design this document replaces:
+  - the order of the remaining units among the releases they wait for:
+    [section 7.2 of the roadmap of the game client's split](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/22-split-game-client/architecture.md#72-generaltools-design-of-300);
+  - the designs this document replaces, the later one first:
+    [`superseded/architecture-2026-12-25.md`](superseded/architecture-2026-12-25.md) and
     [`superseded/architecture-2026-11-22.md`](superseded/architecture-2026-11-22.md);
   - earlier plans: [`../1-color-methods/plan.md`](../1-color-methods/plan.md),
     [`../3-geometry-primitives/plan.md`](../3-geometry-primitives/plan.md),
@@ -51,13 +60,14 @@
 ## 1. Reading guide
 
 Sections 2-5 state what must be true and what is known. Section 6 names the systems: S1 to S10 are
-the systems of the library and its build as they stand on the branch, S11 to S16 the systems the
-remaining work adds. Section 7 wires them, section 8 attaches them to what exists (including a
+the systems of the library and its build as they stand at the baseline, S11 to S16 the systems the
+units after it add. Section 7 wires them, section 8 attaches them to what exists (including a
 verdict for every existing class or file that touches a mechanism 3.0.0 replaces). Section 9 gives
 each public surface its openness and stability tier. Section 11 records the seven built units and
-cuts the remaining work into eight plannable units with a landing order; the order is a constraint,
-because each unit's proof compares the published output before and after it and only holds when one
-thing changes at a time (section 11.2).
+cuts the rest of the work into eight plannable units with a landing order, of which four have landed.
+The order is a constraint, because each unit's proof holds only when one thing changes at a time: a
+unit that restructures the build compares the published output before and after it, and the move onto
+the build framework, which changes every artifact, names each difference beforehand (section 11.2).
 
 ---
 
@@ -82,14 +92,16 @@ thing changes at a time (section 11.2).
    `Logger.time` extension are JVM-only and stay in the core module's JVM source set, on the facade
    class `MiscKt` they share with the common helpers. `UserActions` and its commons-io dependency
    are in `GeneralTools-desktop`, in the unchanged package `com.spartanlabs.generaltools`.
-3. **Kotlin floor.** A JVM consumer on Kotlin 2.2.0 compiles against the JVM artifacts, and a
-   consumer on Kotlin 2.1.20 can read their metadata. Web consumers need Kotlin 2.4. Consumers'
-   slf4j backends keep working.
+3. **Kotlin floor.** A JVM consumer compiles against the JVM artifacts with Kotlin 2.2.0 or later.
+   No earlier compiler can: the library's API carries an annotation of `markers-core`, which requires
+   `kotlin-stdlib` 2.3.0 (section 3.4). A `js` or `wasmJs` consumer needs Kotlin 2.5 or later, the
+   compiler that writes the web artifacts. Consumers' slf4j backends keep working.
 4. **Java floor.** Every JVM artifact runs on Java 17: its classes are class-file major 61 or
    lower, it uses no JDK API newer than 17, and every published JVM variant declares
-   `org.gradle.jvm.version` 17. The floor is one constant, set apart from the JDK that runs the
-   build, and a task in `check` guards it on every module. The released 2.2.0 was class-file major
-   67 and declared `org.gradle.jvm.version` 23, so 3.0.0 lowers the JDK a consumer needs.
+   `org.gradle.jvm.version` 17. The floor is one setting of the build framework, apart from the
+   toolchain that compiles, and the framework's check guards it in `check` on every module. The
+   released 2.2.0 was class-file major 67 and declared `org.gradle.jvm.version` 23, so 3.0.0 lowers
+   the JDK a consumer needs.
 5. **The break set** - these breaks, and no others, each a clean break with no deprecation cycle:
    1. the library is multiplatform and is split into `GeneralTools-core` and `GeneralTools-desktop`;
       `GeneralTools` 3.0.0 is an umbrella over both, so its consumers keep their coordinate;
@@ -122,8 +134,12 @@ thing changes at a time (section 11.2).
     are those of 2.x. `slf4j-api` stays the JVM contract: `Logger.time` keeps its slf4j receiver, and
     consumers keep their backend.
 11. **Build structure.** `gradle/libs.versions.toml` holds the version of every dependency and
-    plugin. The configuration the modules share lives in convention plugins in an included
-    `build-logic` build. The Gradle wrapper stays at 9.0.0.
+    plugin of this repository's own choosing, and the build framework's catalog the versions of what
+    the framework brings. The configuration the modules share comes from the plugins of the
+    organization's build framework, on the Gradle release the framework is tested on. What the
+    framework does not give stays this repository's own: the module layout, the umbrella, the
+    constraint, the `Automatic-Module-Name` entries, the release set, the rehearsal repository and
+    the component-set check.
 12. **API reference.** Every published component's javadoc jar is its Dokka output, generated with
     `failOnWarning`.
 
@@ -135,17 +151,19 @@ thing changes at a time (section 11.2).
     sealed-ness, the opt-in gate and behaviour, and a publication check for the published shape
     (section 11.3).
 14. **Tests.** Every test sits in `com.spartanlabs.testing.<set>.<package>`, one of the named test
-    sets; pure tests run on all three targets; a `-PtestLevel` property selects test sets on every
-    module's test tasks.
+    sets; pure tests run on all three targets; each test set can be run on its own on every module,
+    by the build framework's test sets.
 15. **Landing discipline.** `feat/issue-7-kotlin-multiplatform` is the integration branch. Each
     remaining unit branches from it and lands into it through its own pull request, and `master`
     stays at 2.2.0 meanwhile. After every unit the build passes on every target, and the union of the
     JVM dumps differs from the baseline by exactly the ledger rows. A unit that restructures the
     build leaves the published output identical except where it means to change it, and shows that
-    by comparing the generated publication files before and after.
+    by comparing the generated publication files before and after. The move onto the build framework
+    changes every artifact, so it lists the differences it means to make and compares the list with
+    what it produces.
 16. **Review of the built units.** The seven built units are reviewed as a unit of the remaining
-    work, at their final paths after the module split and before the release: their tests against
-    the named test sets, their code against their plans, and their documentation against the
+    work, at their final paths, on the build that is released, and before the release: their tests
+    against the named test sets, their code against their plans, and their documentation against the
     documentation standard. What the review finds is fixed before the release.
 17. **Release.** One merge of the integration branch into `master` is the 3.0.0 release landing. The
     repository's standing automatic release releases it: one `publishAndReleaseToMavenCentral`
@@ -160,8 +178,8 @@ thing changes at a time (section 11.2).
 **Acceptance criteria** (for the finished release)
 
 - `./gradlew build` is green on all three modules: the core module's `jvmTest`, `jsNodeTest` and
-  `wasmJsNodeTest` and the desktop module's `test` all run, and `checkKotlinAbi` and
-  `verifyJavaFloor` pass wherever they are registered.
+  `wasmJsNodeTest` and the desktop module's `test` all run, the API dump check passes on the core and
+  the desktop module, and the Java floor's check passes on every module.
 - The baseline is the JVM dump of tag `2.2.0` as the Kotlin Gradle plugin lists it (S2, section
   3.4). The union of the core and desktop JVM dumps differs from it only by the rows in section
   11.3.
@@ -169,18 +187,19 @@ thing changes at a time (section 11.2).
   `com.spartanlabs.logging` entry.
 - No main source file obtains a logger from slf4j; the only slf4j type in main code is the receiver
   of `Logger.time`.
-- No dependency or plugin version is written outside `gradle/libs.versions.toml`, and no build
-  script requests a toolchain.
+- No dependency or plugin version is written outside `gradle/libs.versions.toml`, save what only a
+  settings file can name, and no build script requests a toolchain: the build framework's is the only
+  one.
 - A file-repository publication of the landing tree holds exactly the six components
   `GeneralTools`, `GeneralTools-core`, `GeneralTools-core-jvm`, `GeneralTools-core-js`,
   `GeneralTools-core-wasm-js` and `GeneralTools-desktop`, each complete and signed, with the shape
   section 11.3 lists.
-- Against that publication: a Kotlin 2.2.0 JVM project, a Kotlin 2.1.20 JVM project and a plain
-  Maven project each resolve `GeneralTools` 3.0.0 and compile a one-screen usage of `Color`, `Point`,
-  `Rectangle`, `read` and `cropImage`; a Kotlin 2.4 multiplatform project compiles the common types
-  from `GeneralTools-core` in common code and `UserActions` from `GeneralTools-desktop` in its JVM
-  source set; and a Gradle build that also pulls `GeneralTools:2.2.0` through `gametools` 5.1.0 ends
-  with one copy of every GeneralTools class.
+- Against that publication: a Kotlin 2.2.0 JVM project and a plain Maven project each resolve
+  `GeneralTools` 3.0.0 and compile a one-screen usage of `Color`, `Point`, `Rectangle`, `read` and
+  `cropImage`; a Kotlin 2.1.20 JVM project fails to compile it, the recorded case below the floor; a
+  Kotlin 2.5 multiplatform project compiles the common types from `GeneralTools-core` in common code
+  and `UserActions` from `GeneralTools-desktop` in its JVM source set; and a Gradle build that also
+  pulls `GeneralTools:2.2.0` through `gametools` 5.1.0 ends with one copy of every GeneralTools class.
 - The migrated scratch clone of MyGameTools builds against the new artifacts.
 - `CHANGELOG.md` has a `[3.0.0]` section that names every break and every addition and links the
   README's migration notes.
@@ -193,6 +212,20 @@ thing changes at a time (section 11.2).
 
 The baseline is the integration branch at `29dd4ff`. Seven units of this design are built there
 (section 11.1), in the commits `8099065` to `7e171ab`.
+
+**Since the baseline** four units have landed, and the branch stands at `56d93e9`. This section
+describes the baseline; what they changed of it is in their records:
+
+- kotlin-logging is `8.0.7`, and the two JVM files log through it like the common code. `jvmTest`
+  holds 406 tests ([#26](26-kotlin-logging-version/final-implementation.md),
+  [#20](20-jvm-logging/final-implementation.md)).
+- Every version stands in `gradle/libs.versions.toml`, save the toolchain resolver's in the settings
+  file ([#24](24-version-catalog/final-implementation.md)).
+- What modules can share stands in three convention plugins of an included `build-logic` build, the
+  group and the version in `gradle.properties`. The javadoc jars hold Dokka's pages, and a
+  publication can be rehearsed to a directory
+  ([#25](25-convention-plugins/final-implementation.md)).
+- There is a `CHANGELOG.md`.
 
 **What the build proves there.**
 
@@ -311,13 +344,15 @@ SpartanGraphics `50b61e2`; they can drift as those repositories move.
 Each was re-opened at its source (see the verification tables in
 [`research/README.md`](research/README.md)): the facts about Kotlin compatibility, logging,
 behaviour across platforms, API mechanics and tests in October 2026; the facts about kotlin-logging
-8.0.7, the published shape, the build structure and the Java floor on 2026-11-21 and 2026-11-22.
+8.0.7, the published shape, the build structure and the Java floor on 2026-11-21 and 2026-11-22; the
+facts about the organization's build framework, its markers and its compiler, the table's last two
+rows, on 2026-12-25.
 
 | Fact | Source |
 |---|---|
-| Kotlin 2.4.21 is the latest stable Kotlin; KGP 2.4.21 documents Gradle 9.0.0 as supported; vanniktech `0.37.0` is the latest release, needs Gradle 9.0.0 or newer and is documented as tested up to KGP 2.4.0; Dokka `2.3.0` is the latest release | [`kmp-build-and-kotlin-compat.md`](research/kmp-build-and-kotlin-compat.md) F6, [`build-logic-and-version-catalog.md`](research/build-logic-and-version-catalog.md) claims 13, 16, 17 |
+| Kotlin 2.4.21 was the latest stable Kotlin in October 2026; KGP 2.4.21 documents Gradle 9.0.0 as supported; vanniktech `0.37.0` is the latest release, needs Gradle 9.0.0 or newer and is documented as tested up to KGP 2.4.0; Dokka `2.3.0` is the latest release | [`kmp-build-and-kotlin-compat.md`](research/kmp-build-and-kotlin-compat.md) F6, [`build-logic-and-version-catalog.md`](research/build-logic-and-version-catalog.md) claims 13, 16, 17 |
 | A Kotlin compiler reads class metadata up to one minor ahead of itself; the metadata a build writes follows its `languageVersion`; the stdlib a consumer sees comes from the library's own `kotlin-stdlib` requirement | `kmp-build-and-kotlin-compat.md` F1-F3 |
-| `js`/`wasmJs` klibs carry the ABI version of the compiler that built them and `languageVersion` does not lower it, so web consumers need Kotlin 2.4 or newer; `coreLibrariesVersion` cannot be lowered for web compilations | `kmp-build-and-kotlin-compat.md` F4, F5 |
+| `js`/`wasmJs` klibs carry the ABI version of the compiler that built them and `languageVersion` does not lower it, so web consumers need the Kotlin release line that built them or a later one; `coreLibrariesVersion` cannot be lowered for web compilations | `kmp-build-and-kotlin-compat.md` F4, F5 |
 | Kotlin/JS is Stable and Kotlin/Wasm is Beta; klib binary-compatibility guarantees are not finalized | `research/README.md` "Sources reused"; `kmp-build-and-kotlin-compat.md` F7 |
 | kotlin-logging publishes `jvm`, `js`, `wasmJs`; delegates to slf4j on the JVM and to the console elsewhere; its JVM artifact declares no slf4j dependency, so the library that uses it supplies `slf4j-api`; prints one startup line on first use unless `-Dkotlin-logging.logStartupMessage=false`; `implementation` in `commonMain` is runtime-only on the JVM variant; `KotlinLogging.logger {}` is unreliable on JS/Wasm so logger names are passed explicitly | [`kotlin-logging-adoption.md`](research/kotlin-logging-adoption.md) F1-F9 |
 | kotlin-logging `8.0.7` is the latest release and the organization's one version; its JVM POM requires kotlin-stdlib 2.1.21, as 8.0.4's does, so it raises no consumer's stdlib floor. Every class of kotlin-stdlib 2.2.0, kotlin-logging-jvm 8.0.7, slf4j-api 2.0.16 and commons-io 2.4 is class-file major 61 or lower outside `META-INF/versions/`; kotlin-logging's `module-info.class` is exactly 61, so the floor cannot go below 17 while that dependency stays | `research/README.md`, "Logging" and "Java floor"; `java-floor-on-a-multiplatform-jvm-target.md` F8 |
@@ -333,7 +368,7 @@ behaviour across platforms, API mechanics and tests in October 2026; the facts a
 | A multiplatform root artifact holds no classes for Maven: its POM lists only the common dependencies, and Maven does not read the Gradle module file that redirects to the `-jvm` artifact. Okio 3.18.2, on vanniktech `0.37.0`, rewrites its root POM to depend on its `-jvm` artifact and leaves the module file alone | [`published-shape-after-the-split.md`](research/published-shape-after-the-split.md) F1, claim 8 |
 | vanniktech derives a multiplatform module's artifact ids from the Gradle project name (`<name>`, `<name>-jvm`, `<name>-js`, `<name>-wasm-js`); with `org.jetbrains.kotlin.jvm` or `java-library` it publishes the `java` component as one artifact; `JavadocJar.Dokka(task)` builds the javadoc jar of every publication from that Dokka task | `published-shape-after-the-split.md` F9, F10; `build-logic-and-version-catalog.md` 3.4, 3.5 |
 | One Gradle invocation is one Central deployment: every module's upload registers in one shared build service, which zips and uploads once at the end of the build and drops the deployment if the build fails. The plugin does not check that the set is complete: a module the invocation does not reach is absent from the bundle. A Portal bundle may hold several components, and publish and drop act on the deployment | `published-shape-after-the-split.md` F8, claims 12-15 |
-| A Gradle dependency constraint sets a version requirement without adding the dependency, is transitive, and is published only in Gradle module metadata; `kotlin-stdlib` publishes such constraints on its retired `-jdk7`/`-jdk8` artifacts. Capabilities fail the build when two providers meet and have no POM form | `published-shape-after-the-split.md` F2-F4 |
+| A Gradle dependency constraint sets a version requirement without adding the dependency, is transitive, and reaches a consumer only through Gradle module metadata: the POM holds it as a `dependencyManagement` entry, which a consumer's Maven does not apply; `kotlin-stdlib` publishes such constraints on its retired `-jdk7`/`-jdk8` artifacts. Capabilities fail the build when two providers meet and have no POM form | `published-shape-after-the-split.md` F2-F4 |
 | Maven's dependency `type` defaults to `jar`; Central requires a jar for any packaging other than `pom` and accepts placeholder jars | `published-shape-after-the-split.md` claims 20, 21 |
 | A jar without a module descriptor is an automatic module named by `Automatic-Module-Name`, or else from its file name; two automatic modules that hold the same package cannot be resolved together on the module path, whatever their names | `published-shape-after-the-split.md` F7 |
 | A composite build substitutes `group:name` per project of the included build | `published-shape-after-the-split.md` F10, claim 19 |
@@ -342,6 +377,8 @@ behaviour across platforms, API mechanics and tests in October 2026; the facts a
 | `jvmTarget` fixes the class-file version; `-Xjdk-release` also limits the visible JDK API to that release and must be given the same value as `jvmTarget`. It is an unstable `-X` flag with no typed Gradle option in KGP 2.4.21, it needs the compile JDK's `ct.sym`, and at the `kotlin {}` extension level it reaches the JS compilation, which warns. A toolchain sets the JDK home and the default `jvmTarget` together. Gradle 9.0.0 runs on JDK 17 to 24 | `java-floor-on-a-multiplatform-jvm-target.md` F1-F3, F6, F7 |
 | KGP 2.4.21 never sets `org.gradle.jvm.version` on a multiplatform JVM target; an attribute set on the target reaches its API, runtime and sources variants in the root and the `-jvm` module files. For a module with the Java plugin, Gradle derives the attribute from the Java compile task's `options.release` | `java-floor-on-a-multiplatform-jvm-target.md` F4, F5 |
 | Published `gametools-core` 5.1.0 and `gametools-world` 5.1.0 reference `com/spartanlabs/geometry/Square` at the named sites | `downstream-under-mutable-model.md` 3.3 |
+| The organization's build framework, SpartanLabsBuildFramework 1.0.0, compiles with Kotlin 2.5.0 on a JDK 21 toolchain and is tested on Gradle 9.7.1 alone. Its plugins bring one task per named test set, a Java floor that one setting states and a check in `check` guards, detekt, and an API reference that a public declaration without KDoc fails. It publishes Kotlin/JVM modules only: its plugin for multiplatform modules ([SpartanLabsBuildFramework#15](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15)) is not designed yet | [the framework's README](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/1.0.0/README.md); [`generaltools-build-move.md`](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/22-split-game-client/research/generaltools-build-move.md) F3 |
+| A klib written by Kotlin 2.5.0 is refused by a Kotlin 2.4 compiler, and no option that serves a release changes that. `markers-core` 1.0.0, which holds the organization's `@SupportedExtension`, requires `kotlin-stdlib` 2.3.0 on the JVM: a Kotlin 2.2.0 compiler reads it, a 2.1.20 compiler does not | [`generaltools-build-move.md`](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/22-split-game-client/research/generaltools-build-move.md) F5, claims 1-7 |
 
 Observed in scratch builds of the target layout, outside the repository (Gradle 9.0.0, KGP 2.4.21,
 Dokka 2.3.0, vanniktech 0.37.0; nothing published, signed or uploaded):
@@ -365,17 +402,17 @@ Dokka 2.3.0, vanniktech 0.37.0; nothing published, signed or uploaded):
 
 ## 4. Assumptions
 
-Each is relied on and has not been confirmed. The unit that confirms it is named (section 11.2).
-The assumptions the built units confirmed are facts in section 3.1, and their numbers (A2, A4 to
-A7, A10, A12) are not reused.
+Each is relied on. The unit that confirms it is named (section 11.2), and where a landed unit has
+confirmed it, the last column says so. The assumptions the built units confirmed are facts in
+section 3.1, and their numbers (A2, A4 to A7, A10, A12) are not reused.
 
 **Landing and release.** These four depend on how the repository's version control and its
 standing release treat this issue's units.
 
 | # | Assumption | If false | Confirmed in |
 |---|---|---|---|
-| A13 | The remaining units' branches start from the integration branch and merge into it, not into `master`. The repository's version-control rules cut every topic branch from the default branch and open every pull request against it, so this relies on an exception to those rules for this issue's units. | The integration branch merges into `master` once, with the build's version held at the released `2.2.0` so that the landing releases nothing. The remaining units then branch from `master` and land on it, each with the version still held although `master` carries the breaks, and the `release` unit's landing is the one that sets `3.0.0`. That trades one exception (the branch a unit targets) for a hold on the version at every later landing, and `master` stops matching the published 2.2.0 before 3.0.0 exists. Section 11.4's rehearsal and release are unchanged. | before `kotlin-logging-version` starts |
-| A14 | A landing into the integration branch moves no version: `3.0.0` is already set on the branch and is released once. Each landing's CHANGELOG entry collects under `[Unreleased]`. A pull request into a branch that is not the default branch closes no issue, so the units' issues close at the release landing or by hand. | If a landing into the integration branch is treated as a release candidate, nothing may be published from it; the version is then held as in A13's fallback. If the issues must close at each landing, they are closed by hand with a link to the unit's pull request. | each remaining unit's landing |
+| A13 | The remaining units' branches start from the integration branch and merge into it, not into `master`. The repository's version-control rules cut every topic branch from the default branch and open every pull request against it, so this relies on an exception to those rules for this issue's units. | The integration branch merges into `master` once, with the build's version held at the released `2.2.0` so that the landing releases nothing. The remaining units then branch from `master` and land on it, each with the version still held although `master` carries the breaks, and the `release` unit's landing is the one that sets `3.0.0`. That trades one exception (the branch a unit targets) for a hold on the version at every later landing, and `master` stops matching the published 2.2.0 before 3.0.0 exists. Section 11.4's rehearsal and release are unchanged. | held: the four landed units were cut from the integration branch and merged into it |
+| A14 | A landing into the integration branch moves no version: `3.0.0` is already set on the branch and is released once. Each landing's CHANGELOG entry collects in the section of the branch's unreleased work, `[Unmerged: #7]` (section 8.1). A pull request into a branch that is not the default branch closes no issue, so the units' issues close at the release landing or by hand. | If a landing into the integration branch is treated as a release candidate, nothing may be published from it; the version is then held as in A13's fallback. If the issues must close at each landing, they are closed by hand with a link to the unit's pull request. | held for the four landed units; each remaining unit's landing |
 | A15 | The standing release treats the release landing as one candidate that holds all three modules, reads the one version they share from wherever the build keeps it, and releases them in one `publishAndReleaseToMavenCentral` invocation. | The build makes the set complete without relying on which modules the invocation names (S16), so a release that names one module still uploads all six components. If the release cannot read the shared version from `gradle.properties`, the version moves to the place it reads, still written once for all modules. | `release` (rehearsal dry run, then the release) |
 | A16 | This issue's planning documents ride the integration branch and reach `master` with the release landing. | They cannot reach `master` sooner through this branch, because a pull request of it carries its code. If they must, they are copied to a documents-only branch cut from `master`, and the two copies are reconciled at the release landing. | `release` |
 
@@ -383,27 +420,28 @@ standing release treat this issue's units.
 
 | # | Assumption | If false | Confirmed in |
 |---|---|---|---|
-| A3 | A Kotlin 2.2.0 JVM consumer and a Kotlin 2.1.20 JVM consumer compile against `GeneralTools` 3.0.0 (the core JVM artifact and the desktop artifact), built with KGP 2.4.21 at language 2.2 with `api(kotlin-stdlib:2.2.0)`. The Kotlin metadata flags the 2.4.21 compiler writes differently for data classes' generated members are not decoded; this check covers them. | The language/API pin or the stdlib pin is wrong; the pins move before the release landing. | `release` (smoke matrix) |
-| A8 | The published module file of `GeneralTools-core-jvm` shows kotlin-logging only in the runtime variant, slf4j-api in the API variant, and a `kotlin-stdlib` requirement of 2.2.0. | The dependency scopes in `commonMain`/`jvmMain` are corrected. | `kotlin-logging-version` (publication comparison), `release` |
-| A9 | vanniktech `0.37.0` signs and publishes all six components of the three modules with the keyring-file signing properties and Gradle's configuration cache. Its behaviour for a source-less JVM module and for several modules in one deployment is read from its source, not run. | The signing properties or the cache setting change; no source change. | `release` (rehearsal) |
+| A3 | A Kotlin 2.2.0 JVM consumer compiles against `GeneralTools` 3.0.0 (the core JVM artifact and the desktop artifact), written by the build framework's Kotlin 2.5.0 at a language version of 2.3 or lower, with the `kotlin-stdlib` 2.3.0 that `markers-core` requires on its classpath. The Kotlin metadata flags a later compiler writes differently for data classes' generated members are not decoded; this check covers them. | The language and API version or the stdlib requirement is wrong; they move before the release landing. | `release` (smoke matrix) |
+| A8 | The published module file of `GeneralTools-core-jvm` shows kotlin-logging only in the runtime variant and slf4j-api in the API variant, and its `kotlin-stdlib` requirement is one a Kotlin 2.2.0 compiler reads: 2.2.0 until the build stands on the framework, at most 2.3.0 from then on (S1). | The dependency scopes in `commonMain`/`jvmMain` are corrected. | confirmed for the single module by `kotlin-logging-version`; `module-split`, `build-framework` and `release` read it again for `GeneralTools-core-jvm` |
+| A9 | The build framework's publishing plugin, over vanniktech, signs and publishes all six components of the three modules, with Gradle's configuration cache. The framework documents a signing key in memory; that the key-ring file this build has signed with works through it is not established. The behaviour for a source-less JVM module and for several modules in one deployment is read from the plugins' sources, not run. | The signing properties or the cache setting change; no source change. | `build-framework` (signed rehearsal), `release` (rehearsal) |
 | A11 | The downstream line counts in section 3.3 still describe the downstream repositories' current heads. | The throwaway migration in `release` reports the real number; the notes quote it. | `release` |
-| A17 | The desktop module publishes a `kotlin-stdlib` requirement of 2.2.0. The Kotlin/JVM plugin adds `kotlin-stdlib` at its own version, 2.4.21, unless the module declares one; a scratch Kotlin/JVM module resolved `2.2.0 -> 2.4.21` (`java-floor-on-a-multiplatform-jvm-target.md` F8). An explicit declaration is expected to replace the plugin's default there, as it does in the multiplatform module. | A consumer on Kotlin 2.2.0 or 2.1.20 would get a 2.4 stdlib through `GeneralTools-desktop` and fail to read it. The plugin's default stdlib dependency is switched off for the desktop module, or its `coreLibrariesVersion` is lowered, which a JVM-only module allows. | `module-split` (publication check), `release` (smoke matrix) |
-| A18 | Gradle writes the umbrella's and the desktop module's dependency on the multiplatform core project as the root coordinate `GeneralTools-core`, in the POM and in the module file. | The POM rewrite that points Maven at `GeneralTools-core-jvm` moves from the core root's POM to the POMs that name the core. | `module-split` (publication check) |
+| A17 | The desktop module publishes a `kotlin-stdlib` requirement of 2.2.0. The Kotlin/JVM plugin adds `kotlin-stdlib` at its own version, 2.4.21, unless the module declares one; a scratch Kotlin/JVM module resolved `2.2.0 -> 2.4.21` (`java-floor-on-a-multiplatform-jvm-target.md` F8). An explicit declaration is expected to replace the plugin's default there, as it does in the multiplatform module. | A consumer on Kotlin 2.2.0 would get a 2.4 stdlib through `GeneralTools-desktop` and fail to read it. The plugin's default stdlib dependency is switched off for the desktop module, or its `coreLibrariesVersion` is lowered, which a JVM-only module allows. | `module-split` (publication check), `release` (smoke matrix) |
+| A18 | Gradle writes the umbrella's dependency on the multiplatform core project as the root coordinate `GeneralTools-core`, in the POM and in the module file. The desktop module's module file names the root too, while the Kotlin plugin writes `GeneralTools-core-jvm` into its POM. | The POM rewrite that points Maven at `GeneralTools-core-jvm`, which comes with `build-framework`, applies to the POMs that name the core and not to the core root's. | `module-split` (publication check) |
 | A19 | A constraint declared on the API dependency scope of the core module's `jvm` target is published in the API and runtime variants of `GeneralTools-core-jvm`, and reaches a consumer that resolves through the root module file. No published multiplatform library was found that does this. | The constraint is declared on the configuration that does publish it. If none does, the desktop module alone carries it, and a graph that holds `GeneralTools-core` and `GeneralTools:2.2.0` without the desktop module is covered by the migration notes only. | `module-split` (publication check), `release` (mixed-graph smoke case) |
-| A20 | Kotlin 2.2.0 and 2.1.20 compilers see the top-level functions of the one package `com.spartanlabs.generaltools` from two jars (`MiscKt` in the core JVM jar, `UserActionsKt` in the desktop jar), each through its own `.kotlin_module` file. | The two modules' Kotlin module names are set apart explicitly; if that is not enough, the placement of `UserActions` is reopened before the release. | `release` (smoke matrix) |
+| A20 | A Kotlin 2.2.0 compiler sees the top-level functions of the one package `com.spartanlabs.generaltools` from two jars (`MiscKt` in the core JVM jar, `UserActionsKt` in the desktop jar), each through its own `.kotlin_module` file. | The two modules' Kotlin module names are set apart explicitly; if that is not enough, the placement of `UserActions` is reopened before the release. | `release` (smoke matrix) |
 | A21 | The umbrella's sources jar can be folded from the core module's JVM sources variant, common sources included, and from the desktop module's sources. | The umbrella builds its sources jar from the two modules' source directories directly. The entry-count check (S14) holds either way. | `module-split` |
-| A22 | The Central Portal validates the six components: three artifact names that are new in the namespace, and an umbrella whose class jar and sources jar hold no class. Sonatype documents publish and drop per deployment, so one failing component is taken to fail the whole deployment. | A failed validation drops the deployment and publishes nothing. The cause is fixed by a landing on `master` that moves no version, and the release is started again. If the Portal published part of a deployment, the missing components would be released at once in a second deployment of the same version. | `release` |
+| A22 | The Central Portal validates the six components: five artifact names that are new in the namespace, and an umbrella whose class jar and sources jar hold no class. Sonatype documents publish and drop per deployment, so one failing component is taken to fail the whole deployment. | A failed validation drops the deployment and publishes nothing. The cause is fixed by a landing on `master` that moves no version, and the release is started again. If the Portal published part of a deployment, the missing components would be released at once in a second deployment of the same version. | `release` |
 | A23 | No consumer puts GeneralTools on the Java module path. The core JVM jar and the desktop jar share a package, so the two cannot be resolved there together (section 12). | A consumer that needs both on the module path keeps the desktop jar on the class path. Removing the limit needs `UserActions` in a package of its own, a source and binary break for a later major. | not confirmed by this work; the migration notes state the limit |
 
 **The build.**
 
 | # | Assumption | If false | Confirmed in |
 |---|---|---|---|
-| A24 | The as-built KDoc generates no Dokka warning, as it did in a scratch copy of the target layout. | `convention-plugins` corrects the KDoc that warns; a comment-only change with no effect on the dumps. | `convention-plugins` |
-| A25 | The web test tasks behave under the test-set convention as they do under today's script block; the scratch build compiled the web targets and did not run their tests. | The convention is corrected until `jsNodeTest` and `wasmJsNodeTest` run the same 354 tests each and `-PtestLevel` selects on them. | `convention-plugins` |
-| A26 | `-Xjdk-release=17` is effective on the JDKs the build runs on: CI's Temurin 17, where the compiler skips it because the JDK is the floor, and a maintainer's newer JDK, which must ship `ct.sym`. | A JDK without `ct.sym` fails the build loudly. If the flag stops working in a later Kotlin, the guard still holds the class-file version, and CI on JDK 17 still fails on a newer JDK API. | `java-floor` |
-| A27 | In build scripts and convention plugins, imports of the Gradle API count as third party and imports of the Kotlin Gradle plugin and the publishing plugin as the file's intended function, under the organization's import grouping, which gives no example for build scripts. | Only the region comments of those files change. | `convention-plugins` |
-| A28 | Having a Central-bound task of any one module also run the other two modules' staging and upload-registration steps registers all three modules with the publishing plugin's shared service, whichever module an invocation names, without a task depending on itself. This is read from the plugin's source; an upload is the only run that shows it end to end. | The task-graph check still fails a Central-bound invocation whose graph does not hold every member of the release set, before anything is uploaded, and the release names all three modules' Central-bound tasks itself. | `module-split` (task graph of a dry run), `release` |
+| A24 | The as-built KDoc generates no Dokka warning, as it did in a scratch copy of the target layout. | `convention-plugins` corrects the KDoc that warns; a comment-only change with no effect on the dumps. | confirmed by `convention-plugins` |
+| A25 | The web test tasks behave under the test-set convention as they do under today's script block; the scratch build compiled the web targets and did not run their tests. | The convention is corrected until `jsNodeTest` and `wasmJsNodeTest` run the same 354 tests each and `-PtestLevel` selects on them. | confirmed by `convention-plugins` |
+| A26 | The build framework's one floor setting reaches a multiplatform `jvm` target as it reaches a Kotlin/JVM module: the class-file version, the limit on the JDK API and the published `org.gradle.jvm.version`, compiled on the framework's JDK 21, which must ship `ct.sym`. | This repository's own build logic sets what is missing on the `jvm` target, as S13 describes it: `jvmTarget` with `-Xjdk-release`, and the attribute. | `build-framework` |
+| A27 | In build scripts and convention plugins, imports of the Gradle API count as third party and imports of the Kotlin Gradle plugin and the publishing plugin as the file's intended function, under the organization's import grouping, which gives no example for build scripts. | Only the region comments of those files change. | confirmed by `convention-plugins`, whose files are grouped this way |
+| A28 | Having a Central-bound task of any one module also run the other two modules' staging and upload-registration steps registers all three modules with the publishing plugin's shared service, whichever module an invocation names, without a task depending on itself. This is read from the plugin's source; an upload is the only run that shows it end to end. | The task-graph check still fails a Central-bound invocation whose graph does not hold every member of the release set, before anything is uploaded, and the release names all three modules' Central-bound tasks itself. | `module-split` (task graph of a dry run); `build-framework`, on the framework's publishing plugin; `release` |
+| A31 | The build framework's plugin for multiplatform modules gives what this build needs of it: `wasmJs` beside `js`, the root POM rewritten for plain Maven, the dump of the web API, the named test sets on the web test tasks, and umbrella checks that see a multiplatform module's sources. It is not designed yet (section 3.4). | What it does not give is built in `build-framework` as this repository's own, by the mechanisms S2, S13, S14 and S16 describe. | `build-framework` |
 
 **Outside this repository.**
 
@@ -423,8 +461,9 @@ standing release treat this issue's units.
   web targets. Such a project declares `GeneralTools-core` there.
 - Java module descriptors (`module-info`), and moving `UserActions` to a package of its own so that
   core and desktop could share the module path.
-- A toolchain for the build, a bill of materials, a published test-fixtures artifact, and tests of
-  the convention plugins that drive a build (the publication comparison covers what those would).
+- A toolchain of this repository's own beside the build framework's, a bill of materials, a published
+  test-fixtures artifact, and tests of the build logic that drive a build (the publication comparison
+  covers what those would).
 - Anything on the Maven side that enforces one copy of the classes; Maven consumers get a migration
   note.
 - The rest of the API-documentation standard: the Dokka job in CI, the project site, the Pages
@@ -477,21 +516,31 @@ standing release treat this issue's units.
 ## 6. System inventory
 
 Sixteen systems. Each has one responsibility; "owns" lists what lives there, "not" what it
-explicitly does not do. S1 to S10 exist on the branch; where the remaining work changes one, its
-entry says so and names the unit (section 11.2). S11 to S16 are new.
+explicitly does not do. S1 to S10 exist at the baseline; where a later unit changes one, its entry
+says so and names the unit (section 11.2). S11 to S16 are new. Where a system takes one form on this
+repository's own convention plugins and another on the organization's build framework, its entry
+states both: the first holds until `build-framework` lands, and the second is what 3.0.0 is released
+from.
 
 ### S1. Target and compatibility configuration
 
 - **Responsibility:** state what each module compiles for and against: its targets, the Kotlin
   floor, the dependencies of each source set, and how tests are selected.
-- **Placement:** built in the root `build.gradle.kts`. The remaining work moves the versions into
-  the catalog (S11) and the shared settings into the convention plugins (S12) without changing
-  their values; a module script keeps only what is its own.
+- **Placement:** built in the root `build.gradle.kts`. The units after the baseline move the versions
+  into the catalog (S11) and the shared settings into convention plugins without changing a value,
+  and then onto the build framework's plugins (S12), where the compiler and its settings change. A
+  module script keeps only what is its own.
 - **Owns:**
   - the Kotlin pins: `languageVersion` and `apiVersion` exactly 2.2 on the `kotlin {}` extension;
     `api(kotlin-stdlib:2.2.0)` in every module that compiles Kotlin (`commonMain` of the core
     module, `main` of the desktop module); `coreLibrariesVersion` is not lowered in the
-    multiplatform module;
+    multiplatform module. On the build framework, whose compiler is Kotlin 2.5.0, they become its
+    settings for the language version, the API version and the consumer floor
+    ([SpartanLabsBuildFramework#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68)).
+    `build-framework` settles their values under one bound: a Kotlin 2.2.0 compiler reads the result,
+    so neither the language version nor the `kotlin-stdlib` requirement goes above 2.3. Kotlin 2.5.0
+    deprecates language version 2.2, and with `markers-core` in the API (S4) staying below 2.3 keeps
+    no consumer;
   - targets of the core module: `jvm()`, `js { nodejs() }`,
     `@OptIn(ExperimentalWasmDsl::class) wasmJs { nodejs() }`;
   - the web stdlib line: the web source sets declare `api(kotlin-stdlib)` at the plugin's version.
@@ -501,18 +550,21 @@ entry says so and names the unit (section 11.2). S11 to S16 are new.
     web variants is the shape Okio publishes
     ([`kmp-build-and-kotlin-compat.md`](research/kmp-build-and-kotlin-compat.md), recommendation).
     The plugin also adds `kotlin-dom-api-compat` at its own version to the `js` compilation, so the
-    published `js` variant depends on `kotlin-dom-api-compat:2.4.21` too; a Kotlin/JS consumer's own
-    plugin adds the same artifact;
+    published `js` variant depends on that too; a Kotlin/JS consumer's own plugin adds the same
+    artifact;
   - dependencies that belong to one module, declared in that module's script:
-    - core: `commonMain` `implementation(kotlin-logging)`; `jvmMain` `api(slf4j-api)`;
+    - core: `commonMain` `implementation(kotlin-logging)`, and `api(markers-core)` from
+      `build-framework` on (S4); `jvmMain` `api(slf4j-api)`;
     - desktop: `api` on the core module, `implementation(kotlin-logging)` and
       `implementation(commons-io)` (S14);
     - tests: `kotlin("test")`, and logback for the JVM tests of both modules;
-  - the `-PtestLevel=<set>[,<set>]` filter on every `AbstractTestTask` (test sets `gating`,
-    `component`, `integration`, `deterministic`, `e2e`, `nonfunctional`, `uat`; an unknown set is a
-    build error; `failOnNoMatchingTests = false`; unset runs everything);
-  - CI: `.github/workflows/Build.yml` runs `./gradlew build` on Temurin 17, the floor JDK, with no
-    Node step (the plugin downloads Node).
+  - the selection of test sets (`gating`, `component`, `integration`, `deterministic`, `e2e`,
+    `nonfunctional`, `uat`): the `-PtestLevel=<set>[,<set>]` filter on every `AbstractTestTask` (an
+    unknown set is a build error; `failOnNoMatchingTests = false`; unset runs everything). On the
+    build framework it gives way to one task per set, and `build-framework` settles how a set reaches
+    the web test tasks (A31);
+  - CI: `.github/workflows/Build.yml` runs `./gradlew build` on Temurin 17, with no Node step (the
+    plugin downloads Node). `build-framework` moves it to the JDK the framework compiles on.
 - **Not:** the Java floor (S13); the published shape (S14); any source semantics; any API.
 
 ### S2. API proof harness
@@ -524,11 +576,14 @@ entry says so and names the unit (section 11.2). S11 to S16 are new.
   with `api/GeneralTools.api` (JVM) and `api/GeneralTools.klib.api` (klib, `js` + `wasmJs`). After
   `module-split` both library conventions enable it and each module commits its own dumps:
   `GeneralTools-core/api/GeneralTools-core.api`, `GeneralTools-core/api/GeneralTools-core.klib.api`
-  and `GeneralTools-desktop/api/GeneralTools-desktop.api`. The umbrella has none.
+  and `GeneralTools-desktop/api/GeneralTools-desktop.api`. The umbrella has none. The build
+  framework's Kotlin/JVM plugin checks a dump with binary-compatibility-validator, which lists some
+  members differently (section 3.4); `build-framework` settles which tool each module's `check` runs.
 - **Owns:** the baseline dump: tag `2.2.0` recorded once by binary-compatibility-validator `0.18.2`
   with the tag's own build in a scratch copy (`8099065`), then restated as the plugin's own dump of
   the same classes (`3d25a7e`), both committed before any source or build change. The baseline is
-  always the dump of the tool `check` runs. The restatement was admitted by comparing the class
+  always the dump of the tool `check` runs, so a unit that changes the tool restates the baseline
+  with it. The restatement was admitted by comparing the class
   files of the two builds: the same files, the same members and descriptors, and the one line it
   drops naming a member with the same descriptor and access flags in both builds (section 3.4). S2
   also owns the break ledger (section 11.3), against which the **union** of the modules' JVM dumps
@@ -659,6 +714,11 @@ public operator fun Double.times(dimensions: Dimensions): Dimensions
 
   `import com.spartanlabs.geometry.*` does not bring them in, because Kotlin star imports do not
   reach subpackages.
+- **Changed by the remaining work:** `build-framework` puts `markers-core`'s
+  `com.spartanlabs.annotation.SupportedExtension` on the arithmetic operators in place of the
+  library's own annotation of that name, and removes the library's own. The two document the same
+  tier, and no release holds the library's copy. `markers-core` is an `api` dependency of the core
+  module's common code, because the annotation stands on public declarations.
 - **Not:** no factory hook and no abstract member (no member returns a new `TwoDoubles`); no member
   non-assigning arithmetic; no immutable twin.
 
@@ -753,7 +813,7 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
   (files, URLs, a caller's slf4j logger), not desktop ones. It owns `api(slf4j-api)` in the core
   module's JVM source set, which `Logger.time` needs in its signature and which kotlin-logging needs
   at run time.
-- **Changed by the remaining work:** `jvm-logging` replaces the JVM file's slf4j logger with a
+- **Changed since the baseline:** `jvm-logging` replaced the JVM file's slf4j logger with a
   kotlin-logging logger of the same name. `Logger.time` keeps its slf4j receiver.
 - **Not:** no new function; the other files keep their names, so no other JVM facade moves.
 
@@ -767,7 +827,7 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
   import and every linked call site stay valid.
 - **Owns:** `implementation(commons-io)`, the only place that dependency is visible, and the
   explicit `java.awt.Rectangle` import, which keeps the library's own `Rectangle` out of the file.
-- **Changed by the remaining work:** `jvm-logging` replaces its slf4j logger with a kotlin-logging
+- **Changed since the baseline:** `jvm-logging` replaced its slf4j logger with a kotlin-logging
   logger of the same name.
 - **Not:** no geometry type in its API in 3.0.0 (#14 adds an `AxisAlignedBox` overload later); no
   caller inside the library.
@@ -787,9 +847,10 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
     capability, which has no Maven form.
 - **Owns:** the test set a test belongs to. Common tests carry no slf4j field and no JUnit tag. Test
   names are legal on every target.
-- **Changed by the remaining work:** `jvm-logging` adds log-capture tests for `asURL`, `read` and
-  the `UserActions` functions that run headless, which pin what must not change; `module-split`
-  moves the desktop tests; `built-units-review` audits the whole suite against the named test sets.
+- **Changed since the baseline:** `jvm-logging` added log-capture tests for `asURL`, `read` and the
+  `UserActions` functions that run headless, which pin what must not change.
+- **Changed by the remaining work:** `module-split` moves the desktop tests; `built-units-review`
+  audits the whole suite against the named test sets.
 
 ### S11. Version catalog
 
@@ -797,41 +858,57 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
 - **Placement:** `gradle/libs.versions.toml` (`version-catalog`).
 - **Owns:** the versions: Kotlin 2.4.21; the Kotlin floor 2.2.0, which is both the language and API
   pin and the published `kotlin-stdlib` requirement; Dokka 2.3.0; vanniktech 0.37.0; kotlin-logging
-  8.0.7; slf4j 2.0.16; logback 1.5.13; commons-io 2.4. It owns the library entries and the plugin
-  aliases built from them.
+  8.0.7; slf4j 2.0.16; logback 1.5.13; commons-io 2.4; JUnit and MockK for `build-logic`'s own
+  tests. It owns the library entries and the plugin aliases built from them. From `build-framework`
+  on it holds what this repository chooses itself (kotlin-logging, slf4j, commons-io and the
+  markers), and the build framework's own catalog holds the versions of what the framework brings:
+  Kotlin, Dokka, the publishing plugin and the test libraries.
 - **Read by:** module and root scripts through the generated `libs` accessors; the convention
   plugins through the catalog's string API behind one small helper that names a missing alias;
   `build-logic`'s own build script, which turns the plugin aliases into its dependencies, so each
   plugin version exists once.
 - **Not:** the Gradle version (the wrapper's), the Java floor (S13, a property of the output and not
   of a dependency), the CI action versions, or the project's own version. A settings file cannot
-  read a catalog, so until `java-floor` removes the toolchain resolver its version stays a literal
-  in `settings.gradle.kts`, the one version outside the catalog.
+  read a catalog, so what it applies keeps a literal version in `settings.gradle.kts`: the toolchain
+  resolver, and from `build-framework` on the one version of the build framework.
 
 ### S12. Build logic
 
 - **Responsibility:** hold every piece of build configuration that more than one module needs, once,
-  as convention plugins the modules apply.
-- **Placement:** an included build, `build-logic/`, brought in through
-  `pluginManagement { includeBuild("build-logic") }`. Precompiled script plugins are the entry
-  points; logic that deserves a name or a test is a plain Kotlin class beside them
-  (`convention-plugins`; the JVM-library convention arrives with its first module in
-  `module-split`).
-- **Owns:**
+  as plugins the modules apply.
+- **Placement:** two forms, one after the other.
+  - **This repository's own conventions**, an included build, `build-logic/`, brought in through
+    `pluginManagement { includeBuild("build-logic") }`. Precompiled script plugins are the entry
+    points; logic that deserves a name or a test is a plain Kotlin class beside them
+    (`convention-plugins`; the JVM-library convention arrives with its first module in
+    `module-split`, in the least form that module needs).
+  - **The plugins of the organization's build framework**, applied from Maven Central, which take the
+    conventions' place (`build-framework`): the plugin for multiplatform modules
+    ([SpartanLabsBuildFramework#15](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15))
+    on the core module, the Kotlin/JVM library plugin on the desktop module, and the publishing
+    plugin on both.
+- **Owns**, in the conventions:
   - a **publishing convention**: the publishing plugin, signing of every publication, the shared POM
     metadata, Dokka with `failOnWarning` (S15) and the rehearsal repository (S16). It is
     platform-neutral: each library convention states its own platform and javadoc jar, because that
     call needs the Kotlin plugin applied first;
   - a **multiplatform-library convention**, applied by the core module: S1's pins and targets,
-    `explicitApi()`, `abiValidation()`, the test dependencies, the Java floor (S13);
+    `explicitApi()`, `abiValidation()`, the test dependencies, the Java level (S13);
   - a **JVM-library convention**, applied by the desktop module: the same pins, `explicitApi()`,
-    `abiValidation()`, the test dependencies, the Java floor;
+    `abiValidation()`, the test dependencies, the Java level;
   - a **test-set convention** for `-PtestLevel`, applied by both library conventions, with the
     parsing as a plain function;
   - the shared constants: the Java floor, the Dokka task name, the members of the release set.
+- **Stays this repository's own on the build framework:** what the framework does not give. That is
+  the module layout and the umbrella (the framework's publishing plugin refuses a module without the
+  Kotlin JVM plugin); the check of the umbrella's folded jars, while the framework's own reads
+  `src/main/kotlin` alone and so misses a multiplatform module's sources; the root script's Dokka
+  aggregate; the constraint and the `Automatic-Module-Name` entries (S14); the release set, the
+  rehearsal repository and the component-set assertion (S16); and the CI workflow.
 - **Root project:** an unpublished aggregator with a name of its own. Its script applies both Kotlin
-  plugins with `apply false` and Dokka, and aggregates the two library modules' documentation.
-  `gradle.properties` sets the group, the one version and Dokka's V2 mode.
+  plugins with `apply false` (on the framework, the framework's plugins) and Dokka, and aggregates
+  the two library modules' documentation. `gradle.properties` sets the group, the one version and
+  Dokka's V2 mode.
 - **Not:** a module's own dependencies or coordinates, which stay in its script; the umbrella's
   configuration, which applies `java-library` and the publishing convention only and has no Kotlin
   plugin, so that an empty module gets no ABI dump and no explicit-API rules. It does not use the
@@ -842,26 +919,28 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
 
 - **Responsibility:** make 17 the oldest Java release every JVM artifact runs on, state it once, and
   fail `check` when the built output or its dependencies break it.
-- **Placement:** `build-logic` (`java-floor`): one constant, one registration entry point that every
-  module publishing a JVM variant calls, and the guard task.
+- **Placement:** the build framework's floor, `javaFloor = 17`, stated once for all three modules
+  (`build-framework`, which settles #23).
 - **Owns:**
-  - **compile settings**, both from the constant: `jvmTarget` and `-Xjdk-release` at the same value.
-    In the multiplatform module they sit inside `jvm { compilerOptions }`, so the flag does not
-    reach the web compilations; in the Kotlin/JVM module on the `kotlin {}` extension. The Java
-    compile tasks of the desktop module and the umbrella set `options.release`;
+  - **compile settings**, from the one setting: Kotlin and Java compile for that release, and neither
+    may use a newer JDK API. In the multiplatform module that is the `jvm` target alone, so nothing
+    of it reaches the web compilations;
   - **the published attribute:** `org.gradle.jvm.version` 17 on every published JVM variant. The
-    multiplatform `jvm` target sets `TargetJvmVersion` by hand, because the Kotlin plugin never
-    does; the desktop module and the umbrella get it from `options.release`;
-  - **the guard**, `verifyJavaFloor`, in `check` on all three modules, after WebTools' task. It
-    reads the class-file version of every class in the module's jar and in its main runtime
-    classpath (`META-INF/versions/` excepted) and the `org.gradle.jvm.version` of every published
-    JVM variant. For the umbrella, whose jar holds no class by design, a switch moves the
-    "something was scanned" requirement to the runtime classpath.
-- **No toolchain.** The build requests none, and the toolchain resolver leaves the settings. Gradle
-  9.0.0 itself needs JDK 17 to 24, so the build JDK is never below the floor; CI runs the tests on
-  JDK 17, and a newer local JDK still produces 17 bytecode against the 17 API.
-- **Not:** it does not pick the JDK that runs the build or the tests, and it does not touch the
-  `js` and `wasmJs` compilations.
+    Kotlin plugin never sets it on a multiplatform `jvm` target (section 3.4);
+  - **the guard**, the framework's `verifyJavaFloor`, in `check` on all three modules. It reads the
+    class-file version of every class in the module's jar and on its main runtime classpath, and the
+    `org.gradle.jvm.version` of every published JVM variant. It passes the umbrella, whose jar holds
+    no class by design. That the setting and the guard reach a multiplatform module and the umbrella
+    is A26 and A31.
+- **Toolchain:** the framework's, JDK 21. It compiles and tests; the floor says what the output runs
+  on. This repository requests no other.
+- **Until `build-framework`:** one constant, 17, drives `jvmToolchain`, the `jvmTarget` and the
+  `jvm` target's `TargetJvmVersion` attribute, as `convention-plugins` left them, and the modules
+  that `module-split` adds take the same constant. The output is at 17 and says so, and no newer JDK
+  API is in reach, because JDK 17 is what compiles. Floor and toolchain are one setting there, and
+  nothing in `check` guards the floor.
+- **Not:** it does not pick the JDK that runs Gradle, and it does not touch the `js` and `wasmJs`
+  compilations.
 
 ### S14. Module layout and published shape
 
@@ -872,8 +951,8 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
 
 | Module | Kind | Holds | Depends on | Publishes |
 |---|---|---|---|---|
-| `GeneralTools-core` | Kotlin Multiplatform (`jvm`, `js`, `wasmJs`) | the common code; `MiscJvm.kt` in the JVM source set | kotlin-stdlib 2.2.0 (API), slf4j-api (API, JVM), kotlin-logging (runtime) | `GeneralTools-core` (root), `GeneralTools-core-jvm`, `GeneralTools-core-js`, `GeneralTools-core-wasm-js` |
-| `GeneralTools-desktop` | Kotlin/JVM | `UserActions.kt` | `GeneralTools-core` (API), kotlin-stdlib 2.2.0 (API), kotlin-logging and commons-io (runtime) | `GeneralTools-desktop`, one jar |
+| `GeneralTools-core` | Kotlin Multiplatform (`jvm`, `js`, `wasmJs`) | the common code; `MiscJvm.kt` in the JVM source set | kotlin-stdlib at the Kotlin floor (API, S1), slf4j-api (API, JVM), kotlin-logging (runtime), and from `build-framework` on `markers-core` (API) | `GeneralTools-core` (root), `GeneralTools-core-jvm`, `GeneralTools-core-js`, `GeneralTools-core-wasm-js` |
+| `GeneralTools-desktop` | Kotlin/JVM | `UserActions.kt` | `GeneralTools-core` (API), kotlin-stdlib at the Kotlin floor (API, S1), kotlin-logging and commons-io (runtime) | `GeneralTools-desktop`, one jar |
 | `GeneralTools` | `java-library`, no sources | nothing | `GeneralTools-core` and `GeneralTools-desktop` (API) | `GeneralTools`: an empty jar, a POM and a Gradle module file, in 2.2.0's shape |
 
 - **Owns:**
@@ -888,10 +967,17 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
     both library modules. Because the two modules share a package, a check compares the number of
     source entries in the folded jar with the sum of the two modules', so an entry dropped as a
     duplicate fails the build;
-  - **plain Maven (#17):** the root POM of `GeneralTools-core` is rewritten to hold one compile
-    dependency, on `GeneralTools-core-jvm`. Maven then goes from `GeneralTools` to real classes in
-    two jars, and a Maven consumer of `GeneralTools-core` or `GeneralTools-desktop` alone gets real
-    classes too. The Gradle module files are left as generated;
+  - **plain Maven (#17):** Maven reads the POMs alone. The desktop module's names
+    `GeneralTools-core-jvm` (A18), so a Maven build that declares `GeneralTools` or
+    `GeneralTools-desktop` gets real classes from both modules. The root artifact of
+    `GeneralTools-core` holds no class, and its POM, as the Kotlin plugin generates it, names no
+    artifact that does. That POM is rewritten to hold one compile dependency, on
+    `GeneralTools-core-jvm`: a Maven consumer of `GeneralTools-core` alone then gets real classes
+    too, and `GeneralTools` reaches the core's without the help of the desktop module. The Gradle
+    module files are left as generated. The rewrite comes with `build-framework`, from the
+    framework's plugin where that gives it (A31). Between `module-split` and `build-framework` a
+    Maven build that wants the core alone has to declare `GeneralTools-core-jvm`. Nothing is
+    released in that state;
   - **one copy of the classes:** the JVM variants of `GeneralTools-core` and the variants of
     `GeneralTools-desktop` publish a dependency constraint: `io.github.spartanlaboratories:GeneralTools`
     requires the module's own version. It is a string coordinate read from the one project version,
@@ -919,26 +1005,35 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
   library convention, and the umbrella's script, names the Dokka publication task as the source of
   its javadoc jar; the root script aggregates the library modules and sets `failOnWarning` too
   (`convention-plugins`; the aggregation of two modules and the umbrella's jar arrive with
-  `module-split`).
+  `module-split`). From `build-framework` on the library modules' jars come from the framework's
+  publishing plugin. It generates the reference in `check` and fails on a public declaration without
+  KDoc as well. The root aggregate and the umbrella's jar stay this repository's own (S12).
 - **Owns:** the javadoc jars of all six components. Each of the core module's four carries the same
   Dokka output, with the pages of every target. The umbrella's carries both modules' pages. Two
   page-count checks guard what `failOnWarning` cannot see: one that the root aggregate holds more
   than its chrome pages (it renders empty when the Kotlin plugins are missing from the root's plugin
   classpath, with only a configuration-time warning), and one on the umbrella's jar.
-- **Not:** the Dokka job in CI, the site, the Pages workflow and the branding, which are #19.
+- **Not:** the site, the Pages workflow and the branding, which are #19, with the Dokka job in CI as
+  far as the framework's `check` does not already make it.
 
 ### S16. Publication proof and release set
 
 - **Responsibility:** prove the published shape before anything is uploaded, and make an upload hold
   the whole set or nothing.
 - **Placement:** the publishing convention and the root script. The comparison is a procedure, not
-  a task, and every remaining unit that touches the build runs it, from `kotlin-logging-version`
-  on. `convention-plugins` adds the rehearsal repository; `module-split` adds the release set and
-  the component-set assertion; `release` runs the whole (section 11.4).
+  a task, and every unit that touches the build runs it, from `kotlin-logging-version` on.
+  `convention-plugins` adds the rehearsal repository; `module-split` adds the release set and the
+  component-set assertion; `release` runs the whole (section 11.4). The rehearsal repository, the
+  release set and the assertion stay this repository's own on the build framework, and
+  `build-framework` fits them to its publishing plugin.
 - **Owns:**
   - **the publication comparison:** the generated POM and Gradle module file of every publication,
-    built at one checkout path before and after a unit, compared file by file. It is the proof of
-    every unit that restructures the build (section 11.3);
+    built at one checkout path before and after a unit, compared file by file. A unit that
+    restructures the build is proved by it (section 11.3): the files are identical except where the
+    unit means to change them. `build-framework` cannot be proved by identity, because the compiler,
+    every jar and klib, the web stdlib, a dependency and the POM's metadata all change. It writes the
+    list of the differences it means to make first, and the comparison has to show those and no
+    others;
   - **the rehearsal repository:** a file repository under the root project's build directory that
     the publishing convention defines for every module. One root invocation publishes the whole
     signed set to it, in Maven layout;
@@ -951,8 +1046,9 @@ public fun AxisAlignedBox.toRectangle(): Rectangle     // independent mutable co
   - **the component-set assertion:** a root task that reads the rehearsal repository and fails
     unless it holds exactly the six components, each with its POM, its Gradle module file, its main
     artifact, its sources jar, a javadoc jar that holds Dokka pages, and its signatures, and unless
-    the shape of section 11.3 is there: the constraint, the rewritten root POM, the two
-    `Automatic-Module-Name` entries and `org.gradle.jvm.version` 17 on every JVM variant.
+    the shape of section 11.3 is there: the constraint, the two `Automatic-Module-Name` entries,
+    `org.gradle.jvm.version` 17 on every JVM variant and, once `build-framework` has brought it, the
+    rewritten root POM.
 - **Not:** it does not prove the Portal's validation of the new artifact names, byte identity
   between the rehearsal and the upload, or how the Portal treats one failing component in a
   deployment of several. It uploads nothing itself.
@@ -970,7 +1066,7 @@ flowchart TB
     MV["Plain Maven project<br/>declares GeneralTools"]
     KJ["Multiplatform project,<br/>JVM source set"]
     KC["Multiplatform project,<br/>common code"]
-    WEB["JS / Wasm consumer<br/>Kotlin 2.4+"]
+    WEB["JS / Wasm consumer<br/>Kotlin 2.5+"]
   end
 
   subgraph set["Release set 3.0.0, group io.github.spartanlaboratories"]
@@ -982,6 +1078,7 @@ flowchart TB
     CWASM["GeneralTools-core-wasm-js<br/>klib"]
   end
 
+  MK["markers-core (API)"]
   SL["slf4j-api (API)"]
   KL["kotlin-logging 8.0.7 (runtime)"]
   CIO["commons-io (runtime)"]
@@ -998,6 +1095,9 @@ flowchart TB
   ROOT -- "Gradle: variant by target<br/>Maven: POM dependency" --> CJVM
   ROOT -- "Gradle only" --> CJS
   ROOT -- "Gradle only" --> CWASM
+  CJVM --> MK
+  CJS --> MK
+  CWASM --> MK
   CJVM --> SL
   CJVM --> KL
   DESK --> KL
@@ -1006,13 +1106,15 @@ flowchart TB
   DESK -. "constraint: GeneralTools requires 3.0.0" .-> UMB
 ```
 
-Reading the arrows:
+The diagram is the shape 3.0.0 is released in. `module-split` gives it but for two parts that
+`build-framework` brings, the rewritten root POM (S14) and `markers-core` (S4). Reading the arrows:
 
 - **Every JVM path ends in real classes.** Gradle follows the core root's module file to the variant
-  of the consumer's target. Maven follows the rewritten root POM to `GeneralTools-core-jvm`. Both get
-  the desktop jar through the umbrella.
-- **The umbrella is JVM-only.** Its variants carry the JVM platform attribute, so a `js` or `wasmJs`
-  resolution finds no candidate in it. Common code and web consumers declare `GeneralTools-core`.
+  of the consumer's target. Maven follows the POMs: the rewritten root POM and the desktop module's
+  both name `GeneralTools-core-jvm`. Both get the desktop jar through the umbrella.
+- **The umbrella is JVM-only.** Its variants carry the JVM platform attribute, which its script sets
+  because the module has no Kotlin plugin to set it, so a `js` or `wasmJs` resolution finds no
+  candidate in it. Common code and web consumers declare `GeneralTools-core`.
 - **The dotted arrows add no dependency.** A constraint only takes part when something else brings
   `GeneralTools` into the graph, as a published `gametools` 5.x does at `2.2.0`; it then raises the
   selection to the umbrella of the constraining module's version, which in turn brings core and
@@ -1026,7 +1128,7 @@ Reading the arrows:
 flowchart TB
   subgraph core["GeneralTools-core"]
     subgraph common["commonMain"]
-      GEN["generaltools<br/>Color, Misc (common), markers,<br/>internal failure helper"]
+      GEN["generaltools<br/>Color, Misc (common), opt-in marker,<br/>internal failure helper"]
       VAL["geometry value core<br/>TwoDoubles, Point, Dimensions,<br/>internal equality helpers"]
       ARITH["geometry.arithmetic<br/>import-gated plus, minus,<br/>times, div (Supported Extension)"]
       BOX["box model<br/>AxisAlignedBox, Rectangle,<br/>ImmutableRectangle, CenteredBox"]
@@ -1041,9 +1143,11 @@ flowchart TB
     UA["UserActions<br/>AWT, commons-io"]
   end
 
+  MARK["markers-core<br/>SupportedExtension"]
+
   VAL --> GEN
   ARITH --> VAL
-  ARITH --> GEN
+  ARITH --> MARK
   BOX --> VAL
   QRY --> VAL
   QRY --> BOX
@@ -1057,6 +1161,8 @@ flowchart TB
   queries -> box model -> value core, and the arithmetic package -> value core. Nothing in the library
   imports the arithmetic package; only consumers' files do. The one file-level loop in 2.x
   (`CenteredBox.kt` converting to and from `Square`) stays inside the box model.
+- **The tier annotation comes from outside.** The arithmetic package takes `SupportedExtension` from
+  `markers-core`. Until `build-framework` it takes the library's own, in `generaltools`.
 - **The JVM source set depends on common code, never the reverse.** `MiscJvm.kt` contributes to the
   same JVM facade as `Misc.kt` through `@JvmMultifileClass` and calls the common `profile`; it is
   not referenced from common code.
@@ -1065,6 +1171,8 @@ flowchart TB
   `internal` helpers.
 
 ### 7.3 Build structure
+
+On this repository's own conventions, from `module-split` until `build-framework`:
 
 ```mermaid
 flowchart LR
@@ -1075,7 +1183,7 @@ flowchart LR
     KMP["multiplatform-library<br/>convention"]
     JVM["JVM-library<br/>convention"]
     TST["test-set convention<br/>-PtestLevel"]
-    FLOOR["Java floor (S13)<br/>constant, registration,<br/>verifyJavaFloor"]
+    PINS["shared values<br/>Kotlin pins (S1),<br/>Java floor (S13)"]
     RS["release set (S16)<br/>three members"]
   end
 
@@ -1090,24 +1198,68 @@ flowchart LR
   DESK --> CAT
   KMP --> PUB
   KMP --> TST
-  KMP --> FLOOR
+  KMP --> PINS
   JVM --> PUB
   JVM --> TST
-  JVM --> FLOOR
+  JVM --> PINS
   PUB --> RS
   CORE --> KMP
   DESK --> JVM
   UMB --> PUB
-  UMB --> FLOOR
+  UMB --> PINS
   ROOTP -. "aggregates documentation of" .-> CORE
   ROOTP -. "aggregates documentation of" .-> DESK
   ROOTP -. "reads the rehearsal repository of" .-> UMB
 ```
 
-An arrow reads "applies" or "reads". The catalog is the only source of versions; `build-logic` is the
-only source of shared configuration; a module script holds its own dependencies, coordinates and
-description. `check` on a library module runs its tests, `checkKotlinAbi` and `verifyJavaFloor`;
-`check` on the umbrella runs `verifyJavaFloor` and the two count checks.
+On the build framework, as 3.0.0 is released:
+
+```mermaid
+flowchart LR
+  FCAT["the framework's catalog<br/>Kotlin, Dokka, publishing,<br/>test libraries (S11)"]
+  CAT["gradle/libs.versions.toml<br/>this repository's own<br/>dependencies (S11)"]
+
+  subgraph fw["build framework, from Maven Central (S12)"]
+    FKMP["multiplatform-library<br/>plugin"]
+    FJVM["Kotlin/JVM library<br/>plugin"]
+    FPUB["publishing plugin<br/>signing, POM, API reference,<br/>Java floor guard (S13)"]
+  end
+
+  subgraph own["this repository's own build logic (S12)"]
+    RS["release set and<br/>rehearsal repository (S16)"]
+    UJ["umbrella jars<br/>and their count checks (S14)"]
+  end
+
+  ROOTP["root project<br/>framework plugins apply false,<br/>Dokka aggregate,<br/>component-set assertion"]
+  CORE["GeneralTools-core"]
+  DESK["GeneralTools-desktop"]
+  UMB["GeneralTools"]
+
+  fw --> FCAT
+  CORE --> CAT
+  DESK --> CAT
+  CORE --> FKMP
+  CORE --> FPUB
+  DESK --> FJVM
+  DESK --> FPUB
+  CORE --> RS
+  DESK --> RS
+  UMB --> RS
+  UMB --> UJ
+  ROOTP -. "aggregates documentation of" .-> CORE
+  ROOTP -. "aggregates documentation of" .-> DESK
+  ROOTP -. "reads the rehearsal repository of" .-> UMB
+```
+
+An arrow reads "applies" or "reads". The catalogs are the only source of versions; `build-logic`, and
+after it the framework's plugins, the only source of shared configuration; a module script holds its
+own dependencies, coordinates and description. On the conventions, `check` on a library module runs
+its tests and `checkKotlinAbi`, and on the umbrella the count of the folded sources; the two
+page-count checks need a Dokka run, which is not part of `check`, and run with the tasks that make
+those pages. On the framework, `check` also runs the Java floor's guard on all three modules, and on
+a library module the framework's static analysis and API reference. How the umbrella gets the
+publishing plugin's POM and guard, when that plugin refuses a module without the Kotlin JVM plugin,
+is `build-framework`'s to settle (S12).
 
 ### 7.4 Boundary table
 
@@ -1127,11 +1279,11 @@ description. `check` on a library module runs its tests, `checkKotlinAbi` and `v
 | Umbrella -> core and desktop | module dependency (API) | both modules' whole API | a consumer of `GeneralTools` compiles against everything 2.x's one jar held |
 | Core JVM variant, desktop -> `GeneralTools` | published constraint | a version requirement, no dependency | any `GeneralTools` in a Gradle graph is at least the constraining module's version |
 | S11 -> S12, module scripts | read | versions, library coordinates, plugin aliases | every version is written once |
-| Module script -> S12 | plugin application | the module's targets, pins, tests, publishing, floor | a module applies one library convention and adds only what is its own |
-| S13 -> every module with a JVM variant | registration | compile settings, the published attribute, `verifyJavaFloor` in `check` | the constant is the only place the floor is written |
+| Module script -> S12 | plugin application | the module's targets, pins, tests, publishing, floor | a module applies one library convention, or the framework's library plugin and its publishing plugin, and adds only what is its own |
+| S13 -> every module with a JVM variant | setting | compile settings, the published attribute and, from `build-framework` on, `verifyJavaFloor` in `check` | the floor is written in one place |
 | S1 -> S2 | build wiring | compiled output of every target, per module | `check` runs `checkKotlinAbi`; `updateKotlinAbi` is a deliberate act |
 | Any module's Central-bound task -> the other members of the release set | task dependency | the upload registration of every module | one invocation, one deployment, six components |
-| Library -> consumers | artifact | the six components of section 7.1 | the JVM variants require `kotlin-stdlib` 2.2.0, `slf4j-api` (API, core), kotlin-logging and commons-io (runtime), and declare `org.gradle.jvm.version` 17 |
+| Library -> consumers | artifact | the six components of section 7.1 | the JVM variants require a `kotlin-stdlib` that Kotlin 2.2.0 reads, `markers-core` and `slf4j-api` (API, core), kotlin-logging and commons-io (runtime), and declare `org.gradle.jvm.version` 17 |
 
 There are no events, no callbacks registered with the library, and no background work. The only
 global state is the logging backend's configuration.
@@ -1208,14 +1360,18 @@ classDiagram
 - **Build files.** The one root script becomes a catalog (S11), a `build-logic` build (S12), a root
   aggregator script, and one script per module that holds only what is the module's own.
   `gradle.properties` gains the group, the one version and Dokka's plugin mode. `settings.gradle.kts`
-  includes `build-logic` and the three modules, gives the root project its own name, and loses the
-  toolchain resolver. The Gradle wrapper is untouched.
-- **CI (`.github/workflows/Build.yml`).** No change. `./gradlew build` already means `check` on every
-  project, so it runs each module's tests, `checkKotlinAbi`, `verifyJavaFloor` and the count checks
-  as they appear. Temurin 17 makes CI the place where the JVM tests run on the floor JDK.
-  `-PtestLevel` is not set in CI: every test set runs on every target. CI does not run the Dokka task
-  on its own until #19 adds that job; until then each remaining unit runs the root Dokka task among
-  its own checks, and the rehearsal builds every javadoc jar.
+  includes `build-logic` and the three modules and gives the root project its own name.
+  `build-framework` then replaces the conventions with the framework's plugins, imports the
+  framework's catalog in the settings, and moves the Gradle wrapper from 9.0.0 to the release the
+  framework is tested on. It settles whether the toolchain resolver stays: without one, Gradle does
+  not download the framework's JDK 21 to a machine that has none.
+- **CI (`.github/workflows/Build.yml`).** No change before `build-framework`, which moves the JDK the
+  workflow sets up. `./gradlew build` already means `check` on every project, so it runs each
+  module's tests, `checkKotlinAbi` and the umbrella's source count as they appear, and the
+  framework's checks after the move. No test set is selected in CI: every one runs on every target.
+  CI runs no Dokka task before `build-framework`, whose `check` generates the API reference; until
+  then each unit runs the root Dokka task among its own checks, and the rehearsal builds every
+  javadoc jar.
 - **`.gitattributes`.** The dump rule matches `api/*.api`, which no longer matches once the dumps
   sit in module folders. `module-split` rewrites the rule to match them there and corrects its
   comment: the rule keeps the dumps at LF so that `git diff` stays clean after `updateKotlinAbi`,
@@ -1228,31 +1384,37 @@ classDiagram
     set logs through kotlin-logging; the two JVM logger names);
   - `version-catalog` and `convention-plugins`: Build & test (where versions and shared
     configuration live; the Dokka task);
-  - `java-floor`: the Java requirement and Build & test (no toolchain; any JDK from 17 to 24 builds;
-    `verifyJavaFloor`);
-  - `module-split`: the intro table, Maven coordinates (the six artifacts; `GeneralTools` for JVM
-    builds in Gradle and Maven, `GeneralTools-core` for common code and the web), Modules (which
-    artifact holds what), and the migration rows the split changes: the plain-Maven row, which no
-    longer sends Maven consumers to another artifact; a row for a Maven build that holds
-    `GeneralTools:2.2.0` beside a new artifact, with its `<exclusion>`; a row for the module path;
+  - `module-split`: the intro table, with the compilers 3.0.0 asks of a consumer (requirement 3);
+    Maven coordinates (the six artifacts; `GeneralTools` for JVM builds, `GeneralTools-core` for
+    common code and the web); Modules (which artifact holds what); Build & test (the modules and
+    their dumps); and the migration rows the split changes: the compilers of the JVM and the web
+    rows; the plain-Maven row, which names `GeneralTools`, and `GeneralTools-core-jvm` for a build
+    that wants the core alone, until `build-framework` rewrites the root POM; a row for a Maven build
+    that holds `GeneralTools:2.2.0` beside a new artifact, with its `<exclusion>`; a row for the
+    module path;
+  - `build-framework`: Build & test (the framework's plugins, Gradle release, toolchain, test sets
+    and checks), the Java requirement, and the plain-Maven row, which from then on names
+    `GeneralTools-core` for the core alone;
   - `built-units-review`: corrections the review finds;
   - `release`: the Releasing section, rewritten to the flow of section 11.4, and the final pass over
     the migration notes (who is affected, the clean-break statement, the published-`gametools`
-    warning with the error the rehearsal captured, the kotlin-logging startup-line switch, the web
-    Kotlin 2.4 floor, the equality and `divideBy` numerical notes).
+    warning with the error the rehearsal captured, the kotlin-logging startup-line switch, the web's
+    Kotlin 2.5 floor, the equality and `divideBy` numerical notes).
 
   The rows (symptom, cause, fix) for the built breaks are in the README already; their source is
   [`downstream-under-mutable-model.md`](research/downstream-under-mutable-model.md) 3.8.
-- **CHANGELOG.** `CHANGELOG.md` does not exist. The first remaining landing, `kotlin-logging-version`,
-  creates it in the Keep a Changelog layout with an `[Unreleased]` section, and each landing adds
-  its own entry there. `built-units-review` adds the entries of the built units: the ten breaks and
-  the additions. `release` turns the section into `[3.0.0] - <date>`. The CHANGELOG names each
-  change in a line and links the README's migration notes; it does not repeat a break's symptom,
-  cause or fix.
+- **CHANGELOG.** The first landing after the baseline, `kotlin-logging-version`, created
+  `CHANGELOG.md` in the Keep a Changelog layout with an `[Unreleased]` section, and each landing adds
+  its own entry there. While the work stands on a tracking issue's branch, the organization heads that
+  section with the issue's number, so `module-split` renames it `[Unmerged: #7]`.
+  `built-units-review` adds the entries of the built units: the ten breaks and the additions.
+  `release` turns the section into `[3.0.0] - <date>`. The CHANGELOG names each change in a line and
+  links the README's migration notes; it does not repeat a break's symptom, cause or fix.
 - **Planning documents.** The built units' plans stay beside this document, and each names the
-  single-module paths that were true at its commits. Each remaining unit is a sub-issue of #7 and is
+  single-module paths that were true at its commits. Each later unit is a sub-issue of #7 and is
   planned in a folder of its own, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`, with its own
-  record of consequences. The earlier release plan,
+  record of consequences; an issue another unit settles, as `build-framework` settles #23, #17 and
+  #40, is planned with that unit. The earlier release plan,
   [`superseded/plan-release-2026-11-22.md`](superseded/plan-release-2026-11-22.md), describes a
   staged, hand-run publication of one module; no step of it was run, and the `release` unit's own
   plan replaces it.
@@ -1268,8 +1430,9 @@ Every existing class or file that uses a mechanism 3.0.0 replaces or sits beside
 "In scope" names the unit; "follow-up" names the work and its trigger. The tables down to "Other
 files that touch the new surface" concern the mechanisms of the built units: the units they name
 are built unless a row says otherwise, and their paths and line numbers are those of tag `2.2.0`.
-The tables after them concern the mechanisms of the remaining work, with paths and line numbers at
-`29dd4ff`.
+The tables after them concern the mechanisms of the units after the baseline, with paths and line
+numbers at `29dd4ff`. Four of those units have landed (section 11.2), and the verdicts that name them
+are carried out.
 
 **The 7 slf4j logger fields**
 
@@ -1280,7 +1443,7 @@ The tables after them concern the mechanisms of the remaining work, with paths a
 | `geometry/Segment.kt:6` | In scope: `logging`. |
 | `geometry/Vectors.kt:7` | In scope: `logging`. |
 | `geometry/Intersections.kt:7` | In scope: `logging`. |
-| `generaltools/Misc.kt:22` | Split. The common file logs through kotlin-logging since `evaluateList`, the only common function that logs, moved there (`generaltools-breaks`). The JVM half, `MiscJvm.kt`, still holds an slf4j logger for `asURL` and `read`: in scope, `jvm-logging`. |
+| `generaltools/Misc.kt:22` | Split. The common file logs through kotlin-logging since `evaluateList`, the only common function that logs, moved there (`generaltools-breaks`). The JVM half, `MiscJvm.kt`, held an slf4j logger for `asURL` and `read`: in scope, `jvm-logging`. |
 | `generaltools/UserActions.kt:17` | In scope: `jvm-logging`. One logging API in every source set, so code that later moves into common code needs no change. |
 
 **The 12 failure sites**
@@ -1368,11 +1531,11 @@ length.
 | `build.gradle.kts:16-17` (the Kotlin and publishing plugins) | In scope: `version-catalog`, as plugin aliases. |
 | `build.gradle.kts:29-30` (the language floor and the `kotlin-stdlib` floor) | In scope: `version-catalog`. One catalog version feeds both. |
 | `build.gradle.kts:74`, `:82-83`, `:89` (kotlin-logging, slf4j-api, commons-io, logback) | In scope: `version-catalog`. kotlin-logging enters the catalog at 8.0.7, which `kotlin-logging-version` sets first. |
-| `build.gradle.kts:31` (`jvmFloor`) | Not a catalog entry: the floor is a property of the output, not the version of a dependency. `convention-plugins` moves the constant to `build-logic`; `java-floor` changes what it drives. |
+| `build.gradle.kts:31` (`jvmFloor`) | Not a catalog entry: the floor is a property of the output, not the version of a dependency. `convention-plugins` moves the constant to `build-logic`; `build-framework` replaces it with the framework's floor setting. |
 | `build.gradle.kts:20-21` (the group and the project version) | In scope: `convention-plugins` moves them to `gradle.properties`, where every module reads them. |
-| `settings.gradle.kts:2` (the toolchain resolver, `1.0.0`) | Not adopted: a settings file cannot read the catalog. It stays a literal until `java-floor` removes the resolver. |
-| `gradle/wrapper/gradle-wrapper.properties` (Gradle `9.0.0`) | Not adopted: the wrapper owns it. |
-| `.github/workflows/Build.yml` (action versions, JDK 17) | Not adopted: a workflow cannot read the catalog. Its JDK 17 is the floor JDK on purpose, and it changes together with S13's constant if the floor ever moves. |
+| `settings.gradle.kts:2` (the toolchain resolver, `1.0.0`) | Not adopted: a settings file cannot read the catalog, so the version stays a literal there. `build-framework` settles whether the resolver stays (section 8.1). |
+| `gradle/wrapper/gradle-wrapper.properties` (Gradle `9.0.0`) | Not adopted: the wrapper owns it. `build-framework` moves it to the release the framework is tested on. |
+| `.github/workflows/Build.yml` (action versions, JDK 17) | Not adopted: a workflow cannot read the catalog. Its JDK 17 runs Gradle, and `build-framework` moves it with the framework's toolchain; from then on the guard holds the floor, not the JDK of CI. |
 
 **The one build script** (the mechanism of `convention-plugins`)
 
@@ -1384,14 +1547,24 @@ length.
 | `JavadocJar.Empty()` (`:127`) | In scope: `convention-plugins`: the Dokka output takes its place. |
 | The comment on `kotlin-dsl` (`:13-15`) | In scope: `convention-plugins` drops it. `kotlin-dsl` is applied in `build-logic` only and never reaches a module's test classpath. |
 
-**The floor's users** (the mechanism of `java-floor`)
+**The floor's users** (a mechanism of `build-framework`)
 
 | Where | Verdict |
 |---|---|
-| `jvmToolchain(jvmFloor)` (`build.gradle.kts:35`) | In scope: `java-floor` removes it, and the toolchain resolver with it. |
-| `jvmTarget` on the `jvm` target (`:51`) | In scope: `java-floor`: joined by `-Xjdk-release` at the same value. |
-| The by-hand `TargetJvmVersion` attribute (`:54`) | Kept, fed by the constant; the guard now asserts it. |
-| The desktop module and the umbrella | In scope: `module-split` registers the floor for both when it creates them, through S13's entry point. |
+| `jvmToolchain(jvmFloor)` (`build.gradle.kts:35`) | In scope: `build-framework`: the framework's toolchain takes its place. |
+| `jvmTarget` on the `jvm` target (`:51`) | In scope: `build-framework`: the framework's floor sets it, with the limit on the JDK API. |
+| The by-hand `TargetJvmVersion` attribute (`:54`) | In scope: `build-framework`: it goes where the framework sets the attribute on a multiplatform target, and stays by hand where it does not (A26). The framework's guard asserts it either way. |
+| The desktop module and the umbrella | In scope: `module-split` builds both at 17 from the constant the core module uses; `build-framework` moves the three together. |
+
+**What else the build framework replaces** (the mechanism of `build-framework`)
+
+| Where | Verdict |
+|---|---|
+| The conventions in `build-logic`, and their tests | In scope: `build-framework`: the framework's plugins take their place, and what S12 lists as this repository's own stays, with the tests that cover it. |
+| The `-PtestLevel` filter | In scope: `build-framework`: the framework's task per test set (S1). |
+| The POM's `git://` address and its licence name, in the publishing convention | In scope: `build-framework` (#40): the framework derives the address from the repository's `https` one and names the licence by its SPDX identifier. |
+| `SupportedExtension.kt`, and its uses in `geometry/arithmetic/Arithmetic.kt` | In scope: `build-framework`: `markers-core`'s annotation of the same name (S4). |
+| `ExperimentalForInheritanceGeneralToolsApi` | Not adopted: it is the library's own opt-in, and `markers-core` holds none. |
 
 **The single-module shape** (the mechanism of `module-split`)
 
@@ -1410,11 +1583,12 @@ length.
 
 | Consumer | Effect of 3.0.0 | Work, and where it happens |
 |---|---|---|
-| MyGameTools (Kotlin 2.2.0, `api` dependency on `GeneralTools` `2.2.0`) | It keeps its coordinate: `GeneralTools:3.0.0` resolves to the umbrella, and through it to the core JVM jar and the desktop jar. 66 lines in 22 files stop compiling: 39 in 14 MyGameTools files and 27 in 8 MyGameClient files, all from the rename plus `VisibleObject`'s `area.dimensions = value`. Its 40 in-place mutations and every `Color(...)` call keep compiling. `Square` is in its public API, so its migration is a major for its own consumers. | Out of scope. Rehearsed in a throwaway scratch clone built through `--include-build`. Cross-repo follow-up: a MyGameTools release on 3.0.0. |
-| MyGameClient (via `gametools`, Kotlin 2.1.20) | Compiles against `gametools` only; blocked until MyGameTools releases on 3.0.0. A Kotlin 2.1.20 compiler reads 2.2 metadata. `Portrait` builds a `Color` from network values: out-of-range input now throws; it belongs with `Color.of`. Its `Color.lightened` extension is already shadowed since 2.1.0. | Out of scope; migration notes carry the guidance. |
-| MyGameServer, WebTools, SpartanGraphics | None. SpartanGraphics plans its own `Rectangle`; a file needing both aliases one import. | None. |
+| MyGameTools (Kotlin 2.2.0, `api` dependency on `GeneralTools` `2.2.0`) | It keeps its coordinate: `GeneralTools:3.0.0` resolves to the umbrella, and through it to the core JVM jar and the desktop jar. 66 lines in 22 files stop compiling: 39 in 14 MyGameTools files and 27 in 8 MyGameClient files, all from the rename plus `VisibleObject`'s `area.dimensions = value`. Its 40 in-place mutations and every `Color(...)` call keep compiling. `Square` is in its public API, so its migration is a major for its own consumers. | Out of scope. Rehearsed in a throwaway scratch clone built through `--include-build`. Cross-repo follow-up: a MyGameTools major release on 3.0.0, which takes `GeneralTools-core`. |
+| MyGameClient (via `gametools`, Kotlin 2.1.20) | Compiles against `gametools` only; blocked until MyGameTools releases on 3.0.0. Its Kotlin 2.1.20 compiler cannot read what 3.0.0 requires, so it moves to Kotlin 2.2.0 or later with that release. `Portrait` builds a `Color` from network values: out-of-range input now throws; it belongs with `Color.of`. Its `Color.lightened` extension is already shadowed since 2.1.0. | Out of scope; migration notes carry the guidance. |
+| MyGameServer, WebTools | None. | None. |
+| SpartanGraphics | None today. Its shared code takes `GeneralTools-core` once 3.0.0 is published, and it has a `js` target, so it compiles with Kotlin 2.5 or later by then. It plans its own `Rectangle`; a file needing both aliases one import. | Its own repository. |
 | Published `gametools` 5.0.0 / 5.1.0 beside a 3.0.0 artifact | In a Gradle build the constraint selects `GeneralTools` 3.0.0, so the build holds one copy of every class and fails with `NoClassDefFoundError: com/spartanlabs/geometry/Square` on constructing an `Actor`/`Alive`, a `TiledMap` or a `ZoneGrid` (derived, not executed; A29). In a Maven build that declares `GeneralTools` 3.0.0 itself, Maven picks one version of that artifact and the outcome is the same. In a Maven build that declares only `GeneralTools-core` or `GeneralTools-desktop` beside it, nothing aligns the two: it holds the 2.2.0 jar and the 3.0.0 jars together, with two copies of every class, until the consumer excludes `GeneralTools` 2.2.0. | Release notes state that no published `gametools` runs beside GeneralTools 3.0.0, and the migration notes show the Maven `<exclusion>`; the rehearsal loads `gametools-core` 5.1.0 once so the notes quote the real error. |
-| A web consumer | New with 3.0.0. Declares `GeneralTools-core`, needs Kotlin 2.4. | None. |
+| A web consumer | New with 3.0.0. Declares `GeneralTools-core`, needs Kotlin 2.5 or later. | None. |
 | A consumer on the Java module path | Core and desktop cannot be resolved there together; either alone can, under its `Automatic-Module-Name`. No such consumer is known (A23). | Migration notes state the limit. |
 
 Silent behaviour changes for consumers, each stated in the migration notes: `VisibleObject.dimensions =
@@ -1441,8 +1615,8 @@ it could not do with 2.2.0.
 | The `GeneralTools` umbrella | packaging | Closed: a source-less JVM artifact whose API dependencies are every JVM module of the library. A device-family module added later joins it only if a JVM consumer can use it; a web or Android family does not. Removing a module from it is a break. | n/a | Stable Core |
 | Module names (`<library>-core`, `<library>-<family>`) | packaging seam | Open by naming: the organization's module names leave room for `-android` and `-web` beside `-desktop`, each added as a new artifact without touching the existing ones. A family module depends on the core in API scope. | which families exist | Stable Core for the names that exist |
 | `Automatic-Module-Name` of the core JVM jar and the desktop jar | manifest entry | Closed. The names become the modules' names if module descriptors are ever added, and a module-path consumer writes them in its own descriptor. | n/a | Stable Core |
-| The Java floor: class-file major 61 and `org.gradle.jvm.version` 17 on every JVM variant | packaging | Closed. Raising it stops consumers on an older JDK at resolution, so it rises only in a major; lowering it breaks no one. | one constant in `build-logic` | Stable Core |
-| The published constraint on `GeneralTools` | published metadata | Closed. Consumers' Gradle builds rely on it to hold one copy of the classes; it has no Maven form. | `require`, never `strictly` | Stable Core |
+| The Java floor: class-file major 61 and `org.gradle.jvm.version` 17 on every JVM variant | packaging | Closed. Raising it stops consumers on an older JDK at resolution, so it rises only in a major; lowering it breaks no one. | one setting (S13) | Stable Core |
+| The published constraint on `GeneralTools` | published metadata | Closed. Consumers' Gradle builds rely on it to hold one copy of the classes; a consumer's Maven does not apply it. | `require`, never `strictly` | Stable Core |
 | `ExperimentalForInheritanceGeneralToolsApi` | annotation | Closed (annotation). `@RequiresOptIn(ERROR)`, `@Retention(BINARY)`, `@Target()`: usable only as an argument of `@SubclassOptInRequired`/`@OptIn`, so it gates inheritance without gating use. Raising a level later would break consumers; lowering never does, so it starts at ERROR. | - | Stable Core (it is the mechanism that marks an Experimental seam) |
 | `TwoDoubles` - use (`Point`, `Dimensions`, parameters, `divideBy`, operators, destructuring) | domain type | Abstract base: no instantiation of the bare base, no abstract members. | `/=` throws and `divideBy` reports - two spellings for two callers, no flag. | Stable Core |
 | `TwoDoubles` - subclassing | domain type, inheritance | Open to subclassing behind the opt-in. **Kept safe:** `equals`/`hashCode` are `final` (same-class rule plus the hash fold are the invariant); `first`, `second`, every in-place verb, the four `*Assign` operators, `containsNaN`, `component1`/`component2` are final; constructors are `protected`; `toString` stays open because no contract depends on it. | - | **Experimental.** No consumer has subclassed it yet. Once one builds on it, it graduates to Supported Extension, moving from the opt-in marker to `@SupportedExtension`, and the release notes of that release record the promotion. |
@@ -1452,13 +1626,13 @@ it could not do with 2.2.0.
 | `ImmutableRectangle` | immutable value type | Final, hand-written `equals`/`hashCode`/`toString`, no `data` modifier so `copy(x, y, width, height)` can evolve. Not an extension seam, so an opt-in would only burden the libraries that expose it in public signatures. | - | Stable Core |
 | `CenteredBox`, `Segment`, `Ray`, `SegmentIntersection` | value types | Unchanged. `SegmentIntersection` stays `sealed` - its three outcomes are the exhaustive result contract. | `EPSILON` is a shared public constant, not a parameter (non-goal) | Stable Core |
 | Intersection functions, vector extensions | functions | Closed (top-level). | - | Stable Core |
-| `SupportedExtension` | annotation | Closed (annotation). `@MustBeDocumented`, `BINARY` retention, and targets class, function, property and type alias. It is not an opt-in: it documents the tier and gates nothing. | - | Stable Core (it is the mechanism that marks the tier) |
+| `SupportedExtension` | annotation of `markers-core`, on this library's public API | Not this library's declaration: `com.spartanlabs.annotation.SupportedExtension`, reached through an `api` dependency. It is `@MustBeDocumented` with `BINARY` retention, and not an opt-in: it documents the tier and gates nothing. The library's own annotation of that name, in `com.spartanlabs.generaltools`, stands in its place until `build-framework` and is in no release (S4). | - | Stable Core of the markers' own version line |
 | `com.spartanlabs.geometry.arithmetic` operators | top-level extension operators | Closed functions, gated by import: a file that does not import them resolves as in 2.x. **Accepted costs**, stated in the KDoc and the migration notes: in an importing file, `+=`, `-=`, `*=` and `/=` on a `var` `Point`/`Dimensions` holder are ambiguous; a wildcard import brings every operator in; a member operator added later would shadow them. They are not `inline`, so their bodies can change without recompiling consumers. | `div` shares `/=`'s zero policy | **Supported Extension** (`@SupportedExtension`): a likely but non-core need, with the same compatibility guarantee as Stable Core. The functions double as the worked example for a consumer adding the same operators to its own `TwoDoubles` subclass. |
 | `Color` | value type | Final `data class`; the public constructor validates; `copy` stays public and validates through it. | `Color.of` clamps, the constructor rejects - the caller picks the policy. | Stable Core |
 | `Misc` common helpers | functions | `evaluateList` takes a Kotlin lambda; `onException` stays `inline`. | - | Stable Core |
 | `read`, `asURL`, `Logger.time` (core, JVM variant); `UserActions` (desktop) | JVM-only functions | Closed. Which artifact holds each is part of the surface: `MiscKt` stays in the core JVM jar and `UserActionsKt` in the desktop jar. | - | Stable Core (JVM only) |
 | Logger names and WARN level | observable configuration | Names (`com.spartanlabs.<package>.<File>`) are unchanged from 2.x so existing backend rules match. | Level and sink are the backend's to configure on the JVM; JS/Wasm have one global level. | Stable Core (documented in the Boundary Ring KDoc and the migration notes) |
-| `failure` helper, equality helpers, `-PtestLevel`, ABI files, the catalog, the convention plugins, `verifyJavaFloor`, the rehearsal repository, the root project's name | internal tooling | `internal` or build-only; not API. | - | - |
+| `failure` helper, equality helpers, the selection of test sets, ABI files, the catalog, the build logic and the framework's plugins, the rehearsal repository, the root project's name | internal tooling | `internal` or build-only; not API. | - | - |
 
 **Consequence for subclassers.** No subclass of `TwoDoubles` can be a `data class`: a data class's
 generated `componentN()` cannot override the `final` `component1()`/`component2()` it inherits (source
@@ -1466,9 +1640,10 @@ in section 3.4). That fits the seam - a subclass's state lives in `first`/`secon
 `hashCode` are already final - and the KDoc on `TwoDoubles` says so.
 
 **The first Supported Extension.** The `com.spartanlabs.geometry.arithmetic` operators are the first
-surface in the Supported Extension tier. `@SupportedExtension`, in `com.spartanlabs.generaltools`
-beside the opt-in marker, is introduced with them. The `TwoDoubles` subclassing seam moves onto the
-same annotation when it graduates.
+surface in the Supported Extension tier. They were built with an annotation of the library's own,
+`com.spartanlabs.generaltools.SupportedExtension`, and are released with `markers-core`'s, the one
+annotation the organization's libraries mark the tier with (S4). The `TwoDoubles` subclassing seam
+moves onto the same annotation when it graduates.
 
 **Level-2 KDoc obligations on new or changed public surface:**
 - `TwoDoubles`: the hash-key warning, platform `toString`, the final members, no data-class
@@ -1480,8 +1655,8 @@ same annotation when it graduates.
 - `AxisAlignedBox`: the shape contract and accessor agreement;
 - `Rectangle`: the shallow `copy()`, the live `min`/`size`, the hash-key warning, `toImmutable()`;
 - `ImmutableRectangle`;
-- `SupportedExtension`: what the tier means, that it carries the same guarantee as Stable Core, and
-  that it is not an opt-in;
+- `SupportedExtension`, while the library has its own: what the tier means, that it carries the same
+  guarantee as Stable Core, and that it is not an opt-in;
 - each arithmetic operator: the result is a new value and the operands are unchanged, `div`'s zero
   policy, the three accepted costs, and the in-place members as the allocation-free alternative;
 - `Color`: validation, `copy`, and `Float` precision on JS;
@@ -1521,7 +1696,7 @@ Dokka javadoc jars it now shows in the generated reference as well as in a consu
 | A version per module | The modules are one library cut by device family, not independent libraries: the umbrella would need a compatibility table, the constraint could not name "the module's own version", and one tag, one GitHub release and one CHANGELOG section per release would stop describing what was published. A release uploads the set in one deployment anyway. | The modules had different release cadences and consumers of only one of them. |
 | Lowercase artifact names (`generaltools-core`) | The umbrella keeps the mixed-case `GeneralTools` so that 2.x consumers keep their coordinate; lowercase modules beside it would give one library two spellings, permanently, since coordinates are case-sensitive and cannot be withdrawn. The organization's module names derive from the library's name. | The umbrella's coordinate were changing too. |
 | No `GeneralTools` 3.0.0 at all: consumers move to the new artifacts | Every 2.x consumer would change its coordinate, in Gradle and in Maven. A build that still held `GeneralTools:2.2.0`, through a published `gametools` 5.x, beside the new artifacts would have two copies of every class and nothing to align them: the constraint needs a 3.0.0 `GeneralTools` to select. | No 2.x consumer existed. |
-| A multiplatform umbrella (`jvm` variant on core and desktop, web variants on core) | Three more Central components (`GeneralTools-jvm`, `-js`, `-wasm-js`), two empty klibs that tie the umbrella to Kotlin 2.4 on the web, and a source-less multiplatform publication for which no prior art was found. Every 2.x consumer is a JVM build, and web consumers are new and can declare `GeneralTools-core`. | A project with web targets had to declare the one line `GeneralTools` in its common code. |
+| A multiplatform umbrella (`jvm` variant on core and desktop, web variants on core) | Three more Central components (`GeneralTools-jvm`, `-js`, `-wasm-js`), two empty klibs that tie the umbrella to one Kotlin line on the web, and a source-less multiplatform publication for which no prior art was found. Every 2.x consumer is a JVM build, and web consumers are new and can declare `GeneralTools-core`. | A project with web targets had to declare the one line `GeneralTools` in its common code. |
 | A metadata-only umbrella (a POM with no jar) | Maven's dependency type defaults to `jar`, so a consumer that keeps its 2.x declaration asks for `GeneralTools-3.0.0.jar` and fails. An empty jar costs nothing, and `kotlin-stdlib-jdk8` 1.8.0 is the precedent. | Maven consumers declared `<type>pom</type>`. |
 | The umbrella as a Kotlin/JVM module | Applying the Kotlin plugin to a module with no source writes an empty ABI dump and puts explicit-API rules on it. `java-library` publishes the same files. | The umbrella held Kotlin source. |
 | Capabilities for duplicate protection | To collide with `GeneralTools:2.2.0`, core and desktop would both declare the capability `GeneralTools`. They would then collide with each other, and with the 3.0.0 umbrella, in every ordinary build. Capabilities have no Maven form either. | One module alone replaced the old artifact. |
@@ -1530,17 +1705,21 @@ Dokka javadoc jars it now shows in the generated reference as well as in a consu
 | A Kotlin Gradle plugin older than 2.4.21 (2.2.0, 2.3.21) | 2.2.0 has pre-Beta Wasm, no `webMain`, and Gradle 9.0.0 outside its documented range; 2.3.21 works only while the build sits exactly one minor above its oldest consumer. | All consumers sat on one fixed minor. |
 | A global `coreLibrariesVersion` pin | The JS and Wasm compilers reject an older stdlib klib. | Only the JVM target existed. |
 | Renaming the JVM-only `Misc` functions' facade (`MiscJvmKt`) instead of a multifile class | Moves `read`, `asURL` and `Logger.time` to a new class: a binary break outside the break set. | The binary break were acceptable. |
-| binary-compatibility-validator as the standing dump tool | In maintenance mode; it needs an extra plugin, and the KGP tool emits the same text format and covers klibs from one pin. It is used once, to record tag `2.2.0` with the tag's own build; the baseline that `check` compares against is that record restated in the KGP tool's listing (S2). | The KGP tool's DSL churned past what pinning KGP exactly can absorb. |
-| Per-set Gradle test tasks; JUnit tags | Web test tasks cannot be registered by hand, each test would run once per set under `check`, and tags do not exist in common code. | The test runtime were JVM-only. |
+| binary-compatibility-validator as the standing dump tool | In maintenance mode; it needs an extra plugin, and the KGP tool emits the same text format and covers klibs from one pin. It is used once, to record tag `2.2.0` with the tag's own build; the baseline that `check` compares against is that record restated in the KGP tool's listing (S2). | The KGP tool's DSL churned past what pinning KGP exactly can absorb. The build framework's Kotlin/JVM plugin brings the validator, so `build-framework` weighs this again (S2). |
+| Per-set Gradle test tasks of this repository's own; JUnit tags | Web test tasks cannot be registered by hand, each test would run once per set under `check`, and tags do not exist in common code. | The test runtime were JVM-only. The build framework brings one task per set for JVM tests, off `check`; `build-framework` settles what the web test tasks do (A31). |
 | Staging the work as a single plannable unit | The work spans a build migration, mechanical edits to every public declaration, six independently verifiable API changes and an operational release; one plan would bury the per-break commit and per-break ledger discipline. | The team were one person landing one branch in one sitting with no review. |
 | A `0.x`/pre-release version for the smoke test | A published pre-release is permanent and its bytes differ from the release. | Central allowed deleting a version. |
 | slf4j called directly in the JVM-only files | Two logging APIs in one library, and a function that later moves from a JVM source set into common code would need its logging rewritten. kotlin-logging runs on the same slf4j logger under the same name, so a consumer's backend sees no difference. | The JVM files could never move and kotlin-logging were not already a dependency of both modules. |
-| `jvmToolchain(17)` as the Java floor | One setting for two things: the next toolchain bump would raise the shipped bytecode without anyone deciding it, and a clean machine must download a JDK to build. It also leaves the floor of the dependencies unchecked. | The build JDK were fixed at the floor for good. |
+| `jvmToolchain(17)` as the Java floor of the release | One setting for two things: the next toolchain bump would raise the shipped bytecode without anyone deciding it, and a clean machine must download a JDK to build. It also leaves the floor of the dependencies unchecked. | The build JDK were fixed at the floor for good. |
 | `jvmTarget` alone, without `-Xjdk-release` | It fixes the class-file version and leaves every newer JDK API callable from a newer build JDK; the failure then shows only at run time on Java 17. | The build always ran on JDK 17. |
 | `buildSrc`, or one plugin class for every module | The organization's convention names a `build-logic` build, and a change to `buildSrc` invalidates the whole build. One plugin for every module would force the Kotlin plugin onto the umbrella. | The build had one kind of module. |
 | Typed catalog accessors inside the convention plugins, through the generated class or a third-party plugin | The first relies on an internal generated class and on one catalog name; the second puts a young plugin in the build path to save a handful of string lookups. | Gradle made the accessors available to precompiled script plugins. |
-| A staged upload, tested through the Portal before pressing Publish | It would prove the Portal's validation and the exact bytes before the release, which the rehearsal cannot. It needs a hand-run release, and this repository's release is the standing automatic one, which publishes in the same invocation that uploads. A failed validation publishes nothing, so what the staged step protects against is a valid but wrong artifact, which the rehearsal of the same tree covers. | The repository released by hand. |
-| A Dokka job in `check` for 3.0.0 | It would catch a broken KDoc link on every push instead of at a unit's own checks and at the rehearsal, at the cost of a Dokka run on every build, and it is the CI job #19 defines with the site and the workflow around it. | #19 landed before the release. |
+| A staged upload, tested through the Portal before pressing Publish | It would prove the Portal's validation and the exact bytes before the release, which the rehearsal cannot. It needs a hand-run release, and this repository's release is the standing automatic one, which publishes in the same invocation that uploads. A failed validation publishes nothing, so what the staged step protects against is a valid but wrong artifact, which the rehearsal of the same tree covers. | The repository released by hand. That 3.0.0 may be the first upload through the build framework's publishing plugin (section 12) is a reason for `release` to weigh it again. |
+| A Dokka run in `check` on this repository's own conventions | It would catch a broken KDoc link on every push instead of at a unit's own checks and at the rehearsal, at the cost of a Dokka run on every build. | The build framework's publishing plugin runs one in `check`, so it comes with `build-framework`. |
+| The Java floor and the root POM's rewrite built on this repository's own conventions, before the build framework | Both come with the framework's plugins, one unit later. Built here first they would be written, tested and replaced before anything is released. | 3.0.0 were released before the build moved onto the framework. |
+| The build's move before the module split | The move waits for three releases of the framework, and the split needs none of them. Split first, the three modules are the case the framework's multiplatform plugin is designed against, and what is written and then replaced is one short convention. | The framework's releases were out when the split started. |
+| 3.0.0 released on its own conventions, and its build moved afterwards | The move changes the package of a public annotation and the compiler that writes the web artifacts, so made after 3.0.0 it is a major release of its own, for the same consumers. | 3.0.0 could not wait for the framework's releases, or a consumer had to stay on Kotlin 2.1 or on Kotlin 2.4 for the web. |
+| Keeping the library's own `SupportedExtension` | The organization's libraries would mark one tier with two annotations, and replacing it after the release changes a published package, which is a major release. | A consumer had to stay on Kotlin 2.1, which cannot read `markers-core`. |
 | The review of the built units folded into the `release` unit | One very large review, of the seven built units' 34 commits, would be mixed into the unit whose landing is the irreversible release. Its findings would reopen the release's rehearsal and documents at the last step, and its fixes would land in the same change as the release instead of before anything is rehearsed. A unit of its own reviews the code at the paths it ships from and lands its fixes first. | The built units were small enough to review inside the release's own checks, or a release on Maven Central could be withdrawn. |
 | The built units taken as they are | The seven built units' 34 commits, ten breaks among them, would ship in a major release that cannot be withdrawn from Maven Central without an audit of their tests against the named test sets, a review of their code against their plans, or a review of their documentation against the documentation standard, while every later unit gets all three. Their CHANGELOG entries would be missing too. | The built units had already been through those three reviews. |
 
@@ -1565,38 +1744,40 @@ remaining work. Each has a plan beside this document, and what was built against
 | 7 | `generaltools-breaks` | The S7 and S8 breaks: `evaluateList` (break 4), `trimIfLongerThan` (break 9), `capitalizeEveryWord` (break 10), `Color` validation (break 8). | `8c1bffd`, `169ac66`, `57e03e0`, `7e171ab` |
 
 The neutral steps were kept apart from the breaks, and each break landed in a commit of its own, so
-that the dump diff of each break could be read against its ledger row. The remaining work keeps
-that property for the published output: each unit changes one thing, and its proof compares the
-output before and after.
+that the dump diff of each break could be read against its ledger row. The units after them keep that
+property for the published output: each proof compares the output before and after, and a unit that
+changes more than one thing in it, as `build-framework` does, lists the changes first (S16).
 
 ### 11.2 Remaining units and landing order
 
-Eight units remain. Each is a sub-issue of #7, branches from the integration branch and lands into
-it through its own pull request (A13), and is planned in its own folder,
-`docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. Six map to an existing issue; the review and
-the release need an issue each before they are planned.
+Eight units follow the built ones. The first four have landed, and four remain. Each is a sub-issue
+of #7, branches from the integration branch and lands into it through its own pull request (A13), and
+is planned in its own folder, `docs/plans/7-kotlin-multiplatform/<number>-<slug>/`. `build-framework`
+settles three further issues with its own: #23, #17 and #40.
 
 | Order | Slug | Issue | Scope | Blocked by | What the unit leaves provable |
 |---|---|---|---|---|---|
-| 1 | `kotlin-logging-version` | [#26](https://github.com/SpartanLaboratories/GeneralTools/issues/26) | Move the kotlin-logging dependency from 8.0.4 to 8.0.7. Update the README's Logging section. Create `CHANGELOG.md` with its `[Unreleased]` section and this unit's entry. | nothing; it starts once A13 holds | The build is green on every target. In the publication comparison only the kotlin-logging version differs, and it stays a runtime-only dependency of the JVM variant (A8). Both dumps are unchanged. |
-| 2 | `jvm-logging` | [#20](https://github.com/SpartanLaboratories/GeneralTools/issues/20) | Replace the slf4j loggers of `MiscJvm.kt` and `UserActions.kt` with kotlin-logging loggers of the same names; turn each call into the lazy form with the same level and the same rendered text. Add log-capture tests that pin name, level and text for `asURL`, `read` and the `UserActions` functions that run headless. README Logging section; CHANGELOG entry. | 1 | No main source file obtains a logger from slf4j. The JVM dump is unchanged, `Logger.time`'s descriptor included. The publication files are unchanged. The capture tests pass against the logback backend. |
-| 3 | `version-catalog` | [#24](https://github.com/SpartanLaboratories/GeneralTools/issues/24) | Add `gradle/libs.versions.toml` with the version of every dependency and plugin (S11) and make the build read it. No value changes. README Build & test. | 1, for order only: both edit the kotlin-logging line, and the catalog is written once with 8.0.7. Independent of 2. | The publication comparison is byte-identical for every POM and module file. Both dumps are unchanged. The only version literal left outside the catalog is the toolchain resolver's, in the settings file. |
-| 4 | `convention-plugins` | [#25](https://github.com/SpartanLaboratories/GeneralTools/issues/25) | Add the `build-logic` build with the publishing, multiplatform-library and test-set conventions and the shared constants (S12), and make the one module apply them; move the group and the version to `gradle.properties`. Then replace the empty javadoc jars with the Dokka output, with `failOnWarning` and Dokka's V2 mode (S15), and define the rehearsal repository (S16). README Build & test; CHANGELOG entry for the API reference. | 3 | Two comparisons, one per step. After the conventions: every POM and module file byte-identical, jar and klib hashes included. After Dokka: the same files identical, and only the javadoc jars differ, from empty to Dokka pages. The as-built KDoc passes `failOnWarning` (A24). `jsNodeTest` and `wasmJsNodeTest` still run 354 tests each, and `-PtestLevel` still selects on every test task (A25). |
-| 5 | `java-floor` | [#23](https://github.com/SpartanLaboratories/GeneralTools/issues/23) | S13 on the one module: the constant drives `jvmTarget` and `-Xjdk-release` inside the `jvm` target and the by-hand attribute; `jvmToolchain` and the toolchain resolver go; `verifyJavaFloor`, with the switch for a jar that is empty by design, joins `check`. README Java requirement and Build & test; CHANGELOG entry. | 4 | The classes are class-file major 61 whether the build runs on JDK 17 or on a newer one, and a probe that calls a JDK 21 API does not compile on the newer one (A26). Every JVM variant still declares `org.gradle.jvm.version` 17, and the POMs are unchanged. The guard fails when the target or the attribute is taken away. No dependency or plugin version is left outside the catalog. |
-| 6 | `module-split` | [#21](https://github.com/SpartanLaboratories/GeneralTools/issues/21), with [#17](https://github.com/SpartanLaboratories/GeneralTools/issues/17) folded in | S14 in full: the three modules, the root aggregator and its own name, the JVM-library convention, the sources and tests moved unchanged, the desktop module's dependency on the core, the umbrella with its folded sources and javadoc jars and their count checks, the rewritten root POM, the constraint, the `Automatic-Module-Name` entries, the floor registered for the desktop module and the umbrella, the per-module dumps, the root Dokka aggregate. S16's release set and component-set assertion. The `.gitattributes` rule and its comment. README intro, coordinates, Modules and the migration rows the split changes; CHANGELOG entry. | 2 and 5 (and through 5, 3 and 4) | The sorted lines of the two JVM dumps equal the sorted lines of the dump before the split, and the klib dump differs only in the library's unique name. The class entries of the core JVM jar and the desktop jar together equal the single jar's, `META-INF/*.kotlin_module` aside. A rehearsal publication passes the component-set assertion, which reads the shape of section 11.3 (A17 to A19, A21). A dry run of a Central-bound task of any one module shows every member's upload registration on the task graph (A28). `verifyJavaFloor` passes on all three modules. |
-| 7 | `built-units-review` | new | Review the seven built units at their final paths: audit their tests against the named test sets, review their code against their plans, and review their KDoc and comments against the documentation standard. Fix what the review finds. Add the CHANGELOG entries of the built units: the ten breaks and the additions. | 6 | The build is green. Every finding is fixed or recorded as a follow-up. Any dump line a fix changes is a ledger row with a migration note; a fix that would need a break outside the break set is not made in 3.0.0 and becomes a follow-up issue. The CHANGELOG names each of the ten breaks and each addition. |
-| 8 | `release` | new | Operational, no feature code (section 11.4): the throwaway MyGameTools migration, the rehearsal and the smoke matrix; the README's Releasing section and the final pass over the migration notes; the CHANGELOG's `[3.0.0]` section; this folder's `final-implementation.md` reconciled into the as-built record of the seven built units, and `impact.md` brought up to date with the build; then the release landing. | 1-7 | Section 11.4's gate, then the six components on Maven Central. |
+| 1 | `kotlin-logging-version` | [#26](https://github.com/SpartanLaboratories/GeneralTools/issues/26), landed ([as built](26-kotlin-logging-version/final-implementation.md)) | Move the kotlin-logging dependency from 8.0.4 to 8.0.7. Update the README's Logging section. Create `CHANGELOG.md` with its `[Unreleased]` section and this unit's entry. | nothing | The build is green on every target. In the publication comparison only the kotlin-logging version differs, and it stays a runtime-only dependency of the JVM variant (A8). Both dumps are unchanged. |
+| 2 | `jvm-logging` | [#20](https://github.com/SpartanLaboratories/GeneralTools/issues/20), landed ([as built](20-jvm-logging/final-implementation.md)) | Replace the slf4j loggers of `MiscJvm.kt` and `UserActions.kt` with kotlin-logging loggers of the same names; turn each call into the lazy form with the same level and the same rendered text. Add log-capture tests that pin name, level and text for `asURL`, `read` and the `UserActions` functions that run headless. README Logging section; CHANGELOG entry. | 1 | No main source file obtains a logger from slf4j. The JVM dump is unchanged, `Logger.time`'s descriptor included. The publication files are unchanged. The capture tests pass against the logback backend. |
+| 3 | `version-catalog` | [#24](https://github.com/SpartanLaboratories/GeneralTools/issues/24), landed ([as built](24-version-catalog/final-implementation.md)) | Add `gradle/libs.versions.toml` with the version of every dependency and plugin (S11) and make the build read it. No value changes. README Build & test. | 1, for order only: both edit the kotlin-logging line, and the catalog is written once with 8.0.7. Independent of 2. | The publication comparison is byte-identical for every POM and module file. Both dumps are unchanged. The only version literal left outside the catalog is the toolchain resolver's, in the settings file. |
+| 4 | `convention-plugins` | [#25](https://github.com/SpartanLaboratories/GeneralTools/issues/25), landed ([as built](25-convention-plugins/final-implementation.md)) | Add the `build-logic` build with the publishing, multiplatform-library and test-set conventions and the shared constants (S12), and make the one module apply them; move the group and the version to `gradle.properties`. Then replace the empty javadoc jars with the Dokka output, with `failOnWarning` and Dokka's V2 mode (S15), and define the rehearsal repository (S16). README Build & test; CHANGELOG entry for the API reference. | 3 | Two comparisons, one per step. After the conventions: every POM and module file byte-identical, jar and klib hashes included. After Dokka: the same files identical, and only the javadoc jars differ, from empty to Dokka pages. The as-built KDoc passes `failOnWarning` (A24). `jsNodeTest` and `wasmJsNodeTest` still run 354 tests each, and `-PtestLevel` still selects on every test task (A25). |
+| 5 | `module-split` | [#21](https://github.com/SpartanLaboratories/GeneralTools/issues/21) | The module layout alone. S14's three modules and the root project, an aggregator with a name of its own; the sources and tests moved unchanged; the desktop module's dependency on the core; the umbrella with its folded sources and javadoc jars and their count checks; the constraint; the `Automatic-Module-Name` entries; the per-module dumps; the root Dokka aggregate. The JVM-library convention in its least form, on the toolchain and the pins in place. S16's release set and component-set assertion. The `.gitattributes` rule and its comment. README intro with the compilers a consumer needs, coordinates, Modules, Build & test and the migration rows the split changes; CHANGELOG entry. The floor's own setting and guard (S13) and the rewritten root POM (S14) are 6's. | 2 and 4 (and through 4, 3), all landed | The sorted lines of the two JVM dumps equal the sorted lines of the dump before the split, and the klib dump differs only in the library's unique name. The class entries of the core JVM jar and the desktop jar together equal the single jar's, `META-INF/*.kotlin_module` aside. A rehearsal publication passes the component-set assertion, which reads the shape of section 11.3 less the rows that begin with `build-framework` (A17 to A19, A21). A dry run of a Central-bound task of any one module shows every member's upload registration on the task graph (A28). |
+| 6 | `build-framework` | [#41](https://github.com/SpartanLaboratories/GeneralTools/issues/41), with [#23](https://github.com/SpartanLaboratories/GeneralTools/issues/23), [#17](https://github.com/SpartanLaboratories/GeneralTools/issues/17) and [#40](https://github.com/SpartanLaboratories/GeneralTools/issues/40) | The build on the organization's build framework (S12): its plugins in place of this repository's conventions; its catalog, with its Kotlin and Dokka versions; its Gradle release, toolchain and test sets. The Java floor's own setting and guard (S13, #23), the root POM rewritten for plain Maven (S14, #17) and the POM's repository address (#40), each from the framework's plugins. `markers-core`'s annotation in place of the library's own (S4). What the framework's checks find in the sources. The release set, the rehearsal repository, the component-set assertion and the umbrella's jars, refitted. README Build & test, Java requirement and plain-Maven row; CHANGELOG entry. | 5; [SpartanLaboratories/.github#36](https://github.com/SpartanLaboratories/.github/issues/36); and, on Maven Central, `build-base` with the consumer floor ([SpartanLabsBuildFramework#68](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/68)), `markers-core` for `js` and `wasmJs` ([SpartanLabsBuildFramework#20](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/20)) and `build-multiplatform-library` ([SpartanLabsBuildFramework#15](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15)) | The unit lists the differences it intends in what is published, and the comparison shows those and no others (S16). The dumps lose the library's own annotation and change in nothing else; if the tool that writes them changes, the listing is restated first and shows no change of a declaration (S2). The framework's guard passes on all three modules, and fails when the floor or the attribute is taken away (A26). The component-set assertion reads the whole shape of section 11.3, the rewritten root POM included. |
+| 7 | `built-units-review` | [#30](https://github.com/SpartanLaboratories/GeneralTools/issues/30) | Review the seven built units at their final paths: audit their tests against the named test sets, review their code against their plans, and review their KDoc and comments against the documentation standard. Fix what the review finds. Add the CHANGELOG entries of the built units: the ten breaks and the additions. | 5 and 6 | The build is green. Every finding is fixed or recorded as a follow-up. Any dump line a fix changes is a ledger row with a migration note; a fix that would need a break outside the break set is not made in 3.0.0 and becomes a follow-up issue. The CHANGELOG names each of the ten breaks and each addition. |
+| 8 | `release` | [#31](https://github.com/SpartanLaboratories/GeneralTools/issues/31) | Operational, no feature code (section 11.4): the throwaway MyGameTools migration, the rehearsal and the smoke matrix; the README's Releasing section and the final pass over the migration notes; the CHANGELOG's `[3.0.0]` section; this folder's `final-implementation.md` reconciled into the as-built record of the seven built units, and `impact.md` brought up to date with the build; then the release landing. | 1 to 7 | Section 11.4's gate, then the six components on Maven Central. |
 
 ```mermaid
 flowchart LR
-  U1["1 kotlin-logging-version<br/>#26"] --> U2["2 jvm-logging<br/>#20"]
-  U1 --> U3["3 version-catalog<br/>#24"]
-  U3 --> U4["4 convention-plugins<br/>#25"]
-  U4 --> U5["5 java-floor<br/>#23"]
-  U2 --> U6["6 module-split<br/>#21, #17"]
-  U5 --> U6
-  U6 --> U7["7 built-units-review"]
-  U7 --> U8["8 release"]
+  U1["1 kotlin-logging-version<br/>#26, landed"] --> U2["2 jvm-logging<br/>#20, landed"]
+  U1 --> U3["3 version-catalog<br/>#24, landed"]
+  U3 --> U4["4 convention-plugins<br/>#25, landed"]
+  U2 --> U5["5 module-split<br/>#21"]
+  U4 --> U5
+  U5 --> U6["6 build-framework<br/>#41, with #23, #17, #40"]
+  FW["build framework on Maven Central<br/>SpartanLabsBuildFramework#68, #20, #15"] -.-> U6
+  RP["SpartanLaboratories/.github#36"] -.-> U6
+  U6 --> U7["7 built-units-review<br/>#30"]
+  U7 --> U8["8 release<br/>#31"]
 ```
 
 **Why this order.**
@@ -1606,27 +1787,28 @@ flowchart LR
 - **The source change before any file moves.** `jvm-logging` is verified by tests where the two
   files stand. The split then moves them unchanged, and its proof (the same classes, the same dump
   lines) is not blurred by a rewrite.
-- **The build restructuring in three steps, in this sequence.** The catalog comes before the
-  conventions because `build-logic` reads it. The conventions come before the floor because the
-  floor's constant and its guard live in `build-logic`. Each step leaves the publication files
-  identical, or changes exactly one thing in them, and that is only checkable while the module
-  layout holds still.
-- **The floor before the split.** The desktop module and the umbrella are then created at the floor,
-  through the entry point `java-floor` built, and never need a toolchain of their own that a later
-  unit would remove. `java-floor` proves the mechanism and the guard on the module that exists;
-  `module-split` extends them to the two it adds, and `verifyJavaFloor` on all three is part of its
-  proof.
-- **The JVM-library convention with the split.** It is written in `module-split`, with the first
-  module that applies it. A convention that no module applies has no publication to compare and
-  nothing to run.
-- **The split last among the build units.** It is the one unit that changes coordinates, and it
-  starts from a build whose versions, conventions and floor are already in place, so its comparison
-  shows the split and nothing else.
-- **The review after the split, the release after the review.** The review reads the code at the
-  paths it ships from, and its fixes land before anything is rehearsed.
-
-Units 2 and 3 do not depend on each other and can be worked on side by side. On one integration
-branch they land in the order shown.
+- **The catalog, then the conventions, then the modules.** `build-logic` reads the catalog, and the
+  modules apply the conventions. The first two leave the publication files identical, or change
+  exactly one thing in them, and that is only checkable while the module layout holds still.
+- **The split before the move to the build framework.** The split needs nothing that is missing,
+  while the move waits for three releases of the framework. Split first, the library is also the case
+  the framework's multiplatform plugin is designed against: a multiplatform module, a Kotlin/JVM
+  module and an umbrella that release together.
+- **The JVM-library convention with the split, in its least form.** The desktop module needs one the
+  day it exists, and a convention that no module applies has no publication to compare and nothing to
+  run. It is what this order writes and then replaces.
+- **The floor and the root POM with the plugins that bring them.** The framework brings a setting and
+  a guard for the one and the rewrite of the other. Built in `module-split` they would be written,
+  tested and replaced before anything is released. Nothing is released from the integration branch in
+  between, so what a Maven build on `GeneralTools-core` alone resolves there (S14) reaches no
+  consumer.
+- **The split and the move apart.** Both change what is published. Apart, each comparison shows one of
+  them: `module-split` moves declarations to new coordinates on the same tools, and `build-framework`
+  changes the tools under the same modules.
+- **The review after the move, the release after the review.** The review reads the code at the paths
+  it ships from. The move can change sources, through the annotation and through what the framework's
+  checks find, and it takes conventions away together with their tests, so the review follows it. Its
+  fixes land before anything is rehearsed.
 
 ### 11.3 Break ledger and proof
 
@@ -1648,7 +1830,7 @@ them: at `29dd4ff` the JVM dump differs from the baseline by exactly these rows.
 | 10 `capitalizeEveryWord` | none | `generaltools-breaks` | comma test on every target |
 | Additive: accessors | `AxisAlignedBox` +6 getters, listed as `public fun get... ()D` without `abstract`: each has a default body, so it compiles to a JVM default method, as `contains` does; `$DefaultImpls` +6; `CenteredBox` +6; `Rectangle` +6 | `box-model` | contract test over all implementors; a class compiled against 2.2.0's `AxisAlignedBox` still links (JVM default methods) |
 | Additive: `ImmutableRectangle`, `toImmutable` | class (19 members; one constructor, `(DDDD)V`, with no defaults) and one `Rectangle` member | `box-model` | round-trip and equality tests |
-| Additive: `SupportedExtension` | annotation class added | `two-doubles` | - |
+| Additive: `SupportedExtension` | none in the release: `two-doubles` added an annotation class of the library's own, and `build-framework` takes it out again for `markers-core`'s, which is a dependency and no row of these dumps | `two-doubles`, `build-framework` | the published-shape table below: `markers-core` in the API of the core's variants |
 | Additive: import-gated arithmetic | facade `com/spartanlabs/geometry/arithmetic/ArithmeticKt` added with twelve functions (`plus`/`minus` for `Point`+`Point`, `Point`+`Dimensions`, `Dimensions`+`Dimensions`; `times`/`div` on each type with a `Double`; `times` with a `Double` receiver for each type) | `two-doubles` | unit tests of every operator, including `div` by `0.0` and `-0.0` throwing without a log line; a non-importing test file with `var` `+=` compiles; the smoke project shows `+=` on a `var` holder failing in an importing file |
 | Additive: operators | `TwoDoubles` +`component1 ()D`, `component2 ()D`; `Point` +`unaryMinus ()Lcom/spartanlabs/geometry/Point;`; `operator` on `contains` is not recorded | `two-doubles`, `box-model` | compile tests of `-p`, `val (x, y) = p`, `p in box`, `box contains p` |
 | Unchanged | `Dimensions`, `Segment`, `Ray`, `Color`, `Color$Companion`, `CenteredBox$Companion`, `IntersectionsKt`, `SegmentIntersection` and subclasses, `VectorsKt`, `UserActionsKt`, every other `Point` and `MiscKt` line | - | any other changed line is an error or a missing migration note |
@@ -1682,16 +1864,17 @@ assertion on the rehearsal repository (S16), and by the smoke matrix (section 11
 | What | Expected | Check |
 |---|---|---|
 | Coordinates | Exactly six components under `io.github.spartanlaboratories` at `3.0.0`: `GeneralTools`, `GeneralTools-core`, `GeneralTools-core-jvm`, `GeneralTools-core-js`, `GeneralTools-core-wasm-js`, `GeneralTools-desktop`, each with its POM, Gradle module file, main artifact, sources jar, javadoc jar and signatures | component-set assertion; publication comparison in `module-split` |
-| The umbrella | `GeneralTools-3.0.0.jar` holds no class. Its POM has compile dependencies on `GeneralTools-core` and `GeneralTools-desktop`; its module file's API and runtime variants require both at `3.0.0`. Its sources jar holds every source entry of both modules | component-set assertion; the entry-count check in `check`; smoke: a Kotlin 2.2.0, a Kotlin 2.1.20 and a plain Maven project on `GeneralTools` each compile calls into the common code, `read` and `cropImage` |
+| The umbrella | `GeneralTools-3.0.0.jar` holds no class. Its POM has compile dependencies on `GeneralTools-core` and `GeneralTools-desktop`; its module file's API and runtime variants carry the JVM platform attribute and require both at `3.0.0`. Its sources jar holds every source entry of both modules | component-set assertion; the entry-count check in `check`; smoke: a Kotlin 2.2.0 and a plain Maven project on `GeneralTools` each compile calls into the common code, `read` and `cropImage` |
 | The class set | The class entries of `GeneralTools-core-jvm` and `GeneralTools-desktop` together are the single-module jar's; `MiscKt` is in the first and `UserActionsKt` in the second | publication comparison in `module-split`; smoke: both resolve from one package through two `.kotlin_module` files (A20) |
 | The constraint | The API and runtime variants of `GeneralTools-core-jvm` and of `GeneralTools-desktop` carry the dependency constraint `GeneralTools` requires `3.0.0` | component-set assertion; smoke: a Gradle build that declares `GeneralTools-core:3.0.0` and `gametools:5.1.0` selects `GeneralTools` 3.0.0 and has one `com/spartanlabs/geometry/Point.class` on its runtime classpath |
-| The rewritten root POM (#17) | `GeneralTools-core-3.0.0.pom` has one dependency, compile scope, on `GeneralTools-core-jvm:3.0.0`; the core's module files are as generated | component-set assertion; smoke: the plain Maven project resolves the core JVM jar and the desktop jar and compiles |
+| The rewritten root POM (#17), from `build-framework` on | `GeneralTools-core-3.0.0.pom` has one dependency, compile scope, on `GeneralTools-core-jvm:3.0.0`; the core's module files are as generated | component-set assertion; smoke: a plain Maven project on `GeneralTools-core` alone compiles calls into the common code and `read` |
 | `Automatic-Module-Name` | `com.spartanlabs.generaltools.core` in the core JVM jar's manifest, `com.spartanlabs.generaltools.desktop` in the desktop jar's, none in the umbrella's | component-set assertion |
-| The floor on every JVM variant | `org.gradle.jvm.version` 17 on the `jvm` variants of the core's root and `-jvm` module files and on the variants of `GeneralTools-desktop` and `GeneralTools`; every class in the jars and on their runtime classpaths at major 61 or lower | `verifyJavaFloor` in `check` on all three modules; component-set assertion; smoke: the JVM projects resolve and run on JDK 17 |
-| The Kotlin floor | A `kotlin-stdlib` requirement of `2.2.0` in the JVM variants of `GeneralTools-core-jvm` and `GeneralTools-desktop` (A17) | publication comparison in `module-split`; smoke: the Kotlin 2.2.0 and 2.1.20 projects compile (A3) |
+| The floor on every JVM variant | `org.gradle.jvm.version` 17 on the `jvm` variants of the core's root and `-jvm` module files and on the variants of `GeneralTools-desktop` and `GeneralTools`; every class in the jars and on their runtime classpaths at major 61 or lower | component-set assertion, for the attribute; from `build-framework` on `verifyJavaFloor` in `check` on all three modules, for both; smoke: the JVM projects resolve and run on JDK 17 |
+| The Kotlin floor | A `kotlin-stdlib` requirement that a Kotlin 2.2.0 compiler reads in the JVM variants of `GeneralTools-core-jvm` and `GeneralTools-desktop`: `2.2.0` from `module-split` on (A17), and the consumer floor `build-framework` settles after it (S1) | publication comparison in `module-split` and `build-framework`; smoke: the Kotlin 2.2.0 project compiles and the Kotlin 2.1.20 project does not (A3) |
+| The tier annotation, from `build-framework` on | `markers-core` in the API variants of the core module's four components, and no annotation of that name in the library | publication comparison in `build-framework`; component-set assertion |
 | The Dokka javadoc jars | Every component's javadoc jar holds Dokka pages; the umbrella's holds both modules'; the root aggregate holds more than its chrome pages | the two page-count checks; component-set assertion |
 | The logging dependencies | kotlin-logging `8.0.7` in the runtime variants only of `GeneralTools-core-jvm` and `GeneralTools-desktop`; `slf4j-api` in the API variant of `GeneralTools-core-jvm` (A8) | publication comparison in `kotlin-logging-version` and `module-split`; component-set assertion |
-| The web artifacts | The `js` and `wasmJs` variants are reachable from `GeneralTools-core` and from nothing else | smoke: a Kotlin 2.4 multiplatform project with `GeneralTools-core` in common code compiles on `jvm`, `js` and `wasmJs`; the same project with `GeneralTools` in common code fails on `js`, as a recorded negative control |
+| The web artifacts | The `js` and `wasmJs` variants are reachable from `GeneralTools-core` and from nothing else | smoke: a Kotlin 2.5 multiplatform project with `GeneralTools-core` in common code compiles on `jvm`, `js` and `wasmJs`; the same project with `GeneralTools` in common code fails on `js`, as a recorded negative control |
 | What a break hides from every dump | sealed-ness and the opt-in gate, the import gating of the arithmetic operators | smoke sources: `class Foo : TwoDoubles()` fails without `@OptIn` and compiles with it; an exhaustive `when` over `TwoDoubles` needs an `else`; `var` `+=` compiles without the arithmetic import and is ambiguous with it |
 
 ### 11.4 `release` in detail
@@ -1702,7 +1885,7 @@ repository and are discarded afterwards.
 
 **Gate, before anything else.** Units 1 to 7 have landed in the integration branch, and the branch
 holds everything `master` has. `./gradlew build` is green. The union of the JVM dumps is reconciled
-with the ledger, line by line. The CHANGELOG's `[Unreleased]` section names every change. The
+with the ledger, line by line. The CHANGELOG's `[Unmerged: #7]` section names every change. The
 namespace has room for one release event in the month the landing falls in (section 12).
 
 **Steps.**
@@ -1715,10 +1898,12 @@ namespace has room for one release event in the month the landing falls in (sect
    repository. The component-set assertion then reads it (section 11.3).
 3. **Smoke matrix**, resolved from the rehearsal repository, which each project lists first and
    filters to the group, before `mavenCentral()`:
-   - a Kotlin 2.2.0 JVM project and a Kotlin 2.1.20 JVM project on `GeneralTools`, on JDK 17;
-   - a Kotlin 2.4 multiplatform project with `GeneralTools-core` in common code and
+   - a Kotlin 2.2.0 JVM project on `GeneralTools`, on JDK 17, and the same project with Kotlin
+     2.1.20, which fails to compile: the recorded case below the floor (requirement 3);
+   - a Kotlin 2.5 multiplatform project with `GeneralTools-core` in common code and
      `GeneralTools-desktop` in its JVM source set, with the negative control of section 11.3;
-   - a plain Maven project on `GeneralTools`;
+   - a plain Maven project on `GeneralTools`, and one on `GeneralTools-core` alone, which the
+     rewritten root POM serves;
    - a Gradle build that also pulls `GeneralTools:2.2.0` through `gametools` 5.1.0, and a Maven
      build with the same pair, which records the duplicate the migration notes cover and shows the
      `<exclusion>` removing it;
@@ -1731,7 +1916,7 @@ namespace has room for one release event in the month the landing falls in (sect
    (A28). It writes nothing and uploads nothing.
 5. **The last documents**, as this unit's landing into the integration branch: the README's
    Releasing section, rewritten to this flow; the final pass over the migration notes with what
-   steps 1 and 3 measured and captured; the CHANGELOG's `[Unreleased]` section turned into
+   steps 1 and 3 measured and captured; the CHANGELOG's `[Unmerged: #7]` section turned into
    `[3.0.0] - <date>`, the date being the day of the release landing; this folder's
    `final-implementation.md` reconciled into the as-built record of the seven built units, with
    the corrections the review made; and `impact.md` brought up to date with the build.
@@ -1764,7 +1949,7 @@ namespace has room for one release event in the month the landing falls in (sect
 **What the rehearsal proves and what it does not.** It proves the generated POM and module file of
 every component, the resolution of the set by Gradle and by Maven from a Maven-layout repository,
 the completeness of the set, the signing path, and the presence of the sources and Dokka jars. It
-does not prove the Portal's validation of the three artifact names that are new in the namespace,
+does not prove the Portal's validation of the five artifact names that are new in the namespace,
 byte identity with the upload (the release builds again, and the Central bundle carries fewer
 checksum types than a file repository), or the Portal's handling of one failing component among
 several (A22).
@@ -1795,9 +1980,15 @@ several (A22).
   the two jars cannot be resolved together under any names; the `Automatic-Module-Name` entries make
   each usable alone and keep its name stable. The limit can only be removed by a package move in a
   later major (A23).
-- Web consumers need Kotlin 2.4 or newer (klib ABI version); Kotlin/Wasm is Beta and klib
-  binary-compatibility guarantees are not finalized, so the `js` and `wasmJs` artifacts carry a
-  weaker practical promise than the JVM ones. The README says so. No current consumer uses them.
+- **The compilers 3.0.0 asks for.** The JVM artifacts need Kotlin 2.2.0, since `markers-core` stands
+  in the library's API, and the web artifacts need Kotlin 2.5 (klib ABI version). No known consumer
+  is cut off: MyGameTools compiles with 2.2.0, MyGameClient reaches the library only through a
+  `gametools` release that is still to come, and no released version has a web target. A consumer
+  that has to stay on Kotlin 2.1 stays on 2.2.0. The README's intro and migration notes state both
+  floors.
+- Kotlin/Wasm is Beta and klib binary-compatibility guarantees are not finalized, so the `js` and
+  `wasmJs` artifacts carry a weaker practical promise than the JVM ones. The README says so. No
+  current consumer uses them.
 - The `Rectangle` name collides with `java.awt.Rectangle` (imported in this library's `UserActions.kt`),
   libGDX and SpartanGraphics' planned shape; a file that needs two aliases one import.
 - The arithmetic package's accepted costs land on consumers who import it:
@@ -1809,22 +2000,29 @@ several (A22).
   The KDoc and migration notes state all three. MyGameTools has no `var` holder that uses a compound
   operator, so it can import the package without that cost.
 - **The Kotlin floor of the desktop module.** A Kotlin/JVM module takes the plugin's own
-  `kotlin-stdlib` unless it declares one. If the desktop artifact published a 2.4 stdlib
-  requirement, every Kotlin 2.2.0 and 2.1.20 consumer of `GeneralTools` would fail to compile, and
-  only a consumer build shows it (A17). `module-split` reads the requirement in the generated
-  files, and the smoke matrix compiles against it.
+  `kotlin-stdlib` unless it declares one. If the desktop artifact published that requirement, 2.4 on
+  the present plugin and 2.5 on the build framework's, every Kotlin 2.2.0 consumer of `GeneralTools`
+  would fail to compile, and only a consumer build shows it (A17). `module-split` and
+  `build-framework` read the requirement in the generated files, and the smoke matrix compiles
+  against it.
 
 **Cross-repo impact**
 
-- MyGameTools (`SpartanLabsGaming`): a migration and a release on 3.0.0 (about 17 files and 45 lines
-  plus its own changelog; a major for its consumers). It keeps the coordinate `GeneralTools`.
-  MyGameClient follows through `gametools`. Neither is changed here; nothing is filed against them.
-  Any issue to track the migration is the maintainer's to open.
-- SpartanLaboratories/SpartanGraphics: may adopt GeneralTools types later, from `GeneralTools-core`
-  in its common code; its own `Rectangle` needs an import alias then.
-- SpartanLaboratories/WebTools: `verifyJavaFloor` is ported from its `build-logic`, with one switch
-  added. The two copies can drift; nothing here changes WebTools, and its copy would need the same
-  switch only if it gains a source-less module.
+- SpartanLaboratories/SpartanLabsBuildFramework: 3.0.0 waits for three of its units and for their
+  releases (section 11.2). What `build-framework` needs of the multiplatform plugin is stated on that
+  plugin's issue, and the module layout built here is a case it is designed against.
+- SpartanLaboratories/.github: its release process has to recognise a module that the framework's
+  publishing plugin publishes before it releases this one
+  ([#36](https://github.com/SpartanLaboratories/.github/issues/36)).
+- MyGameTools (`SpartanLabsGaming`): a migration and a major release of its own on 3.0.0 (about 17
+  files and 45 lines plus its own changelog), which takes `GeneralTools-core`. MyGameClient follows
+  through `gametools`. Neither is changed here.
+- SpartanLaboratories/SpartanGraphics: takes GeneralTools' types from `GeneralTools-core` in its common
+  code once 3.0.0 is published, on Kotlin 2.5 for its `js` target; its own `Rectangle` needs an import
+  alias then.
+
+The order of this work and of these consumers' is the roadmap's
+([sections 10.1 and 10.3](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/22-split-game-client/architecture.md#101-the-units-in-order)).
 
 **Concurrency and performance**
 
@@ -1843,31 +2041,38 @@ several (A22).
 
 **The build**
 
-- **`-Xjdk-release` is an unstable flag.** Kotlin documents `-X` options as open to change without
-  notice and this one as not guaranteed to be effective for every JDK distribution; it needs the
-  compile JDK's `ct.sym`, and there is no typed Gradle option for it. A JDK without `ct.sym` fails
-  the build loudly. If a later Kotlin drops or renames the flag, the guard still holds the
-  class-file version and the published attribute, and CI on JDK 17 still fails on a call to a newer
-  JDK API. The known open issues with the flag concern the Java module system and Android, which
-  this build does not use (A26).
-- **Dokka's `failOnWarning` on the existing KDoc.** The as-built KDoc generated cleanly in a scratch
-  copy, but the real run is `convention-plugins`' (A24), and from then on a broken KDoc link in any
-  unit fails every task that builds a javadoc jar. CI does not run the Dokka task until #19, so
-  between `convention-plugins` and the release a broken link is caught by the unit's own Dokka run
-  or, at the latest, by the rehearsal. Two failures `failOnWarning` cannot see are covered by the
-  page-count checks (S15).
+- **The framework's plugin for multiplatform modules is not designed yet.** What 3.0.0 takes from it
+  is an expectation (A26, A31), and the release waits for it. What it does not give,
+  `build-framework` builds as this repository's own, which costs that unit work and not the design.
+  `module-split` does not wait for it, and leaves a build that is complete on its own conventions.
+- **`-Xjdk-release` is an unstable flag.** It is what keeps a newer JDK API out once the compiler runs
+  on a JDK newer than the floor, on the framework as on conventions of this repository's own. Kotlin
+  documents `-X` options as open to change without notice and this one as not guaranteed to be
+  effective for every JDK distribution; it needs the compile JDK's `ct.sym`, and there is no typed
+  Gradle option for it. A JDK without `ct.sym` fails the build loudly. If a later Kotlin drops or
+  renames the flag, the guard still holds the class-file version and the published attribute, and
+  nothing catches a call to a newer JDK API, since the framework compiles and tests on JDK 21. The
+  known open issues with the flag concern the Java module system and Android, which this build does
+  not use (A26).
+- **Dokka's `failOnWarning` on the existing KDoc.** The as-built KDoc passes it (A24), and a broken
+  KDoc link in any unit fails every task that builds a javadoc jar. CI runs no Dokka task before
+  `build-framework`, whose `check` makes the reference; until then a broken link is caught by the
+  unit's own Dokka run or, at the latest, by the rehearsal. Two failures `failOnWarning` cannot see
+  are covered by the page-count checks (S15).
 - `ExperimentalAbiValidation` is Experimental and its DSL changed between Kotlin 2.2 and 2.4. KGP is
   pinned exactly, in one catalog entry, and the DSL is re-read on every bump. The text format is
   shared with binary-compatibility-validator, which remains a fallback, but the two tools list
   `protected` members of sealed and enum classes differently (section 3.4). A switch therefore
   compares the fallback's dump of the then-current classes with the committed files before it
-  replaces them. The dump files are named after the Gradle project, so renaming a module renames its
-  dump.
+  replaces them. The framework's Kotlin/JVM plugin brings that validator, so `build-framework` meets
+  such a switch (S2). The dump files are named after the Gradle project, so renaming a module renames
+  its dump.
 - The dump has no word for some class-file changes a compiler upgrade makes. The move to the 2.4.21
   compiler added `ACC_BRIDGE` to `Square.contains(Point)` and `CenteredBox.contains(Point)` and
   changed Kotlin metadata; the restatement's class-file comparison recorded these once. A later KGP
-  bump can bring more of the same kind with no dump change. Callers link by name and descriptor; the
-  smoke matrix checks that Kotlin 2.2.0 and 2.1.20 consumers read the metadata (A3).
+  bump can bring more of the same kind with no dump change, `build-framework`'s to Kotlin 2.5.0
+  among them. Callers link by name and descriptor; the smoke matrix checks that a Kotlin 2.2.0
+  consumer reads the metadata (A3).
 - **The publication comparison depends on the checkout path.** A klib records absolute source paths,
   so the same sources built in two directories give different klib hashes and different module
   files. Both sides of a comparison are built at one path, in sequence.
@@ -1877,7 +2082,8 @@ several (A22).
   committed at the root, and a KGP bump needs `./gradlew kotlinUpgradeYarnLock`. The Kotlin plugin
   applies its Node and Yarn plugins to the root project from the core module, which a later move to
   Gradle's project isolation would not allow.
-- CI time grows by the two web test runs, the ABI checks and the floor guards.
+- CI time grows by the two web test runs, the ABI checks and, from `build-framework` on, the floor
+  guards, the static analysis and the API reference.
 
 **Landing and release**
 
@@ -1887,12 +2093,21 @@ several (A22).
   release set (S16) removes the dependence on how the invocation is written, the dry run shows it on
   the task graph, and the component-set assertion counts the six components in the rehearsal. None
   of the three is an upload; the first real one is the release (A28).
+- **The state between the split and the move.** From `module-split` to `build-framework` the branch
+  holds a core module whose root artifact gives a plain Maven build no class (S14). Nothing is
+  released from the integration branch, and the gate of section 11.4 holds the release landing until
+  both have landed.
+- **The first upload through the framework's publishing plugin may be this one.** The framework's own
+  release ran none of its checks. The signed rehearsal shows whether this build's way of signing works
+  through it (A9); only the upload shows the rest. Another library's release through the plugin, if
+  one comes first, removes the risk.
 - **The Portal's validation of new artifact names.** `GeneralTools-core`, its three target
   artifacts and `GeneralTools-desktop` are new in the namespace, and the umbrella's class and
   sources jars hold no class. No rehearsal reaches the Portal. A failed validation publishes
   nothing (A22), so the cost is a second attempt, not a bad release.
 - **Release timing.** Releases to a Maven Central namespace are budgeted per calendar month, and
-  `io.github.spartanlaboratories` is shared with the organization's other libraries. A release
+  `io.github.spartanlaboratories` is shared with the organization's other libraries, the framework
+  releases this one waits for among them. A release
   landing made when the month's budget is spent waits on `master` until the budget allows it:
   `master` and its README then say 3.0.0 while Central does not have it. The gate of section 11.4
   checks for room before the landing.
